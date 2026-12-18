@@ -1,0 +1,421 @@
+# Gradle projects
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+IntelliJ IDEA lets you manage [Gradle](http://gradle.org) projects. You can [link](https://www.jetbrains.com/help/idea/gradle.html.md#link_gradle_project), ignore projects, [work with profiles](https://www.jetbrains.com/help/idea/work-with-maven-profiles.html.md), and synchronize changes in Gradle and IntelliJ IDEA projects. You can also configure a Gradle composite build, Gradle source sets, the build and run actions.
+
+<a id="navigate_build_file"></a>
+
+## Navigate to the build.gradle.kts file
+
+Procedure:
+
+1. In the Gradle tool window, right-click a linked project.
+
+2. From the context menu, select Open Gradle config [Jump to Source shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditSource").
+
+IntelliJ IDEA navigates to the appropriate Gradle configuration file and the related `build.gradle.kts` file opens in the editor.
+
+<a id="navigate_inside_build_script"></a>
+
+## Navigate inside a multi-module project
+
+IntelliJ IDEA supports a navigation to subprojects inside the parent build script of a multi-module Gradle project.
+
+<a id="navigate_in_script"></a>
+
+Procedure: Navigate inside the build script
+
+1. Open `build.gradle.kts` of the parent project.
+
+2. Use the `Ctrl+Click` shortcut to navigate to a subproject.
+
+You can also see the usages of a subprojects with [Find Usages shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "FindUsages") and check the results in the Find tool window.
+
+<a id="ignore_detach_gradle_project"></a>
+
+## Unlink a linked Gradle project
+
+Procedure:
+
+When you unlink a Gradle project, IntelliJ IDEA removes all relevant modules and content roots, removes the Gradle project from the Gradle tool window and stops its synchronization. It might be helpful if you need to fully remove the previously linked Gradle project from the current IntelliJ IDEA project.
+
+1. In the Gradle tool window, right-click a linked project.
+
+2. From the context menu, select Unlink Gradle Project ([Delete shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "$Delete") ). Alternatively, you can select the linked project and click ![the Remove icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.remove.svg) on the tool window's toolbar.
+
+3. In the Import Gradle Projects popup, clear the checkbox against the modules if you don't want to delete the project from the IntelliJ IDEA Project tool window.
+
+4. Click OK.
+
+If you need to link back the project, in the Project tool window, right-click the project's `build.gradle` file or `build.gradle.kts` if it is a Kotlin project, and select Import Gradle Project.
+
+<a id="ignore_project"></a>
+
+## Ignore a Gradle project
+
+You can deactivate a Gradle project using the Ignore Gradle Project option. In this case, IntelliJ IDEA keeps the ignored Gradle projects and subprojects in the Gradle tool window, but stops their import (modules, content roots, tasks, and so on) to the project. However, IntelliJ IDEA synchronizes the ignored projects with the current one. It might be helpful if you need to skip an irrelevant subproject such as `buildSrc`.
+
+Procedure:
+
+1. In the Gradle tool window, right-click the project that you want to ignore.
+
+2. From the context menu, select Ignore Gradle Project.
+
+3. In the window that opens, select projects and modules that you want to deactivate and click OK.
+
+If you want to activate your Gradle projects or modules, select Unignore Gradle Projects from the context menu.
+
+<a id="orphan_modules"></a>
+
+## Orphan modules
+
+Orphan modules are the IDE modules that were removed during the import process in the following cases:
+
+* when you manually deleted the modules in the `build.gradle` file and then re-imported your project.
+
+* when you used the [Ignore Project](#ignore_project) action, on a module in the Gradle tool window and then re-imported your project.
+
+In all these cases, IntelliJ IDEA prompts you to restore removed modules.
+
+![Orphan modules notification](https://resources.jetbrains.com/help/img/idea/2026.3/removed_modules_notification.png)
+
+You can select the ones you want to restore in the Orphan Modules dialog.
+
+![Orphan modules dialog](https://resources.jetbrains.com/help/img/idea/2026.3/orphan_modules_dialog.png)
+
+Usually you do not need to restore any modules since these are only the `.iml` files that contain the IDE modules settings. You only might want to restore them if you have some user-defined settings specified inside them.
+
+<a id="gradle_refresh_project"></a>
+
+## Sync a linked Gradle project
+
+When you [open](https://www.jetbrains.com/help/idea/gradle.html.md#gradle_import_project_start) a Gradle project the synchronization is done automatically. Also, when IntelliJ IDEA detects any external changes to the build scripts, such as VCS updates or some edits made outside the IDE, the related projects will be reloaded automatically.
+
+If you need, you can manually trigger the synchronization of your project.
+
+<a id="manual_reload"></a>
+
+Procedure:
+
+1. In the Gradle tool window, right-click a linked project.
+
+2. From the context menu, select Sync Gradle Project ![the Synchronize icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.refresh.svg).
+
+On invoking this action, IntelliJ IDEA parses the project structure in the Gradle tool window.
+
+IntelliJ IDEA cannot reload only a part of your project, it reloads the whole project including modules and dependencies.
+
+If you configure a dependency through the Project Structure dialog ([Project Structure… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowProjectStructureSettings")), the dependency will only appear in the IntelliJ IDEA Project tool window, not in the Gradle tool window. Note that the next time you re-import your project, IntelliJ IDEA will remove the added dependency since IntelliJ IDEA considers the Gradle configuration as a single source of truth.
+
+3. Click ![the Build icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.toolwindows.toolWindowBuild.svg) on the status bar to view the results of the sync in the [Build](https://www.jetbrains.com/help/idea/build-sync-tool-window.html.md) tool window.
+
+If the synchronization of a project is unsuccessful, IntelliJ IDEA will display the detailed list of the occurred problems.
+
+![Error output](https://resources.jetbrains.com/help/img/idea/2026.3/sync_error_output.png)
+
+> **Tip:**
+> To reload all Gradle projects, click ![the Sync All Gradle Projects button](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.refresh.svg) on the toolbar, in the Gradle tool window.
+
+<a id="auto_reload"></a>
+
+Procedure: Configure the auto-reload
+
+1. In the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")) , go to `Build, Execution, Deployment | Build Tools`.
+
+Alternatively, In the Gradle tool window, click ![Build Tools Settings](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.settings.svg) and select the Auto-Sync Settings option.
+
+![the Gradle tool window](https://resources.jetbrains.com/help/img/idea/2026.3/auto_reload_settings.png)
+
+2. In the Build tools settings, specify the following options:
+
+![the Build Tools settings](https://resources.jetbrains.com/help/img/idea/2026.3/build_tools_reload_settings.png)
+
+* Sync project after changes in the build scripts: this option is selected by default. If you want to disable the auto-sync and manually control the synchronization process, unselect this checkbox.
+
+* Any changes: select this option if you want to automatically synchronize the project after any changes you make to `build.gradle.kts` or external changes. Every time you manually change the Gradle build script in the editor, you need to sync the changes. IntelliJ IDEA displays a notification icon in the right part of the editor suggesting to Sync Gradle Changes made to the project (`Ctrl+Shift+O`). With the Any changes option, IntelliJ IDEA synchronizes all the changes automatically.
+
+* External changes: when you select this option, IntelliJ IDEA automatically synchronizes the project only after the VCS changes and changes made to the build files outside the IDE.
+
+<a id="gradle_composite_build"></a>
+
+## Configure Gradle Composite Build
+
+Before you start configuring your composite build, make sure you have the Gradle version 4.5.1 or later configured for your project.
+
+> **Note:**
+> Check the [restrictions on using a Gradle composite build](https://docs.gradle.org/current/userguide/composite_builds.html#current_limitations_and_future_work).
+
+You can use the `settings.gradle` file to include Gradle builds for your [Gradle composite build](https://blog.gradle.org/introducing-composite-builds).
+
+Procedure:
+
+1. Open the `settings.gradle` file in the editor.
+
+2. Using the `includeBuild` command, specify the location of the builds you want to add as dependencies to your project.
+
+You can also use the Gradle tool window to configure the composite build.
+
+Procedure:
+
+1. Open a Gradle project.
+
+2. [Link](https://www.jetbrains.com/help/idea/gradle.html.md#link_gradle_project) other Gradle projects that you want to use for the composite build.
+
+3. In the Gradle tool window, right-click your main project and from the context menu select Composite Build Configuration.
+
+4. In the Gradle Project Build Composite dialog, select projects that you want to include in your Gradle composite build.
+
+5. [Re-import](#gradle_refresh_project) your main Gradle project.
+
+IntelliJ IDEA finds the included Gradle projects and treats them as IntelliJ IDEA modules.
+
+<a id="gradle_source_sets"></a>
+
+## Use Gradle source sets
+
+IntelliJ IDEA lets you use [Gradle source sets](https://docs.gradle.org/current/userguide/java_plugin.html#sec:java_source_sets) in resolving Gradle projects. The source set is treated as a module in an IntelliJ IDEA project. You can declare a custom source set, and IntelliJ IDEA adds it as a module to the project.
+
+When you create a Gradle project, IntelliJ IDEA automatically creates a main Source Sets directory that contains two source sets - `main` and `test`. IntelliJ IDEA also displays compile and runtime configurations in the Dependencies node in the Gradle tool window.
+
+![Gradle tool window: dependencies](https://resources.jetbrains.com/help/img/idea/2026.3/gradle_main_source_set.png)
+
+<a id="custom_source_set"></a>
+
+Procedure: Add a custom source set
+
+1. Open the gradle.build.kts file in the editor.
+
+2. Declare a custom source set (In our example, it's api).
+
+```KOTLIN
+sourceSets {
+    create("api")
+}
+
+dependencies {
+
+    implementation(sourceSets["api"].output)
+}
+```
+
+(This source set contains interfaces without implementations. The implementations for the interfaces are in the default `main` source set.)
+
+3. Open the Gradle tool window to see that IntelliJ IDEA added the `api` compile and runtime configurations.
+
+![Gradle tool window: api Source Set](https://resources.jetbrains.com/help/img/idea/2026.3/gradle_source_sets_tool_window.png) The test source set contains the appropriate dependencies. Note that the default `main` source set has the compile dependency on the output of the `api` source set.
+
+4. In the main menu, go to File | Project Structure [Project Structure… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowProjectStructureSettings") to open the project structure. Notice that all source sets are represented as separate modules that are grouped into a single module. If you click the test module and select the Dependencies tab, you will see a list of dependencies for the source set.
+
+![Project Structure dialog / Dependencies tab](https://resources.jetbrains.com/help/img/idea/2026.3/gradle_source_sets_dependencies.png)
+
+<a id="tests_with_source_set"></a>
+
+Procedure: Use source sets for custom tests
+
+You can add custom tests and run them separately from the main ones using a source set feature.
+
+1. Declare a source set the same way as you would declare the [custom source set](#custom_source_set). Besides the name of your source set, specify an output directory and a task that will run the declared test. For example, declare an integration test `integrationTest`.
+
+```KOTLIN
+sourceSets {
+    create("integrationTest") {
+        java {
+            srcDir("src/integrationtest/java")
+        }
+        resources {
+            srcDir("src/integrationtest/resources")
+        }
+        compileClasspath += sourceSets["main"].runtimeClasspath
+    }
+}
+
+tasks.register<Test>("integrationTest") {
+    description = "Runs Integration Tests"
+    testClassesDirs = sourceSets["integrationTest"].output.classesDirs
+    classpath += sourceSets["integrationTest"].runtimeClasspath
+}
+```
+
+2. In the Gradle tool window, click `Tasks | other`.
+
+3. In the list that opens, double-click the `integrationTest` to run it.
+
+![Gradle tool window: tasks](https://resources.jetbrains.com/help/img/idea/2026.3/gradle_run_integration_test.png)
+
+<a id="package_prefixes"></a>
+
+## Add package prefixes in the Gradle project
+
+If you use package prefixes in your Gradle project, specify them in the `build.gradle` file. That way, everything is saved when you reimport your project.
+
+For more information, refer to [https://github.com/JetBrains/gradle-idea-ext-plugin](https://github.com/JetBrains/gradle-idea-ext-plugin).
+
+<a id="add_package_prefix"></a>
+
+Procedure:
+
+1. Open the `build.gradle.kts` file.
+
+2. Add the following plugin to support package prefixes:
+
+```KOTLIN
+plugins {
+    id("org.jetbrains.gradle.plugin.idea-ext") version "0.5"
+}
+```
+
+3. Add the package prefixes.  For example, you have the following set of source sets:
+
+```KOTLIN
+sourceSets {
+    main {
+        java {
+            setSrcDirs(emptyList<String>())
+            srcDir("src")
+            srcDir("src/main/java")
+            srcDir("../other-root/src/main/java")
+        }
+    }
+}
+
+```
+
+Add the package prefixes (in our case it is "org.example") to them with the following code:
+
+```KOTLIN
+import org.jetbrains.gradle.ext.settings
+import org.jetbrains.gradle.ext.packagePrefix
+
+idea {
+    module {
+        settings {
+            packagePrefix["src"] = "org.example"
+            packagePrefix["src/main/java"] = "org.example"
+            packagePrefix["../other-root/src/main/java"] = "org.example"
+        }
+    }
+}
+```
+
+4. Reimport your changes or use the [auto-import](#auto-import).
+
+<a id="project_encodings"></a>
+
+## Specify IDE-specific settings in the build.gradle.kts file
+
+Using the [gradle-idea-ext](https://github.com/JetBrains/gradle-idea-ext-plugin) plugin, you can describe project settings such as project encodings, and the encoding for properties files inside the `build.gradle` file.
+
+<a id="add_encodings"></a>
+
+Procedure:
+
+1. Open the `build.gradle.kts` file.
+
+2. Add the following plugin to support the encodings configuration:
+
+```KOTLIN
+plugins {
+    id ("org.jetbrains.gradle.plugin.idea-ext") version "0.5"
+}
+```
+
+3. Describe the project encodings with the following code:
+
+```KOTLIN
+import org.jetbrains.gradle.ext.EncodingConfiguration.BomPolicy
+import org.jetbrains.gradle.ext.*
+
+idea {
+    project {
+        settings {
+            encodings {
+                encoding = "windows-1251"
+                bomPolicy = BomPolicy.WITH_NO_BOM
+                properties {
+                    encoding = "<System Default>"
+                    isTransparentNativeToAsciiConversion = false
+                }
+                mapping["../sample-gradle-free/module"] = "windows-1251"
+                mapping["module"] = "windows-1251"
+                mapping["module2/src/main/java"] = "windows-1251"
+            }
+        }
+    }
+}
+
+```
+
+> **Note:**
+> <System Default> is a string constant indicating that system default encoding settings will be used.
+
+4. Reimport your changes or use the [auto-import](#auto-import).
+
+<a id="buildSrc"></a>
+
+## Use buildSrc
+
+If you have a large Gradle script that includes several Java, Groovy, or Kotlin classes, you can move such classes to the [buildSrc](https://docs.gradle.org/current/userguide/organizing_build_logic.html#sec:build_sources) directory and refer to them from your main Gradle script. In this case you ensure the readability of the `build.gradle` file.
+
+<a id="use_buildSrc"></a>
+
+Procedure:
+
+1. If you don't have and existing `buildSrc`, add it as a Gradle [module](https://www.jetbrains.com/help/idea/gradle.html.md#gradle_add_module) to your main project.
+
+![Project tool window: buildSrc module](https://resources.jetbrains.com/help/img/idea/2026.3/gradle_buildSrc_dir.png)
+
+2. Open your main `build.gradle.kts` file in the editor and move the classes you need to the main subdirectory of the buildSrc directory.
+
+![Project tool window: buildSrc](https://resources.jetbrains.com/help/img/idea/2026.3/buildSrc_example.png)
+
+3. Run your task from your project's `build.gradle.kts` file.
+
+![build script](https://resources.jetbrains.com/help/img/idea/2026.3/gradle_main_build_file.png)
+
+> **Tip:**
+> You can use the Rename [Rename… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "RenameElement") refactoring if you need to change the name of a class to which you refer in the Gradle script. IntelliJ IDEA applies changes to all the references.
+
+<a id="delegate_build_gradle"></a>
+
+## Configure the build and run actions
+
+By default, IntelliJ IDEA uses Gradle for building and running projects.
+
+When you build a project (`Build | Build Project`), IntelliJ IDEA invokes the corresponding tasks using Gradle. Gradle also executes the Run and Debug actions from the `Run` menu. [HotSwap](https://www.jetbrains.com/help/idea/altering-the-program-s-execution-flow.html.md) is also gets triggered and the classes are reloaded during a debugging process.
+
+If you have linked projects, you can configure how to build each linked project.
+
+<a id="build_linked_project"></a>
+
+Procedure:
+
+> **Note:**
+> If you use the [annotationProcessors](https://github.com/tbroyer/gradle-apt-plugin/blob/v0.21/README.md#do-without-netltgtapt-idea) in your project, we recommend that you delegate run and build actions to Gradle, so the [annotation processor](https://www.jetbrains.com/help/idea/annotation-processors-support.html.md#gradle_annotations) will be correctly enabled in your project.
+
+1. In the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")), go to `Build, Execution, Deployment | Gradle`.
+
+2. On the Gradle settings page, in the Gradle Projects section, select a Gradle project you need.
+
+3. In the [Build and run using](https://www.jetbrains.com/help/idea/gradle-settings.html.md#build_run_options) list, select the appropriate option and click OK to save the changes.
+
+If you want to use IntelliJ IDEA for building a Gradle project, you need to explicitly specify so.
+
+<a id="delegate_build_actions"></a>
+
+Procedure: Delegate a build to IntelliJ IDEA
+
+It might be helpful to use IntelliJ IDEA for building a pure Java or Kotlin project. It could speed up the building process since IntelliJ IDEA supports the incremental build. Yet, keep in mind that the IntelliJ IDEA compiler does not support some parts of the Gradle project build processing and might cause problems in building your project correctly.
+
+1. Click ![Gradle settings](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.settings.svg) in the Gradle tool window.
+
+Alternatively,   in the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")) , go to `Build, Execution, Deployment |Build Tools |Gradle`.
+
+2. On the Gradle page, from the Build and run using list, select Intellij IDEA.
+
+![the Gradle settings](https://resources.jetbrains.com/help/img/idea/2026.3/gradle_delegate_ide_run_to_gradle.png) Note that the Run test using option stays active, and you can select how you want to run your tests even if you delegated all build and run actions to IntelliJ IDEA.
+
+3. Click OK.
+
+Now if you build your Gradle project, it will be built with IntelliJ IDEA.
+

@@ -1,0 +1,148 @@
+# Configure the SQL code style
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+Procedure: Enable the Database Tools and SQL plugin
+
+This functionality relies on the  Database Tools and SQL plugin, which  is bundled and enabled in IntelliJ IDEA   by default. If the relevant features are not available, make sure that you did not disable the plugin.
+
+> **Note:**
+> Database Tools and SQL functionality support is limited in IntelliJ IDEA without the Ultimate subscription.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Plugins`.
+
+2. Find the Database Tools and SQL plugin and click Enable.
+
+You can apply and customize the SQL code style that satisfies code guidelines of your company.
+
+To see the description of SQL style options, refer to [Code Style. SQL](https://www.jetbrains.com/help/idea/settings-code-style-sql.html.md).
+
+<a id="change-code-style-settings"></a>
+
+Procedure: Change code style settings
+
+Customize formatting rules for the SQL code: alignment, wrapping, and indentation.
+
+1. Open settings by pressing [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") and navigate to `Editor | Code Style | SQL`.
+
+2. Expand the SQL node and select a dialect.
+
+3. Select all the necessary code style settings on the available tabs.
+
+4. Click Apply.
+
+![Code style settings](https://resources.jetbrains.com/help/img/idea/2026.3/editor_code_style_sql.png)
+
+> **Tip:**
+> When you apply the rule, IntelliJ IDEA updates the SQL code and highlights all modified parts in the preview pane.
+
+Procedure: Create a code style for a dialect
+
+1. Open settings by pressing [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") and navigate to `Editor | Code Style | SQL`.
+
+2. Expand the SQL node and select a dialect.
+
+3. Click the Show Scheme Actions icon (![The Show Scheme Actions icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.settings.svg)), and select Duplicate.
+
+4. Type a name for a new style, and press [Execute Current Statement in Console shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Console.Execute").
+
+5. Select all the necessary code style settings, and click Apply.
+
+![Create a code style for SQL](https://resources.jetbrains.com/help/img/idea/2026.3/create_code_style.png)
+
+<a id="configure-code-styles-per-data-source"></a>
+
+Procedure: Configure code styles per data source
+
+After you created a style for a dialect, you can apply this style to the data source that uses this dialect.
+
+1. Right-click a data source and select Properties.
+
+2. Click the Options tab.
+
+3. In the Code style drop-down menu, select a style that you want to apply.
+
+4. Click Apply.
+
+![Configure code styles per data source](https://resources.jetbrains.com/help/img/idea/2026.3/db_apply_code_style_to_data_source.png)
+
+<a id="import_code_style_settings"></a>
+
+Procedure: Import code style settings
+
+1. Open settings by pressing [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") and navigate to `Editor | Code Style | SQL`.
+
+2. Expand the SQL node and select a dialect.
+
+3. Click the Set from… link and select the style that you want to import.
+
+You can select preconfigured styles like Modern, Joe Celko  Allman (DDL only) ,  Whitesmiths (DDL only) ,  Egypt, Old Idea. Or, import settings from the dialect that you configured.
+
+![Import code style settings](https://resources.jetbrains.com/help/img/idea/2026.3/import_code_style_settings.png)
+
+<a id="apply-code-style-to-the-generic-dialect"></a>
+
+Procedure: Apply code style to the Generic dialect
+
+1. Open settings by pressing [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") and navigate to `Code Style | SQL | SQL:2016, Generic`.
+
+2. Clear the Inherit <a href="General">General SQL Style</a> checkbox.
+
+3. Apply code style settings. For more information about code style settings, refer to [Code Style. SQL](https://www.jetbrains.com/help/idea/settings-code-style-sql.html.md).
+
+![Apply code style to the Generic](https://resources.jetbrains.com/help/img/idea/2026.3/code_style_for_generic.png)
+
+<a id="disable_sql_formatting"></a>
+
+Procedure: Disable SQL formatting
+
+1. Open settings by pressing [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") and navigate to `Editor | Code Style | SQL | General`.
+
+2. Select the Disable formatting checkbox.
+
+3. Click OK to apply the changes.
+
+![Disable SQL formatting in the editor](https://resources.jetbrains.com/help/img/idea/2026.3/settings_code_style_sql_disable_sql_formatting.png)
+
+<a id="apply-the-original-case-from-the-declaration"></a>
+
+## Apply the original case from the declaration
+
+IntelliJ IDEA can format names of variables, procedures, and functions as you defined them initially. For example, if you defined the `get_Amount` function in the `CREATE PACKAGE` statement, you want the same case throughout your code, not `GET_AMOUNT` or `get_amount`.
+
+To apply this case throughout the file, IntelliJ IDEA must find the declaration of these variables, procedures, and functions (for example, in the `CREATE PACKAGE` statement). To apply the case in multiple files, create [a DDL data source](https://www.jetbrains.com/help/idea/ddl-data-sources.html.md) from these files.
+
+<a id="apply-the-declaration-case-for-a-file"></a>
+
+Procedure: Apply the declaration case for a file
+
+1. Open settings by pressing [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") and navigate to `Editor | SQL`.
+
+2. Select the dialect in which you want to apply the original case from the declaration.
+
+3. Click the Case tab and select the Use original case checkbox.
+
+4. Click OK.
+
+5. Click `Code | Reformat Code` or press [Reformat Code shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ReformatCode").
+
+On the following image, you can see `Pack_1.sql` and `Pack_2.sql` with identical code. `Pack_1.sql` is not reformatted. `Pack_2.sql` was reformatted with the Use original case checkbox enabled. In `Pack_2.sql`, the case from the package declaration was applied throughout the whole file.
+
+![Enable the declaration case for a file](https://resources.jetbrains.com/help/img/idea/2026.3/db_enable_declaration_case_for_file.png)
+
+<a id="apply-the-declaration-case-in-multiple-files"></a>
+
+Procedure: Apply the declaration case in multiple files
+
+1. Create [a DDL data source](https://www.jetbrains.com/help/idea/ddl-data-sources.html.md) from the files for which you want to apply the declaration case.
+
+2. Open settings by pressing [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") and navigate to `Editor | SQL`.
+
+3. Select the dialect in which you want to apply the declaration case settings.
+
+4. Click the Case tab and select the Use original case checkbox.
+
+5. Click OK.
+
+6. Click `Code | Reformat Code` or press [Reformat Code shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ReformatCode") to apply the declaration case in any file of the DDL data source.
+

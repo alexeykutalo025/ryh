@@ -1,0 +1,99 @@
+# Maven profiles
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+IntelliJ IDEA lets you use [Maven build profiles](http://maven.apache.org/guides/introduction/introduction-to-profiles.html) which can help you customize builds for a particular environment, for example, production or development.
+
+You can also define multiple run/debug configurations, each with a specific profile, for easier execution.
+
+<a id="declare_maven_profiles"></a>
+
+## Declare Maven profiles
+
+IntelliJ IDEA lets you declare profiles explicitly in the POM of your project. Using code completion, you can place a number of different configurations inside the `profiles` tags and override the default configurations specified in your POM for Maven plugins, dependencies, repositories, and so on.
+
+Procedure:
+
+1. Open your POM in the editor.
+
+2. Specify the `<profiles>` section and declare the profiles.
+
+![Profile declaration](https://resources.jetbrains.com/help/img/idea/2026.3/maven_profile_declaration.png) IntelliJ IDEA displays them in the Profiles list of the Maven tool window.
+
+![Maven tool window](https://resources.jetbrains.com/help/img/idea/2026.3/maven_tool_win_declared_profiles.png)
+
+Alternatively, you can declare profiles using one of the following ways:
+
+* You can define them locally in the Maven settings directory `%USER_HOME%/.m2/settings.xml`.
+
+* You can define them globally in the global Maven settings `${maven.home}/conf/settings.xml`.
+
+* You can define them in the profile descriptor located in the project's base directory (profiles.xml). Note that this option is not supported in Maven 3. See [Maven 3 compatibility notes](https://cwiki.apache.org/confluence/display/MAVEN/Maven+3.x+Compatibility+Notes).
+
+<a id="activate_maven_profiles"></a>
+
+## Activate Maven profiles
+
+You can activate a profile in the Maven tool window using the Profiles node and the corresponding profiles' checkboxes.
+
+<a id="activate_profile"></a>
+
+Procedure: Activate Maven profile
+
+1. Open the [Maven](https://www.jetbrains.com/help/idea/maven-projects-tool-window.html.md) tool window.
+
+2. Click the Profiles node to open a list of declared profiles.
+
+3. Select the appropriate checkboxes to activate the profiles you need. You can have several active profiles. When they are activated, their configurations are merged based on the POM profile declaration.
+
+You can also activate profiles automatically, according to a range of contextual conditions. For example, JDK version, OS name and version, presence or absence of a specific file or property, but you still need to specify all the parameters inside your POM.
+
+> **Note:**
+> If you use profile activation with the JDK condition (JDK tags in the POM: `<jdk></jdk>`), IntelliJ IDEA will use the [JDK version of the Maven importer](https://www.jetbrains.com/help/idea/maven-support.html.md#maven_importer) instead of the project's JDK version when syncing the project and resolving dependencies.  Also, if you use `https` certificates, you need to include them manually for the Maven importer as well as for the Maven runner.
+
+You can declare a Maven profile with the `activeByDefault` tag in the POM that activates only if Maven does not find any other active profiles. For more information, refer to [Maven profiles](https://maven.apache.org/guides/introduction/introduction-to-profiles.html).
+
+> **Note:**
+> Remember to sync every time you change your `pom.xml` file to view the changes in the Maven tool window. When the `pom.xml` is changed, a popup is displayed suggesting to import the changes. You can also click ![Reload All Maven Projects](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.refresh.svg) on the toolbar of the Maven tool window.
+
+![POM: profile activation](https://resources.jetbrains.com/help/img/idea/2026.3/maven_profiles_pom.png)
+
+IntelliJ IDEA displays the `activeByDefault` profile in the Maven tool window with the selected checkbox that is greyed out.
+
+![the Maven tool window: selected profile](https://resources.jetbrains.com/help/img/idea/2026.3/maven_proj_tool_win_profiles.png)
+
+You can manually deactivate this profile by clicking the checkbox. Also note that if you manually activate any other profile, the `activeByDefault` profile will be de-activated.
+
+![the Maven tool window: deactivate profile](https://resources.jetbrains.com/help/img/idea/2026.3/maven_tool_win_deactivate_profile.png)
+
+When you work with multi-module projects, keep in mind that if you specified the `activeByDefault` profile in your POM it will be deactivated when you manually activate any other profile even if it is declared in the POM of a different module.
+
+If you need to deactivate the profile, follow these steps:
+
+<a id="deactivate_profile"></a>
+
+Procedure: Deactivate Maven profile
+
+1. Open the [Maven](https://www.jetbrains.com/help/idea/maven-projects-tool-window.html.md) tool window.
+
+2. Click the Profiles node to open a list of declared profiles.
+
+3. Clear the appropriate checkboxes to deactivate the profiles you need. This prevents IntelliJ IDEA from using those profiles when building or running Maven commands.
+
+If you want to permanently remove the declared profiles, use the `pom.xml` file, locate the `<profiles>` section, and delete the required profile definition.
+
+<a id="specify_profile_in_run_debug_configuration"></a>
+
+Procedure: Specify Maven profile in run/debug configuration
+
+1. In the Maven tool window, right-click a goal for which you want to configure a run/debug configuration.
+
+2. In the context menu, select Modify Run Configuration.
+
+> **Note:**
+> Alternatively, from the main menu, select Add Configuration.
+
+3. In the dialog that opens, in the Profiles field, specify the necessary profile and click Ok to save the changes.
+
+The created configuration is added to the Run Configurations node.
+

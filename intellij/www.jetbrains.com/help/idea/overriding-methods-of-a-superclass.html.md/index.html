@@ -1,0 +1,51 @@
+# Override methods of a superclass
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+You can override any method of a parent class by generating necessary code from a predefined template. IntelliJ IDEA creates a stub that contains a call to the method of the superclass, leaving the developer with the task of providing some meaningful source code in the method's body.
+
+<a id="override-method-of-superclass"></a>
+
+Procedure: Override a method of a superclass
+
+1. On the `Code` menu, click `Override methods` [Override Methods… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "OverrideMethods"). Alternatively, you can right-click anywhere in the class file, then click Generate [Generate… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Generate"), and select Override methods.
+
+2. Select the methods to override (hold the `Shift` or `Ctrl` key to perform a multi-selection). The list does not include the methods that are already overridden or cannot be accessed from the current subclass.
+
+![Select methods to override](https://resources.jetbrains.com/help/img/idea/2026.3/ij_overrideMethod.png)
+
+If necessary, select the Copy JavaDoc checkbox to insert JavaDoc comments for the overridden methods.
+
+If necessary, select the Insert @Override checkbox to insert the `@Override` annotation.
+
+3. Click OK and provide the source code for the method body.
+
+Hover over the ![Override](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.gutter.overridingMethod.svg) icon in the gutter to view the name of the base class. Click it to [open the overridden method declaration](https://www.jetbrains.com/help/idea/navigating-through-the-source-code.html.md#go_to_implementation).
+
+![Overriding method icon in the gutter](https://resources.jetbrains.com/help/img/idea/2026.3/overrideMethod1.png)
+
+<a id="file_template"></a>
+
+## Change the method body
+
+The code template used for overriding methods (Overridden method body) accepts predefined template variables from the File Header include template (such as `${USER}`, `${DATE}`, and so on).
+
+For example, consider the following code template:
+
+```JAVA
+#if ( $RETURN_TYPE != "void" )return $DEFAULT_RETURN_VALUE;#end
+// TODO ($USER, $DATE):To change the body of an implemented method, use File | Settings - Editor -  File and Code Templates.
+```
+
+Provided that the overridden class contains two methods, this template expands into the following code:
+
+```JAVA
+public void breathe() {
+    // TODO (wombat, 9/21/22): To change the method body, use Settings - Editor - File and Code Templates.
+}
+
+public void eat() {
+    // TODO (wombat, 9/21/22): To change  the method body, use Settings - Editor - File and Code Templates.
+}
+```
+

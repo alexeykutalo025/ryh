@@ -1,0 +1,65 @@
+# Scheduled Tasks
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+Scheduled tasks in Spring allow you to perform repeated operations or execute specific code at defined intervals or schedules.
+
+IntelliJ IDEA provides the following tools to make it easier to work with scheduled tasks:
+
+* [Support for cron expressions](#cron)
+
+* [Ability to trigger scheduled methods](#scheduled-methods)
+
+<a id="cron"></a>
+
+## Cron expression support
+
+IntelliJ IDEA provides coding assistance and human-readable descriptions for cron expressions in scheduled Spring, Quarkus, and Micronaut services.
+
+Procedure: Enable the Cron Expressions plugin
+
+This functionality relies on the [Cron Expressions](https://plugins.jetbrains.com/plugin/24438-cron-expressions)  plugin, which  is bundled and enabled in IntelliJ IDEA   by default. If the relevant features are not available, make sure that you did not disable the plugin.
+
+> **Note:**
+> The Cron Expressions plugin is not available in IntelliJ IDEA without the Ultimate subscription.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Plugins`.
+
+2. Find the Cron Expressions plugin and click Enable.
+
+When you use cron expressions in scheduled tasks, the cron expression language is [injected](https://www.jetbrains.com/help/idea/using-language-injections.html.md) providing you with corresponding coding assistance, such as completion and syntax validation. Human-readable explanations appear in inlay hints, making it easier to quickly understand and verify cron expressions.
+
+![Cron expression explanations](https://resources.jetbrains.com/help/img/idea/2026.3/spring_cron_injected.png)
+
+To get a list of cron expression examples, press [Basic shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "CodeCompletion") after the `cron` keyword.
+
+![Cron expression examples](https://resources.jetbrains.com/help/img/idea/2026.3/spring_cron_examples.png)
+
+<a id="scheduled-methods"></a>
+
+## Spring Scheduled methods
+
+If you want to debug a scheduled method, you don't have to wait for it to start: IntelliJ IDEA lets you trigger it right away using the dedicated gutter icon.
+
+<a id="enabled-scheduled-debugger"></a>
+
+Procedure: Enable scheduled debugger
+
+To trigger scheduled methods, we have to add a JVMTI agent to your application. It will be suggested when you click the Trigger the @Scheduled method icon ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.icons.cdi.newui.scheduledEventRun%4014x14.svg), but you can also add it manually in the Spring Boot run configuration.
+
+1. In the main menu, go to `Run | Edit Configurations` or press [Run… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ChooseRunConfiguration").
+
+2. Select your Spring Boot run configuration or create a new one by clicking ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.add.svg).
+
+3. Click Modify options and select Enable Scheduled Debugger.
+
+<a id="trigger-scheduled-methods"></a>
+
+Procedure: Trigger scheduled methods
+
+1. Run your application by pressing [Run shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Run") or clicking ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.run.run.svg). Or start the debugger session by pressing [Debug shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Debug") or clicking ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.run.debug.svg).
+
+2. In the gutter, next to a method annotated with `@Scheduled`, click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.icons.cdi.newui.scheduledEventRun%4014x14.svg). This will trigger the method regardless of the configured interval.
+
+![Trigger scheduled methods](https://resources.jetbrains.com/help/img/idea/2026.3/spring_scheduled_methods_gutter_icon.gif)
+

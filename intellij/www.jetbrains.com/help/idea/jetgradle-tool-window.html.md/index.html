@@ -1,0 +1,112 @@
+# Gradle tool window
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> Required plugins: Gradle ([installed](https://www.jetbrains.com/help/idea/managing-plugins.html.md) is enabled by default)
+>
+>
+>
+> Access: `View | Tool Windows | Gradle`
+
+The Gradle tool window is enabled automatically when you [create](https://www.jetbrains.com/help/idea/gradle.html.md#gradle_create_project) or [open](https://www.jetbrains.com/help/idea/gradle.html.md#gradle_import_project_start) your Gradle project. Click Gradle on the right sidebar to open the tool window.  The tool window displays the Gradle linked projects, their tasks, dependencies, and all changes made to the underlying `build.gradle` file.
+
+![the Gradle tool window](https://resources.jetbrains.com/help/img/idea/2026.3/gradle_tool_window_enabled.png)
+
+> **Note:**
+> If you removed the Gradle tool window from the sidebar, select `View | Tool Windows | Gradle` from the main menu to reopen it.
+
+<a id="gradle_tool_window"></a>
+
+## Gradle
+
+| Item | Shortcut | Description |
+| --- | --- | --- |
+|  ![Show option menu](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.moreVertical.svg)               |  |    Click this button to open the menu for configuring the current view and changing the tool window viewing modes. The menu items are options that you can turn on or off.  An active item contains a check mark on the left side of its name.      The available options in the menu are as follows:       * Group Modules: select this option if you want to group modules in the project.    * Group Tasks: select this option if you want to group your tasks. For example, build tasks will be included in the build directory.    * Show Ignored: select this option to display the [ignored projects](https://www.jetbrains.com/help/idea/work-with-gradle-projects.html.md#ignore_detach_gradle_project).    * Show Toolbar: select this option to show the toolbar for your Gradle projects.    * [View Mode](https://www.jetbrains.com/help/idea/viewing-modes.html.md): Dock Pinned, Dock Unpinned, Undock, Float, Window – these options let you control the general appearance and behavior of the tool window.    * Group Tabs: deselect this option to see the views on separate tabs if more than one view is available in a tool window.    * Move to: select this option to move the Gradle tool window to either top, left or right.    * Resize: select this option to resize the Gradle tool window.    |
+| ![Hide tool window](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.hide.svg) | [Hide Active Tool Window shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "HideActiveWindow") |     Hide the tool window [Hide Active Tool Window shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "HideActiveWindow").       To hide all the tool windows, press [Hide All Tool Windows shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "HideAllWindows").     |
+
+<a id="gradle_tasks_tool_window"></a>
+
+## Gradle Tasks
+
+| Item | Description |
+| --- | --- |
+| Run Configurations | This area contains a list of the last executed tasks and command types under which these tasks were executed. |
+| Tasks | This area contains a list of all available tasks. |
+| Dependencies | This area contains a list of project dependencies. |
+
+<a id="gradle_toolbar"></a>
+
+## Toolbar
+
+| Item | Description |
+| --- | --- |
+|                   ![Re-import All Gradle Projects](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.refresh.svg)  | Click this button to re-import all registered Gradle projects after changes have been made to a Gradle script. |
+|  ![Link Gradle Project](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.add.svg)  | Click this button to [link](https://www.jetbrains.com/help/idea/gradle.html.md#link_gradle_project) a Gradle project. |
+|  ![Unlink Gradle Projet](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.remove.svg)  | Click this button to [detach](https://www.jetbrains.com/help/idea/work-with-gradle-projects.html.md#ignore_detach_gradle_project) an external Gradle project.  |
+| ![Download Sources](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.download.svg)    | Click this button to manually download sources for the project dependencies that were not downloaded on the initial project sync. If you want to always download these sources for the project, use the Download sources option in [Build Tools. Gradle](https://www.jetbrains.com/help/idea/advanced-settings.html.md#build_tools_gradle). |
+| ![Run Gradle Task](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.consoleRun.svg)  | Use this button to [execute a Gradle task](https://www.jetbrains.com/help/idea/work-with-gradle-tasks.html.md#gradle_tool_bar). When you click this icon, the Run Anything window opens. Enter a name of the task that you want to execute. To execute several tasks, enter task names using space to separate each new task. |
+|  ![Expand All](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.expandAll.svg) ![Collapse All](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.collapseAll.svg) | Use these buttons to expand or collapse all the nodes. |
+| ![Select Project Data to Import](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.nodes.moduleGroup.svg)  | Click this button to import a module or data to your Gradle project via  [Project Data to Import](#Gradle_Project_Data_To_Import_dialog) dialog. It might be useful for the multi-module projects. |
+|  ![Toggle Offline Mode](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.build.toggleOfflineMode.svg)  | Click this button to work with Gradle projects in the [offline mode](https://www.jetbrains.com/help/idea/working-offline.html.md#gradle). In this case, Gradle will use dependencies from the cache. Gradle will not attempt to access the network to perform dependency resolution. If the required dependencies are not present in the cache, build execution will fail. Also, if the offline mode is enabled, the opening and syncing of your project might fail.  |
+|  ![Analyze Dependencies](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.build.dependencyAnalyzer.svg)  | Click this icon to open the [Dependency analyzer](https://www.jetbrains.com/help/idea/work-with-gradle-dependency-diagram.html.md#dependency_analyzer) window. |
+|  ![Show Diagram](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.fileTypes.diagram.svg)  | Click this icon to generate the [Gradle dependencies](https://www.jetbrains.com/help/idea/work-with-gradle-dependency-diagram.html.md). |
+|  ![Build Tools Settings](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.settings.svg)  | Use this icon to access the following settings:       * Auto-Reload Setting: select this option to configure the reloading process of your Gradle project in the [Build Tools settings](https://www.jetbrains.com/help/idea/settings-build-tools.html.md) dialog.    * Gradle Settings: select this option to configure the settings of the current Gradle project in the [Gradle settings](https://www.jetbrains.com/help/idea/gradle-settings.html.md) dialog.    |
+
+<a id="Gradle_Project_Data_To_Import_dialog"></a>
+
+## Gradle Project Data To Import dialog
+
+This dialog appears when you click ![Select Project Data to Import](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.nodes.moduleGroup.svg) on the toolbar in the Gradle tool window. Use this dialog to add an external module to a project. It might be helpful for multi-module projects.
+
+| Item | Description |
+| --- | --- |
+| Please select the modules/data to include in the project | Use this area to view the list of available external modules or data for your current project. |
+| ![Select All](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.selectall.svg)  | Select all the modules from the list. |
+|  ![Unselect All](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.unselectall.svg)  | Clear the list of selected modules. |
+|  ![Show Selected Only](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.actions.toggleVisibility.svg)  | See only the selected modules. |
+| ![Select Required](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.codeInsight.intentionBulb.png) Select Required | If you click this icon, IntelliJ IDEA selects the appropriate modules in case you are unsure about dependencies between the modules. |
+
+<a id="gradle_context_menu"></a>
+
+## Context Menu
+
+| Item | Description |
+| --- | --- |
+| ![Open Gradle Config](https://resources.jetbrains.com/help/img/idea/2026.3/gradle.icons.expui.gradle.svg)  | Select this option or use a shortcut to open `build.gradle` file. |
+| ![Re-import Gradle Project](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.refresh.svg) | Select this option to [re-import](https://www.jetbrains.com/help/idea/work-with-gradle-projects.html.md#gradle_refresh_project) the project. |
+|  ![Unlink Gradle Project](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.remove.svg)  | Select this option to [detach](https://www.jetbrains.com/help/idea/work-with-gradle-projects.html.md#ignore_detach_gradle_project) an external project. |
+| Ignore Gradle project | Select this option to [ignore/unignore](https://www.jetbrains.com/help/idea/work-with-gradle-projects.html.md#ignore_project) the selected project.  |
+| Refresh Gradle dependencies | Select this option to refresh dependencies for the project. |
+|  Show Dependencies / Show Dependencies popup  |  Use these options to generate the Gradle dependencies diagram.  |
+| Tasks Activation | Select this option to [add, edit or remove an activation phase](https://www.jetbrains.com/help/idea/work-with-gradle-tasks.html.md#config_triggers_gradle)  for your task. It might be useful for working with the Gradle multi-module projects.  |
+
+<a id="gradle_task_menu"></a>
+
+## Context Menu Commands for Gradle Tasks
+
+| Command | Description |
+| --- | --- |
+| Run <task> | Choose this command to [run the selected task](https://www.jetbrains.com/help/idea/work-with-gradle-tasks.html.md#gradle_context_menu) with the task-specific run/debug configuration.  |
+| Debug <task> | Choose this command to [debug the selected task](https://www.jetbrains.com/help/idea/work-with-gradle-tasks.html.md#debug_gradle) with the task-specific run/debug configuration. |
+| Create <task> | Choose this command to [create run/debug configuration](https://www.jetbrains.com/help/idea/work-with-gradle-tasks.html.md#gradle_run_config) for the selected Gradle task.  |
+| Select <task> | Choose this command to activate the configuration for the selected Gradle task. If there is no existing configuration for the selected task, this option is disabled and replaced with the Create option. |
+| Execute before Sync, Execute after Sync | Choose these commands to set the respective flags for the selected task. In this case, Before Sync and After Sync comments appear next to the name of the node.  |
+| Execute before Build, Execute after Build | Choose these commands to set the respective flags for the selected task. In this case, Before Build and After Build comments appear next to the name of the node. |
+| Execute before Rebuild, Execute after Rebuild | Choose these commands to set the respective flags for the selected task. In this case, Before Rebuild and After Rebuild comments appear next to the name of the node.  |
+| Assign Shortcut | Choose this command to [associate the selected             phase with a keyboard shortcut](https://www.jetbrains.com/help/idea/work-with-gradle-tasks.html.md#associate) . In this case, the comment with the shortcut appears next to the name of the node.  |
+
+## See also
+
+### Getting Started
+
+[Tool windows](https://www.jetbrains.com/help/idea/tool-windows.html.md)
+
+### Procedures
+
+[Gradle](https://www.jetbrains.com/help/idea/gradle.html.md)
+
+### External Links
+
+[Gradle](http://gradle.org/)
+

@@ -1,0 +1,36 @@
+# Troubleshooting Dev Container issues
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+The following are some issues that might arise and solutions that can help you during your work with Dev Containers.
+
+## I have the Empty Building Dev Container dialog with disabled buttons
+
+Try to check Docker, and if it hangs, restart it.
+
+## For Windows 10, connection by SSH is very slow
+
+Upgrade the [OpenSSH version](https://ardislu.dev/upgrade-openssh-windows) to 8.5 or later.
+
+## Git clone doesn't work, and the opened project on the Client is empty despite added keys
+
+Try to check the following:
+
+* Check if the OpenSSH Client is in your PATH in the System variables: `C:\Windows\System32\OpenSSH\` and restart OS.
+
+* Run commands for running SSH agent and add keys.
+
+* Change the permissions for SSH keys to 600 (readable only by the owner; other users cannot read or write).
+
+<a id="ui_freeze"></a>
+
+## Potential UI freeze
+
+The UI might freeze when the WSL VM is suspended while the `ijent` process is running on it. IntelliJ IDEA does not detect the terminated connection because the `ijent` process itself is not stopped—it simply stops responding to requests, causing all requests to hang.
+
+The potential reasons for such behavior include the following:
+
+* `docker container pause` (invoked manually or from Docker Desktop) suspends the container. If the Dev Container is currently open in the IDE, was opened in the past, or the user attempts to open it, all this can lead to the potential UI freeze.
+
+* On Windows, the Docker desktop `Pause` and `Resource Saver` features can cause WSL suspensions due to an [issue](https://github.com/docker/for-win/issues/14656) in Docker. This means that even the users who never open Docker projects in IntelliJ IDEA but work with WSL projects and use Docker at the same time may encounter the problem caused by Docker Desktop inference. We recommend always disabling the `Resource Saver` option in Docker Desktop on Windows, and avoid the use of the `Pause` option.
+

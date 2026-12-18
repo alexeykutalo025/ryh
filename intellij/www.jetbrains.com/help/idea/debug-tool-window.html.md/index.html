@@ -1,0 +1,114 @@
+# Debug tool window
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> Show/hide: `View | Tool Windows | Debug` or [Debug shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateDebugToolWindow")
+>
+>
+>
+> Configure: `Settings | Build, Execution, Deployment | Debugger`
+
+When you [start a debugger session](https://www.jetbrains.com/help/idea/starting-the-debugger-session.html.md)  , the Debug tool window opens. Use this window to  [control the debugger session](https://www.jetbrains.com/help/idea/starting-the-debugger-session.html.md) , [view and analyze the program data](https://www.jetbrains.com/help/idea/examining-suspended-program.html.md) (frames, threads, variables, and so on), and perform debugger actions.
+
+> **Note:**
+> This is an overview of the Debug tool window. For general instructions on using tool windows, refer to [Tool windows](https://www.jetbrains.com/help/idea/tool-windows.html.md).
+
+By default, the Debug tool window opens when your program hits a breakpoint and is not hidden when the session is terminated. To change this behavior, go to  the Build, Execution, Deployment | Debugger settings page [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")  and clear the Show debug window on breakpoint checkbox.
+
+![Debug tool window overview](https://resources.jetbrains.com/help/img/idea/2026.3/debug_overview.png)
+
+If you prefer that the  Debug  tool window is hidden until a breakpoint is hit, clear the  Open run/debug tool window when started  checkbox in the corresponding [run/debug configuration](https://www.jetbrains.com/help/idea/run-debug-configuration.html.md).
+
+<a id="sessions"></a>
+
+## Sessions
+
+The available debug sessions are separated into tabs in the top part of the Debug tool window.
+
+![Session tabs](https://resources.jetbrains.com/help/img/idea/2026.3/debug_session_tabs.png)
+
+If you [enable the Services tool window](https://www.jetbrains.com/help/idea/using-services-tool-window.html.md) for specific run/debug configurations, the entire view of the Debug tool window will be displayed inside the Services tool window when you debug any of these configurations.
+
+All the information in the editor, like [inline variable values](https://www.jetbrains.com/help/idea/examining-suspended-program.html.md#inline-view) and execution point, is shown for the selected session tab. This is important if you are running several debug sessions in parallel that use the same classes.
+
+![Inline variables view and execution point for the current session](https://resources.jetbrains.com/help/img/idea/2026.3/debug_session_tabs_example.png)
+
+When you close a tab, the corresponding debug session terminates.
+
+<a id="tabs"></a>
+
+## Tabs
+
+The Debug tool window shows the following tabs  for each session:
+
+* [Frames](https://www.jetbrains.com/help/idea/examining-suspended-program.html.md#examine-frames): lets you navigate in the call stacks of the threads.
+
+* [Variables](https://www.jetbrains.com/help/idea/examining-suspended-program.html.md#variables): lists the variables available in the current context and lets you analyze and modify the program state.
+
+* [Watches](https://www.jetbrains.com/help/idea/examining-suspended-program.html.md#watches): lets you manage watches. By default, watches are shown on the Variables tab for more efficient use of the screen space. If you have a lot of watches, consider viewing them in a separate tab.
+
+* Console: displays the program output. For local sessions, the tab works the same as when you just run the program without the debugger attached. The only difference is that debugger output (for example, log messages from breakpoints) is added to the console. When you attach to a process, the program output is not redirected and only the debugger output is shown in the debugger console.
+
+* [Threads](https://www.jetbrains.com/help/idea/examining-suspended-program.html.md#examine-frames): displays the list of live threads, lets you switch between them, and export a thread dump.
+
+* [Memory](https://www.jetbrains.com/help/idea/analyze-objects-in-the-jvm-heap.html.md) : provides the information on the objects that are currently on the heap for monitoring their number and lifetime.
+
+* [Overhead](https://www.jetbrains.com/help/idea/monitor-debugger-overhead.html.md): lets you monitor the resources consumed by particular debugger features and optimize the debugger performance.
+
+<a id="debug_overview_swich_tabs"></a>
+
+Procedure: Switch tabs
+
+* To cycle through the tool window tabs, press [Select Next Tab shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "NextTab") and [Select Previous Tab shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "PreviousTab").
+
+<a id="debug_overview_show_hide_tabs"></a>
+
+Procedure: Show/hide tabs
+
+* Click  ![Layout options button](https://resources.jetbrains.com/help/img/idea/2026.3/app.debugger.restoreLayout.svg)  and select which tabs you want to see.
+
+![Layout options menu](https://resources.jetbrains.com/help/img/idea/2026.3/debug_overview_show_tabs.png)
+
+<a id="debug_overview_move_tabs"></a>
+
+Procedure: Move tabs
+
+You can arrange the tabs to fit your preference. You can move a tab to another location or group a tab with another tab, so that they share the same space on the screen.
+
+* Drag the tab header to the desired location. The blue frame indicates the destination.
+
+![Dragging a tab to another location](https://resources.jetbrains.com/help/img/idea/2026.3/debug_move_tabs.png)
+
+Procedure: Restore default layout
+
+If you changed the layout of the Debug tool window and don't like the new arrangement, you can revert it to the default state.
+
+* Click ![Layout options button](https://resources.jetbrains.com/help/img/idea/2026.3/app.debugger.restoreLayout.svg)  in the top-right corner of the Debug tool window, then click Restore Default Layout.
+
+![Restore Default Layout menu item](https://resources.jetbrains.com/help/img/idea/2026.3/debug_restore_layout.png)
+
+<a id="Toolbar"></a>
+
+## Toolbar
+
+The debugger toolbar contains the most commonly used actions for [controlling the debugger session](https://www.jetbrains.com/help/idea/starting-the-debugger-session.html.md) and [stepping](https://www.jetbrains.com/help/idea/stepping-through-the-program.html.md).
+
+![The debugger's toolbar](https://resources.jetbrains.com/help/img/idea/2026.3/debugger-toolbar.png)
+
+You can configure the list of actions available on the toolbar according to your preferences.
+
+<a id="debug_tw_toolbar_customize"></a>
+
+Procedure: Customize the debugger's toolbar
+
+* To add a debugging action, right-click the debugger toolbar, select Add to Debugger Toolbar from the context menu, and then select the required action from the list.
+
+![Customize Debugger Toolbar - add actions](https://resources.jetbrains.com/help/img/idea/2026.3/debugger-toolbar-customize-add-action.png)
+
+* To add an action not directly related to debugging, right-click the debugger toolbar, and then select Customize Toolbar from the context menu.
+
+![The 'Customize toolbar' option in the context menu of the debugger's toolbar](https://resources.jetbrains.com/help/img/idea/2026.3/debugger-toolbar-customize.png)
+
+In the dialog that opens, click Add and then select the required action.
+

@@ -1,0 +1,282 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="soft" data-primary-color="#307FFF" data-link-color="#4F86EA">
+<!-- Mirrored from www.jetbrains.com/help/idea/http-client-variables.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 16 Dec 2026 10:06:11 GMT -->
+<head><link rel="canonical" href="http-client-variables.html" data-react-helmet="true"/><meta charset="UTF-8"></meta><meta name="built-on" content="2026-12-07T14:54:41.827119355"><meta name="build-number" content="3089"><link rel="describedby" href="llms.txt/index.html"><link rel="alternate" type="text/markdown" href="http-client-variables.html.md/index.html"><title>HTTP Client variables | IntelliJ&nbsp;IDEA Documentation</title><script type="application/json" id="virtual-toc-data">[{"id":"use-a-variable-inside-the-request","level":0,"title":"Use a variable inside the request","anchor":"#use-a-variable-inside-the-request"},{"id":"variable-types","level":0,"title":"Variable types","anchor":"#variable-types"},{"id":"environment-variables","level":0,"title":"Environment variables","anchor":"#environment-variables"},{"id":"example-working-with-environment-files","level":1,"title":"Define environment variables","anchor":"#example-working-with-environment-files"},{"id":"manage-multiple-environment-files","level":1,"title":"Manage multiple environment files","anchor":"#manage-multiple-environment-files"},{"id":"in-place-variables","level":0,"title":"In-place variables","anchor":"#in-place-variables"},{"id":"per_request_variables","level":0,"title":"Per-request variables","anchor":"#per_request_variables"},{"id":"dynamic-variables","level":0,"title":"Dynamic variables","anchor":"#dynamic-variables"},{"id":"random-variables","level":1,"title":"More dynamic variables","anchor":"#random-variables"},{"id":"random-data-localization","level":2,"title":"Localization of dynamic variables","anchor":"#random-data-localization"},{"id":"system-environment-variables","level":0,"title":"System environment variables","anchor":"#system-environment-variables"},{"id":"collections-in-variables","level":0,"title":"Iterate over collections in variables","anchor":"#collections-in-variables"},{"id":"iteration-example","level":1,"title":"Example of request.iteration()","anchor":"#iteration-example"},{"id":"templatevalue-example","level":1,"title":"Example of request.templateValue()","anchor":"#templatevalue-example"}]</script><script type="application/json" id="topic-shortcuts">{"ShowIntentionActions":{"Windows":{"keystrokes":[{"keys":["mod-Alt","key-Enter"]}],"platform":"PC"},"GNOME":{"keystrokes":[{"keys":["mod-Alt","key-Enter"]}],"platform":"PC"},"KDE":{"keystrokes":[{"keys":["mod-Alt","key-Enter"]}],"platform":"PC"},"XWin":{"keystrokes":[{"keys":["mod-Alt","key-Enter"]}],"platform":"PC"},"Emacs":{"keystrokes":[{"keys":["mod-Alt","key-Enter"]}],"platform":"PC"},"NetBeans":{"keystrokes":[{"keys":["mod-Alt","key-Enter"]}],"platform":"PC"},"Eclipse":{"keystrokes":[{"keys":["mod-Control","char-1"]}],"platform":"PC"},"Sublime Text":{"keystrokes":[{"keys":["mod-Alt","key-Enter"]}],"platform":"PC"},"Visual Studio":{"keystrokes":[{"keys":["mod-Alt","key-Enter"]}],"platform":"PC"},"macOS":{"keystrokes":[{"keys":["mod-Alt","key-Enter"]}],"platform":"MAC"},"macOS System Shortcuts":{"keystrokes":[{"keys":["mod-Alt","key-Enter"]}],"platform":"MAC"},"IntelliJ IDEA Classic (macOS)":{"keystrokes":[{"keys":["mod-Alt","key-Enter"]}],"platform":"MAC"},"Eclipse (macOS)":{"keystrokes":[{"keys":["mod-Command","char-1"]}],"platform":"MAC"},"Sublime Text (macOS)":{"keystrokes":[{"keys":["mod-Alt","key-Enter"]}],"platform":"MAC"},"Visual Studio (macOS)":{"keystrokes":[{"keys":["mod-Alt","key-Enter"]}],"platform":"MAC"}}}</script><link href="../../../resources.jetbrains.com/writerside/apidoc/6.32/app.css" rel="stylesheet"><link rel="manifest" href="https://www.jetbrains.com/site.webmanifest"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="../../favicon-32x32.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content="https://resources.jetbrains.com/storage/products/intellij-idea/img/meta/preview.png"><!-- Open Graph --><meta property="og:title" content="HTTP Client variables | IntelliJ&nbsp;IDEA"><meta property="og:description" content=""><meta property="og:image" content="https://resources.jetbrains.com/storage/products/intellij-idea/img/meta/preview.png"><meta property="og:site_name" content="IntelliJ&nbsp;IDEA Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="https://www.jetbrains.com/help/idea/http-client-variables.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@IntelliJIDEA"><meta name="twitter:title" content="HTTP Client variables | IntelliJ&nbsp;IDEA"><meta name="twitter:description" content=""><meta name="twitter:creator" content="@IntelliJIDEA"><meta name="twitter:image:src" content="https://resources.jetbrains.com/storage/products/intellij-idea/img/meta/preview.png"><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "https://www.jetbrains.com/help/idea/http-client-variables.html#webpage",
+    "url": "https://www.jetbrains.com/help/idea/http-client-variables.html",
+    "name": "HTTP Client variables | IntelliJ IDEA",
+    "description": "",
+    "image": "https://resources.jetbrains.com/storage/products/intellij-idea/img/meta/preview.png",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "https://www.jetbrains.com/help/idea/#website",
+    "url": "https://www.jetbrains.com/help/idea/",
+    "name": "IntelliJ IDEA Help"
+}</script><!-- End Schema.org --><script>
+    (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        var f = d.getElementsByTagName(s)[0], j = d.createElement(s), dl = l != 'dataLayer' ? '&amp;l=' + l : '';
+        j.async = true;
+        j.src = '../../../www.googletagmanager.com/gtm5445.html?id=' + i + dl;
+        f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-5P98');
+</script>
+<script src="../../../resources.jetbrains.com/storage/help-app/v6/analytics.js"></script>
+</head><body data-id="HTTP-Client-variables" data-main-title="HTTP Client variables" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="web-development.topic|Web development///Http_client_in__product__code_editor.topic|HTTP Client"><div style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0"><a href="llms.txt/index.html">llms.txt</a>: machine-readable documentation index. <a href="http-client-variables.html.md/index.html">Markdown version of this page</a> is also available.</div><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>IntelliJ&nbsp;IDEA 2026.3 Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="HTTP-Client-variables" id="HTTP-Client-variables.topic">HTTP Client variables</h1><p id="z6f6sgp_3">When composing an HTTP request, you can parametrize its elements by using <span class="emphasis" id="z6f6sgp_15">variables</span>. A variable can hold the values for the request's host, port, and path, query parameter or value, header value, or arbitrary values used inside the request body or in an external file.</p><section class="procedure-steps"><h3 id="use-a-variable-inside-the-request" data-toc="use-a-variable-inside-the-request">Use a variable inside the request</h3><ul class="list _bullet"><li class="list__item" id="z6f6sgp_16"><p>Enclose the variable in double curly braces as <code class="code" id="z6f6sgp_17">{{variable}}</code>.</p></li></ul></section><aside class="prompt" data-type="note" data-title="" id="z6f6sgp_5"><p id="z6f6sgp_18">If you need to use curly braces in your request but don't want them to be treated as HTTP Client variables, use URL-encoded format: <code class="code" id="z6f6sgp_20">%7B</code> for <code class="code" id="z6f6sgp_21">{</code> and <code class="code" id="z6f6sgp_22">%7D</code> for <code class="code" id="z6f6sgp_23">}</code>. For example:</p><div class="code-block" data-lang="http">
+                ### send URL-encoded {{variable}}
+
+                GET https://www.example.com/search?q=%7B%7Bvariable%7D%7D
+            </div></aside><p id="z6f6sgp_6">The variable's name may contain letters, digits, the underscore symbols <code class="code" id="z6f6sgp_24">_</code>, the hyphen symbols <code class="code" id="z6f6sgp_25">-</code>, or the dot symbol <code class="code" id="z6f6sgp_26">.</code> (see <a href="#note_about_dots" id="z6f6sgp_27">the note below</a> about dots in variable names).</p><section class="chapter"><h2 id="variable-types" data-toc="variable-types">Variable types</h2><p id="z6f6sgp_28">There are several types of variables in the HTTP Client. They differ by scope and priority; if variable names conflict, the value of the variable higher on the list will be used.</p><ul class="list _bullet" id="z6f6sgp_29"><li class="list__item" id="z6f6sgp_31"><p id="z6f6sgp_36"><a href="#environment-variables" id="z6f6sgp_38">Environment variables</a> defined in dedicated environment files and available in any <span class="filepath" id="z6f6sgp_39">.http</span> file. In case of a name conflict, public variables take precedence over private ones.</p><p id="z6f6sgp_37">Access using <code class="code" id="z6f6sgp_40">client.variables.environment</code> or <code class="code" id="z6f6sgp_41">request.environment</code>.</p></li><li class="list__item" id="z6f6sgp_32"><p id="z6f6sgp_42"><a href="http-client-reference.html#global-variables-storage-reference" id="z6f6sgp_44">Global variables</a> defined in <a href="http-client-in-product-code-editor.html#using-response-handler-scripts" id="z6f6sgp_45">response handler and pre-request scripts</a>.</p><p id="z6f6sgp_43">Access using <code class="code" id="z6f6sgp_46">client.variables.global</code> or <code class="code" id="z6f6sgp_47">client.global</code>.</p></li><li class="list__item" id="z6f6sgp_33"><p id="z6f6sgp_48"><a href="#in-place-variables" id="z6f6sgp_50">In-place variables</a> defined in <span class="filepath" id="z6f6sgp_51">.http</span> files and available within the same files only.</p><p id="z6f6sgp_49">Access using <code class="code" id="z6f6sgp_52">client.variables.file</code>.</p></li><li class="list__item" id="z6f6sgp_34"><p id="z6f6sgp_53"><a href="#per_request_variables" id="z6f6sgp_55">Per-request variables</a> defined before a request and available only within the single request that follows.</p><p id="z6f6sgp_54">Access using <code class="code" id="z6f6sgp_56">client.variables.request</code> or <code class="code" id="z6f6sgp_57">request.variables</code>.</p></li><li class="list__item" id="z6f6sgp_35"><p>Additionally, the HTTP Client provides <a href="#dynamic-variables" id="z6f6sgp_58">built-in dynamic variables</a> with dynamically generated values. Such variables have reserved names.</p></li></ul><p id="z6f6sgp_30">To simplify working with different types of variables, the HTTP Client provides a single access point <code class="code" id="z6f6sgp_59">client.variables</code>. You can use it in pre-request and response-handler scripts to access all variable scopes. The already existing access points, like <code class="code" id="z6f6sgp_60">client.global</code>, <code class="code" id="z6f6sgp_61">request.environment</code>, and <code class="code" id="z6f6sgp_62">request.variables</code> are also preserved.</p></section><aside class="prompt" data-type="tip" data-title="" id="note_about_dots"><p id="z6f6sgp_63">Starting with version 2024.2, IntelliJ&nbsp;IDEA treats all variables in HTTP requests (except for <a href="#dynamic-variables" id="z6f6sgp_70">built-in dynamic variables</a>) as JSONPath expressions. This helps you access <a href="#collections-in-variables" id="z6f6sgp_71">collections in variable values</a>. And it also means that if you use dots <code class="code" id="z6f6sgp_72">.</code> in your variable name, the HTTP Client expects its value to match JSON data. For example, the value of the <code class="code" id="z6f6sgp_73">{{client.host.url}}</code> can be represented in a <code class="code" id="z6f6sgp_74">dev</code> environment file as:</p><div class="code-block" data-lang="json">
+                {
+                  "dev":{
+                    "client": {
+                      "host": {
+                        "url": "example.org"
+                      }
+                    }
+                  }
+                }
+            </div><div class="code-block" data-lang="http">
+            # assuming an environment is selected, 'dev' in our case
+
+            GET {{client.host.url}}
+            </div><p id="z6f6sgp_66">If you want a variable name to contain dots, you should enclose it in quotes and square brackets when using in HTTP requests. For example:</p><div class="code-block" data-lang="json">
+                {
+                  "dev":{
+                    "client": {
+                      "host.url": "example.org"
+                    }
+                  }
+                }
+            </div><div class="code-block" data-lang="http">
+                GET {{client.['host.url']}}
+            </div><p id="z6f6sgp_69">Refer to <a href="#collections-in-variables" id="z6f6sgp_75">Iterate over collections in variables</a> for more examples on using JSONPath in variables.</p></aside><section class="chapter"><h2 id="environment-variables" data-toc="environment-variables">Environment variables</h2><p id="z6f6sgp_76">Environment variables let you store a set of environment definitions inside your project. For example, instead of providing a hostname in your request explicitly, you can create the <code class="code" id="z6f6sgp_82">{{host}}</code> variable in different environments: a local hostname in the development environment and a public hostname in the production environment. You can then use the <span class="control" id="z6f6sgp_83">Run with</span> list on the top of the current <span class="control" id="z6f6sgp_84">.http</span> file editor to select an environment:</p><ul class="list _bullet" id="z6f6sgp_77"><li class="list__item" id="z6f6sgp_85"><p><span class="control" id="z6f6sgp_88">No Environment</span>: if this option is selected, no environment will be used when you run requests in the current file. Select it if your request does not contain any variables.</p></li><li class="list__item" id="z6f6sgp_86"><p>Environment name (such as <span class="control" id="z6f6sgp_89">production</span> or <span class="control" id="z6f6sgp_90">development</span>): the selected environment will be used for all requests in the current file, and you won't need to select it when you click <img src="https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.run.svg" class="inline-icon-" data-dark-src="https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.run_dark.svg" id="z6f6sgp_91" title="The Run button" alt="The Run button" width="16" height="16">. This can be helpful if you want to run multiple requests with the same environment and don't want to select it each time you run a request.</p></li><li class="list__item" id="z6f6sgp_87"><p><span class="control" id="z6f6sgp_92">&lt;Select Environment Before Run&gt;</span>: with this option selected, you'll have to choose an environment each time you click <img src="https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.run.svg" class="inline-icon-" data-dark-src="https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.run_dark.svg" id="z6f6sgp_93" title="The Run button" alt="The Run button" width="16" height="16">. This can be convenient if you often switch environments and want to explicitly select them for each run to make sure you execute requests with the needed environments.</p></li></ul><figure id="z6f6sgp_78"><img alt="Run request: select environment" src="../../../resources.jetbrains.com/help/img/idea/2026.3/run_request_in_env.png" class="article__bordered-element" title="Run request: select environment" data-dark-src="https://resources.jetbrains.com/help/img/idea/2026.3/run_request_in_env_dark.png" width="582" height="314"></figure><p id="z6f6sgp_79">The selected environment will be used as the default one when <a href="viewing-structure-of-a-source-file.html" id="z6f6sgp_94">Viewing a structure</a> of the request, <a href="http-client-in-product-code-editor.html#open_in_browser" id="z6f6sgp_95">opening the request in the browser</a>, <a href="http-client-in-product-code-editor.html#execute_request_procedure" id="z6f6sgp_96">executing the request</a>, and <a href="http-client-in-product-code-editor.html#http-request-run-debug-configurations" id="z6f6sgp_97">creating a run/debug configuration</a> for it.</p><section class="procedure-steps"><h3 id="example-working-with-environment-files" data-toc="example-working-with-environment-files">Define environment variables</h3><p id="env_file">Environment variables are defined in the <span class="emphasis" id="z6f6sgp_104">environment files</span>.</p><ol class="list _decimal"><li class="list__item" id="z6f6sgp_99"><p id="z6f6sgp_105">On top of the request's editor panel, in the <span class="control" id="z6f6sgp_108">Run with</span> list, select where you want to add an environment:</p><ul class="list _bullet" id="z6f6sgp_106"><li class="list__item" id="z6f6sgp_109"><p>Select <span class="control" id="z6f6sgp_111">Add Environment to Public File…</span> if you want the environment to be public. This will add the environment to the <span class="filepath" id="z6f6sgp_112">http-client.env.json</span> file. This file can contain common variables such as host name, port, or query parameters, and is meant to be distributed together with your project.</p></li><li class="list__item" id="z6f6sgp_110"><p id="z6f6sgp_113">Select <span class="control" id="z6f6sgp_114">Add Environment to Private File…</span> if you want the environment to be private. This will add the environment to the <span class="filepath" id="z6f6sgp_115">http-client.private.env.json</span> file. This file might include passwords, tokens, certificates, and other sensitive information. The values of variables that are specified in the <span class="filepath" id="z6f6sgp_116">http-client.private.env.json</span> file override the values in the public environment file.</p></li></ul><aside class="prompt" data-type="tip" data-title="" id="z6f6sgp_107"><p>If necessary, you can create these files manually.</p></aside></li><li class="list__item" id="z6f6sgp_100"><p id="z6f6sgp_117">Populate the created files with the desired variables.</p><p id="z6f6sgp_118">The following sample <span class="filepath" id="z6f6sgp_125">http-client.env.json</span> environment file defines two environments: <span class="emphasis" id="z6f6sgp_126">development</span> and <span class="emphasis" id="z6f6sgp_127">production</span>. The additional <span class="filepath" id="z6f6sgp_128">http-client.private.env.json</span> file holds the sensitive authorization data.</p><div class="tabs" id="z6f6sgp_119" data-anchors="[http-client-env-json,http-client-private-env-json]"><div class="tabs__content" data-gtm="tab" id="http-client-env-json" data-title="http-client.env.json"><div class="code-block" data-lang="json" data-title="JSON">
+                                {
+                                    "development": {
+                                        "host": "localhost",
+                                        "id-value": 12345,
+                                        "username": "",
+                                        "password": "",
+                                        "my-var": "my-dev-value"
+                                    },
+
+                                    "production": {
+                                        "host": "example.com",
+                                        "id-value": 6789,
+                                        "username": "",
+                                        "password": "",
+                                        "my-var": "my-prod-value"
+                                    }
+                                }
+                            </div></div><div class="tabs__content" data-gtm="tab" id="http-client-private-env-json" data-title="http-client.private.env.json"><div class="code-block" data-lang="json" data-title="JSON">
+                                {
+                                    "development": {
+                                        "username": "dev-user",
+                                        "password": "dev-password"
+                                    },
+
+                                    "production": {
+                                        "username": "user",
+                                        "password": "password"
+                                    }
+                                }
+                            </div></div></div><p id="z6f6sgp_120">The example HTTP request is as follows:</p><div class="code-block" data-lang="http">
+                    GET http://{{host}}/api/json/get?id={{id-value}}
+                    Authorization: Basic {{username}} {{password}}
+                    Content-Type: application/json
+
+                    {
+                        "key": "{{my-var}}"
+                    }
+                </div><p id="z6f6sgp_122">Before you execute the request, IntelliJ&nbsp;IDEA lets you choose an execution environment using the <span class="control" id="z6f6sgp_133">Run with</span> list on top of the request's editor panel.</p><p id="z6f6sgp_123">Depending on your choice, the resulting request will be one of the following:</p><div class="tabs" id="z6f6sgp_124" data-anchors="[development,production]"><div class="tabs__content" data-gtm="tab" id="development" data-title="development"><div class="code-block" data-lang="http" data-title="HTTP">
+                            GET http://localhost/api/json/get?id=12345
+                            Authorization: Basic dev-user dev-password
+                            Content-Type: application/json
+
+                            {
+                                "key": "my-dev-value"
+                            }
+                        </div></div><div class="tabs__content" data-gtm="tab" id="production" data-title="production"><div class="code-block" data-lang="http" data-title="HTTP">
+                            GET http://example.com/api/json/get?id=6789
+                            Authorization: Basic user password
+                            Content-Type: application/json
+
+                            {
+                                "key": "my-prod-value"
+                            }
+                        </div></div></div></li></ol><p id="z6f6sgp_101">If a variable is unresolved when executing a request, IntelliJ&nbsp;IDEA displays a notification letting you quickly create, update, or choose a different execution environment.</p><figure id="z6f6sgp_102"><img alt="Unresolved Variable in HTTP request notification" src="../../../resources.jetbrains.com/help/img/idea/2026.3/ps_http_client_unresolved_var.png" class="article__bordered-element" title="Unresolved Variable in HTTP request notification" data-dark-src="https://resources.jetbrains.com/help/img/idea/2026.3/ps_http_client_unresolved_var_dark.png" width="706" height="231"></figure><aside class="prompt" data-type="note" data-title="" id="z6f6sgp_103"><p> If you use Git in IDEA, the <span class="filepath" id="z6f6sgp_138">http-client.private.env.json</span> file is not tracked by Git. However, it is not added to the <span class="filepath" id="z6f6sgp_139">.gitignore</span> file. If you commit your changes using third-party tools or via a terminal, you may need to manually add <span class="filepath" id="z6f6sgp_140">http-client.private.env.json</span> to <span class="filepath" id="z6f6sgp_141">.gitignore</span> to avoid sharing confidential information: Right-click the file and select <span class="menupath" id="z6f6sgp_142">Git | Add to .gitignore</span>.</p></aside></section><section class="chapter"><h3 id="manage-multiple-environment-files" data-toc="manage-multiple-environment-files">Manage multiple environment files</h3><p id="z6f6sgp_143">Your project may have multiple directories with HTTP request files and corresponding environment files in them. In this case, the following sections can be available while selecting an environment for a request:</p><ul class="list _bullet" id="z6f6sgp_144"><li class="list__item" id="z6f6sgp_150"><p id="z6f6sgp_152"><span class="control" id="z6f6sgp_154">For File</span> shows environments stored in the current and parent directories.</p><p id="z6f6sgp_153">If you select an environment from this list, the HTTP Client tries to find it in the files (public and private) stored in the current directory. If there is no file with this environment, it checks the parent directory.</p></li><li class="list__item" id="z6f6sgp_151"><p id="z6f6sgp_155"><span class="control" id="z6f6sgp_157">From Whole Project</span> shows environments stored in all other places of your project (other than the current and parent directory). If files from these directories contain an environment with the same name as an environment from the <span class="control" id="z6f6sgp_158">For File</span> section, it won't be shown in the list.</p><p id="z6f6sgp_156">You can give an environment a unique name if you want it to be seen everywhere in your project.</p></li></ul><figure id="z6f6sgp_145"><img alt="HTTP Client environments" src="../../../resources.jetbrains.com/help/img/idea/2026.3/http_client_environments.png" class="article__bordered-element" title="HTTP Client environments" data-dark-src="https://resources.jetbrains.com/help/img/idea/2026.3/http_client_environments_dark.png" width="460" height="428"></figure><p id="z6f6sgp_146">Let's illustrate this with an example. Suppose you have the following project structure:</p><div class="code-block" data-lang="bash">
+                    root/http-client.env.json # public file with 'dev' environment and 'host' variable
+                    root/service1/http-client.private.env.json # private file with 'dev' environment and "key": "myKey1" variable
+                    root/service2/http-client.private.env.json # private file with 'dev' environment and "key": "myKey2" variable
+                </div><p id="z6f6sgp_148">An <code class="code" id="z6f6sgp_159">.http</code> file stored in the <code class="code" id="z6f6sgp_160">service1</code> directory will use the <code class="code" id="z6f6sgp_161">myKey1</code> value for the <code class="code" id="z6f6sgp_162">key</code> variable when you select the <code class="code" id="z6f6sgp_163">dev</code> environment. An <code class="code" id="z6f6sgp_164">.http</code> file stored in the <code class="code" id="z6f6sgp_165">service2</code> directory will use the <code class="code" id="z6f6sgp_166">myKey2</code> value for the <code class="code" id="z6f6sgp_167">key</code> variable.</p><p id="z6f6sgp_149">If the private files contain the <code class="code" id="z6f6sgp_168">host</code> variable, the <code class="code" id="z6f6sgp_169">.http</code> files will use its value because private files take precedence over public files. Otherwise, they will use the value from the public file.</p></section></section><section class="chapter"><h2 id="in-place-variables" data-toc="in-place-variables">In-place variables</h2><p id="z6f6sgp_170">The scope of an in-place variable is an <span class="filepath" id="z6f6sgp_173">.http</span> file, in which it was declared. Use in-place variables if you want to refer to the same variable in multiple requests within the same file.</p><p id="z6f6sgp_171">To create an in-place variable, type <code class="code" id="z6f6sgp_174">@</code> followed by the name of the variable above the HTTP method section. For example:</p><div class="code-block" data-lang="http">
+                @myhost = example.org
+
+                GET {{myhost}}/users
+
+                ###
+                GET {{myhost}}/stats
+            </div></section><section class="chapter"><h2 id="per_request_variables" data-toc="per_request_variables">Per-request variables</h2><p id="z6f6sgp_175">You can use the <code class="code" id="z6f6sgp_182">request.variables.set(variableName, variableValue)</code> method to set values of variables used in HTTP requests. Write it in a pre-request script wrapped in <code class="code" id="z6f6sgp_183">{% ... %}</code> above your HTTP request. For example:</p><div class="code-block" data-lang="http">
+                &lt; {%
+                    request.variables.set("firstname", "John")
+                %}
+                GET http://example.org/{{firstname}}
+            </div><p id="z6f6sgp_177">Variables defined in a pre-request script are available only within a single request that follows the script.</p><p id="z6f6sgp_178">Use the <span class="control" id="z6f6sgp_184">Initialize variable</span> context action (<kbd id="z6f6sgp_185" data-key="ShowIntentionActions">Alt+Enter</kbd>) to quickly add an in-place or environment variable or to initialize a variable in the pre-request handler script.</p><figure data-theme="light" id="z6f6sgp_179" width="650"><img alt="Initialize variable intention action" src="../../../resources.jetbrains.com/help/img/idea/2026.3/http_create_pre_request_variable.png" class="js-gif article__bordered-element" data-gif-src="https://resources.jetbrains.com/help/img/idea/2026.3/http_create_pre_request_variable.animated.gif" width="650" data-dark-src="https://resources.jetbrains.com/help/img/idea/2026.3/http_create_pre_request_variable_dark.png" data-dark-gif-src="https://resources.jetbrains.com/help/img/idea/2026.3/http_create_pre_request_variable_dark.animated.gif" style="width: 650px;"></figure><p id="z6f6sgp_180">In pre-request scripts, you can also use <a href="http-client-crypto-api-reference.html" id="z6f6sgp_186">HTTP Client Crypto API</a> to generate HTTP signatures based on cryptographic hash functions, such as SHA-1, SHA-256, SHA-512, MD5, and pass them as variable to your requests. For example:</p><div class="code-block" data-lang="http">
+                &lt; {%
+                    const signature = crypto.hmac.sha256()
+                        .withTextSecret(request.environment.get("secret")) // get variable from http-client.private.env.json
+                        .updateWithText(request.body.tryGetSubstituted())
+                        .digest().toHex();
+                    request.variables.set("signature", signature)
+
+                    const hash = crypto.sha256()
+                        .updateWithText(request.body.tryGetSubstituted())
+                        .digest().toHex();
+                    request.variables.set("hash", hash)
+                %}
+                POST https://httpbin.org/post
+                X-My-Signature: {{signature}}
+                X-My-Hash: {{hash}}
+                Content-Type: application/json
+            </div></section><section class="chapter"><h2 id="dynamic-variables" data-toc="dynamic-variables">Dynamic variables</h2><p id="z6f6sgp_187">Dynamic variables generate a value each time you run a request. Their names start with <code class="code" id="z6f6sgp_194">$</code>:</p><ul class="list _bullet" id="z6f6sgp_188"><li class="list__item" id="z6f6sgp_195"><p><code class="code" id="z6f6sgp_206">$uuid</code> or <code class="code" id="z6f6sgp_207">$random.uuid</code>: generates a universally unique identifier (UUID-v4)</p></li><li class="list__item" id="z6f6sgp_196"><p><code class="code" id="z6f6sgp_208">$timestamp</code>: generates the current UNIX timestamp</p></li><li class="list__item" id="z6f6sgp_197"><p><code class="code" id="z6f6sgp_209">$isoTimestamp</code>: generates the current timestamp in ISO-8601 format for the UTC timezone.</p></li><li class="list__item" id="z6f6sgp_198"><p><code class="code" id="z6f6sgp_210">$randomInt</code>: generates a random integer between 0 and 1000.</p></li><li class="list__item" id="z6f6sgp_199"><p><code class="code" id="z6f6sgp_211">$random.integer(from, to)</code>: generates a random integer between <code class="code" id="z6f6sgp_212">from</code> (inclusive) and <code class="code" id="z6f6sgp_213">to</code> (exclusive), for example random.integer(100, 500). If you provide no parameters, it generates a random integer between 0 and 1000.</p></li><li class="list__item" id="z6f6sgp_200"><p><code class="code" id="z6f6sgp_214">$random.float(from, to)</code>: generates a random floating point number between <code class="code" id="z6f6sgp_215">from</code> (inclusive) and <code class="code" id="z6f6sgp_216">to</code> (exclusive), for example random.float(10.5, 20.3). If you provide no parameters, it generates a random float between 0 and 1000.</p></li><li class="list__item" id="z6f6sgp_201"><p><code class="code" id="z6f6sgp_217">$random.alphabetic(length)</code>: generates a sequence of uppercase and lowercase letters of length <code class="code" id="z6f6sgp_218">length</code> (must be greater than 0).</p></li><li class="list__item" id="z6f6sgp_202"><p><code class="code" id="z6f6sgp_219">$random.alphanumeric(length)</code>: generates a sequence of uppercase and lowercase letters, digits, and underscores of length <code class="code" id="z6f6sgp_220">length</code> (must be greater than 0).</p></li><li class="list__item" id="z6f6sgp_203"><p><code class="code" id="z6f6sgp_221">$random.hexadecimal(length)</code>: generates a random hexadecimal string of length <code class="code" id="z6f6sgp_222">length</code> (must be greater than 0).</p></li><li class="list__item" id="z6f6sgp_204"><p><code class="code" id="z6f6sgp_223">$random.email</code>: generates a random email address.</p></li><li class="list__item" id="z6f6sgp_205"><p><code class="code" id="z6f6sgp_224">$exampleServer</code>: is replaced with the IntelliJ&nbsp;IDEA built-in web server, which can be accessed using HTTP Client only. The variable is used in GraphQL and WebSocket <a href="http-client-in-product-code-editor.html#open-requests-collection" id="z6f6sgp_225">examples</a>.</p></li></ul><p id="z6f6sgp_189">Use dynamic variables in request parts, such as URL parameters or body:</p><div class="code-block" data-lang="javascript">
+                POST http://localhost/api/post?id={{$uuid}}
+
+                {
+                    "time": {{$timestamp}},
+                    "price": {{$random.integer(10, 1000)}},
+                }
+            </div><p id="z6f6sgp_191">In pre-request handler scripts and response handler scripts, use them without curly braces, similarly to regular JavaScript variables. For example:</p><div class="code-block" data-lang="javascript">
+                &lt; {%
+const longUUID = $random.uuid
+request.variables.set("generatedQuery", longUUID)
+%}
+GET https://examples.http-client.intellij.net/get
+                ?generatedQuery={{generatedQuery}}
+
+&gt; {%
+    client.log(`Today is ${$isoTimestamp}`)
+%}
+            </div><section class="chapter"><h3 id="random-variables" data-toc="random-variables">More dynamic variables</h3><p id="z6f6sgp_226">You can generate random data of other types, such as addresses, colors, and company names. The HTTP Client supports the following classes from the <a href="https://javadoc.io/doc/com.github.javafaker/javafaker/latest/com/github/javafaker/package-summary.html" id="z6f6sgp_230" data-external="true" rel="noopener noreferrer" target="_blank">Java faker</a> library (and those of their methods that do not require any parameters):</p><ul class="list _horizontal" id="z6f6sgp_227" data-columns="2"><li class="list__item" id="z6f6sgp_231"><p><code class="code" id="z6f6sgp_254">$random.address</code></p></li><li class="list__item" id="z6f6sgp_232"><p><code class="code" id="z6f6sgp_255">$random.beer</code></p></li><li class="list__item" id="z6f6sgp_233"><p><code class="code" id="z6f6sgp_256">$random.bool</code></p></li><li class="list__item" id="z6f6sgp_234"><p><code class="code" id="z6f6sgp_257">$random.business</code></p></li><li class="list__item" id="z6f6sgp_235"><p><code class="code" id="z6f6sgp_258">$random.ChuckNorris.fact</code></p></li><li class="list__item" id="z6f6sgp_236"><p><code class="code" id="z6f6sgp_259">$random.code</code></p></li><li class="list__item" id="z6f6sgp_237"><p><code class="code" id="z6f6sgp_260">$random.color</code></p></li><li class="list__item" id="z6f6sgp_238"><p><code class="code" id="z6f6sgp_261">$random.commerce</code></p></li><li class="list__item" id="z6f6sgp_239"><p><code class="code" id="z6f6sgp_262">$random.company</code></p></li><li class="list__item" id="z6f6sgp_240"><p><code class="code" id="z6f6sgp_263">$random.crypto</code></p></li><li class="list__item" id="z6f6sgp_241"><p><code class="code" id="z6f6sgp_264">$random.educator</code></p></li><li class="list__item" id="z6f6sgp_242"><p><code class="code" id="z6f6sgp_265">$random.finance</code></p></li><li class="list__item" id="z6f6sgp_243"><p><code class="code" id="z6f6sgp_266">$random.hacker</code></p></li><li class="list__item" id="z6f6sgp_244"><p><code class="code" id="z6f6sgp_267">$random.idNumber</code></p></li><li class="list__item" id="z6f6sgp_245"><p><code class="code" id="z6f6sgp_268">$random.internet</code></p></li><li class="list__item" id="z6f6sgp_246"><p><code class="code" id="z6f6sgp_269">$random.lorem</code></p></li><li class="list__item" id="z6f6sgp_247"><p><code class="code" id="z6f6sgp_270">$random.name</code></p></li><li class="list__item" id="z6f6sgp_248"><p><code class="code" id="z6f6sgp_271">$random.number</code></p></li><li class="list__item" id="z6f6sgp_249"><p><code class="code" id="z6f6sgp_272">$random.phoneNumber</code></p></li><li class="list__item" id="z6f6sgp_250"><p><code class="code" id="z6f6sgp_273">$random.shakespeare</code></p></li><li class="list__item" id="z6f6sgp_251"><p><code class="code" id="z6f6sgp_274">$random.superhero</code></p></li><li class="list__item" id="z6f6sgp_252"><p><code class="code" id="z6f6sgp_275">$random.team</code></p></li><li class="list__item" id="z6f6sgp_253"><p><code class="code" id="z6f6sgp_276">$random.university</code></p></li></ul><aside class="prompt" data-type="tip" data-title="" id="z6f6sgp_228"><p>Start typing <code class="code" id="z6f6sgp_277">{{$random.}}</code> to get suggestions of available variables.</p></aside><section class="chapter"><h4 id="random-data-localization" data-toc="random-data-localization">Localization of dynamic variables</h4><p id="z6f6sgp_278">By default, the HTTP Client generates random data using the default locale of the <a href="https://javadoc.io/doc/com.github.javafaker/javafaker/latest/com/github/javafaker/package-summary.html" id="z6f6sgp_286" data-external="true" rel="noopener noreferrer" target="_blank">Java faker</a> library (English, United States). For example, the following request</p><div class="code-block" data-lang="javascript">
+                        @test = {{$random.address.fullAddress}}
+###
+&lt; {%
+    console.log($random.address.fullAddress)
+%}
+
+GET https://examples.http-client.intellij.net/get
+                    </div><p id="z6f6sgp_280">generates a random address formatted according to the default locale: <code class="code" id="z6f6sgp_287">Apt. 123 Main Street, Springfield, IL 12345</code>.</p><p id="z6f6sgp_281">To generate region-specific data, you can explicitly specify <a href="https://github.com/DiUS/java-faker?tab=readme-ov-file#supported-locales" id="z6f6sgp_288" data-external="true" rel="noopener noreferrer" target="_blank">one of the supported locales</a> using the <code class="code" id="z6f6sgp_289">locale</code> modifier:</p><div class="code-block" data-lang="javascript">
+                        @testName = {{$random.locale.name.fullName("fr")}}
+@testAddress = {{$random.locale.address.fullAddress("fr")}}
+@testPhone = {{$random.locale.phoneNumber.cellPhone("fr")}}
+
+&lt; {%
+    console.log("Name:", client.variables.file.get("testName"))
+    console.log("Address:", client.variables.file.get("testAddress"))
+    console.log("Phone:", client.variables.file.get("testPhone"))
+%}
+
+POST https://httpbin.org/post
+Content-Type: application/json
+
+{
+  "name": "{{testName}}",
+  "address": "{{testAddress}}",
+  "phone": "{{testPhone}}"
+}
+                    </div><p id="z6f6sgp_283">You can make localized random values deterministic by specifying a <a href="https://en.wikipedia.org/wiki/Random_seed" id="z6f6sgp_290" data-external="true" rel="noopener noreferrer" target="_blank">random seed</a>. Using the same seed and locale produces the same value on each execution.</p><p id="z6f6sgp_284">In the following example, <code class="code" id="z6f6sgp_291">12</code> is the random seed used to initialize the random generator:</p><div class="code-block" data-lang="javascript">
+                        @testName = {{$random.locale.name.fullName("fr", 12)}}
+                    </div></section></section></section><section class="chapter"><h2 id="system-environment-variables" data-toc="system-environment-variables">System environment variables</h2><p id="z6f6sgp_292">In the HTTP Client, you can use environment variables from your operating system.</p><p id="z6f6sgp_293">To access them, use the <code class="code" id="z6f6sgp_297">{{$env.ENV_VAR}}</code> syntax where <code class="code" id="z6f6sgp_298">ENV_VAR</code> is the name of your environment variable. In pre-request handler scripts and response handler scripts, use them without curly braces, similarly to regular JavaScript variables. For example:</p><div class="code-block" data-lang="http">
+                GET http://localhost:63345/{{$env.USER}}
+
+                &gt; {%
+                    const myUser = $env.USER
+                    client.log(myUser)
+                %}
+            </div><p id="z6f6sgp_295">Start typing the variable name to get suggestions for available variables:</p><figure id="z6f6sgp_296"><img alt="System environment variable in HTTP Client" src="../../../resources.jetbrains.com/help/img/idea/2026.3/http_client_system_environment_variables.png" class="article__bordered-element" title="System environment variable in HTTP Client" data-dark-src="https://resources.jetbrains.com/help/img/idea/2026.3/http_client_system_environment_variables_dark.png" width="706" height="203"></figure></section><section class="chapter"><h2 id="collections-in-variables" data-toc="collections-in-variables">Iterate over collections in variables</h2><p id="z6f6sgp_299"><a href="#environment-variables" id="z6f6sgp_313">Environment variables</a> and <a href="#per_request_variables" id="z6f6sgp_314">variables initialized in pre-request scripts</a> can represent a collection of elements, for example, a list of IDs or usernames. When such a variable is used in an HTTP request, the HTTP Client sends a separate request for each element from this list. IntelliJ&nbsp;IDEA also supports JSONPath expressions for such variables, which lets you access specific elements or a subset of elements and send requests for each of them.</p><p id="z6f6sgp_300">For example, if you have a server that returns information about a book by its ID, you can assign a JSON array <code class="code" id="z6f6sgp_315">[1,2,3,4,5]</code> to a variable <code class="code" id="z6f6sgp_316">id</code>, and then use it in the body or URL part.</p><div class="code-block" data-lang="http">
+                &lt; {%
+                    request.variables.set("id", [1,2,3,4,5])
+                %}
+                GET http://localhost:8080/books/{{id}}
+            </div><p id="z6f6sgp_302">The HTTP Client will send five consecutive requests, replacing the variable with the subsequent item from the collection for each request.</p><p id="z6f6sgp_303">Similarly, you can use collections in the request body. In the following example, the HTTP Client will send three requests with different values in the body: <code class="code" id="z6f6sgp_317">name: Alice</code>, <code class="code" id="z6f6sgp_318">name: Bob</code>, and <code class="code" id="z6f6sgp_319">name: Charlie</code>.</p><div class="code-block" data-lang="http">
+                &lt; {%
+                    request.variables.set("name", ["Alice", "Bob", "Charlie"])
+                %}
+                GET http://localhost:8080/users
+                Content-Type: application/json
+
+                {
+                  "name": {{name}}
+                }
+            </div><p id="z6f6sgp_305">Using JSONPath, you can also access specific parameters of JSON objects in an array. For example, in the following query, the HTTP Client will send requests for each <code class="code" id="z6f6sgp_320">name</code> value for all objects within a variable called <code class="code" id="z6f6sgp_321">users</code>.</p><p id="z6f6sgp_306">To make it easier to use JSONPath in variables, IntelliJ&nbsp;IDEA provides you with JSONPath coding assistance, including completion for known JSON object parameters, validation, and highlighting. The JSONPath language is <a href="using-language-injections.html" id="z6f6sgp_322" data-tooltip="
+        Language injections allow you to embed a different language or treat string literals as references
+        inside your code.
+      ">injected</a> in all HTTP Client variables (enclosed in double curly braces) except for <a href="#dynamic-variables" id="z6f6sgp_323">dynamic variables</a>.</p><div class="code-block" data-lang="http">
+               GET http://localhost:8080/users/{{users[*].name}}
+            </div><figure id="z6f6sgp_308"><img alt="Iterate over collections in variables" src="../../../resources.jetbrains.com/help/img/idea/2026.3/http_client_iterate_over_collections_in_variables.png" class="article__bordered-element" title="Iterate over collections in variables" data-dark-src="https://resources.jetbrains.com/help/img/idea/2026.3/http_client_iterate_over_collections_in_variables_dark.png" width="706" height="609"></figure><p id="z6f6sgp_309">To get the current index in the loop in pre-request scripts and in response handler scripts, use the <code class="code" id="z6f6sgp_324">request.iteration()</code> method. For example, <code class="code" id="z6f6sgp_325">0</code> indicates that the first item of the array is being processed, and the first request is being sent.</p><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="iteration-example" data-toc="iteration-example">Example of request.iteration()</h3></div><div class="collapse__content"><div class="code-block" data-lang="http">
+                ### Use request.iteration()
+                &lt; {%
+                    request.variables.set("clients", [ // test data
+                        {"id": 1, "firstName": "George", "lastName": "Franklin", balance: 100},
+                        {"id": 2, "firstName": "John", "lastName": "Doe", balance: 1500},
+                        {"id": 3, "firstName": "Eduardo", "lastName": "Rodriquez", balance: 10}
+                    ])
+                %}
+
+                POST https://examples.http-client.intellij.net/post
+                        Content-Type: application/json
+
+                {
+                  "clientId": {{$.clients..id}},
+                  "firstName": "{{$.clients..firstName}}",
+                  "lastName": "{{$.clients..lastName}}",
+                  "balance": "{{$.clients..balance}}"
+                }
+
+                &gt; {%
+                  client.log(request.iteration()) // prints 0 for 1st request, 1 for 2nd, 2 for 3rd
+                  let current = request.variables.get("clients")[request.iteration()]
+                  client.test(`Account ${current.lastName} has initial balance ${current.balance}`, () =&gt; {
+                    let responseBalance = jsonPath(response.body, "$.json.balance")
+                    client.assert(responseBalance == current.balance)
+                  })
+                %}
+            </div></div></div></section><p id="z6f6sgp_311">To get the value by its index in the loop in pre-request scripts and in response handler scripts, use the <code class="code" id="z6f6sgp_327">request.templateValue(Integer)</code> method.</p><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="templatevalue-example" data-toc="templatevalue-example">Example of request.templateValue()</h3></div><div class="collapse__content"><div class="code-block" data-lang="http">
+                    ### Use templateValue
+
+                    &lt; {%
+                        request.variables.set("books", [{
+                        "books": {
+                          "title": "Ulysses",
+                          "year": 1922
+                        }
+                      },
+                      {
+                        "books": {
+                          "title": "Dune",
+                          "year": 1965
+                        }}])
+                    %}
+
+                    GET http://localhost:8080/books
+                    Content-Type: application/json
+
+                    {
+                      "bookTitle": "{{$.books..title}}",
+                      "bookYear": "{{$.books..year}}"
+                    }
+
+                    &gt; {%
+                      let bookTitle = request.templateValue(0)
+                      client.log(`book title is: ${bookTitle}`) // prints Ulysses in 1st request, Dune in 2nd
+                      client.log(request.iteration())
+
+                      let bookYear = request.templateValue(1)
+                      client.log(`book year is: ${bookYear}`) // prints 1922 in 1st request, 1965 in 2nd
+
+                    %}
+                </div></div></div></section></section><div class="last-modified">25 February 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="exploring-http-syntax.html" class="navigation-links__prev">Exploring the HTTP request syntax</a><a href="oauth-2-0-authorization.html" class="navigation-links__next">OAuth 2.0 authorization</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="../../../resources.jetbrains.com/writerside/apidoc/6.32/app.js"></script></body>
+<!-- Mirrored from www.jetbrains.com/help/idea/http-client-variables.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 16 Dec 2026 10:06:18 GMT -->
+</html>

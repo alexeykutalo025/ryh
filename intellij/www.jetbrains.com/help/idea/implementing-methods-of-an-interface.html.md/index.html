@@ -1,0 +1,54 @@
+# Implement methods of an interface or abstract class
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+If a class is declared as implementing a certain interface or extending a class with abstract methods , it has to implement the methods of such interface or class. IntelliJ IDEA creates stubs for implemented methods , with the default return values for the primitive types, and null values for the objects.
+
+<a id="required-methods"></a>
+
+Procedure: Implement required methods
+
+1. From the main menu, select `Code | Implement methods` or press [Implement Methods… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ImplementMethods"). You can also right-click anywhere in the class  file, then click Generate [Generate… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Generate"), and select Implement methods. Or put your cursor on the class and press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions") and select Implement methods.
+
+2. In the dialog that opens, select the methods to implement (hold the `Shift` or `Ctrl` key to perform a multi-selection). The list does not include the methods that are already implemented or cannot be accessed from the current class.   If necessary, select the Copy JavaDoc  checkbox to insert JavaDoc comments for the implemented methods .
+
+![The Choose Methods to Implement dialog](https://resources.jetbrains.com/help/img/idea/2026.3/ij_choose_methods_to_implement.png)
+
+3. Click OK.
+
+<a id="file_template"></a>
+
+## Change method body
+
+The code template used for implementing methods (Implemented method body) accepts predefined template variables from the File Header include template (such as `${USER}`, `${DATE}`, and so on)
+
+For example, consider the following file template:
+
+```JAVA
+#if ( $RETURN_TYPE != "void" )return $DEFAULT_RETURN_VALUE;#end
+// TODO ($USER, $DATE):To change the body of an implemented method, use File | Settings - Editor -  File and Code Templates.
+```
+
+Provided that the implemented interface contains two methods, this template expands into the following code:
+
+```JAVA
+@Override
+public void hunt() {
+    // TODO (wombat, 9/21/12): To change the body of an implemented method, use File | Settings - Editor -  File and Code Templates.
+}
+@Override
+public String sniff() {
+    return null;  // TODO (wombat, 9/21/12): To change body of implemented methods use File | Settings - Editor - File and Code Templates.
+}
+```
+
+<a id="configure-nullability-annotations"></a>
+
+Procedure: Configure nullability annotations
+
+You can configure the [nullability annotations](https://www.jetbrains.com/help/idea/annotating-source-code.html.md) for the generated code.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Settings | Editor | Inspections | Probable Bugs | Nullability and data flow problems`.
+
+2. Click Configure Annotations, then select the annotation in Annotation used for code generation.
+

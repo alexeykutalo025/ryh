@@ -1,0 +1,197 @@
+# Review incoming GitLab merge requests
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> GitLab settings: `Settings | Version Control | GitLab`
+>
+>
+>
+> Required plugins: Git and GitLab (bundled and enabled by default)
+
+[GitLab merge requests](https://docs.gitlab.com/ee/user/project/merge_requests/) are used in open-source projects or in some corporate workflows to manage changes from contributors and to initiate code review before such changes are merged.
+
+You can receive a request to review code changes from your colleague or a fellow contributor. As a merge request reviewer, you can give your feedback directly in IntelliJ IDEA:
+
+1.  [Select a pending review request](#gitlab-merge-requests-tools) in the Merge Requests tool window.
+
+2.  [Submit your comments and suggestions](#review-merge-request).
+
+3.  [Merge or close the merge request](#merge-or-close-an-incoming-merge-request).
+
+<a id="gitlab-merge-requests-tools"></a>
+
+## Manage incoming merge requests
+
+If you are a project maintainer, and you have a GitLab remote configured for your project, you can view and manage incoming merge requests directly from IntelliJ IDEA.
+
+To open the Merge Requests tool window, click ![GitLab icon](https://resources.jetbrains.com/help/img/idea/2026.3/vcs-gitlab.org.jetbrains.plugins.gitlab.expui.gitLabToolWindow.svg) in the tool window bar on the left.
+
+![Merge requests filters](https://resources.jetbrains.com/help/img/idea/2026.3/merge_request_filters.png)
+
+Alternatively, go to `Git | GitLab | View Merge Requests` in the main menu.
+
+Use the Merge Requests tool window to:
+
+* Filter requests by state, author, assignee, reviewer, and label.
+
+* Jump to a merge request on GitLab: right-click a merge request and choose Open Merge Request on GitLab from the context menu.
+
+When you double-click a merge request from the list, you can see the overview and timeline tabs.
+
+![Merge request overview with highlighted options](https://resources.jetbrains.com/help/img/idea/2026.3/merge_request_options.png)
+
+In this view, you can:
+
+* View the timeline of a selected merge request to track its progression and leave comments for the whole merge request.
+
+* Select a particular commit to filter the list of changes.
+
+* Mark files as viewed to track your review progress. For more information, refer to [Mark files as viewed](#mark-merge-request-files-as-viewed).
+
+* Create a local branch based on incoming changes: open a merge request, click the branch with incoming changes, and choose Checkout 'branch name' in the context menu.
+
+* Investigate branch-related changes in the Log tab of the Git tool window: open a merge request, click the branch with incoming changes, and choose Show 'branch name' in Git Log in the context menu. This will help you navigate the code related to this merge request, make sure the project builds and the tests pass.
+
+To learn about more options, refer to [Give feedback to a merge request](#review-merge-request).
+
+> **Tip:**
+> To make sure you always have the latest information about the merge requests, press [Refresh shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Refresh"). Alternatively, right-click the necessary merge request and select Refresh List.
+
+<a id="review-merge-request"></a>
+
+## Give feedback to a merge request
+
+When there are changes that require your attention, a white dot marks the GitLab tool window and the unseen merge requests are marked with blue dots.
+
+Procedure:
+
+1. In the main menu, go to `Git | GitLab | View Merge Requests`.
+
+2. In the list of merge requests, select the one you want to work with and double-click it.
+
+IntelliJ IDEA opens an overview of the selected merge request.
+
+![Merge Request overview](https://resources.jetbrains.com/help/img/idea/2026.3/merge_request_overview.png)
+
+* Next to the title, there is a merge request number. Click it if you want to open the merge request on GitLab.
+
+* Click the View Timeline button to open the timeline and leave comments for the whole merge request.
+
+* If a merge request consists of several commits, focus on a specific one by selecting it in the Changes from drop-down menu. Navigate between commits by pressing the up and down buttons.
+
+* To track your review progress, mark files as viewed: hover over a file in the list of changed files and select the checkbox next to it. Files that you have not viewed yet are marked with a dot. To mark a file as not viewed, clear its checkbox. Alternatively, right-click one or more files and select Mark as Viewed or Mark as Not Viewed. IntelliJ IDEA stores the viewed state locally, and it is not synchronized with GitLab. If a file changes in a later commit, it is marked as not viewed again. The viewed state is available only when all commits of the merge request are selected in Changes from. When you select a single commit, the list of files does not show whether files are viewed.
+
+* Right-click any file to open the context menu for this file.
+
+* In case a reviewer has left any comments or suggestions, there is a counter with the number of comments in the list of files.
+
+3. To start your review, click the branch with incoming changes and choose Checkout 'branch name' in the context menu. Alternatively, right-click the merge request in the list and select Checkout Branch.
+
+![Checkout branch with incoming changes](https://resources.jetbrains.com/help/img/idea/2026.3/local_branch_from_mr.png)
+
+By checking out the branch, you get the full context to test the incoming changes and check how they work.
+
+> **Tip:**
+> To review the merge request without switching branches in your current project, [open it in a Git worktree](#open-merge-request-in-worktree).
+
+After the successful checkout, IntelliJ IDEA starts the Review mode. That means you can see the highlighted changes and comments not only in the Diff tab ([Show Diff shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Diff.ShowDiff")), but right in the editor ([Jump to Source shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Console.TableResult.NavigateAction")).
+
+> **Note:**
+> You can configure the review mode or disable it in the top-right corner of the editor by clicking Review Mode.
+>
+>
+>
+> ![Popup with options](https://resources.jetbrains.com/help/img/idea/2026.3/gl_disable_review_mode.png)
+>
+> You can also customize the color used to indicate changed lines in `Settings | Editor | Color Scheme | Code Review`.
+
+4. Hover over the file you want to investigate and click ![the Edit Source icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.editSource.svg). Alternatively, right-click it and select Jump to Source [Jump to Source shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Console.TableResult.NavigateAction") from the context menu.
+
+In the file that opens, pink markers in the gutter indicate the changes and the comments that are available for review.
+
+Clicking the comment icons in the gutter will hide and open the comments.
+
+![Changes and comments in the review mode](https://resources.jetbrains.com/help/img/idea/2026.3/gh_review_mark_gutter.png)
+
+Clicking the pink markers reveals a popup displaying the original code.
+
+![Review mode - view differences](https://resources.jetbrains.com/help/img/idea/2026.3/github_pull_request_review_view_diff.png)
+
+5. Hover over the gutter and click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.add.svg) to leave a comment.
+
+![Comment field with a suggestion](https://resources.jetbrains.com/help/img/idea/2026.3/gl_add_comment.png)
+
+* Select Add Comment to post a comment immediately and get other reviewers notified.
+
+* Select Save as draft to add multiple comments. Before you submit your review, your comments are marked as Pending, and you can edit or delete them.
+
+To comment on multiple lines, either click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.add.svg) and drag the blue borders to cover the desired range, or highlight the text first and then click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.add.svg).
+
+> **Note:**
+> Multiline comments are supported in GitLab 18.6 and later.
+
+To mention a user, type `@` and select the required username from the suggestion popup. You can search by username or by full name. After the mention is added, you can click it to open the user's profile in the browser.
+
+The suggestion popup also lists groups. The merge request author and participants appear at the top of the list. To get suggestions for other project members and groups, type at least three characters after `@`.
+
+To include attachments in your comments, drag a file directly into the comment box or right-click within the box and select ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.upload.svg) Upload File. If you have a file already copied to your clipboard, you can also select Paste in the context menu. Depending on how the GitLab API processes the file, it will be displayed as either an inline image or a hyperlink.
+
+Navigate between the comments by using ![the Up button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.up.svg) / ![the Down button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.down.svg) in the upper toolbar or pressing [Previous Occurrence shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "BookmarksView.MoveUp") / [Next Occurrence shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "BookmarksView.MoveDown").
+
+> **Note:**
+> If you do not have the option to leave a comment, check your access rights to the GitLab repository.
+
+6. To place a high-level comment on a merge request as a whole, open the timeline view of this merge request.
+
+7. Click Submit Review in the merge request details tab to submit the review or approve the merge request.
+
+![Submit review dialog](https://resources.jetbrains.com/help/img/idea/2026.3/gl_submit_review.png)
+
+Select one of the possible outcomes:
+
+* Approve: to approve merging changes.
+
+* Submit: to submit your feedback without an approval.
+
+If you change your mind, you can later click the Revoke Approval button.
+
+If you review the merge request in a linked [Git worktree](https://www.jetbrains.com/help/idea/use-git-worktrees.html.md), you can delete the worktree once you submit the review. For that, select the Delete the worktree checkbox before submitting. IntelliJ IDEA closes the project and deletes the worktree without asking for confirmation.
+
+If the work with the merge request is done, you can merge or close it in the same merge request details tab.
+
+<a id="open-merge-request-in-worktree"></a>
+
+### Review a merge request in a Git worktree
+
+To review the changes without switching branches in your current project, open the merge request branch in a separate [Git worktree](https://www.jetbrains.com/help/idea/use-git-worktrees.html.md). For that, right-click the merge request in the list and select Open in Worktree. Alternatively, in the merge request details, click the branch with incoming changes and select Open in Worktree.
+
+IntelliJ IDEA fetches the branch, creates a worktree for it in the system temporary directory, and opens the worktree as a separate project with the merge request details.
+
+If the branch is already checked out in another worktree, select whether you want to open that worktree (Open Existing Worktree) or create a new one (Create Anyway).
+
+> **Note:**
+> The Open in Worktree action is available only in projects that contain a single Git repository. It is not available if the merge request branch is already checked out in the current project.
+
+<a id="merge-or-close-an-incoming-merge-request"></a>
+
+## Merge or close an incoming merge request
+
+If you have the necessary permissions assigned by the repository owner, after submitting your review and solving all the issues, you can merge or close the merge request.
+
+Procedure:
+
+1. In the main menu, go to `Git | GitLab | View Merge Requests`.
+
+2. In the list of merge requests, select the one you want to work with and double-click it.
+
+3. At the bottom of the overview, there is a button with merge options that differ depending on the stage of the review process and your permissions.
+
+* If you have approved the updates after the review, you can merge the merge request by clicking Merge. For more merge options, click ![the Down arrow](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.chevronDown.svg) and select Squash and Merge to squash the commits with your changes into one before merging them.
+
+* Click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.moreVertical.svg) More and select Request Review if you need another opinion on this merge request or Close Merge Request if you do not want to merge it.
+
+Watch this video tutorial on how to work with GitLab merge requests:
+
+[Video](https://www.youtube.com/v/I_k9v9bBaCA)
+

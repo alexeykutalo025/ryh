@@ -1,0 +1,170 @@
+# Modify source code of database objects
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> View all modified objects: `View | Tool Windows | Database Changes`
+>
+>
+>
+> The Database Changes tool window is available only after you modify the source code of a database object.
+>
+>
+>
+> The following YouTube video shows a basic workflow of updating routine's source code: [Updating source code of a routine](https://www.youtube.com/watch?v=U5SOD-eeK50&t=1623s).
+
+Procedure: Enable the Database Tools and SQL plugin
+
+This functionality relies on the  Database Tools and SQL plugin, which  is bundled and enabled in IntelliJ IDEA   by default. If the relevant features are not available, make sure that you did not disable the plugin.
+
+> **Note:**
+> Database Tools and SQL functionality support is limited in IntelliJ IDEA without the Ultimate subscription.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Plugins`.
+
+2. Find the Database Tools and SQL plugin and click Enable.
+
+IntelliJ IDEA tracks changes that you make to objects that store their source code in the database. These objects might be triggers, procedures, functions, views, or other objects. Every modification that you make to these objects in the editor is saved as a local version of the object source code.
+
+<a id="updating-source-code"></a>
+
+## Updating source code
+
+IntelliJ IDEA retrieves the information about a database during the introspection process. This information is used to show the objects in the   Database   tool window , display their DDL, suggest them during completion, and in other features for coding assistance.
+
+You can update the source code of database objects directly by editing their DDL and submitting your changes. The IDE will generate a migration script and execute it in the database.
+
+The Database Changes tool window displays a summary of all your changes.
+
+<a id="load-source-code-for-a-data-source"></a>
+
+Procedure: Load source code for a data source
+
+IntelliJ IDEA retrieves the source code for a data source during the introspection. You can manage this process in the data source properties.
+
+1. Open data source properties by doing one of the following:
+
+* On the Database tool window toolbar, click ![The Data Sources icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.manageDataSources.svg) Data Sources.
+
+* Press [Data Source Properties shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "DatabaseView.PropertiesAction") .
+
+![Open the Data Source and Drivers dialog](https://resources.jetbrains.com/help/img/idea/2026.3/open_data_sources_and_drivers_dialog.png)
+
+2. Select one or more data sources for which you want to download source code.
+
+3. Right-click the selection and navigate to `Load Sources`. You can select between the following options:
+
+* None: do not download source code.
+
+* Except System Schemas: download source code for all the objects except for system schemas.
+
+* All Schemas: download all the available source code.
+
+![Load source code for a data source](https://resources.jetbrains.com/help/img/idea/2026.3/db_load_source_code_for_data_source.png)
+
+<a id="edit_source_code_of_an_object"></a>
+
+Procedure: Edit source code of an object
+
+You can update the source code of database objects by directly editing their DDL `CREATE` scripts and submitting your changes in the editor. The IDE will generate a migration script with your changes, prompt you to verify it, and then execute it in the database.
+
+1. Right-click an object and select `Navigation | Go to DDL`. Alternatively, press [Go to Declaration or Usages shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoDeclaration").
+
+> **Note:**
+> The object references in the generated script are not qualified (for example, `<view_name>` instead of `<schema_name>.<view_name>`). You can view this script, edit it, and submit your changes to the database.
+>
+>
+>
+> For a runnable DDL script that includes `CREATE OR REPLACE`, qualified references, and so on, use the [SQL Generator](https://www.jetbrains.com/help/idea/export-data.html.md#generate-ddl-definitions-for-dat).
+
+2. Make changes to source code.
+
+3. (Optional) In the Database Changes tool window (`View | Tool Windows | Database Changes`), double-click the modified object to open the Diff Viewer and verify your changes.
+
+4. Click the Submit button (![the Submit button](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.submitDB.svg)).
+
+When you click the Submit button (![the Submit button](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.submitDB.svg)) in the Database Changes tool window, you see the Migration dialog. The Migration dialog displays a migration script for the object.
+
+5. In the Object Migration dialog, verify that the migration script is correct and click OK.
+
+A migration script is code that changes the entire database or a part of it. You can use migration scripts to add or remove a column, upgrade the database version, or change column properties.
+
+IntelliJ IDEA can automatically generate a migration script, but you have to check it before running.
+
+<a id="see_all_the_changes_in_source_code"></a>
+
+Procedure: See all the changes in source code
+
+* Select `View | Tool Windows | Database Changes` from the main menu.
+
+> **Note:**
+> The Database Changes tool window is available only after you modify the source code of a database object.
+
+![the Database Changes tool window](https://resources.jetbrains.com/help/img/idea/2026.3/db_database_changes_tool_window.png)
+
+<a id="see-the-diff-between-modified-and-stored-versions"></a>
+
+Procedure: See the difference between modified and stored versions
+
+* When you edit the source code of any object, IntelliJ IDEA tracks changes and highlights them in the gutter. For example, add a comment line to a routine or a trigger function. The added line becomes highlighted. If you click the highlighted line in the gutter, a small toolbar is displayed with the Show Diff for Lines button. You can click the Show Diff for Lines button (![the Show Diff icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.vcs.diff.svg)) to see the difference between the code that you added and the one from source code.
+
+![IDE highlights changes in source code](https://resources.jetbrains.com/help/img/idea/2026.3/db_diff_via_code_editor.png)
+
+* In the Database Changes tool window (`View | Tool Windows | Database Changes`), double-click the modified object to open the Diff Viewer and verify your changes.
+
+![the Database Changes tool window](https://resources.jetbrains.com/help/img/idea/2026.3/db_diff_via_database_changes.png)
+
+<a id="outdated-cached-objects"></a>
+
+## Outdated cached objects
+
+IntelliJ IDEA caches the source code of all the objects from the database to provide fast coding assistance and navigation. If an object that you opened was updated from a third-party location, you will see a notification that the cached object differs from the source code of the same object in the database.
+
+![Outdated cached objects](https://resources.jetbrains.com/help/img/idea/2026.3/db_outdated_cached_objects.png)
+
+If you see this warning in the IDE, you can select between the following actions:
+
+* Synchronize: fetch changes from the database and update the cached local object.
+
+* Disable check: disable this notification.
+
+Also, there might be a conflict between your version of the object source code and the one in the database. For example, when you have modified the same source code as someone else and pressed Submit ([Commit… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "CheckinProject")).
+
+![Outdated cached objects](https://resources.jetbrains.com/help/img/idea/2026.3/db_outdated_cached_objects_conflict.png)
+
+You can forcefully replace the source code of the object in the database (Force Refactoring) or synchronize the object state and then proceed with changes (Abort Refactoring and Synchronize).
+
+If you selected Abort Refactoring and Synchronize, IntelliJ IDEA stops the submit operation and fetches changes from the database (similar to pressing Synchronize [Refresh shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Refresh")). If the conflict still exists, you will see the following notification.
+
+![Outdated cached objects](https://resources.jetbrains.com/help/img/idea/2026.3/db_outdated_cached_objects_synchronize.png)
+
+In this notification, you can select between the following options:
+
+* Revert local changes: roll back all your changes and replace them with the version from the database.
+
+* Keep local changes: use your changes and overwrite changes in the database.
+
+* Merge: display the diff dialog to merge two versions of the object source code. ![Outdated cached objects](https://resources.jetbrains.com/help/img/idea/2026.3/db_outdated_cached_objects_merge.png)
+
+<a id="colors-of-object-state"></a>
+
+## Colors of the object state
+
+By default, all the objects are displayed in black. It means that the current state of an object source code does not differ from the source code of the same object on a server.
+
+If the source code of the object has been changed but there are no conflicts with the object source code on a server, the object is displayed in blue.
+
+If there are conflicts in the source code of a local object and the same object on a server, the object is displayed in red. If you open such an object in the editor, you will see a notification about conflicts.
+
+For example, in the following screenshot, the `get_customer_balance` function is modified but contains no conflicts, the `film_in_stock` function was modified and conflicts with the source of the same function on a server, other objects are not modified.
+
+## See also
+
+### Reference
+
+[Database Changes tool window](https://www.jetbrains.com/help/idea/database-changes-tool-window.html.md) [Data Sources and Drivers dialog](https://www.jetbrains.com/help/idea/data-sources-and-drivers-dialog.html.md)
+
+### Concepts
+
+[Introspection](https://www.jetbrains.com/help/idea/glossary-database-tools-and-sql.html.md#introspection)
+

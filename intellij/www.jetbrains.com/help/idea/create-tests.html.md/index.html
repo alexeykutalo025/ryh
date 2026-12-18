@@ -1,0 +1,88 @@
+# Create tests
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+The simplest way of creating a new test class in IntelliJ IDEA is by using a dedicated intention action   that you can invoke from your source code. In this case, the IDE creates a new test class and generates test code for this class, package, or function.
+
+<a id="create-test"></a>
+
+Procedure: Add a new test
+
+1. In your production code in the editor, place the caret at the class for which you want to create a test, press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions"), and select Create Test.
+
+2. In the Create Test dialog, select the library that you want to use.
+
+If you do not have the necessary library yet, you will be prompted to download it. To do that, click Fix.
+
+> **Tip:**
+> If you are using Maven, the IDE will add the missing dependencies to your `pom.xml`. For Gradle projects, [add the necessary dependencies](https://www.jetbrains.com/help/idea/testing.html.md#add-testing-libraries) manually.
+
+3. Configure the test class name and its location and select the methods that you want to test. Click OK.
+
+As a result, IntelliJ IDEA creates a new test class with the specified name and generated test methods in the Test Sources Root.
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/create-test.mp4)
+
+<a id="create-test-dialog"></a>
+
+## Create Test dialog controls
+
+| Item | Description |
+| --- | --- |
+| Testing library | Select the testing framework that you are going to use. |
+| Fix |    This button is available when a library for the selected testing framework is missing. Click it to download and install the necessary library.      If you are using Maven, the IDE will add the missing dependencies to your `pom.xml`. For Gradle projects, [add the necessary dependencies](https://www.jetbrains.com/help/idea/testing.html.md#add-testing-libraries) manually.     |
+| Class name | Enter the name for the test class or accept the default name. You can [change](#naming-pattern-for-tests) the way test classes are named in the settings.  |
+| Superclass | For JUnit3, the superclass `junit.framework.TestCase` is suggested automatically. For the other supported frameworks, this field is blank.  |
+| Destination package | Specify the name of the package where the generated test class will be stored. |
+|    Generate      `setUp()/@Before`       `tearDown()/@After`     | Include stub methods for test fixtures and annotations in the generated test class.  |
+| Show inherited methods | Select this option to show all methods, including the inherited ones. |
+| Generate test methods for | Select the methods for which you want to generate test methods. |
+
+<a id="create-test-manually"></a>
+
+Procedure: Create a new test class manually
+
+1. Right-click the [test root folder](https://www.jetbrains.com/help/idea/testing.html.md#add-test-root) or package in the test root folder in which you want to create a new test and select `New | Java Class`.
+
+![Creating a new test class manually](https://resources.jetbrains.com/help/img/idea/2026.3/new-test-class.png)
+
+2. Name the new class and press [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEnter").
+
+3. Press [Generate… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Generate") and select Test Method to generate a new test method for this class. Name the new method and press [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEnter").
+
+![Generating a new test method](https://resources.jetbrains.com/help/img/idea/2026.3/generate-test-method.png)
+
+<a id="naming-pattern-for-tests"></a>
+
+## Configure naming pattern for test classes
+
+By default, IntelliJ IDEA adds the `Test` suffix to class names when generating test classes. For example, if you create a test class for `HelloWorld`, its name by default is `HelloWorldTest`. You can change the naming pattern in the settings.
+
+Procedure:
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Editor | Code Style | Java`.
+
+2. Switch to the Code Generation tab.
+
+3. In the Naming section of the tab, locate the Test fields and type a suffix or a prefix (or both) that you want to use for generated test classes into the corresponding fields.
+
+<a id="test-code-navigation"></a>
+
+## Navigate between tests and production code
+
+In IntelliJ IDEA, you can jump between test classes and production code.
+
+Procedure:
+
+* In the editor, place the caret at the test class or at the test subject in the source code and press [Go to Test shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoTest") (`Navigate | Test Subject` or `Navigate | Test`).
+
+![Navigate to test from production code](https://resources.jetbrains.com/help/img/idea/2026.3/jump-to-test.png)
+
+When navigating to the test subject, the IDE will take you there right away. When navigating to the test, it might prompt you to select the necessary test from a popup or [create a new test](#create-test).
+
+## See also
+
+### Language and Framework-Specific Guidelines
+
+[Testing frameworks](https://www.jetbrains.com/help/idea/testing-frameworks.html.md)
+

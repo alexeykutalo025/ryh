@@ -1,0 +1,180 @@
+# Endpoints tool window
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> `View | Tool Windows | Endpoints`
+
+Procedure: Enable the HTTP Client plugin
+
+This functionality relies on the [HTTP Client](https://plugins.jetbrains.com/plugin/13121-http-client)  plugin, which  is bundled and enabled in IntelliJ IDEA   by default. If the relevant features are not available, make sure that you did not disable the plugin.     For more information, refer to [Open plugin settings](https://www.jetbrains.com/help/idea/managing-plugins.html.md#open-plugin-settings).
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Plugins`.
+
+2. Find the HTTP Client plugin and click Enable.
+
+The Endpoints tool window provides an aggregated view of both client and server APIs used in your project for HTTP and WebSocket protocols.   The tool window can assist you when developing microservices and backend-frontend communication. It is also helpful for exploring third-party APIs.
+
+![Endpoints tool window](https://resources.jetbrains.com/help/img/idea/2026.3/ij_endpoints_tool_window.png)
+
+> **Note:**
+> The Endpoints tool window is available in any project, but it lists endpoints only when the project contains one of the [supported frameworks](#supported-frameworks). If the tool window is not shown, find it through [Search Everywhere](https://www.jetbrains.com/help/idea/searching-everywhere.html.md) or open it from `View | Tool Windows | Endpoints`.
+
+To navigate to the endpoint declaration  from the Endpoints tool window, do one of the following:
+
+* Select Jump to source from the endpoint's context menu.
+
+* Select the endpoint and press [Jump to Source shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditSource").
+
+* Double-click the endpoint.
+
+In the Endpoints tool window, you can filter the list of endpoints by module, type, and framework. To list endpoints from external sources (for example, from [remote OpenAPI specifications](https://www.jetbrains.com/help/idea/openapi.html.md#remote-spec))  , select  External  under  Module  .
+
+Endpoints marked as deprecated appear with a strikethrough (crossed out).
+
+<a id="supported-frameworks"></a>
+
+## Supported frameworks
+
+IntelliJ IDEA recognizes endpoints from the following frameworks:
+
+* Jakarta EE WebSocket
+
+* Java EE WebSocket
+
+* JAX-WS
+
+* JAX-RS
+
+* JAX-RS Client
+
+* gRPC/Protobuf
+
+* MicroProfile Rest Client
+
+* Spring Feign Client
+
+* Spring MVC
+
+* Spring Reactive WebSocket
+
+* Spring RestTemplate
+
+* Spring WS
+
+* Spring WebClient
+
+* Spring Web Services
+
+* Micronaut HTTP Controllers
+
+* Micronaut HTTP Client
+
+* Micronaut Management Endpoints
+
+* Micronaut WebSocket
+
+* Ktor
+
+* Helidon MP
+
+* Helidon SE
+
+* Quarkus
+
+* OpenAPI 3
+
+* Swagger 2
+
+* WSDL
+
+* Retrofit 2
+
+* OkHttp 3+
+
+<a id="options"></a>
+
+## Toolbar
+
+| Item | Description |
+| --- | --- |
+|  Module  | Filter endpoints by module or select an external module |
+|  Type  | Filter endpoints by type |
+|  Framework  | Filter endpoints by framework |
+| ![the Configure OpenAPI Sources icon](https://resources.jetbrains.com/help/img/idea/2026.3/product.icons.expui.openApi.svg) |    > **Note:** > The action is available if the [OpenAPI Specifications](https://plugins.jetbrains.com/plugin/14394-openapi-specifications) plugin is installed and enabled.      Configure OpenAPI Sources: Add an external OpenAPI specification (for example, from SwaggerHub) to include endpoints from this specification in the Endpoints tool window and highlight them with a yellow background. In the OpenAPI Specifications window that opens, click ![the Add button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) in the Remote Specifications list, and specify the URL of an OpenAPI specification file or find an OpenAPI specification on [SwaggerHub](https://app.swaggerhub.com/). This also adds URLs defined in the specification to [code completion](https://www.jetbrains.com/help/idea/auto-completing-code.html.md).                                                 For more information, refer to [Add a remote OpenAPI specification](https://www.jetbrains.com/help/idea/openapi.html.md#remote-spec).     |
+|  ![Service Diagram icon](https://resources.jetbrains.com/help/img/idea/2026.3/microservices-ui.icons.expui.diagramAction.svg)  |  [Services Diagram](#diagram)  |
+|  ![Show Side Panel](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.previewHorizontally.svg)  |  Show and hide the details panel  |
+|  ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.show.svg)  |    Configure the tool window layout and filters:       * Compact List Items: Show only the endpoint addresses, without the type and framework.    * Group by Module: Group endpoints from the same module.    * Show From Libraries: Include endpoints defined in libraries.    * Show From Tests: Include endpoints defined in tests.    |
+
+<a id="details"></a>
+
+## Endpoint details
+
+When you select an endpoint, you can see the details in the dedicated pane. Use ![the Show Side Panel icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.previewHorizontally.svg) or ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.previewVertically.svg) to show and hide the details pane.
+
+HTTP Client:
+
+Shows the generated HTTP or [gRPC](https://www.jetbrains.com/help/idea/http-client-in-product-code-editor.html.md#grpc-requests)  request for the selected endpoint.
+
+You can edit the generated request, for example, to add a header that is not declared in the code. IntelliJ IDEA remembers your changes for each endpoint and restores them the next time you select the endpoint, including after you restart the IDE.
+
+If the corresponding server is running, you can click Submit Request to see the response immediately or Open in Editor to edit it in a separate HTTP requests file in the editor. For more information, refer to [HTTP Client](https://www.jetbrains.com/help/idea/http-client-in-product-code-editor.html.md).
+
+![Endpoints tool window: HTTP Client tab](https://resources.jetbrains.com/help/img/idea/2026.3/endpoints-tool-window-http.png)
+
+OpenAPI:
+
+> **Note:**
+> The tab is available if the [OpenAPI
+> Specifications](https://plugins.jetbrains.com/plugin/14394-openapi-specifications) plugin is installed and enabled.
+>
+>
+>
+> For [gRPC](https://www.jetbrains.com/help/idea/http-client-in-product-code-editor.html.md#grpc-requests) requests, the tab is not enabled because gRPC APIs are defined through .proto files.
+
+Shows the generated OpenAPI specification for the selected endpoints.
+
+You can also generate an OpenAPI specification for an entire module: right-click a module in the Endpoints tool window and select Export Draft of OpenAPI Specification.
+
+![Endpoints tool window: OpenAPI tab](https://resources.jetbrains.com/help/img/idea/2026.3/endpoints-tool-window-openapi.png)
+
+To [preview the specification](https://www.jetbrains.com/help/idea/openapi.html.md#preview-api) in a separate file, click ![The Export Draft of OpenAPI Specification button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.save.svg).
+
+Documentation:
+
+Shows the documentation for the selected endpoint. Double-click an endpoint to navigate to its source code.
+
+![Endpoints tool window: Documentation tab](https://resources.jetbrains.com/help/img/idea/2026.3/endpoints-tool-window-options.png)
+
+Examples:
+
+Provides examples of client code to access the selected endpoint. Use the Frameworks list to select a framework or a language in which you want to show code.
+
+For Retrofit and Ktor, you can also click ![the Show icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.show.svg) and select Show Boilerplate Code to complete the request sample with all the necessary code elements, such as import statements and HTTP Client instance.
+
+![Endpoints tool window: Example tab](https://resources.jetbrains.com/help/img/idea/2026.3/ij_endpoints_client_examples.png)
+
+To save the code sample into a file, hover over the code and click ![Save icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.save.svg). This will save the code into a new scratch file.
+
+<a id="diagram"></a>
+
+## Services diagram
+
+IntelliJ IDEA provides a diagram to show the interactions between microservices. In the Endpoints tool window, click ![Service Diagram icon](https://resources.jetbrains.com/help/img/idea/2026.3/microservices-ui.icons.expui.diagramAction.svg).
+
+![Services Diagram](https://resources.jetbrains.com/help/img/idea/2026.3/endpoints-services-diagram.png)
+
+<a id="how-it-works"></a>
+
+## How it works
+
+* [Generate an OpenAPI Specification based on URL mapping](https://www.jetbrains.com/help/idea/openapi.html.md#generate_openapi)
+
+* [Generate a gRPC request from Endpoints tool window](https://www.jetbrains.com/help/idea/http-client-in-product-code-editor.html.md#generate_a_grpc_request_from_endpoints_tool_window)
+
+* [Create WireMock stubs from Endpoints tool window](https://www.jetbrains.com/help/idea/wiremock.html.md#create-wiremock-stubs-from-endpoints-tool-window)
+
+* [View routes defined in your Ktor application](https://www.jetbrains.com/help/idea/ktor.html.md#navigation_endpoints)
+
+## See also
+

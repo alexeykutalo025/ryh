@@ -1,0 +1,142 @@
+# Create a remote server configuration
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> `File | Settings | Build, Execution, Deployment | Deployment` for Windows and Linux
+>
+>
+>
+> `IntelliJ IDEA | Settings | Build, Execution, Deployment | Deployment` for macOS
+
+In a remote server configuration, the server runs on another computer (a remote host). To access files on the remote server, use FTP/SFTP/FTPS/WebDAV protocols.
+
+Procedure: Enable the FTP/SFTP/WebDAV Connectivity plugin
+
+This functionality relies on the [FTP/SFTP/WebDAV Connectivity](https://plugins.jetbrains.com/plugin/13125-ftp-sftp-webdav-connectivity)  plugin, which  is bundled and enabled in IntelliJ IDEA   by default. If the relevant features are not available, make sure that you did not disable the plugin.
+
+> **Note:**
+> The FTP/SFTP/WebDAV Connectivity plugin is not available in IntelliJ IDEA without the Ultimate subscription.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Plugins`.
+
+2. Find the FTP/SFTP/WebDAV Connectivity plugin and click Enable.
+
+To create a remote server configuration in IntelliJ IDEA, you need to:
+
+1. [Configure the connection and authentication](#server-url) for the remote file server.
+
+2. [Map a local project folder to a destination folder](#mapping) on the remote host. A web URL mapping is optional.
+
+> **Note:**
+> For an SSH server, use SFTP to encrypt credentials and file transfers. Plain FTP does not encrypt them. A deployment configuration transfers files; it does not start your Go application.
+
+<a id="config"></a>
+
+Procedure: 1. Specify the name, type, and visibility of a server configuration
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Build, Execution, Deployment | Deployment`.
+
+Alternatively, go to `Tools | Deployment | Configuration` in the main menu.
+
+2. In the left-hand pane that lists all the existing server configurations, click ![Add item](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) and select the server configuration type depending on the protocol you are going to use to exchange the data with the server.
+
+* FTP: choose this option to have IntelliJ IDEA access the server via the FTP [file transfer protocol](https://en.wikipedia.org/wiki/File_Transfer_Protocol).
+
+* SFTP: choose this option to have IntelliJ IDEA access the server via the [SFTP](https://en.wikipedia.org/wiki/SFTP) file transfer protocol.
+
+* FTPS: choose this option to have IntelliJ IDEA access the server via the FTP file transfer protocol over SSL (the [FTPS](https://en.wikipedia.org/wiki/FTPS) extension).
+
+* WebDAV: choose this option to have IntelliJ IDEA access the server via the WebDAV file transfer protocol (the [WebDAV](https://en.wikipedia.org/wiki/WebDAV) extension).
+
+3. In the Create New Server dialog that opens, type the name of the connection to the server and click OK. The Create New Server dialog closes and you return to the [Connection](https://www.jetbrains.com/help/idea/deployment-connection-tab.html.md) tab of the [Deployment](https://www.jetbrains.com/help/idea/settings-deployment.html.md) node.
+
+4. From the list of servers, select the one you want to make default and click ![the Use as default button](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.setDefault.svg) Use as Default on the toolbar above the list of servers to [mark the server as default](https://www.jetbrains.com/help/idea/configuring-synchronization-with-a-remote-host.html.md#default_server).
+
+5. Clear the Visible only for this project checkbox   to enable reuse of this server access configuration in other projects.
+
+> **Tip:**
+> Project-specific configurations are stored in the `.idea` directory. Review these files before sharing them [through version control](https://www.jetbrains.com/help/idea/version-control-integration.html.md). Server configurations available to all projects are stored in the IDE settings.
+
+<a id="server-url"></a>
+
+Procedure: 2. Set up connection to the remote host and its server
+
+In the `Connection` tab ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")`| Build, Execution, Deployment | Deployment`), specify settings for the remote host access, files transfer parameters, and the web server configuration:
+
+1. Specify the host address, port, and user credentials to access it. The required fields differ depending on the used protocol type.
+
+SFTP:
+
+![Create remote host SFTP connection](https://resources.jetbrains.com/help/img/idea/2026.3/remote-host-sftp.png)
+
+* SSH configuration: select one of the previously created SSH configurations from the list, or click ![the Browse button](https://resources.jetbrains.com/help/img/idea/2026.3/app.general.ellipsis.svg) and create a new configuration as described in [Create SSH configurations](https://www.jetbrains.com/help/idea/create-ssh-configurations.html.md).
+
+* Use rsync for download/upload/sync: select the checkbox to have IntelliJ IDEA use [Rsync](https://rsync.samba.org) for uploading and downloading files, which can increase file transfer speeds. Click Rsync Settings to open the [Rsync settings page](https://www.jetbrains.com/help/idea/settings-tools-rsync.html.md) and configure Rsync.
+
+FTP, FTPS, WebDav:
+
+![Create remote host FTP, FTPS, WebDav connection](https://resources.jetbrains.com/help/img/idea/2026.3/remote-host-ftp.png)
+
+* Host: specify the hostname of the server to exchange data with.
+
+* Port: specify the port to which this server listens. For FTP and FTPS, the default value is `21`. For WebDAV, the default value is `6180`.
+
+* Username and Password: provide the username and password specified during registration on the host. Select the Save password checkbox to store the password in IntelliJ IDEA permanently (otherwise, it will only be stored until the IDE restart). Or, alternatively, select the Login as anonymous checkbox to enable anonymous authentication with the server and use the email address as a password.
+
+2. Set the server root path. If you want to open deployed files in a browser, also set the web server URL:
+
+* Root path: specify the folder used as the remote directory root for browsing the remote file system and setting the server path mappings and excluded paths. Do one of the following: * Accept the default `/` path, which points at the root folder on the server. * Type the path manually or click ![Browse button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.open.svg) and select the desired folder in the Choose Root Path dialog that opens. * Click Autodetect. IntelliJ IDEA detects the user home folder settings on the FTP/SFTP server and sets up the root path according to them. The button is only enabled when you have specified your credentials.
+
+* Web server URL: specify the URL address configured for the folder specified in Root path. Both HTTP and HTTPS are supported. Click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.toolwindow.web.svg) Browse in the right-hand corner of the field to open and check the provided web server URL.
+
+3. (Optional) Expand the Advanced section to configure more settings as described in:
+
+* [SFTP advanced settings](https://www.jetbrains.com/help/idea/deployment-connection-tab.html.md#sftp-advanced-settings)
+
+* [FTP and FTPS advanced settings](https://www.jetbrains.com/help/idea/deployment-connection-tab.html.md#advanced-settings-area)
+
+<a id="mapping"></a>
+
+Procedure: 3. Map project folder to a server folder and URL path
+
+In the `Mappings` tab ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")`| Build, Execution, Deployment | Deployment`), specify:
+
+1. Local path:  the absolute path to the local project folder. IntelliJ IDEA automatically fills out this field with the path to the currently opened project.
+
+2. Deployment path: a folder under the server root where IntelliJ IDEA will upload the contents of the project folder specified in the Local path field.
+
+> **Tip:**
+> Deployment path is relative to the Root path  specified in the Connection tab.
+
+If a folder with the specified name does not yet exist on the server, IntelliJ IDEA will create it when you trigger [project
+upload](https://www.jetbrains.com/help/idea/uploading-and-downloading-files.html.md#manually).
+
+3. Web path:  the URL path  configured for the folder specified in Deployment path. You can use a slash (`/`) to point to the root folder, or leave the field blank if the directory is not accessible from the web.
+
+> **Tip:**
+> Web path is relative to the Web server URL specified in the Connection tab.
+
+> **Note:**
+> There are cases when you might want to add several mappings per project. For example, you can overwrite the destination folder on the server for a specific `nested-folder` in the IntelliJ IDEA project by adding a separate mapping for it:
+>
+>
+>
+> ![Example of advanced remote server mapping](https://resources.jetbrains.com/help/img/idea/2026.3/remote_server_mapping_example.png)
+>
+> In this case, `Users/John.Smith/demo-project/nested-folder` will be uploaded to `/root-path/nested-folder` on the server, while all other folders and files from `/demo-project` will still map to `/root-path/my-site`.
+
+Now that you have the server configuration added, you can access the server's files and folders in the [Remote Host tool window](https://www.jetbrains.com/help/idea/remote-host-tool-window.html.md). Go to `Tools | Deployment | Browse Remote Host` in the main menu, and in the tool window that opens, select the configured server from the drop-down list.
+
+![Open the Remote Host tool window and select the server](https://resources.jetbrains.com/help/img/idea/2026.3/select_server_in_remote_host_tool_window.png)
+
+## See also
+
+### Procedures
+
+[Deploy files to a server](https://www.jetbrains.com/help/idea/deploying-applications.html.md)  [PHP](https://www.jetbrains.com/help/idea/php-specific-guidelines.html.md)  [Create an in-place server configuration](https://www.jetbrains.com/help/idea/creating-in-place-server-configuration.html.md)  [Create a local server configuration](https://www.jetbrains.com/help/idea/creating-local-server-configuration.html.md)
+
+### Reference
+
+[Deployment](https://www.jetbrains.com/help/idea/settings-deployment.html.md)  [Deployment: Connection Tab](https://www.jetbrains.com/help/idea/deployment-connection-tab.html.md)
+

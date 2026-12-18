@@ -1,0 +1,300 @@
+# Scientific features
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **Warning:**
+> The following is only valid when the Python plugin is [installed and enabled](https://www.jetbrains.com/help/idea/managing-plugins.html.md).
+
+To perform scientific computing and data visualization, select the Python project type in the New Project wizard.
+
+When choosing the Python project type, you need to ensure that you have [conda](https://www.anaconda.com/download/) installed. Once this is done, all you need is to specify the project name.
+
+Note that to work with [Matplotlib](http://matplotlib.org/index.html), [NumPy](http://www.numpy.org/), [Plotly](https://plotly.com/python/), or [pandas](https://pandas.pydata.org/), you need to [install](https://www.jetbrains.com/help/pycharm/installing-uninstalling-and-upgrading-packages.html) these packages on your Python interpreter.
+
+<a id="data"></a>
+
+## Analyze data
+
+<a id="view-as-array"></a>
+
+Procedure: View data structures
+
+* When viewing variables in the Python Console , you can click  View as Array  ,  View as DataFrame  , or  View as Series  links to display the data in the Data View tool window.
+
+![Viewing data frames](https://resources.jetbrains.com/help/img/idea/2026.3/py_dataframe.png)
+
+* By default, the new table representation is used.
+
+Click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.moreVertical.svg)More Actions and select ![Switch Between Table Representations](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.actions.swapPanels.svg) Switch Between Table Representations to change the table interface.
+
+> **Note:**
+> IntelliJ IDEA will remember your choice and use the selected table representation in the future, except for the data structures from the newly supported libraries (for example, `polars`), which will always be displayed using the new representation.
+
+To view dataframes or series in a tabular form, click Table View in the upper left corner of the output cell.
+
+![View dataframe as a table](https://resources.jetbrains.com/help/img/idea/2026.3/py_table_view.png)
+
+<a id="work-with-tables"></a>
+
+### Work with tables
+
+<a id="column-context-menu"></a>
+
+Procedure: Work with columns
+
+* To open the table search bar, click the table and press [Find… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Find").
+
+* To open the context menu, right-click the column name:
+
+![Copying table headers](https://resources.jetbrains.com/help/img/idea/2026.3/py_copy_column_name.png)
+
+* To copy the column name to the clipboard, select  Copy Column Name  .
+
+* To select the entire column, select Select Column.
+
+* To hide a column, select  Hide Column  .  Hide Other Columns  will hide all columns except the selected one.
+
+* To display hidden columns, click  Manage Columns…  [File Structure shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "FileStructurePopup"). The hidden columns are shown strikethrough. Select a column and press `Space` to toggle its visibility. To search through the column list, start typing a column name in the  Manage Columns…  window.
+
+* To assign a language to a column, use  Set Highlighting Language  . For more information, refer to [Inject a language for a column](https://www.jetbrains.com/help/idea/columns.html.md#enabling_coding_assistance_for_column).
+
+* To toggle and configure cell coloring, click ![](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.grid.core.impl.icons.tableHeatmap.png) Table Coloring Options.
+
+> **Note:**
+> This option is only available when the table is opened in the Data View tool window. To open it, click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.toolwindows.toolWindowDataView.png) Open in Data View in the upper-right corner of the table.
+
+![Configuring table color mapping](https://resources.jetbrains.com/help/img/idea/2026.3/py_table_viewer_coloring.png)
+
+<a id="sorting-data"></a>
+
+Procedure: Sort data
+
+* To sort the table data based on the column values, right-click the column name and select Ascending or Descending from the ORDER BY section in the context menu.
+
+* To add another column to sorting, you can either click the column name while pressing `Alt` or select Ascending or Descending from the Add to ORDER BY section in the context menu.
+
+The data will be sorted by selected columns.
+
+> **Note:**
+> Value column cannot be added to sorting if sorting by the index column is active.
+
+| State | Description |
+| --- | --- |
+|    ![No sorting](https://resources.jetbrains.com/help/img/idea/2026.3/py_ds_no_sorting.png)  | Indicates that the data is not sorted in this column. The initial state of the sorting marker.  |
+|    ![Ascending order](https://resources.jetbrains.com/help/img/idea/2026.3/py_ds_ascending_order.png)  | The data is sorted in the ascending order. |
+|    ![Descending order](https://resources.jetbrains.com/help/img/idea/2026.3/py_ds_descending_order.png)  | The data is sorted in the descending order.  |
+|    ![Sorting level](https://resources.jetbrains.com/help/img/idea/2026.3/py_ds_sorting_level.png)  |  The number to the right of the marker (1 on the picture) is the sorting level. You can sort by more than one column. In such cases, different columns will have different sorting levels.  |
+
+<a id="filter-data"></a>
+
+Procedure: Filter data
+
+1. Click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.filter.svg) Open Filter View in the upper-right corner of the table.
+
+2. In the dialog that opens, select the column where you want to apply the filter and specify the filter criteria.
+
+> **Tip:**
+> You can add your existing variables from RunTime or create a new variable right in the Enter value field.
+
+3. For columns with the `object` data type, filter values should be entered in quotes.
+
+You can use the Wrap with Quotes action to add them automatically.
+
+![Wrap with Quotes](https://resources.jetbrains.com/help/img/idea/2026.3/py_filter_wrap_quotes.png)
+
+4. If you want to use additional filters, click Add filter and specify the new filter criteria.
+
+5. Click Apply to filter data.
+
+To remove or duplicate a filter, click ![Additional Filter Actions](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.actions.more.svg)Additional Filter Actions and select the required option from the list.
+
+<a id="adjust-table-formatting"></a>
+
+Procedure: Adjust table formatting
+
+1. Click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.moreVertical.svg)More Actions and select Format Table...
+
+2. In the dialog that opens, specify the format and click OK.
+
+![Dialog with the input field for the format](https://resources.jetbrains.com/help/img/idea/2026.3/py_format_table.png) To apply this format to all tables, select the checkbox Set by default for all tables.
+
+IntelliJ IDEA supports [Python 2
+formatting syntax](https://python-reference.readthedocs.io/en/latest/docs/str/formatting.html).
+
+<a id="use-expression-input"></a>
+
+Procedure: Use Expression Input
+
+You can use Expression Input to display multidimensional data in a two-dimensional table format.
+
+1. Click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.moreVertical.svg)More Actions and select Show Expression Input.
+
+2. Write your expression in the input field that appears on top of the table and press [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEnter").
+
+![Table expression input](https://resources.jetbrains.com/help/img/idea/2026.3/py_expression_input.png)
+
+<a id="viewing-column-statistics"></a>
+
+Procedure: View column statistics
+
+By default, column statistics are turned off.
+
+To change the default mode to Compact or Detailed, navigate to `Settings | Languages & Frameworks | Tables`.
+
+The Compact mode includes only `None Count` statistics:
+
+![Column statistics in a compact mode](https://resources.jetbrains.com/help/img/idea/2026.3/py_compact_statistics.png)
+
+For numeric data, histograms are plotted and shown together with statistics. Hover over the histogram to view detailed information about each bar.
+
+To view detailed column statistics, do one of the following:
+
+1. Hover over a column name. A popup with column statistics appears.
+
+2. Click ![](https://resources.jetbrains.com/help/img/idea/2026.3/grid-core.icons.expui.statisticsPanel.svg) Show Column Statistics and select Detailed.
+
+The detailed statistics are shown above the columns.
+
+For non-numeric data:
+
+![Column statistics for non-numeric data](https://resources.jetbrains.com/help/img/idea/2026.3/py_ds_column_stats_non_numeric.png)
+
+Data type
+: Shows the data type the column belongs to
+
+None Count
+: Shows the number of `None` values in the column
+
+Count
+: Shows the total number of items in a column
+
+Distinct
+: Shows the number of unique values
+
+Top
+: Shows the most popular value
+
+Frequency
+: Shows the number of times an element occurs
+
+For numeric data:
+
+![Column statistics for numeric data](https://resources.jetbrains.com/help/img/idea/2026.3/py_ds_column_stats_numeric.png)
+
+Data type
+: Shows the data type the column belongs to
+
+None Count
+: Shows the number of `None` values in the column
+
+Count
+: Shows the total number of items in a column
+
+Mean
+: Shows the average number of all values in the column
+
+Std. Deviation
+: Shows the standard deviation value
+
+Min
+: Shows the minimum value in the column
+
+Pctl
+: Shows values for 5th, 25th, 50th( Median) and 95th percentiles
+
+Max
+: Shows the maximum value in the column
+
+> **Note:**
+> Viewing column statistics in table outputs is equivalent to using the `describe()` method for `Series`. For more information, refer to [pandas.Series.describe](https://pandas.pydata.org/docs/reference/api/pandas.Series.describe.html#pandas-series-describe) and [polars.Series.describe](https://pola-rs.github.io/polars/py-polars/html/reference/series/api/polars.Series.describe.html#polars-series-describe).
+
+<a id="dataframe-outputs-charts"></a>
+
+### Work with charts
+
+To view dataframes or series in a graphical form, click Chart View in the upper left corner of the output cell.
+
+![View data as a chart](https://resources.jetbrains.com/help/img/idea/2026.3/py_jupyter_view_as_chart.png)
+
+The data will be displayed in the form of a chart. You can change the type of chart and configure additional settings.
+
+![Data displayed as a chart](https://resources.jetbrains.com/help/img/idea/2026.3/py_ds_chart_displayed.png)
+
+<a id="configure-charts-py-ds"></a>
+
+Procedure: Configure charts
+
+1. Click ![Show series settings](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.settings.svg) Show series settings to change the initial settings of the chart.
+
+2. Select the chart type and configure the settings. You can choose one of the following chart types:
+
+* ![](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.charts.icons.chart.chartBar.svg) Bar
+
+* ![](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.charts.icons.chart.chartPie.svg) Pie
+
+* ![](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.charts.icons.chart.chartArea.svg) Area
+
+* ![](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.charts.icons.chart.chartLine.svg) Line
+
+* ![](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.charts.icons.chart.chartScatter.svg) Scatter
+
+* ![](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.charts.icons.chart.chartBubble.svg) Bubble
+
+* ![](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.charts.icons.chart.chartStock.svg) Stock
+
+* ![](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.charts.icons.chart.chartAreaRange.svg) AreaRange
+
+* ![](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.charts.icons.chart.chartBar.svg) Histogram
+
+![Change initial settings of the chart](https://resources.jetbrains.com/help/img/idea/2026.3/py_ds_change_chart_settings.png)
+
+3. Click the Add new series link to add more series to the chart.
+
+<a id="export-charts-py-ds"></a>
+
+Procedure: Save a chart as an image
+
+1. Click ![Export to PNG](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.download.svg) Export to PNG to save the generated chart in the .png format.
+
+2. Enter the filename and click Save.
+
+<a id="ai-generated-charts"></a>
+
+Procedure: AI-generated charts
+
+You can generate a number of preview-charts for a DataFrame using AI. These previews can then be transformed into notebook cells.
+
+1. Click ![](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.ml.llm.core.icons.aiAssistantColored.svg)AI Quick Charts in the upper-right corner of the table.
+
+2. You will see the suggested charts under the table. Click any of them to insert the corresponding visualization code as a notebook cell.
+
+![AI suggested charts](https://resources.jetbrains.com/help/img/idea/2026.3/py_ai_quick_charts.png)
+
+<a id="plots-toolwindow"></a>
+
+## View data visualizations
+
+Data visualizations are displayed in the  Plots tool window, allowing you to resize it and to zoom it in and out.
+
+To save a plot, right-click the preview thumbnail and select Save as Image or Save All Plots from the context menu.
+
+![Matplotlib debugging](https://resources.jetbrains.com/help/img/idea/2026.3/py_matplotlib_debug.png)
+
+When stopping on a [breakpoint](https://www.jetbrains.com/help/idea/using-breakpoints.html.md), the plot being debugged appears in the  Plots tool window. See the [Debug](https://www.jetbrains.com/help/idea/matplotlib-tutorial.html.md#debug) section of the Data Science project tutorial.
+
+[Matplotlib](http://matplotlib.org/index.html) and [Plotly](https://plotly.com/python/) are also available in the console. See the [Running in console](https://www.jetbrains.com/help/idea/matplotlib-tutorial.html.md#console) section of the Data Science project tutorial. When starting a Python console (`Tools | Python Console...`), one can import required packages and build graphs as required:
+
+![Building graphs with matplotlib in Python console](https://resources.jetbrains.com/help/img/idea/2026.3/py_matplotlib.png)
+
+The Java console is accessible for further inputs.
+
+## See also
+
+### External Links
+
+[Matplotlib](http://matplotlib.org/) [NumPy](http://www.numpy.org/)
+
+### Tutorials and Examples
+
+[Scientific project tutorial](https://www.jetbrains.com/help/idea/matplotlib-tutorial.html.md)
+

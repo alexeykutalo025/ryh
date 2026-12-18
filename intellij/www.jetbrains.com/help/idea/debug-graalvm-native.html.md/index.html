@@ -1,0 +1,144 @@
+# Debug GraalVM native images
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+IntelliJ IDEA allows you to debug GraalVM native images.
+
+Procedure: Install the GraalVM Native Debugger plugin
+
+This functionality relies on the  GraalVM Native Debugger plugin, which   you need to install and enable.
+
+> **Note:**
+> The GraalVM Native Debugger plugin is not available in IntelliJ IDEA without the Ultimate subscription.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Plugins`.
+
+2. Find the GraalVM Native Debugger plugin, and click Install. Restart the IDE if prompted.
+
+<a id="operating_systems"></a>
+
+## Operating systems
+
+GraalVM builds are not yet capable of producing [debug information](https://www.graalvm.org/latest/reference-manual/native-image/debugging-and-diagnostics/DebugInfo/) for operating systems other than Linux.
+
+For debugging a native image on another operating system, you have to compile the executable for Linux and [run it in a Docker container](https://www.jetbrains.com/help/idea/run-targets.html.md). If you're on Windows, you can also use [WSL](https://www.jetbrains.com/help/idea/how-to-use-wsl-development-environment-in-product.html.md) for this purpose.
+
+For requirements to the Docker container, refer to [Docker image](#docker_image).
+
+<a id="prerequisites"></a>
+
+## Prerequisites
+
+Before debugging a GraalVM Native image, make sure to check the following prerequisites:
+
+* The artifact must be compiled with the [debug information](https://www.graalvm.org/latest/reference-manual/native-image/debugging-and-diagnostics/DebugInfo/). Debug information is metadata used by the debugger to understand the mapping between the running program and source code. It is controlled at the build stage by the compiler flags and is often absent in the production builds.
+
+* The artifact must be compiled with minimal (preferably zero) optimizations. You might be able to debug a native executable with optimizations in place; however, this may limit the debugger functionality. For example, if the executable was compiled with the `-O2` optimization level (also referred to as release), you will only be able to examine the threads' stacks and some of the global variables.
+
+* Since the debugger relies on the application's sources, make sure that you have access to the exact version of the sources that were used to build it.
+
+* In case of debugging in a Docker container or on a remote environment, the target must have `gdbserver` installed and running.
+
+<a id="local_debug"></a>
+
+## Local debugging on Linux
+
+If you are running the executable using the GraalVM Native Image run configuration on Linux, you can debug it without additional setup.
+
+<a id="local-debug-steps"></a>
+
+Procedure: Debug a 'GraalVM Native Image' run configuration
+
+* Select the run configuration in the [run widget](https://www.jetbrains.com/help/idea/guided-tour-around-the-user-interface.html.md#toolbar), then click Debug.
+
+![The 'Debug' button on the main toolbar](https://resources.jetbrains.com/help/img/idea/2026.3/native-debug-run-widget.png)
+
+> **Tip:**
+> For more information on debugging run configurations, refer to [Start the debugger session](https://www.jetbrains.com/help/idea/starting-the-debugger-session.html.md)
+
+<a id="attach_to_a_running_native_executable"></a>
+
+## Attach to a running native executable
+
+If you are not on Linux or not executing the program from IntelliJ IDEA, use the GraalVM Native Attach run configuration.
+
+Procedure: Create a run configuration
+
+1. Click the run configuration menu in the [run widget](https://www.jetbrains.com/help/idea/guided-tour-around-the-user-interface.html.md#toolbar) and select Edit Configurations.
+
+2. Click Add New Configuration ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) on the toolbar or press [New… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "NewElement"), then select GraalVM Native Attach.
+
+3. Specify the following values:
+
+| Attach string (host:port) |  Host and port for attaching to the process in the following format: `host:port`.  |
+| Use classpath of module |  Select the module whose classpath will be used to compile the application.  |
+| Symbol file |  The file with [debug symbols](https://www.graalvm.org/latest/reference-manual/native-image/debugging-and-diagnostics/DebugInfo/). The debugger uses this information to map the compiled program's binary instructions back to the original source code.  |
+| System root |     The directory for the debug symbols of the system libraries (such as libc) that are used on the remote host. If left blank, the debugger will search for these libraries' debug symbols on the remote host.     |
+| Source mappings |  Optional source mapping for special cases. For example, if the remote app was built from sources in `/tmp/buildserver/my_app/MyApp.java` and you have the sources locally in `/home/me_user/my_app/MyApp.java`, the correct mapping will be: `/tmp/buildserver/my_app/ , /home/me_user/my_app/MyApp.java`  |
+
+> **Note:**
+> For common run configuration settings, refer to [Run/debug configurations](https://www.jetbrains.com/help/idea/run-debug-configuration.html.md)
+
+After you have set up the GraalVM Native Attach run configuration, run the native executable as you normally would. When the target process has started, launch the run configuration that you created for debugging.
+
+Procedure: Launch a run configuration
+
+* Select the run configuration in the [run widget](https://www.jetbrains.com/help/idea/guided-tour-around-the-user-interface.html.md#toolbar), then click Debug.
+
+![The 'Debug' button on the main toolbar](https://resources.jetbrains.com/help/img/idea/2026.3/native-debug-run-widget.png)
+
+> **Tip:**
+> For general information on debugging run configurations, refer to [Start the debugger session](https://www.jetbrains.com/help/idea/starting-the-debugger-session.html.md)
+
+When the debugger is successfully attached, the application output will appear in the console.
+
+<a id="terminate"></a>
+
+Procedure: Terminate a debugger session
+
+* Click ![the Stop button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.run.stop.svg) in the Debug tool window.
+
+Alternatively, press [Stop shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Stop") and select the process to terminate (if there are two or more of them).
+
+![the Stop button on the debugger toolbar](https://resources.jetbrains.com/help/img/idea/2026.3/debug_stop_button.png)
+
+<a id="docker_image"></a>
+
+## Docker image
+
+You can use the [following Docker image](https://hub.docker.com/r/jetbrains/graalvm-debugger) as a reference when debugging GraalVM native executables in a Docker container:
+
+```DOCKERFILE
+ARG JAVA_VERSION=21
+FROM ghcr.io/graalvm/native-image-community:${JAVA_VERSION}
+RUN microdnf update -y oraclelinux-release-el9 \
+&& microdnf --enablerepo ol9_codeready_builder install -y gdb-gdbserver gcc maven \
+&& microdnf clean all
+```
+
+For steps to run and debug a Docker image, refer to [Run targets](https://www.jetbrains.com/help/idea/run-targets.html.md).
+
+<a id="features_and_limitations"></a>
+
+## Create objects from expressions
+
+If you are going to [evaluate expressions](https://www.jetbrains.com/help/idea/examining-suspended-program.html.md#evaluating-expressions) that involve creating new objects, you'll need to build the application with the following option:
+
+```
+-H:ReflectionConfigurationFiles=reflection-config.json
+```
+
+The `reflection-config.json` file has to contain the following configuration:
+
+```JSON
+[
+    {
+        "name" : "jdk.internal.misc.Unsafe",
+        "methods": [
+            { "name":  "getUnsafe" },
+            { "name":  "allocateInstance" }
+        ]
+    }
+]
+```
+

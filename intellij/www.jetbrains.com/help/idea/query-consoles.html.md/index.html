@@ -1,0 +1,242 @@
+# Query consoles
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+Procedure: Enable the Database Tools and SQL plugin
+
+This functionality relies on the  Database Tools and SQL plugin, which  is bundled and enabled in IntelliJ IDEA   by default. If the relevant features are not available, make sure that you did not disable the plugin.
+
+> **Note:**
+> Database Tools and SQL functionality support is limited in IntelliJ IDEA without the Ultimate subscription.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Plugins`.
+
+2. Find the Database Tools and SQL plugin and click Enable.
+
+<a id="overview"></a>
+
+## Overview
+
+Query consoles are SQL and JS files are created for a data source automatically, always attached to it, and stored outside an IDE project. You can write and execute SQL statements in query consoles the same way as you do it in terminal. Query consoles are not included in the project context.
+
+![Query console](https://resources.jetbrains.com/help/img/idea/2026.3/db_query_console_overview.png)
+
+For more information about working with query results in query consoles, refer to  [Query results](https://www.jetbrains.com/help/idea/viewing-query-results.html.md).
+
+When you create a data source, a query console is created automatically and attached to this data source by default. If necessary, you can create additional query consoles for this data source.
+
+<a id="overview_database_connection_session"></a>
+
+### Database connection session
+
+For each query console, a database [connection session](https://www.jetbrains.com/help/idea/managing-connection-sessions.html.md) is created automatically. You can create new connection sessions and attach your query console to existing ones in the [console toolbar](https://www.jetbrains.com/help/idea/code-editor-tips-and-ref-db-tools-and-sql.html.md#toolbar_controls).
+
+<a id="location"></a>
+
+### Location
+
+All the created query consoles are located in the internal `Database Consoles` directory. To open this directory, open the   Project tool window  ([ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow"))  and navigate to `Scratches and Consoles | Database Consoles`.
+
+On your machine, query consoles are stored in the `consoles` subdirectory of the [IDE configuration directory](https://www.jetbrains.com/help/idea/directories-used-by-the-ide-to-store-settings-caches-plugins-and-logs.html.md#config-directory).
+
+<a id="overview_code_editor"></a>
+
+### Code editor
+
+The code editor is where you compose your SQL statements using the [resolve modes](https://www.jetbrains.com/help/idea/run-a-query.html.md#resolve_modes) and coding assistance features, and execute them against the associated data source.
+
+Find the code editor toolbar controls in [Code editor controls](#reference). Read more about the editor in [Editor basics](https://www.jetbrains.com/help/idea/using-code-editor.html.md).
+
+<a id="sql-statement-execution"></a>
+
+### SQL statement execution
+
+When you execute a statement, the  Services   tool window opens. The  Services   tool window displays available connection sessions, Output and Result tabs.   For more information about the tool window, refer to  the [Services tool window](https://www.jetbrains.com/help/idea/services-tool-window.html.md) topic.
+
+* If the executed statement retrieves data (for example, `SELECT`), results are displayed in the Result tab that has a title of a qualified table name. For more information about creating custom titles for result tabs, refer to [Use custom titles for tabs with results](https://www.jetbrains.com/help/idea/viewing-query-results.html.md#use-custom-titles-for-tabs-with-results).
+
+* If the executed statement does not retrieve data, results are displayed in the Output tab. Result tab: ![Query console with an active Result tab of Services tool window](https://resources.jetbrains.com/help/img/idea/2026.3/db_ui_query_console_result_tab.png) 1. Code editor toolbar. 2. . 3. Services tool window. 4. [Output](https://www.jetbrains.com/help/idea/services-tool-window.html.md#db_output_tab) and [Result](https://www.jetbrains.com/help/idea/services-tool-window.html.md#db_result_tab) tabs. tabs. Result tab is active. 5. [Result tab toolbar](https://www.jetbrains.com/help/idea/services-tool-window.html.md#db_result_tab_toolbar) . Output tab: ![Query console with an active Output tab of Services tool window](https://resources.jetbrains.com/help/img/idea/2026.3/db_ui_query_console_output_tab.png) 1. Code editor toolbar. 2. . 3. Services tool window. 4. [Output](https://www.jetbrains.com/help/idea/services-tool-window.html.md#db_output_tab) and [Result](https://www.jetbrains.com/help/idea/services-tool-window.html.md#db_result_tab) tabs. tabs. Output tab is active. 5. [Right toolbar of the Output tab](https://www.jetbrains.com/help/idea/services-tool-window.html.md#db_output_tab_right_toolbar) .
+
+<a id="create_a_query_console"></a>
+
+Procedure: Create a query console
+
+To create a query console , use one of the following actions in the    Database   tool window   .
+
+* Select a data source and select `File | New | Query Console` from the main menu.
+
+* Right-click a data source and select `New | Query Console`.
+
+* Select a data source, press [New… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "NewElement"), and select  Query Console  .
+
+* Select a data source, press [Open Console shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Console.Open"), and select New Query Console.
+
+* Select a data source and press [Open New Query Console shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Jdbc.OpenConsole.New").
+
+> **Note:**
+> Query consoles  can share a single session or use separate sessions.  For more information about session control, refer to  [Manage sessions](https://www.jetbrains.com/help/idea/managing-connection-sessions.html.md#manage_sessions).
+
+<a id="open_a_query_console"></a>
+
+Procedure: Open a query console
+
+* In the  Project tool window ,  navigate to the    `Scratches and Consoles | Database Consoles` internal directory  . Expand the data source group that includes your query console, then double-click the query console you want to open.
+
+* In the   Database   tool window ,  click ![the Jump to Query Console icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.sqlScript.svg) Jump to Query Console, navigate to the All submenu, and double-click the query console you want to open.
+
+* To open the default query console of a data source, click the data source and press [Jump to Source shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditSource").
+
+![Open a query console](https://resources.jetbrains.com/help/img/idea/2026.3/open_query_console.png)
+
+<a id="duplicate_a_query_console_"></a>
+
+Procedure: Duplicate a query console
+
+You can duplicate a query console in the following ways:
+
+* Right-click the editor tab header of the query console and select Duplicate.
+
+* Right-click anywhere in the editor area and select Duplicate.
+
+![Duplicate a query console](https://resources.jetbrains.com/help/img/idea/2026.3/db_query_console_duplicate_header.png)
+
+<a id="rename_a_query_console"></a>
+
+Procedure: Rename a query console
+
+To rename a query console , do one of the following:
+
+* Right-click a query console  tab and select Rename File.
+
+* In the   Project tool window  ([ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow")) :
+
+1.  Navigate to the    `Scratches and Consoles | Database Consoles` internal directory  .
+
+2.   Expand a data source group that includes your query console.
+
+3.
+
+Right-click the query console and then select Rename ([Rename… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "RenameElement")).
+
+![Rename a query console](https://resources.jetbrains.com/help/img/idea/2026.3/rename_query_console_file.png)
+
+<a id="change_the_default_name"></a>
+
+Procedure: Change the default name
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Tools | Database | Query Files and Consoles`.
+
+2.
+
+3. In Default file name, specify a new name for the query consoles.
+
+4. Apply the changes and close the dialog.
+
+![Customize how query console names are displayed in editor tab headers](https://resources.jetbrains.com/help/img/idea/2026.3/db_settings_query_console_default_name.png)
+
+<a id="customize_the_name_in_editor_tab_header"></a>
+
+Procedure: Customize the name in editor tab header
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Tools | Database | Query Files and Consoles`.
+
+2. In the Template field, type your template.
+
+To add more details to the name, use variables. Place the caret where you want to insert the detail and click the corresponding variable button.
+
+3. Apply the changes and close the dialog.
+
+To use this template for query files, too, select Use this template for query files.
+
+![Customize how query console names are displayed in editor tab headers](https://resources.jetbrains.com/help/img/idea/2026.3/db_settings_query_console_tab_name_custom.png)
+
+<a id="group-consoles"></a>
+
+Procedure: Group consoles under the data source directory
+
+1. Open the   Project tool window  ([ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow"))  and navigate to the    `Scratches and Consoles | Database Consoles` internal directory  .
+
+2. Right-click a data source group where you want to create a new directory, then select `New | Directory`.
+
+3. Specify a name of the directory.
+
+4. Select and drag query consoles to the directory.
+
+5. In the Move dialog, click Refactor.
+
+![Group consoles under the data source directory](https://resources.jetbrains.com/help/img/idea/2026.3/group_consoles_under_the_data_source_directory.png)
+
+<a id="delete_a_query_console"></a>
+
+Procedure: Delete a query console
+
+* In the   Project tool window  ([ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow")) :
+
+1.  Navigate to the    `Scratches and Consoles | Database Consoles` internal directory  .
+
+2.   Expand a data source group that includes your query console.
+
+3.  Right-click the query console  and select Delete. Alternatively, press [Delete shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "$Delete").
+
+![Rename a query console](https://resources.jetbrains.com/help/img/idea/2026.3/query_console_delete.png)
+
+<a id="copy_a_query_console_to_a_new_location"></a>
+
+Procedure: Copy a query console to a new location
+
+1. In the  Project tool window ,  navigate to the    `Scratches and Consoles | Database Consoles` internal directory  .
+
+2. Expand a data source group that includes your query console.
+
+3. Right-click a query console and select `Refactor | Copy File…`.
+
+4. In the To directory field, specify a new location for the query console.
+
+![Copy a query console to another location](https://resources.jetbrains.com/help/img/idea/2026.3/copy_a_console_file_to_a_new_location.png)
+
+<a id="open_a_query_file_in_the_file_browser"></a>
+
+Procedure: Open a query console in the file browser
+
+To open a query console in your file browser, do one of the following:
+
+* Right-click a query console tab and navigate to `Open In | <file_browser>`.
+
+* Open the   Project tool window  ([ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow"))  and navigate to the    `Scratches and Consoles | Database Consoles` internal directory  . Expand a data source group that includes your query console. Right-click the query console, and select `Open In | <file_browser>`.
+
+![Open a query console in the file browser](https://resources.jetbrains.com/help/img/idea/2026.3/open_console_in_file_browser.png)
+
+<a id="set_default_schema"></a>
+
+Procedure: Set the default schema
+
+When you select the default schema for a query console, you can omit the name of that schema or database in your statements.
+
+* To set the default schema or database, click the <schema> dropdown located in the upper-right part of the toolbar. Then, select the schema that you need.
+
+For more information about schemas, refer to  the [Schemas](https://www.jetbrains.com/help/idea/schemas.html.md) topic.
+
+![Select the default schema or database](https://resources.jetbrains.com/help/img/idea/2026.3/db_select_default_schema.png)
+
+<a id="reference"></a>
+
+## Query console reference
+
+Find information about  query console context menu and toolbar buttons in the [Code editor tips and reference](https://www.jetbrains.com/help/idea/code-editor-tips-and-ref-db-tools-and-sql.html.md) topic.
+
+Read more about code editor in [Editor basics](https://www.jetbrains.com/help/idea/using-code-editor.html.md).
+
+## See also
+
+### Language and Framework-Specific Guidelines
+
+[Database Tools and SQL](https://www.jetbrains.com/help/idea/relational-databases.html.md)
+
+### Procedures
+
+[Run queries](https://www.jetbrains.com/help/idea/run-a-query.html.md) [Query results](https://www.jetbrains.com/help/idea/viewing-query-results.html.md)
+
+### Reference
+
+[Query execution page](https://www.jetbrains.com/help/idea/query-execution.html.md) [Code editor tips and reference](https://www.jetbrains.com/help/idea/code-editor-tips-and-ref-db-tools-and-sql.html.md)
+

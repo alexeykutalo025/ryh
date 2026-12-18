@@ -1,0 +1,273 @@
+# Python Code Running Assistance
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+<a id="prereq"></a>
+
+## Prerequisites
+
+* You have already created a Python project and populated it with the following code: ```PYTHON import math def demo(a, b, c): d = b ** 2 - 4 * a * c if d > 0: disc = math.sqrt(d) root1 = (-b + disc) / (2 * a) root2 = (-b - disc) / (2 * a) return root1, root2 elif d == 0: return -b / (2 * a) else: return "This equation has no roots" if __name__ == '__main__': a = int(input("a: ")) b = int(input("b: ")) c = int(input("c: ")) result = demo(a, b, c) print(result) ```
+
+* You have Python interpreter already [configured](https://www.jetbrains.com/help/idea/configuring-python-sdk.html.md). Note that for the current project your Python interpreter version should be 3.0 or later.
+
+<a id="straight_forward_way"></a>
+
+## First run
+
+Open the class `Solver.py` for editing [Jump to Source shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditSource"), and right-click the editor background. Then choose `Run 'Solver'` from the context menu:
+
+![Run command](https://resources.jetbrains.com/help/img/idea/2026.3/py_run_solver.png)
+
+The script runs. Enter values for a, b, and c to review the output in the [Run tool window](https://www.jetbrains.com/help/idea/run-tool-window.html.md):
+
+![Execution results](https://resources.jetbrains.com/help/img/idea/2026.3/py_run_solver_result1.png)
+
+Let us explore in detail what we've done and what we see.
+
+<a id="run-config"></a>
+
+## Run/debug configuration - what is it?
+
+Each script or test you wish to run or debug from within IntelliJ IDEA, needs a special profile that specifies the script name, working directory, and other important data required for running or debugging. IntelliJ IDEA comes with a number of such pre-defined profiles, or [run/debug configurations](https://www.jetbrains.com/help/idea/run-debug-configuration.html.md), that serve patterns, against which you can create any number of run/debug configurations of your own.
+
+Every time you click ![Run](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.run.run.svg) Run or ![Debug](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.run.debug.svg) Debug (or choose Run or Debug from the context menu), you actually launch the current run/debug configuration in the run or debug mode.
+
+If you look at the very first image, you will notice that in the combobox there is no run/debug configuration at all; on the second image it appears, marked with the green circle. It means that the Solver run/debug configuration has been created automatically by IntelliJ IDEA, when you've chosen `Run 'Solver'` from the context menu. Now, as this run/debug configuration is marked with the green circle, it is current.
+
+Look at the [Run widget](https://www.jetbrains.com/help/idea/new-ui.html.md#run-widget) on the image: you see that solver is selected as the current run/debug configuration. To the right of it, you see the ![Run](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.run.run.svg) Run and ![Debug](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.run.debug.svg) Debug buttons.
+
+You also see that its icon is shown semi-transparent. What does it mean? It means that the Solver run/debug configuration is [temporary](https://www.jetbrains.com/help/idea/run-debug-configuration.html.md#temp_config) - IntelliJ IDEA has created it automatically.
+
+Now click ![Run/Debug configurations](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.chevronDown.svg) to see the available commands and the list of existing run/debug configurations:
+
+![List of the run/debug configurations](https://resources.jetbrains.com/help/img/idea/2026.3/py_run_solver_menu.png)
+
+Should you have more run/debug configurations, the list of existing ones will become broader. If you click one of the run/debug configurations in this list, it will become current.
+
+<a id="save"></a>
+
+### Save run/debug configuration
+
+Click ![More Actions](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.actions.more.svg) More Actions to see additional running options, including Run with Coverage, Profile. Below, there are available actions for the current configuration.
+
+![Additional command in the Run widget](https://resources.jetbrains.com/help/img/idea/2026.3/py_run_widget_more_menu.png)
+
+Select Save Configuration – now this configuration becomes [permanent](https://www.jetbrains.com/help/idea/run-debug-configuration.html.md#create-permanent) and gets the normal icon.
+
+<a id="edit"></a>
+
+### Edit run/debug configuration
+
+Now click ![Run/Debug configurations](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.chevronDown.svg) near solver and select Edit configurations. The [Run/Debug Configurations dialog](https://www.jetbrains.com/help/idea/run-debug-configurations-dialog.html.md) opens:
+
+![Run/debug configuration](https://resources.jetbrains.com/help/img/idea/2026.3/py_run_debug_configuration_solver.png)
+
+Here you can see the solver configuration and its default settings.
+
+The default configuration options are derived from the predefined Python template. Click the Edit configuration templates link, to preview and modify the patterns.
+
+![Modifying the configuration template](https://resources.jetbrains.com/help/img/idea/2026.3/py_configuration_template_solver.png)
+
+For example, here you change the default Java interpreter. Then it will ibe preselected in any newly created run/debug configuration of the Python type.
+
+Let's go back to the Run/Debug Configurations dialog.
+
+Under the Python node on the left, you see the only run/debug configuration solver. It is denoted with the icon of the normal opacity – which corresponds to the permanent run/debug configuration (remember, it became permanent because you've saved it – however, any specially created run/debug configuration also becomes permanent).
+
+If you change anything in one of the existing run/debug configurations, then only this particular run/debug configuration will be affected.
+
+<a id="input-redirect"></a>
+
+### Redirect standard input from a text file
+
+You can use the Run/Debug Configuration dialog to automatically submit input values from a text file instead of typing them in the Run tool window.
+
+<a id="redirect-input"></a>
+
+Procedure:
+
+1. Create the `in.txt` file in the project root with the following values of a, b, and c:
+
+```PLAINTEXT
+1
+11
+1
+```
+
+2. Click the Run widget and select Edit Configurations. If you have several run configurations, select solver on the left.
+
+3. Click Modify options and select the Redirect input from. The corresponding field appears in the dialog.
+
+Specify the path to the `in.txt` file in it.
+
+![Redirecting data from a text file to the standard input](https://resources.jetbrains.com/help/img/idea/2026.3/py_redirect_input.png)
+
+Click Run at the bottom of the dialog to save the configuration and run it.
+
+![Redirecting data from a text file in standard input](https://resources.jetbrains.com/help/img/idea/2026.3/py_run_solver_result2.png)
+
+<a id="run"></a>
+
+## Regular run
+
+You've already executed the solver script in one of the most [straight-forward ways](#straight_forward_way). Let's now explore the other ways to run a script.
+
+<a id="regular-run"></a>
+
+Procedure:
+
+1. Make sure that 'solver' run/debug configuration is the current one in the Run widget.
+
+2. Do one of the following:
+
+* Click the Run button ![Run](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.run.run.svg), located next to the run/debug configuration combobox.
+
+* Press [Run shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Run").
+
+* Go to `Run | Run`.
+
+Now you can observe results in the [Run tool window](https://www.jetbrains.com/help/idea/run-tool-window.html.md).
+
+<a id="test"></a>
+
+## Test run
+
+We won't discuss here why testing is necessary – let's assume that it is so, and discuss how IntelliJ IDEA can help with it.
+
+<a id="create-test"></a>
+
+### Creating a test
+
+To run a test, you have to create it first. IntelliJ IDEA suggests a smart way to stub a test out: click the class name and then press [Go to Test shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoTest"), or go to `Navigate | Test` in the main menu. If a test exists, you can jump directly to it; if it doesn't, IntelliJ IDEA will create it:
+
+![Create a test](https://resources.jetbrains.com/help/img/idea/2026.3/py_create_test_for_solver.png)
+
+Click the suggested action, and IntelliJ IDEA will show the following dialog:
+
+![Test dialog](https://resources.jetbrains.com/help/img/idea/2026.3/py_test_solver_dialog.png)
+
+Click OK, and see the test class is opened in the editor:
+
+![Auto generated test](https://resources.jetbrains.com/help/img/idea/2026.3/py_test_solver_autogenerated.png)
+
+IntelliJ IDEA has produced a test class for us. However, this is just a stub which lacks the actual testing functionality. So, we will import the class to be tested, and add a test method. The resulting code might be as follows:
+
+```PYTHON
+import unittest
+
+from Solver import Solver
+
+
+class MyTestCase(unittest.TestCase):
+
+    def test_negative_discr(self):
+
+        s = Solver()
+
+        self.assertRaises(Exception)
+
+    def test_something(self):
+
+        self.assertEqual(True, False)
+
+
+if __name__ == '__main__':
+
+    unittest.main()
+```
+
+> **Tip:**
+> If you have a different project structure, you will need to reflect that in your import statement (from solver import Solver).
+
+<a id="run-test"></a>
+
+### Running a test
+
+When ready with the testing code, right-click the test class name and select Run Python tests.
+
+![Running a test from the context menu](https://resources.jetbrains.com/help/img/idea/2026.3/py_solver_test.png)
+
+Launch it and observe results in the Test Runner tab of the Run tool window. To see successful test along with the failed ones, click ![Show Passed](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.showPassed.svg) Show Passed on the toolbar.
+
+![Test run](https://resources.jetbrains.com/help/img/idea/2026.3/py_test_run_solver.png)
+
+<a id="debug"></a>
+
+## Debug run
+
+First of all, why do we need debugging? Suppose, you hit a runtime error. Sometimes the reason of the error is clear. But in more complex case you may need to investigate and inspect the state of your program at different points in its execution. This is where debugging is necessary.
+
+With IntelliJ IDEA, you can debug your applications without leaving the IDE. The only thing you need to do beforehand is to place breakpoints in the required places. Let's explore this in details.
+
+<a id="breakpoint"></a>
+
+### Breakpoint - what is it?
+
+A [breakpoint](https://www.jetbrains.com/help/idea/using-breakpoints.html.md) is a line of the source code, where IntelliJ IDEA will suspend, when this line is reached. IntelliJ IDEA discerns several [types of breakpoints](https://www.jetbrains.com/help/idea/using-breakpoints.html.md), each one denoted with its own icon.
+
+<a id="setting-breakpoints"></a>
+
+### Setting breakpoints
+
+This is definitely the easiest part of the process. Just click the gutter on the lines you want to explore – and the breakpoints are there:
+
+![Breakpoints](https://resources.jetbrains.com/help/img/idea/2026.3/py_breakpoints_solver.png)
+
+Note that each breakpoint is denoted also with a red stripe over the entire line. This color corresponds to a breakpoint that has not yet been reached. Later we will see how the line at breakpoint changes its color.
+
+By the way, removing breakpoints is same easy – click the gutter.
+
+Hover over a breakpoint. IntelliJ IDEA shows a tooltip with the most essential breakpoint information – line number and script address. However, if you want to change breakpoint settings, you have to right-click a breakpoint. Try changing breakpoint settings for your own, and see how the breakpoint icon changes.
+
+<a id="debugging-session"></a>
+
+### Debugging session
+
+So, we are now ready for debugging. Let's start.
+
+First of all, select the solver run/debug configuration in the Run widget and click ![Debug](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.debug.svg).
+
+What happens next?
+
+* IntelliJ IDEA starts, and then suspends execution at the first breakpoint.
+
+* The line at breakpoint becomes blue. It means that IntelliJ IDEA has reached the line with the breakpoint, but has not yet executed it.
+
+* Next to the executed lines in the editor, the values of the variables appear.
+
+* The [Debug tool window](https://www.jetbrains.com/help/idea/debug-tool-window.html.md) appears. This tool window shows all the important information related to debugging, and allows managing the debugging process.
+
+![Debug the script](https://resources.jetbrains.com/help/img/idea/2026.3/py_debug_solver.png)
+
+For more information, refer to the [product documentation](https://www.jetbrains.com/help/idea/debug-tool-window.html.md).
+
+<a id="debugger-tab"></a>
+
+#### Working in the Threads and Variables tab
+
+OK, we've paused at the first breakpoint.  What's next?
+
+Press [Resume Program shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Resume") or click ![Resume](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.resume.svg). The program will resume and pause at the next breakpoint. This way you can step through all the set breakpoints, observing the variables used in the application. For more information, refer to [Debug code](https://www.jetbrains.com/help/idea/debugging-code.html.md).
+
+<a id="console-tab"></a>
+
+#### Working in the Console tab
+
+Why do we need it at all? For example, you'd like to see the error messages, or perform some calculations not related to the current application... With IntelliJ IDEA this is not a problem.
+
+Click the Console tab to bring it forward.
+
+Try to execute Java commands in this interactive console:
+
+![Interactive debugging console](https://resources.jetbrains.com/help/img/idea/2026.3/py_debug_console_tab_interactive.png)
+
+Note that interactive console provides code completion [Basic shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "CodeCompletion") and history (Up/Down arrow keys).
+
+You can always invoke the debug console by using the command `Tools | Open Debug Command Line` from the main menu.
+
+## See also
+
+### Related
+
+[Create a Python project](https://www.jetbrains.com/help/idea/creating-empty-python-project.html.md) [Debug Python code](https://www.jetbrains.com/help/pycharm/starting-the-debugger-session.html) [Test Python code](https://www.jetbrains.com/help/pycharm/testing.html) [Python run\debug configurations](https://www.jetbrains.com/help/pycharm/run-debug-configuration.html)
+

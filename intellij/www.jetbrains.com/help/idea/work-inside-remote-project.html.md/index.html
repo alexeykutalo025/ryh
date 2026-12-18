@@ -1,0 +1,315 @@
+# Work inside remote project
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+A remote project gets opened in JetBrains Client as it would be opened in your local IntelliJ IDEA IDE. You can develop it like any other local project: edit code, run applications, debug, and deploy.
+
+![Remote project](https://resources.jetbrains.com/help/img/idea/2026.3/remote_project.png)
+
+If you want to find more about the Remote Development processes  and architecture in general, refer to [Remote development overview](https://www.jetbrains.com/help/idea/remote-development-overview.html.md).
+
+<a id="add_sdk"></a>
+
+Procedure: Add an SDK to the opened project
+
+When you first open a project, IntelliJ IDEA displays a notification suggesting to add the project SDK.
+
+1. Open the remote session.
+
+2. In the main menu, go to `File | Project Structure`.
+
+3. In the Project Structure dialog, select Project, and from the available options, configure the project's SDK.
+
+4. Click OK to save the changes. IntelliJ IDEA downloads the configured SDK to the remote server. The next time you open your project, the downloaded SDK will be used automatically in the remote session.
+
+<a id="rd_add_vm_options"></a>
+
+Procedure: Add VM options
+
+You can adjust VM options for the remote project, especially if you want to increase the `-Xmx` memory size when working with a larger project. You need to perform those actions and save your changes on the remote server.
+
+1. In the main menu, go to `Help | Edit Custom VM Options (On Host)`.
+
+2. Edit the `idea64.vmoptions` file.
+
+For example, change the `-Xmx2048` option to `-Xmx3072`.
+
+For more information on VM options, refer to [Advanced configuration](https://www.jetbrains.com/help/idea/tuning-the-ide.html.md).
+
+3. Restart your IDE on the remote server to see the changes.
+
+4. You may [increase memory settings manually](https://www.jetbrains.com/help/idea/remote-development-troubleshooting.html.md#remote_work) if your remote project doesn't start properly.
+
+<a id="sign_in_github"></a>
+
+Procedure: Sign in to the GitHub on the remote backend
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Version Control | GitHub`.
+
+2. Click Add Account, select the authorization method and sign in to your GitHub account.
+
+![the GitHub settings](https://resources.jetbrains.com/help/img/idea/2026.3/sign_in_to_github_on_host.png)
+
+<a id="close_remote_session"></a>
+
+Procedure: Close the Remote Development session
+
+* Click ![the Close button](https://resources.jetbrains.com/help/img/idea/2026.3/app.windows.closeActive.svg) to close the remote session window.
+
+You are returned to the JetBrains Gateway welcome screen where you can use the [Recent SSH projects](https://www.jetbrains.com/help/idea/remote-development-a.html.md#rd_recent_projects) page to reconnect to your remote session or stop the running instance.
+
+> **Note:**
+> When you close the project locally, it doesn't get automatically closed on the remote host.
+
+<a id="multiple_connections"></a>
+
+Procedure: Create multiple connections
+
+You can create multiple connections to the same remote host and the same version of the IDE. You can also have connections with different IDE versions and remote hosts.
+
+1. Connect and open a remote session.
+
+2. Since JetBrains Gateway is constantly active once you have connected to the remote server, you can click its icon to open the JetBrains Gateway welcome screen and configure other connections.
+
+If you connect to the same IDE version, then JetBrains Client will be opened as an instance of the same process. If you connect to a different remote host or IDE version, a different remote session will be launched.
+
+> **Note:**
+> You cannot connect to the same server from different computers. For example, if you share a remote server with your team and want to work on the same project, either wait until the server is free or request the [Code With Me link](https://www.jetbrains.com/help/idea/code-with-me.html.md) from the connected party to join the remote session.
+
+<a id="plugins"></a>
+
+## Install plugins
+
+You can install plugins that you need for your remote projects.
+
+Based on the scenario that you use for downloading IntelliJ IDEA on the remote server, you either install the plugin via the command line or use the UI of a remote project for your installation.
+
+When you install a plugin, an indicator appears on the [Plugins
+settings](https://www.jetbrains.com/help/idea/plugins-settings.html.md) description page showing where the plugin is installed — on the remote host, on the JetBrains client, or on both.
+
+![The Plugins settings dialog](https://resources.jetbrains.com/help/img/idea/2026.3/settings_remote_plugins.png)
+
+Note that plugins are installed per project. Each time you create a remote connection for a new project, you need to install the required plugin.
+
+> **Note:**
+> If you encounter a problem with the plugin you are trying to install, submit an issue to our [support team](https://www.jetbrains.com/support/).
+
+<a id="manual_install"></a>
+
+Procedure: Install a plugin through the command line
+
+If you [manually configure](https://www.jetbrains.com/help/idea/remote-development-a.html.md#use_idea) IntelliJ IDEA on the remote server, use the following steps to add plugins:
+
+1. In [JetBrains Marketplace](https://plugins.jetbrains.com/), find a page of the plugin that you want to install, scroll down to the Additional Information section, and copy the value from the Plugin ID parameter, for example, `org.jetbrains.plugins.github`.
+
+2. Open the remote server, go to the IntelliJ IDEA instance where your project resides, and for which you want to download and install a third-party plugin.
+
+By default, the downloaded IntelliJ IDEA instances are located in the following directory:
+
+```SHELL
+~/.cache/JetBrains/RemoteDev/dist
+```
+
+3. Add the following command:
+
+```SHELL
+bin/remote-dev-server.sh installPlugins PROJECT_PATH pluginId
+```
+
+(where `PROJECT_PATH` is a path to your remote project and `pluginId` is an ID you got from [JetBrains Marketplace](https://plugins.jetbrains.com/) page.)
+
+> **Note:**
+> If the backend is started with a third-party plugin that isn't enabled, the plugin will be disabled, and a message will appear in the log suggesting that users use the `--give-consent-to-use-third-party-plugins` option with `installPlugins`.
+
+After the installation, unpack the downloaded plugin's archive.
+
+By default, the installed plugin is placed into the following folder on the backend:
+
+```SHELL
+~/.local/shared/JetBrains/<ide name><ide version>
+```
+
+4. Continue with [launching JetBrains Gateway](https://www.jetbrains.com/help/idea/remote-development-a.html.md#use_local_ide) and opening the remote project with the remotely installed plugin.
+
+<a id="ui_install"></a>
+
+Procedure: Install a plugin via UI
+
+If you [use JetBrains Gateway](https://www.jetbrains.com/help/idea/remote-development-a.html.md#launch_gateway) to download IntelliJ IDEA to a remote server, use the following steps to install plugins.
+
+1. Open a remote project in the JetBrains Client.
+
+2. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Plugins`.
+
+3. [Install](https://www.jetbrains.com/help/idea/managing-plugins.html.md#install_plugin_from_repo) the necessary plugin the same way as you would in a regular IntelliJ IDEA project.
+
+![The Plugins settings dialog](https://resources.jetbrains.com/help/img/idea/2026.3/plugins_remote.png)
+
+For more information about regular plugin installation, refer to [Plugins](https://www.jetbrains.com/help/idea/managing-plugins.html.md).
+
+4. After you download and enable the plugin, click OK to save the changes.
+
+The plugin is installed remotely. However, keep in mind that the plugin is installed per project.
+
+> **Note:**
+> When you use the `gateway installPlugins *idPlugin*` command to install plugins before starting JetBrains Gateway, third-party plugins will not be downloaded automatically upon JetBrains Gateway start. Instead, you will receive a message prompting you to accept the installation of third-party plugins.
+>
+>
+>
+> To bypass this message and install the necessary third-party plugins at Gateway's startup, use the following command:
+>
+> `gateway installPlugins *idPlugin* --give-consent-to-use-third-party-plugins`
+
+<a id="manage_files"></a>
+
+## Upload and download files
+
+You can download and upload files between your local file system and a remote backend.
+
+It is possible to use [Copy shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorCopy")/[Paste shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorPaste") and drag-and-drop actions to transfer files to the open remote project from your local file system.
+
+To download files from a remote backend to your local file system, use the following steps:
+
+<a id="download_files"></a>
+
+Procedure: Download files from remote backend to local machine
+
+1. In the opened remote Project tool window, right-click the file you want to download.
+
+2. In the context menu, select Download File to Local Machine.
+
+Alternatively, use the drag-and-drop action.
+
+3. In the dialog that opens, choose a directory where you want to download your file and click OK.
+
+<a id="control_center"></a>
+
+## Backend control center
+
+When you work with your remote project, you can check the status of the remote server. That means you can check the CPU load, disk, and memory consumption on your backend. You can also add heap size and restart the remote backend right from the JetBrains Client.
+
+You can also see a list of ports forwarded in your project.
+
+After opening your remote project, the name of your backend, memory and latency indicators are displayed on the main toolbar.
+
+![main toolbar](https://resources.jetbrains.com/help/img/idea/2026.3/backend_toolbar.png)
+
+<a id="backend_center"></a>
+
+Procedure: Work with the control center window
+
+1. In JetBrains Client, on the main toolbar, click the name of the remote server to open the backend control window.
+
+![Backend Status Details](https://resources.jetbrains.com/help/img/idea/2026.3/connection_details.png)
+
+![Backend Status Details](https://resources.jetbrains.com/help/img/idea/2026.3/ws_connection_details.png)
+
+2. On the Performance tab, check the status of CPU load, memory consumption, and the disk space.
+
+* Ping: this is a time indicator that shows how much time it takes to transfer data between JetBrains Client and the remote server using RD protocol.
+
+* CPU Load: this is an indicator of how many processes are executed by CPU.
+
+* Memory (RAM): this is an indicator that shows the RAM state of the remote server. If the memory limit is reached, you need to access your remote server and increase RAM or terminate processes that consume it.
+
+* Disk: this is an indicator of how much disk space is used by the remote server.
+
+3. Click the Ports tab to see the status, number and the name of the [forwarded
+ports](https://www.jetbrains.com/help/idea/security-model.html.md#port_forwarding).
+
+4. Click the Output tab to see the last 2500 symbols of the log file from the remote server.
+
+This information helps you to see the end of log file and potential errors or issues that might have occurred.
+
+![the Output tab](https://resources.jetbrains.com/help/img/idea/2026.3/control_center_output.png)
+
+5. If you want to increase the heap memory size, click the Settings tab and in the Maximum heap size field, add the needed amount of memory and click Save and Restart to apply the changes. Alternatively, you can click Save if you do not want to restart the backend immediately.
+
+![the Settings tab](https://resources.jetbrains.com/help/img/idea/2026.3/control_center_settings.png)
+
+If you encounter a problem working in JetBrains Client, you can open the main tool window of the backend IDE and try to fix your problem there.
+
+<a id="access_backend_settings"></a>
+
+Procedure: Access the backend IDE UI
+
+1. In JetBrains Client, on the main toolbar, click the name of the remote server to open the Backend control window.
+
+2. In the window that opens, click ![More options](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.moreHorizontal.svg) and select Show Main Window.
+
+> **Tip:**
+> You can collect data and create a log file by selecting the Collect Host and Client Logs option.
+
+![Show main tool window](https://resources.jetbrains.com/help/img/idea/2026.3/show_main_window.png)
+
+The main window of the backend IDE gets projected. Now you can use it to access remote settings and configure various remote options if you couldn't do that in JetBrains Client.
+
+> **Note:**
+> Keep in mind that the remote server is Linux, so the shortcuts that you use to configure remote settings must be the Linux ones.
+
+<a id="configure_passwords"></a>
+
+## Manage credential storage mechanisms on a remote backend
+
+You can configure how to manage your passwords on the remote server and override the default configuration.
+
+By default, the KeePass manager is used for storing password information on the backend as you can see in the [backend password settings](#password_settings).
+
+You can create a file to store the information about available and the default authentication storage mechanisms and use it to override the ones provided by the system.
+
+For example, the `KEEPASS` mechanism keeps everything on the hard disk, which is a bit of a downside. However, if you want to save credentials (database credentials, GitHub tokens, and so on) between the IDE restarts, the `KEEPASS` mechanism should be your choice.
+
+On the other hand, the `IN_MEMORY` mechanism lets you keep everything inside the memory of the running IDE, and clears everything on the IDE restart. Nothing gets saved on the hard disk, which is safer.
+
+<a id="set_up_password_file"></a>
+
+Procedure: Set up a file to store the credential storage mechanisms for all backends
+
+1. Create the `CredentialStore` directory and the following `settingName` files:
+
+* `defaultProvider`: for the default password storage mechanism. The file will contain one value from (`MEMORY_ONLY`, `KEYCHAIN`, `KEEPASS`)
+
+* `availableProviders`: for the available password storage mechanisms. The file will contain comma-separated values from (`MEMORY_ONLY`, `KEYCHAIN`, `KEEPASS`)
+
+You can create the files on your local OS and copy them to the remote server or create such files directly on the remote server.
+
+2. Add the created files to the remote server. If you created the files on your local system, then you can use the following command in the terminal to copy the files to the needed location on your remote server:
+
+```SHELL
+scp source/filename [username]@[host]: destination
+```
+
+The location of the files on the remote backend is as follows:
+
+* `$HOME/.config/JetBrains/CredentialStore/settingName` (for the user-specific settings)
+
+* `/etc/xdg/JetBrains/CredentialStore/settingName` (for the system-wide settings)
+
+![Remote file system](https://resources.jetbrains.com/help/img/idea/2026.3/remote_file_system.png)
+
+3. After you've added the files to the remote server, the [password settings](#password_settings) will display only the default and the available password storage providers.
+
+![Remote password settings](https://resources.jetbrains.com/help/img/idea/2026.3/remote_password_settings_fixed.png)
+
+If you want to override the default settings, you can add the `availableProviders` and `defaultProvider` keys to the files.
+
+For example, if you want to use the `KEEPASS` mechanism for storing passwords, you can add the following keys to the `availableProviders` file:
+
+```JSON
+{ "availableProviders": "KEEPASS", "defaultProvider": "KEEPASS" }
+```
+
+<a id="password_settings"></a>
+
+Procedure: Access remote password settings
+
+1. Open [main window](#access_backend_settings) and click `File | Settings`.
+
+2. Select `Appearance   Behavior | Passwords`.
+
+3. The Passwords settings page displays the default mechanisms to store your credentials, which you can use to configure the settings.
+
+![Default password settings](https://resources.jetbrains.com/help/img/idea/2026.3/remote_password_settings_default.png)
+
+4. Click OK to save the changes.
+

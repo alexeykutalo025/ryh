@@ -1,0 +1,121 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="soft" data-primary-color="#307FFF" data-link-color="#4F86EA">
+<!-- Mirrored from www.jetbrains.com/help/idea/spring-boot-tutorial-file-upload-download.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 16 Dec 2026 10:11:19 GMT -->
+<head><link rel="canonical" href="spring-boot-tutorial-file-upload-download.html" data-react-helmet="true"/><meta charset="UTF-8"></meta><meta name="built-on" content="2026-12-07T14:54:36.978266066"><meta name="build-number" content="3089"><link rel="describedby" href="llms.txt/index.html"><link rel="alternate" type="text/markdown" href="spring-boot-tutorial-file-upload-download.html.md/index.html"><title>Spring Boot REST API tutorial, part 3: Upload and download files | IntelliJ&nbsp;IDEA Documentation</title><script type="application/json" id="virtual-toc-data">[{"id":"add-upload-page","level":0,"title":"Create an HTML page for file uploads","anchor":"#add-upload-page"},{"id":"add-data-fields","level":0,"title":"Add file data to the model","anchor":"#add-data-fields"},{"id":"receive-file","level":0,"title":"Handle multipart file uploads","anchor":"#receive-file"},{"id":"configure-upload-limit","level":0,"title":"Increase the upload size limit","anchor":"#configure-upload-limit"},{"id":"serve-image","level":0,"title":"Add a file download endpoint","anchor":"#serve-image"},{"id":"check-download","level":0,"title":"Test the file upload and download","anchor":"#check-download"}]</script><script type="application/json" id="topic-shortcuts">{"Generate":{"Windows":{"keystrokes":[{"keys":["mod-Alt","key-Insert"]}],"platform":"PC"},"GNOME":{"keystrokes":[{"keys":["mod-Alt","key-Insert"]}],"platform":"PC"},"KDE":{"keystrokes":[{"keys":["mod-Alt","key-Insert"]}],"platform":"PC"},"XWin":{"keystrokes":[{"keys":["mod-Alt","key-Insert"]}],"platform":"PC"},"Emacs":{"keystrokes":[{"keys":["mod-Alt","key-Insert"]}],"platform":"PC"},"NetBeans":{"keystrokes":[{"keys":["mod-Alt","key-Insert"]}],"platform":"PC"},"Eclipse":{"keystrokes":[{"keys":["mod-Alt","key-Insert"]}],"platform":"PC"},"Sublime Text":{"keystrokes":[{"keys":["mod-Alt","key-Insert"]}],"platform":"PC"},"Visual Studio":{"keystrokes":[{"keys":["mod-Alt","key-Insert"]}],"platform":"PC"},"macOS":{"keystrokes":[{"keys":["mod-Command","char-N"]}],"platform":"MAC"},"macOS System Shortcuts":{"keystrokes":[{"keys":["mod-Command","char-N"]}],"platform":"MAC"},"IntelliJ IDEA Classic (macOS)":{"keystrokes":[{"keys":["mod-Control","char-N"]}],"platform":"MAC"},"Eclipse (macOS)":{"keystrokes":[{"keys":["mod-Command","char-N"]}],"platform":"MAC"},"Sublime Text (macOS)":{"keystrokes":[{"keys":["mod-Command","char-N"]}],"platform":"MAC"},"Visual Studio (macOS)":{"keystrokes":[{"keys":["mod-Command","mod-Control","char-N"]}],"platform":"MAC"}}}</script><link href="../../../resources.jetbrains.com/writerside/apidoc/6.32/app.css" rel="stylesheet"><meta name="description" content="
+        Handle multipart file uploads in a Spring Boot REST API with @RequestPart and MultipartFile,
+        increase the maximum upload size, and return a file download with ResponseEntity and Content-Disposition.
+    "><link rel="manifest" href="https://www.jetbrains.com/site.webmanifest"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="../../favicon-32x32.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content="https://resources.jetbrains.com/storage/products/intellij-idea/img/meta/preview.png"><!-- Open Graph --><meta property="og:title" content="Spring Boot REST API tutorial, part 3: Upload and download files | IntelliJ&nbsp;IDEA"><meta property="og:description" content=""><meta property="og:image" content="https://resources.jetbrains.com/storage/products/intellij-idea/img/meta/preview.png"><meta property="og:site_name" content="IntelliJ&nbsp;IDEA Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="https://www.jetbrains.com/help/idea/spring-boot-tutorial-file-upload-download.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@IntelliJIDEA"><meta name="twitter:title" content="Spring Boot REST API tutorial, part 3: Upload and download files | IntelliJ&nbsp;IDEA"><meta name="twitter:description" content=""><meta name="twitter:creator" content="@IntelliJIDEA"><meta name="twitter:image:src" content="https://resources.jetbrains.com/storage/products/intellij-idea/img/meta/preview.png"><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "https://www.jetbrains.com/help/idea/spring-boot-tutorial-file-upload-download.html#webpage",
+    "url": "https://www.jetbrains.com/help/idea/spring-boot-tutorial-file-upload-download.html",
+    "name": "Spring Boot REST API tutorial, part 3: Upload and download files | IntelliJ IDEA",
+    "description": "",
+    "image": "https://resources.jetbrains.com/storage/products/intellij-idea/img/meta/preview.png",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "https://www.jetbrains.com/help/idea/#website",
+    "url": "https://www.jetbrains.com/help/idea/",
+    "name": "IntelliJ IDEA Help"
+}</script><!-- End Schema.org --><script>
+    (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        var f = d.getElementsByTagName(s)[0], j = d.createElement(s), dl = l != 'dataLayer' ? '&amp;l=' + l : '';
+        j.async = true;
+        j.src = '../../../www.googletagmanager.com/gtm5445.html?id=' + i + dl;
+        f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-5P98');
+</script>
+<script src="../../../resources.jetbrains.com/storage/help-app/v6/analytics.js"></script>
+</head><body data-id="Spring-Boot-tutorial-file-upload-download" data-main-title="Spring Boot REST API tutorial, part 3: Upload and download files" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="JVM-frameworks.topic|JVM frameworks///Spring_Support.topic|Spring///Spring-Boot-REST-API-tutorial.topic|Tutorial: Build a Spring Boot REST API"><div style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0"><a href="llms.txt/index.html">llms.txt</a>: machine-readable documentation index. <a href="spring-boot-tutorial-file-upload-download.html.md/index.html">Markdown version of this page</a> is also available.</div><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>IntelliJ&nbsp;IDEA 2026.3 Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="Spring-Boot-tutorial-file-upload-download" id="Spring-Boot-tutorial-file-upload-download.topic">Spring Boot REST API tutorial, part 3: Upload and download files</h1><ul class="list _checkbox" id="-glq7u2_14"><li class="list__item" id="-glq7u2_15" checked="true"><p><a href="spring-boot-tutorial-create-project.html" id="-glq7u2_19">1: Create and run a Spring Boot project</a></p></li><li class="list__item" id="-glq7u2_16" checked="true"><p><a href="spring-boot-tutorial-rest-endpoints.html" id="-glq7u2_20">2: Add REST endpoints</a></p></li><li class="list__item" id="-glq7u2_17"><p><span id="-glq7u2_21">3: Upload and download files</span></p></li><li class="list__item" id="-glq7u2_18"><p><a href="spring-boot-tutorial-h2-database-jar.html" id="-glq7u2_22">4: Store data in H2 and package a JAR</a></p></li></ul><p id="-glq7u2_5">In <a href="spring-boot-tutorial-rest-endpoints.html" id="-glq7u2_23">Spring Boot REST API tutorial, part 2: Add GET and DELETE endpoints</a>, the API worked with photo identifiers and file names. It could describe a photo, but it did not hold an image. In this part, add a page for uploading files, store their bytes in the service, and return them through a download endpoint.</p><section class="procedure-steps"><h3 id="add-upload-page" data-toc="add-upload-page">Create an HTML page for file uploads</h3><p id="-glq7u2_24">To upload an image, the browser needs a way to select a file and send it to the API. This page provides a file picker and an upload button, then shows the server response in an alert.</p><ul class="list _bullet"><li class="list__item" id="-glq7u2_25"><p id="-glq7u2_26">In <span class="filepath" id="-glq7u2_30">src/main/resources/static</span>, create <span class="filepath" id="-glq7u2_31">upload.html</span> with the following content:</p><div class="code-block" data-lang="markup">
+                &lt;!DOCTYPE html&gt;
+                &lt;html lang="en"&gt;
+                &lt;head&gt;
+                    &lt;meta charset="UTF-8"&gt;
+                    &lt;title&gt;Photo Upload&lt;/title&gt;
+                &lt;/head&gt;
+                &lt;body&gt;
+
+                &lt;h2&gt;Photo Upload&lt;/h2&gt;
+
+                &lt;input id="fileupload" type="file" name="fileupload"/&gt;
+                &lt;button id="upload-button" onclick="uploadFile()"&gt;Upload&lt;/button&gt;
+
+                &lt;script&gt;
+                    async function uploadFile() {
+                        let formData = new FormData();
+                        formData.append("data", fileupload.files[0]);
+                        await fetch("http://localhost:8080/photos", {
+                            method: "POST",
+                            body: formData
+                        }).then(result =&gt; result.text())
+                            .then(text =&gt; alert(text));
+                    }
+                &lt;/script&gt;
+                &lt;/body&gt;
+                &lt;/html&gt;
+            </div><p id="-glq7u2_28">Spring Boot serves files in this directory directly, so the page is available at <code class="code" id="-glq7u2_32">/upload.html</code> without a controller.</p><p id="-glq7u2_29"><code class="code" id="-glq7u2_33">FormData</code> makes the browser send a multipart request, which carries the file bytes together with the file name and content type. Each part has a name: here it is <code class="code" id="-glq7u2_34">data</code>. The upload endpoint uses that same name to find the file in the request. A mismatch there is a common cause of an upload that appears to do nothing.</p></li></ul></section><section class="procedure-steps"><h3 id="add-data-fields" data-toc="add-data-fields">Add file data to the model</h3><p id="-glq7u2_35">The existing <code class="code" id="-glq7u2_39">Photo</code> class has a file name but nowhere to keep the image. Add the bytes and the content type, such as <code class="code" id="-glq7u2_40">image/jpeg</code>, so the download endpoint can later tell the browser what kind of file it is returning.</p><ol class="list _decimal"><li class="list__item" id="-glq7u2_36"><p id="-glq7u2_41">Add fields for the content type and file bytes to <code class="code" id="-glq7u2_44">Photo</code>:</p><div class="code-block" data-lang="java">
+                private String contentType;
+
+                @JsonIgnore
+                private byte[] data;
+            </div><p id="-glq7u2_43">The photo listing only needs metadata. Including the bytes would add a long base64 string to each photo in the JSON response. <code class="code" id="-glq7u2_45">@JsonIgnore</code> tells the Jackson JSON converter to skip this field, leaving the identifier, file name, and content type. The bytes remain stored for the download endpoint to return separately.</p></li><li class="list__item" id="-glq7u2_37"><p id="-glq7u2_46">Generate the accessors for both new fields: press <kbd id="-glq7u2_47" data-key="Generate">Alt+Insert</kbd>, select <span class="control" id="-glq7u2_48">Getter and Setter</span>, and select <code class="code" id="-glq7u2_49">contentType</code> and <code class="code" id="-glq7u2_50">data</code>.</p></li><li class="list__item" id="-glq7u2_38"><p id="-glq7u2_51">Remove the constructor from <code class="code" id="-glq7u2_56">PhotosService</code> that adds <code class="code" id="-glq7u2_57">hello.jpg</code>:</p><div class="code-block" data-lang="java">
+                public PhotosService() {
+                    db.put("1", new Photo("1", "hello.jpg"));
+                }
+            </div><p id="-glq7u2_53">Real uploads replace that example, which has no image data. Also, remove the two-argument constructor from <code class="code" id="-glq7u2_58">Photo</code>:</p><div class="code-block" data-lang="java">
+                public Photo(String id, String fileName) {
+                    this.id = id;
+                    this.fileName = fileName;
+                }
+            </div><p id="-glq7u2_55">Keep the no-argument constructor.</p></li></ol></section><section class="procedure-steps"><h3 id="receive-file" data-toc="receive-file">Handle multipart file uploads</h3><ol class="list _decimal"><li class="list__item" id="-glq7u2_59"><p id="-glq7u2_61">In <code class="code" id="-glq7u2_64">PhotosService</code>, add a method that builds and stores a photo from the file data:</p><div class="code-block" data-lang="java">
+                public Photo save(String fileName, String contentType, byte[] data) {
+                    Photo photo = new Photo();
+                    photo.setId(UUID.randomUUID().toString());
+                    photo.setFileName(fileName);
+                    photo.setContentType(contentType);
+                    photo.setData(data);
+                    db.put(photo.getId(), photo);
+                    return photo;
+                }
+            </div><p id="-glq7u2_63">The server assigns a UUID to identify the photo and returns the stored object so the client receives that identifier for later requests. Photos remain in memory until the application stops; part 4 replaces the map with a database.</p></li><li class="list__item" id="-glq7u2_60"><p id="-glq7u2_65">In <code class="code" id="-glq7u2_69">PhotosController</code>, add the upload endpoint:</p><div class="code-block" data-lang="java">
+                @PostMapping("/photos")
+                public Photo create(@RequestPart("data") MultipartFile file) throws IOException {
+                    return photosService.save(file.getOriginalFilename(), file.getContentType(), file.getBytes());
+                }
+            </div><p id="-glq7u2_67"><code class="code" id="-glq7u2_70">@RequestPart("data")</code> selects the file sent by the page. <code class="code" id="-glq7u2_71">MultipartFile</code> provides its original name, content type, and bytes.</p><p id="-glq7u2_68">The controller extracts these values so the service does not depend on the HTTP-specific <code class="code" id="-glq7u2_72">MultipartFile</code> type. The same service method could accept a file name, content type, and bytes from another source without needing an HTTP request. Reading the bytes can throw <code class="code" id="-glq7u2_73">IOException</code>, which the method declares.</p></li></ol></section><section class="procedure-steps"><h3 id="configure-upload-limit" data-toc="configure-upload-limit">Increase the upload size limit</h3><p id="-glq7u2_74">The default file size limit is 1 MB. If you upload a larger file, the request fails, and the <a href="run-tool-window.html" id="-glq7u2_76">Run</a> tool window reports <code class="code" id="-glq7u2_77">MaxUploadSizeExceededException</code>. Raise the limit before uploading larger photos. This setting belongs in <span class="filepath" id="-glq7u2_78">application.properties</span>, where you configure application behavior without changing the Java code.</p><ul class="list _bullet"><li class="list__item" id="-glq7u2_75"><p id="-glq7u2_79">Open <span class="filepath" id="-glq7u2_82">src/main/resources/application.properties</span> and start typing <code class="code" id="-glq7u2_83">spring.servlet.multipart</code>. IntelliJ&nbsp;IDEA completes the configuration keys and shows their descriptions. Set both limits:</p><div class="code-block" data-lang="properties">
+                spring.servlet.multipart.max-file-size=100MB
+                spring.servlet.multipart.max-request-size=100MB
+            </div><p id="-glq7u2_81"><code class="code" id="-glq7u2_84">max-file-size</code> limits each file; <code class="code" id="-glq7u2_85">max-request-size</code> limits the whole request, including multipart overhead.</p></li></ul></section><section class="procedure-steps"><h3 id="serve-image" data-toc="serve-image">Add a file download endpoint</h3><p id="-glq7u2_86">The API can now store an image, but its JSON responses deliberately leave out the bytes. Add a separate controller for downloads. This endpoint returns the image bytes and sets headers that tell the browser what kind of file it received and what to call it.</p><ol class="list _decimal"><li class="list__item" id="-glq7u2_87"><p id="-glq7u2_89">In the <span class="filepath" id="-glq7u2_92">web</span> package, create a class named <code class="code" id="-glq7u2_93">DownloadController</code> and inject the service:</p><div class="code-block" data-lang="java">
+                @RestController
+                public class DownloadController {
+
+                    private final PhotosService photosService;
+
+                    public DownloadController(PhotosService photosService) {
+                        this.photosService = photosService;
+                    }
+
+                }
+            </div><p id="-glq7u2_91">Both controllers receive the same service instance, so they use the same stored photos.</p></li><li class="list__item" id="-glq7u2_88"><p id="-glq7u2_94">In <code class="code" id="-glq7u2_97">DownloadController</code>, add a method that returns the photo bytes as a file download:</p><div class="code-block" data-lang="java">
+                @GetMapping("/download/{id}")
+                public ResponseEntity&lt;byte[]&gt; download(@PathVariable String id) {
+                    Photo photo = photosService.get(id);
+                    if (photo == null) {
+                        throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+                    }
+
+                    HttpHeaders headers = new HttpHeaders();
+                    headers.setContentType(MediaType.valueOf(photo.getContentType()));
+                    headers.setContentDisposition(
+                            ContentDisposition.builder("attachment")
+                                    .filename(photo.getFileName())
+                                    .build());
+
+                    return new ResponseEntity&lt;&gt;(photo.getData(), headers, HttpStatus.OK);
+                }
+            </div><p id="-glq7u2_96"><code class="code" id="-glq7u2_98">ResponseEntity</code> combines the bytes, headers, and status. <code class="code" id="-glq7u2_99">Content-Type</code> identifies the file format, and <code class="code" id="-glq7u2_100">Content-Disposition</code> asks the browser to download the file under its original name.</p></li></ol></section><section class="procedure-steps"><h3 id="check-download" data-toc="check-download">Test the file upload and download</h3><ol class="list _decimal"><li class="list__item" id="-glq7u2_101"><p id="-glq7u2_105">Restart the application, open <code class="code" id="-glq7u2_107">http://localhost:8080/upload.html</code>, choose an image smaller than 100 MB, and click <span class="control" id="-glq7u2_108">Upload</span>.</p><p id="-glq7u2_106">The alert shows an identifier, a file name, and a content type. Copy the identifier from the alert.</p></li><li class="list__item" id="-glq7u2_102"><p id="-glq7u2_109">Open <code class="code" id="-glq7u2_110">http://localhost:8080/photos</code>. The JSON lists the identifier, file name, and content type without the image bytes.</p></li><li class="list__item" id="-glq7u2_103"><p id="-glq7u2_111">Open <code class="code" id="-glq7u2_113">http://localhost:8080/download/&lt;id&gt;</code>, replacing <code class="code" id="-glq7u2_114">&lt;id&gt;</code> with the copied identifier. The browser downloads the image under its original name.</p><figure id="-glq7u2_112"><img alt="Browser download history showing ij.png, saved under its original name after opening the /download endpoint with the photo identifier." src="../../../resources.jetbrains.com/help/img/idea/2026.3/sb_downloaded_image.png" class="article__bordered-element" title="Browser download history showing ij.png, saved under its original name after opening the /download endpoint with the photo identifier." width="706" height="257"></figure></li><li class="list__item" id="-glq7u2_104"><p>Request an identifier that does not exist. The download endpoint answers with a 404, the same as the JSON endpoints, because both ask the service and both treat <code class="code" id="-glq7u2_115">null</code> the same way.</p></li></ol></section><p> <a href="spring-boot-tutorial-h2-database-jar.html" id="-glq7u2_12" mode="classic" as="button" icon="arrow-right" icon-position="right">Next part</a></p><div class="last-modified">15 October 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="spring-boot-tutorial-rest-endpoints.html" class="navigation-links__prev">Spring Boot REST API tutorial, part 2: Add GET and DELETE endpoints</a><a href="spring-boot-tutorial-h2-database-jar.html" class="navigation-links__next">Spring Boot REST API tutorial, part 4: Store data in H2 and package a JAR</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="../../../resources.jetbrains.com/writerside/apidoc/6.32/app.js"></script></body>
+<!-- Mirrored from www.jetbrains.com/help/idea/spring-boot-tutorial-file-upload-download.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 16 Dec 2026 10:11:20 GMT -->
+</html>

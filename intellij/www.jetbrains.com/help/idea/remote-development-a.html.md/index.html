@@ -1,0 +1,580 @@
+# Connect and work with JetBrains Gateway
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+You can connect to a remote server using the SSH connection to develop, run and deploy your project.
+
+You can also connect to development environments running on [JetBrains CodeCanvas](#code_canvas_integration), [Gitpod](#gitpod_integration), [Google Cloud](#google_cloud_integration),  , [Amazon CodeCatalyst](#amazon_code_catalyst), and [Coder](#coder_integration) .
+
+> **Warning:**
+> Before you start developing, make sure the [System Requirements](https://www.jetbrains.com/help/idea/prerequisites-for-dev-containers.html.md) are met.
+
+<a id="gateway"></a>
+
+## JetBrains Gateway
+
+JetBrains Gateway is a lightweight launcher that connects a remote server with your local machine, downloads necessary components on the backend, and opens your project in JetBrains Client.
+
+Refer to the quick video on how to start working with JetBrains Gateway.
+
+[Video](https://www.youtube.com/v/TH8wrm449kM)
+
+You can use JetBrains Gateway as a standalone launcher or as an entry point from your IDE to connect to a remote server.
+
+<a id="launch_gateway"></a>
+
+Procedure: Launch JetBrains Gateway and connect to a remote server
+
+1. Use one of the [installation scenarios](https://www.jetbrains.com/help/idea/jetbrains-gateway.html.md) to open the Remote Development wizard.
+
+2. Сlick New Connection under the SSH connection provider.
+
+![Connect via SSH](https://resources.jetbrains.com/help/img/idea/2026.3/all_providers.png)
+
+> **Note:**
+> You can also click Connect with a Link and enter a link that you previously [generated](#use_local_ide) to connect either to a Code With Me session or to a remote server.
+
+3. On the next page of the wizard, specify the SSH configuration through which you want to connect to a remote server.
+
+![SSH settings](https://resources.jetbrains.com/help/img/idea/2026.3/ssh_settings.png)
+
+Alternatively, click ![SSH configurations](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.settings.svg) to open the SSH Configurations dialog and configure the SSH settings.
+
+In the SSH Configurations dialog, add the following information:
+
+![SSH configurations](https://resources.jetbrains.com/help/img/idea/2026.3/ssh_configuration.png)
+
+* Host: specify the address of your remote server.
+
+* Port: specify the SSH port, which defaults to `22`.
+
+* Username: specify the name of a user that will be used to connect to the remote server.
+
+* Authentication type: select one of the following authentication methods: * Password: to access the host with a password. To save the password in IntelliJ IDEA, select the Save password checkbox. * Key pair (OpenSSH or PuTTY): to use [SSH authentication](https://www.ssh.com/) with a key pair. To apply this authentication method, you must have a private key on the client machine and a public key on the remote server. IntelliJ IDEA supports private keys that are generated with the [OpenSSH](https://www.openssh.com/) utility. Specify the path to the file where your private key is stored and type the passphrase (if any) in the corresponding fields. To have IntelliJ IDEA remember the passphrase, select the Save passphrase checkbox. * Parse config file ~/.ssh/config: select this option if you want JetBrains Gateway to use the `.ssh/config` file.
+
+* Test Connection: click this button to see whether the connection is established.
+
+* Connection Parameters: use this section to configure additional parameters for the connection. For more information, refer to [Connection Parameters](https://www.jetbrains.com/help/idea/settings-tools-ssh-configurations.html.md#connection-parameters).
+
+* HTTP/SOCKS Proxy: use this section to configure proxy settings. For more information, refer to [Proxy settings](https://www.jetbrains.com/help/idea/settings-http-proxy.html.md).
+
+Click OK to save the changes and return to the Welcome to JetBrains Gateway dialog.
+
+Click Check Connection and Continue to check whether the connection is established.
+
+4. On the next page, specify the IntelliJ IDEA version to download to the remote server. JetBrains Gateway displays a list of the IDEs versions that are available for downloading and the already installed ones.
+
+You can also use "Other options" for setting the alternative sources of [IDE installers](https://www.jetbrains.com/help/idea/remote-development-starting-page.html.md#connect_to_rd_ij).
+
+The version of JetBrains Client downloaded to your local machine always matches the remote IDE version.
+
+![the IDE version](https://resources.jetbrains.com/help/img/idea/2026.3/ide_version.png)
+
+By default, the downloaded IntelliJ IDEA is located in the following folder on the remote server: `~/.cache/JetBrains/RemoteDev/dist`. However, you can change it and install IntelliJ IDEA into a custom location with the following steps:
+
+1. Click Other options and select the Customize install path option.
+
+2. In the Install path field add the needed location for the installation.
+
+![Install to custom location](https://resources.jetbrains.com/help/img/idea/2026.3/rd_install_to_custom_location.png)
+
+Add the path to your project on the remote host.
+
+![Path to remote project](https://resources.jetbrains.com/help/img/idea/2026.3/path_to_remote_project.png)
+
+Click Upload IDE and Connect.
+
+JetBrains Gateway downloads the IDE, and opens your remote project in JetBrains Client. The connection is shown in the JetBrains Gateway window, from which you can connect to other IDEs or disable the connection. This window is hidden to tray by default.
+
+![Gateway window](https://resources.jetbrains.com/help/img/idea/2026.3/gateway_window.png)
+
+You can override the `-Xmx` VM options for the backend before you open your project.
+
+<a id="add_xmx"></a>
+
+Procedure: Override -Xmx VM options
+
+1. [Launch](#launch_gateway) JetBrains Gateway.
+
+2. Follow the steps of the wizard. Click Check Connection and Continue.
+
+3. On the page that opens, under the IDE version field, click Installation options.
+
+4. From the drop-down list, select Customize heap size.
+
+![Customize_heap_size](https://resources.jetbrains.com/help/img/idea/2026.3/customize_heap_size.png)
+
+5. In the Maximum heap size field, override the default heap size as needed.
+
+![Maximum heap size](https://resources.jetbrains.com/help/img/idea/2026.3/max_heap_size.png)
+
+Note that this field can only contain numeric values and cannot exceed the `INT_MAX` value.
+
+> **Note:**
+> If you want to return to the default value, click Installation options again and select Use default heap size.
+
+6. After you've done with your configurations, click Download IDE and Connect to start your project.
+
+<a id="rd_recent_projects"></a>
+
+Procedure: Open recent projects
+
+1. In the JetBrains Gateway wizard, select SSH from the options on the left.
+
+2. In the search field, enter the name of your project to quickly navigate to it.
+
+![Recent projects](https://resources.jetbrains.com/help/img/idea/2026.3/recent_projects.png)
+
+If you need to quickly access the terminal, click ![Open terminal](https://resources.jetbrains.com/help/img/idea/2026.3/terminal.icons.OpenTerminal_13x13.svg).
+
+<a id="change_backend_version"></a>
+
+Procedure: Change the backend version
+
+* In the JetBrains Gateway wizard, click ![the More button](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.more.svg) next to the name of the recent project and choose the version of the backend with which you want to open your project.
+
+![Change the backend version](https://resources.jetbrains.com/help/img/idea/2026.3/change_backend_version.png)
+
+If you cannot locate the necessary version in the list, click Select Different IDE and choose the desired IDE version in the IDE version field.
+
+![Select the IDE version](https://resources.jetbrains.com/help/img/idea/2026.3/select_ide_version.png)
+
+<a id="stop_remove_project"></a>
+
+Procedure: Stop the running instance
+
+1. In the JetBrains Gateway wizard, select SSH from the options on the left.
+
+2. When your remote session is active, the Running indicator is displayed next to the project.
+
+![Running instance](https://resources.jetbrains.com/help/img/idea/2026.3/active_instance.png)
+
+Click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.moreHorizontal.svg) next to the project and select Stop IDE Backend to stop the remote session for that project.
+
+![Stop IDE Backend](https://resources.jetbrains.com/help/img/idea/2026.3/stop_instance.png)
+
+You can also select Remove from Recent Projects to remove the project listed on the page altogether.
+
+<a id="manage_ide"></a>
+
+Procedure: Uninstall the backend IDE version
+
+1. In the JetBrains Gateway wizard, click ![the Show Options Menu icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.settings.svg) against the name of the remote server and select Manage IDE Backends to open the list of installed IDE versions.
+
+![Manage IDE](https://resources.jetbrains.com/help/img/idea/2026.3/manage_ide.png)
+
+2. In the window that opens, click ![the Close icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.close.svg) next to the backend IDE version you need to uninstall and click Yes to confirm the action.
+
+<a id="use_idea"></a>
+
+## Connect to a remote project on a manually launched remote IDE (Server-to-client flow)
+
+If you already have IntelliJ IDEA installed on your remote server, you can launch it manually and connect to the remote project started in that IDE. It works the same way as from [JetBrains Gateway](#gateway).
+
+Use this approach if your company has a custom orchestration or in case your remote IDE starts automatically on its side.
+
+The process can be described as follows:
+
+Procedure:
+
+1. Start a backend project in the remote IDE.
+
+2. Select one of the connection links generated by the backend.
+
+3. Open the link on your local machine.
+
+The main script to run a remote IDE is `remote-dev-server.sh`, located in the `bin` subdirectory of your unpacked IDE.
+
+> **Note:**
+> In case the backend was installed with JetBrains Gateway, the default path is `/home/your_system_user/.cache/JetBrains/RemoteDev/dist/`.
+
+> **Note:**
+> For more information and available parameters, run `remote-dev-server.sh --help`
+
+> **Note:**
+> Keep in mind that the connection is bound to a specific project. To connect to another remote project, you need to configure a new [connection](https://www.jetbrains.com/help/idea/work-inside-remote-project.html.md#multiple_connections).
+
+<a id="use_local_ide"></a>
+
+Procedure: Connect to a remote IDE
+
+1. Ensure you have [downloaded and installed JetBrains Gateway](#launch_gateway) or you have an IDE with the JetBrains Gateway plugin on your local machine.
+
+2. Ensure you have connected to the remote machine with IntelliJ IDEA via SSH.
+
+3. In the remote server's terminal, run the following command:
+
+```
+remote-dev-server.sh run /path_to_project/ --ssh-link-host host_server_address
+--ssh-link-user remote_side_user
+--ssh-link-port ssh_connection_port
+```
+
+Check the following example:
+
+```SHELL
+~/ideaIU-213.3469/bin/remote-dev-server.sh
+run ~/spring-boot-example/
+--ssh-link-host ec2-11-50-136-85.eu-north-1.compute.amazonaws.com
+--ssh-link-user ubuntu
+```
+
+If you don't pass the parameters, the script will use the default ones: 22 for port, system user's username, and host from the `hostname` command.
+
+4. If the project starts successfully, as an output, you should receive the following 3 links in the terminal:
+
+* Join link: tcp://127.0.0.1:5990...[ ]: contains the local address and port where the remote IDE is listening now. Example: ``` tcp://127.0.0.1:5991#jt=71e779a1-070e-4fd3-a4e6-83c1f8cb65a5&p=IU&fp=A42F6041C2878D7A22339ECABF4A9C294F643BG05E91E3DFC06035E03DB71BF8&cb=222.4167.29&jb=17.0.4b469.53 ``` To use it, ensure the remote machine should be accessible by this local address. For example, for inside-Docker IDE with forwarded/open ports. > **Tip:** > For more information, refer to the output of the `ssh -L` command in the command line.
+
+* Http link: https://code-with-me.jetbrains.com/remoteDev...[ ]: contains information about your host-port-user, the IDE and its version. Example: ``` https://code-with-me.jetbrains.com/remoteDev#idePath=%2Fhome%2Fubuntu%2F.cache%2FJetBrains%2FRemoteDev%2Fdist%2F3e4cd27bfbb95_ideaIU-2022.2.2&projectPath=%2Fhome%2Fubuntu%2Fdevelopment%2Fspring-petclinic&host=ec2-xx-xx-xxx-xx.eu-north-1.compute.amazonaws.com&port=22&user=ubuntu&type=ssh&deploy=false ``` When opened in your local browser, it displays a welcome page and tries to call the local Gateway application with pre-filled connection settings values. If no JetBrains Gateway application is found on the local machine, you'll be able to download it from the welcome page.
+
+* Gateway link: jetbrains-gateway://connect#idePath... [ ]: also contains information about your host-port-user, IDE and its version. Example: ``` jetbrains-gateway://connect#idePath=%2Fhome%2Fubuntu%2F.cache%2FJetBrains%2FRemoteDev%2Fdist%2F3e4cd27bfbb95_ideaIU-2022.2.2&projectPath=%2Fhome%2Fubuntu%2Fdevelopment%2Fspring-petclinic&host=ec2-xx-xx-xxx-xx.eu-north-1.compute.amazonaws.com&port=22&user=ubuntu&type=ssh&deploy=false ``` When opened in your local browser, it launches the local JetBrains Gateway application directly without a welcome page.
+
+5. Copy the generated link and paste it into your local browser allowing it to Open JetBrains Gateway.
+
+6. All these links can be also opened in the already launched JetBrains Gateway.
+
+For this, on the JetBrains Gateway welcome screen, paste a link in the Connect to a Running IDE field, click Connect.
+
+IntelliJ IDEA downloads the required version of JetBrains Client and opens the remote project inside it.
+
+<a id="register_backend_IDE"></a>
+
+Procedure: Registering previously installed remote IDE
+
+Beginning with version 221.5481, you can manually register an existing backend IDE on the remote server and make it visible for Gateway.
+
+To register the installed IDE and make it appear in the list of available builds, follow these steps:
+
+1. Connect to the remote server via SSH.
+
+2. Locate the folder with the unpacked IDE and open the `bin` directory.
+
+3. Use the command line to run the following command:
+
+```
+remote-dev-server.sh registerBackendLocationForGateway
+```
+
+Example:
+
+```
+sh WebStorm-221.5591.52/bin/remote-dev-server.sh registerBackendLocationForGateway
+```
+
+<a id="google_cloud_integration"></a>
+
+## Connect to Google Cloud
+
+You can connect to Google Cloud with JetBrains Gateway to work on your remote project.
+
+Before connecting to Google Cloud, make sure you have done the following:
+
+* Set up a Cloud Workstations configuration file and cluster (done by you or the admin)
+
+* [Created](https://cloud.google.com/workstations/docs/create-workstation) a workstation
+
+* Accessed the workstation
+
+The Cloud Workstations [plugin](https://plugins.jetbrains.com/plugin/19900-cloud-workstations) allows you to connect a workstation and work with it in IntelliJ IDEA.
+
+<a id="connect_to_google_cloud"></a>
+
+Procedure: Connect to your workstation in Google Cloud
+
+1. Launch [JetBrains Gateway](#launch_gateway).
+
+2. Select All Providers from the options on the left.
+
+3. In the Install More Providers section, locate Google Cloud and click Install.
+
+![Google Cloud](https://resources.jetbrains.com/help/img/idea/2026.3/gateway_all_providers.png)
+
+Once the plugin is installed, you can locate it in the Run the IDE Remotely section.
+
+4. From the options on the left, locate Cloud Workstations and click Connect to Google Cloud.
+
+5. In the window that opens, select the preferred workstation and click Next.
+
+![Connect to Cloud Workstation](https://resources.jetbrains.com/help/img/idea/2026.3/connect_to_cloud_workstation.png)
+
+> **Note:**
+> Click Cloud console if you need to switch to the Google Cloud dashboard and manage Cloud Workstations.
+
+6. On the next page, select the IDE version that you have chosen as the code provider in your configuration file and the project on which you want to work.
+
+![IDE version and a project](https://resources.jetbrains.com/help/img/idea/2026.3/ide_backend_project.png)
+
+The connection is established and the workstation with the project is opened in JetBrains Client where you can work further inside the IDE.
+
+<a id="gitpod_integration"></a>
+
+## Connect to Gitpod Classic or Ona
+
+The Gitpod Gateway plugin lets you create or connect to [Gitpod Classic](https://ona.com/docs/classic/user/integrations/jetbrains-gateway) workspaces and work in IntelliJ IDEA.
+
+For Ona environments, use the [Ona plugin in the Toolbox App](https://www.jetbrains.com/help/toolbox-app/manage-providers.html).
+
+<a id="connect_to_gitpod"></a>
+
+Procedure: Connect to your workspace on Gitpod
+
+1. Launch [JetBrains Gateway](#launch_gateway).
+
+2. Select Remote Development from the options on the left.
+
+3. In the Install More Providers section, locate Gitpod and click Install.
+
+![Install Gitpod](https://resources.jetbrains.com/help/img/idea/2026.3/gateway_all_providers.png)
+
+Once the plugin is installed, you can locate it under the Remote Development node as well as in the Install More Providers section.
+
+4. From the options on the right, locate Gitpod and click Connect to Gitpod.
+
+![Welcome Screen: installed the Gitpod plugin](https://resources.jetbrains.com/help/img/idea/2026.3/rd_welcome_screen_installed_gitpod.png). .
+
+5. In the window that opens, select the IDE with which you want to work.
+
+![Gitpod IDE selection](https://resources.jetbrains.com/help/img/idea/2026.3/rd_gitpod_ide_selection.png)
+
+> **Note:**
+> Click ![the Gear icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.settings.svg) if you need to switch to the Gitpod dashboard, read the Gitpod documentation, or log out from Gitpod.
+
+6. Click New Workspace.
+
+JetBrains Gateway connects you to your Gitpod workspace in the browser. Gitpod prepares the workspace and displays a notification about opening the workspace inside JetBrains Client.
+
+![Open JetBrains Gateway in a browser](https://resources.jetbrains.com/help/img/idea/2026.3/browser_open_gateway_gitpod.png)
+
+Click Allow and then Yes in the authentication dialog.
+
+The connection is established and the workspace with the project is opened in JetBrains Client where you can work further inside the IDE.
+
+The created workspace is added to the Recent workspaces section. If you have existing workspaces, they are added to the list of recent workspaces, and you can connect to them at any time by clicking Connect against the necessary workspace.
+
+![Recent workspaces](https://resources.jetbrains.com/help/img/idea/2026.3/recent_workspaces.png)
+
+If you want to connect to JetBrains Gateway directly from the Gitpod, follow the [Gitpod documentation](https://www.gitpod.io/changelog/jetbrains-desktop-available-in-beta).
+
+<a id="amazon_code_catalyst"></a>
+
+## Connect to Amazon CodeCatalyst Dev Environment
+
+> **Note:**
+> Amazon CodeCatalyst closed to new customers on November 7, 2025. These instructions apply to existing customers. For details, refer to the [AWS availability notice](https://aws.amazon.com/codecatalyst/).
+
+Amazon CodeCatalyst is a cloud-based collaboration space for software developer teams.
+
+You can connect to Amazon CodeCatalyst with JetBrains Gateway to work on your remote project. Alternatively, you can connect from the CodeCatalyst side and open your project in the JetBrains Client.
+
+Amazon CodeCatalyst is available in JetBrains Gateway through the AWS Toolkit plugin that you can use to connect to the existing environment or create the new one and work with it in IntelliJ IDEA.
+
+Before you attempt to connect, make sure that the following prerequisites are met:
+
+* You must have an active AWS Builder ID and CodeCatalyst account.
+
+* You have the [AWS Toolkit](https://docs.aws.amazon.com/toolkit-for-jetbrains/latest/userguide/welcome.html) installed and enabled.
+
+<a id="connect_to_amazon_code_catalyst"></a>
+
+Procedure: Connect to your Dev environment from JetBrains Gateway
+
+1. Launch [JetBrains Gateway](#launch_gateway).
+
+2. Click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.general.gear.svg) on the bottom of the screen and select Manage Providers.
+
+3. On the page that opens, locate AWS Toolkit, [install and enable](https://www.jetbrains.com/help/idea/managing-plugins.html.md#install_plugin_from_repo) the plugin.
+
+The plugin is added to the Connections list.
+
+4. Select All Providers from the options on the left.
+
+5. From the options on the right, locate Amazon CodeCatalyst and click Login to AWS Builder ID.
+
+6. On the next page of the wizard, log in to your AWS account.
+
+![Login to AWS Builder ID](https://resources.jetbrains.com/help/img/idea/2026.3/connect_to_AWS_builder.png)
+
+7. Select the IDE, add the necessary information to create development environment and click Create Dev Environment.
+
+![Create new Dev Environment](https://resources.jetbrains.com/help/img/idea/2026.3/create_new_dev_env.png)
+
+The dev environment is created and the project opens inside the IDE.
+
+![Open project](https://resources.jetbrains.com/help/img/idea/2026.3/project_aws.png)
+
+You can also create a Dev Environment from Amazon CodeCatalyst console and connect to it using JetBrains Gateway.
+
+<a id="connect_from_aws_dev"></a>
+
+Procedure: Connect from Amazon CodeCatalyst
+
+1. Log in to your Amazon CodeCatalyst account.
+
+2. In the created Space, locate and open your Project.
+
+3. If you have no Dev environments set up, click Create Dev Environment.
+
+4. In the list of available IDEs, select the one you need, add the necessary information and click Create.
+
+![Create Dev Environment](https://resources.jetbrains.com/help/img/idea/2026.3/create_dev_env_from_aws.png)
+
+The Dev environment is created showing you the activity status.
+
+5. Click Resume in to open JetBrains Gateway and the project in JetBrains Client.
+
+![Open in JetBrains Gateway](https://resources.jetbrains.com/help/img/idea/2026.3/open_jetbrains_gateway_from_aws.png)
+
+When the Dev environment is ready, the project will open inside the IDE where you can work with it further.
+
+<a id="coder_integration"></a>
+
+## Connect to Coder
+
+You can connect to [Coder](https://coder.com/docs/v2/latest) with JetBrains Gateway to work on your remote project.
+
+Coder is available in JetBrains Gateway as a plugin that you can use to connect to the existing environment or create the new one and work with it in IntelliJ IDEA.
+
+<a id="connect_with_coder"></a>
+
+Procedure: Connect to the Coder workspace
+
+1. Launch [JetBrains Gateway](#launch_gateway).
+
+2. Click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.build.task.svg) on the bottom of the screen and select Manage Providers.
+
+3. On the page that opens, locate Coder, [install and enable](https://www.jetbrains.com/help/idea/managing-plugins.html.md#install_plugin_from_repo) the plugin.
+
+The plugin is added to the Connections list.
+
+4. Select All Providers from the options on the left.
+
+![All providers](https://resources.jetbrains.com/help/img/idea/2026.3/all_providers_coder.png)
+
+5. Make sure you have the workspace configured in [Coder](https://coder.com/docs/v2/latest/workspaces#create-workspaces) and copy the access URL.
+
+![Coder Workspace](https://resources.jetbrains.com/help/img/idea/2026.3/coder_workspace.png)
+
+6. In JetBrains Gateway, click Connect to Coder.
+
+7. On the next page of the wizard, in the URL field, paste the [copied URL](#url) and click Connect.
+
+![Connecting to Coder](https://resources.jetbrains.com/help/img/idea/2026.3/connecting_to_coder.png)
+
+8. Copy the session token from the browser and paste it in JetBrains Gateway in the Session Token field.
+
+![Session token](https://resources.jetbrains.com/help/img/idea/2026.3/session_token.png)
+
+Click OK.
+
+9. When everything is authenticated, you will see the list of configured workspaces, select the one you need and click Select IDE and Project.
+
+10. On the next page of the wizard, select the necessary IDE and specify a path to your project in the workspace. If you need to use the workspace terminal, click Use Terminal.
+
+![IDE and project path](https://resources.jetbrains.com/help/img/idea/2026.3/ide_and_project_coder.png)
+
+When everything is selected, click Start IDE and connect.
+
+The Coder development environment with the selected project is opened in JetBrains Client where you can work further inside the IDE.
+
+<a id="code_canvas_integration"></a>
+
+## Connect to JetBrains CodeCanvas
+
+[JetBrains CodeCanvas](https://www.jetbrains.com/help/codecanvas/introduction.html) is a solution that lets companies transition software development from individual user machines to remove development environments.
+
+You can connect to CodeCanvas with JetBrains Gateway to work on your remote project. Alternatively, you can connect from the CodeCanvas side and open your project in the JetBrains Client.
+
+JetBrains CodeCanvas is available in JetBrains Gateway through the CodeCanvas plugin that you can use to connect to the existing environment or create the new one and work with it in IntelliJ IDEA.
+
+<a id="connect_to_codecanvas"></a>
+
+Procedure: Connect to Code Canvas Dev environment
+
+1. Launch [JetBrains Gateway](#launch_gateway).
+
+The CodeCanvas plugin is enabled by default.
+
+2. Select All Providers from the options on the left.
+
+![All providers](https://resources.jetbrains.com/help/img/idea/2026.3/all_providers_code_canvas.png)
+
+3. In JetBrains Gateway, click Connect to CodeCanvas.
+
+4. On the next page of the wizard, enter the access URL and click  Continue in Browser.
+
+5. In the browser window that opens, click Accept to grant the required permissions. If you are not yet logged in to the CodeCanvas web app, you will also be prompted to enter your username and password. You will be then redirected back to your JetBrains Gateway.
+
+6. Click New Environment and configure the new dev environment (skip this step if your project already has the necessary dev environment):
+
+* Select [Template](https://www.jetbrains.com/help/codecanvas/get-started-as-namespace-administrator.html#create-a-dev-environment-template) that you want to use for the dev environment.
+
+* The Environment name is selected automatically.
+
+* Select the necessary branch and a warm-up snapshot if available.
+
+Click Create Environment.
+
+![Create Environment](https://resources.jetbrains.com/help/img/idea/2026.3/create_dev_env_code_canvas.png)
+
+7. After the dev environment is created, your project is opened in JetBrains Client and you can start coding.
+
+Select JetBrains CodeCanvas under the Connections node on the JetBrains Gateway welcome screen to see the list of existing dev environments.
+
+![CodeCanvas dev environments](https://resources.jetbrains.com/help/img/idea/2026.3/code_canvas_dev_environments.png)
+
+<a id="run_in_wsl"></a>
+
+## Connect to a project running on WSL2
+
+You can configure your IDE backend to launch directly in WSL2.
+
+Before you start connecting to WSL, make sure the following prerequisites are met:
+
+* You have the Windows 10 or 11 version installed on your machine with the Ubuntu 20.04 version installed under WSL2.
+
+* You have WSL2 configured on your Windows machine. For more information, refer to the [WSL2 configuration](https://www.jetbrains.com/help/idea/how-to-use-wsl-development-environment-in-product.html#wsl-general) section.
+
+* You have at least 200 GB of available space, 8 GB RAM, and 4 CPUs.
+
+* You use the latest EAP build of JetBrains Gateway.
+
+* You use the latest EAP version of the backend IDE.
+
+<a id="connect_to_wsl"></a>
+
+Procedure: Connect to WSL
+
+1. Launch [JetBrains Gateway](#launch_gateway).
+
+2. In the All Providers list select WSL.
+
+3. From the options on the right, click New Connection.
+
+![New Connection](https://resources.jetbrains.com/help/img/idea/2026.3/new_connection_wsl.png)
+
+4. On the next page, select the WSL instance and click Next.
+
+![Choose WSL instance](https://resources.jetbrains.com/help/img/idea/2026.3/choose_wsl_instance.png)
+
+5. On the next page, select the IDE version and the project you want open. Click Start IDE and Connect.
+
+![Choose the IDE version and a project](https://resources.jetbrains.com/help/img/idea/2026.3/choose_ide_and_project.png)
+
+The connection is established, the backend IDE is downloaded, and the project is opened in JetBrains Client.
+
+Starting with IntelliJ IDEA version 2025.3, you can open your remote project in the same window with the backend running on WSL2. No additional windows will be opened.
+
+<a id="opens_as_local"></a>
+
+Procedure: Open project in the WSL system as local
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Advanced Settings`.
+
+2. On the Advanced Settings page, in the search field, type Gateway.
+
+3. In the search results, ensure that the Open WSL projects natively as local projects (without Remote Development) option is selected.
+
+4. [Connect to WSL](#connect_to_wsl) as you usually do.
+
+The project starts without deploying the backend and opens as a regular local project.
+

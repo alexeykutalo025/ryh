@@ -1,0 +1,263 @@
+# Dependencies analysis
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+If you have a large Java project with several modules that uses multiple libraries, any operation that requires an essential structural change can be difficult. For example, if you decide to remove one of the libraries, extract an API or a new module, or modularize your application by switching to [Java 9 Jigsaw](https://openjdk.java.net/projects/jigsaw/) modules, you need to analyze dependencies within your project in order to make sure that your change is not breaking anything.
+
+IntelliJ IDEA has a tool that allows you to [analyze dependencies](#analyze-dependencies) between modules, packages, and classes in your application and prepare for structural changes — the dependency analyzer.
+
+> **Tip:**
+> In IntelliJ IDEA, you can visualize dependencies between the parts of a project (modules, classes, and so on) and highlight the information flow using the [Dependency Structure analysis](https://www.jetbrains.com/help/idea/dsm-analysis.html.md).
+
+<a id="analyze-dependencies"></a>
+
+## Analyze dependencies
+
+Procedure:
+
+1. In the main menu, go to `Code | Analyze Code | Dependencies`.
+
+Alternatively, if you want to analyze a specific item, right-click it in the Project tool window and select `Analyze | Analyze Dependencies`.
+
+2. In the dialog that opens, specify the scope of files that you want to analyze.
+
+![Selecting the scope of the analysis](https://resources.jetbrains.com/help/img/idea/2026.3/dependency-analysis-scope-dialog.png)
+
+If the necessary scope is not created yet, click ![the Add scope (Insert) icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.general.ellipsis.svg) and [define a new scope](https://www.jetbrains.com/help/idea/configuring-scopes-and-file-colors.html.md#creating-a-new-custom-scope) in the dialog that opens.
+
+3. Select the Include test sources option if you want to analyze your test code together with the production code.
+
+4. Select the Show transitive dependencies option if you want to analyze transitive dependencies and specify the necessary threshold.
+
+For example, A depends on B, and B depends on C. By setting the threshold to 1, the IDE will display B and C dependencies for A. By setting the threshold to 0, only B dependencies will be displayed for A.
+
+5. Click Analyze to run the analysis.
+
+When the analysis is finished, the results are displayed in the Dependency Viewer tool window.
+
+6. In the left pane of the tool window, select the node in which you want to search for dependencies.
+
+7. In the right pane, select the node on which the selected node depends.
+
+Search results are displayed in the lower pane of the tool window. Use the [options](#toolbar1) on the toolbar to manage your search results.
+
+![Dependencies analysis results in the tool window](https://resources.jetbrains.com/help/img/idea/2026.3/analyze-dependencies-results.png)
+
+<a id="module"></a>
+
+## Analyze module dependencies
+
+Module dependencies analysis shows all modules that exist in the specified scope, the relationships between these modules as they are specified in the [Dependencies](https://www.jetbrains.com/help/idea/working-with-module-dependencies.html.md) tab of the Project Structure dialog, and the cyclic dependencies between the modules.
+
+You can use this type of analysis to make sure that the dependencies you have previously defined still exist in your project.
+
+Procedure:
+
+1. In the main menu, go to `Code | Analyze Code | Module Dependencies`.
+
+If there are no selected modules in the Project tool window, you will be prompted to specify the scope of analysis. You can inspect the whole project, the current module, or a module group.
+
+Alternatively, right-click a module in the Project tool window and select `Analyze | Analyze Module Dependencies`.
+
+2. The Module Dependencies tool window opens listing all modules withing the selected scope of files.
+
+If any [cyclic dependencies](#cyclic) are found in the selected module, they are shown in the right part of the tool window.
+
+![Module Dependencies tool window](https://resources.jetbrains.com/help/img/idea/2026.3/analyzeModuleDependencies.png)
+
+3. Select a module in the tree view and click ![the Analyze Dependencies button](https://resources.jetbrains.com/help/img/idea/2026.3/app.ide.hectorOff.svg) on the toolbar of the Module Dependencies tool window to find the modules that depend on the selected one.
+
+4. In the dialog that opens, specify the scope of files that you want to analyze.
+
+5. Select the Include test sources option if you want to analyze your test code together with the production code.
+
+6. Select the Show transitive dependencies option if you want to analyze transitive dependencies and specify the necessary threshold.
+
+For example, A depends on B, and B depends on C. By setting the threshold to 1, the IDE will display B and C dependencies for A. By setting the threshold to 0, only B dependencies will be displayed for A.
+
+7. Click Analyze to run the analysis.
+
+When the analysis is finished, the results are displayed in the Dependency Viewer tool window.
+
+8. In the left pane of the tool window, select the node in which you want to search for dependencies.
+
+9. In the right pane, select the node on which the selected node depends.
+
+Search results are displayed in the lower pane of the tool window. Use the [options](#toolbar1) on the toolbar to manage your search.
+
+<a id="module-dependencies-tool-window"></a>
+
+### Module Dependencies tool window
+
+This tool window is available after you run the Analyze Module Dependencies option and displays module dependencies as they are defined in the module settings. In this tool window, you can change the direction of the dependencies and perform a more detailed analysis of the source code.
+
+<a id="toolbar-buttons"></a>
+
+#### Toolbar buttons
+
+| Item | Description |
+| --- | --- |
+|  ![Close](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.close.svg)  | Close the current tab. |
+|  ![Analyze Dependencies](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.run.rerun.svg)  | Open the Specify Dependency Analysis Scope dialog and analyze dependencies.  |
+|  ![Backward Dependencies](https://resources.jetbrains.com/help/img/idea/2026.3/app.hierarchy.subtypes.svg)  | Change the direction of dependencies. |
+|  ![Include Test Dependencies](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.nodes.testSourceFolder.png)  | Include test dependencies. |
+
+<a id="context-menu-options"></a>
+
+#### Context menu options
+
+| Item | Shortcut | Description |
+| --- | --- | --- |
+| Expand All / Collapse All |  [Expand All shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ExpandAll") / [Collapse All shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "CollapseAll")  | Fold or unfold all nodes. |
+| Open Module Settings |  [Jump to Source shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditSource") [Show Source shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ViewSource")  | Open settings of the selected module in the Modules page of the Project Structure dialog ([Project Structure… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowProjectStructureSettings")). |
+|    Analyze Dependencies     Analyze Backward Dependencies     Analyze Cyclic Dependencies    |  | Select one of these options to analyze dependencies. |
+
+> **Tip:**
+> For a visual representation of module dependencies in your project, use [module dependency diagrams](https://www.jetbrains.com/help/idea/project-module-dependencies-diagram.html.md).
+
+<a id="cyclic"></a>
+
+## Analyze cyclic dependencies
+
+By analyzing cyclic dependencies, you can detect circular relationships between packages in the specified scope.
+
+For example, a cycle occurs when classes from package 1 reference classes from package 2, classes from package 2 reference classes from package 3, and classes from package 3 reference classes from package 1.
+
+![Cyclic dependencies on a scheme](https://resources.jetbrains.com/help/img/idea/2026.3/cycle-dependencies-scheme.png)
+
+Procedure:
+
+1. In the main menu, go to `Code | Analyze Code | Cyclic Dependencies`.
+
+Alternatively, right-click an item in the Project tool window and select `Analyze | Analyze Cyclic Dependencies`.
+
+2. In the Specify Cyclic Dependency Analysis Scope dialog, select the scope of files that you want to analyze.
+
+3. Select the Include test sources option if you want to analyze your test code together with the production code.
+
+![Selecting a scope for analyzing cyclic dependencies](https://resources.jetbrains.com/help/img/idea/2026.3/cyclic-dependencies.png)
+
+4. Click OK to run the analysis.
+
+When the analysis is finished, the results are displayed in the Dependency Viewer tool window.
+
+5. In the left pane of the tool window, select the node in which you want to search for cyclic dependencies.
+
+6. Search results are displayed in the right pane. Use the [options](#toolbar1) on the toolbar to manage your search results.
+
+![Results of cyclic dependencies analysis shown in the tool window](https://resources.jetbrains.com/help/img/idea/2026.3/cyclic-dependencies-results.png)
+
+<a id="backward"></a>
+
+## Analyze backward dependencies
+
+With this type of analysis, you can find other classes or modules in a certain range of files that depend on the specified scope of analysis (the whole project, a module, a file, unversioned files, and so on).
+
+Analyzing backward dependencies might be time-consuming, especially in large projects.
+
+Procedure:
+
+1. In the main menu, go to `Code | Analyze Code | Backward Dependencies`.
+
+Alternatively, if you want to analyze a specific item, right-click it in the Project tool window and select `Analyze | Analyze Backward Dependencies`.
+
+2. In the Analysis Scope section of the dialog, specify the part of your project for which you want to find the dependencies.
+
+3. Select the Include test sources checkbox to analyze the test sources.
+
+4. In the Analyze usages in: section, specify the scope in which you want to search for dependencies.
+
+![Running the backward dependencies analysis](https://resources.jetbrains.com/help/img/idea/2026.3/backward-dependencies.png)
+
+5. When the analysis is finished, the results are displayed in the Dependency Viewer tool window.
+
+6. In the left pane of the tool window, select the file or the scope of files that you want to search for.
+
+7. In the right pane, select the scope in which you want to search the selected dependencies.
+
+Search results are displayed in the lower pane of the tool window. Use the [options](#toolbar1) on the toolbar to manage your search.
+
+<a id="dependency-viewer"></a>
+
+## Dependency Viewer
+
+The Dependency Viewer tool window opens automatically once the analysis is finished and displays the results. To open the tool window manually, go to `View | Tool Windows | Dependency Viewer` in the main menu but make sure to run the analysis first.
+
+Dependency Viewer consists of the following areas:
+
+* The toolbar at the top of the tool window. Use these [buttons](#toolbar1) to filter dependencies.
+
+* The Analyzed Code pane in the left part of the tool window contains the project tree. Selecting an item for which you want to find dependencies opens the Parent Code pane.
+
+* The Parent Code pane on the right shows the items on which your selection depends.
+
+* The Usage pane in the lower part of the tool window opens when you select an item in the Parent Code pane.
+
+![Analyzing backward dependencies](https://resources.jetbrains.com/help/img/idea/2026.3/backward-dependencies-animation.animated.gif)
+
+<a id="toolbar1"></a>
+
+### Analyzed Code toolbar buttons
+
+| Item | Tooltip and Shortcut | Description |
+| --- | --- | --- |
+| ![Close](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.close.svg)  | Close | Close the current tab of the tool window. |
+| ![rerun](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.run.rerun.svg)   | Rerun [Refresh shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Refresh") | Rerun the dependency analysis in the same tab. |
+| ![Flatten Packages](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.objectBrowser.flattenPackages.svg)  | Flatten Packages | Display all packages as a single-level tree view. |
+| ![Show Files](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.fileTypes.unknown.png) | Show Files | Display files on the Analyzed Code and Parent Code panes. Otherwise, both panes display only packages. |
+| ![Show Modules](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.actions.groupByModule.png)  | Show Modules | Display items under the corresponding modules in the tree view. Otherwise, project items are displayed under their packages.  |
+| ![Flatten Modules](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.objectBrowser.flattenModules.svg) | Flatten Modules | Arrange items in the tree by user-defined module groups. |
+| ![Group By Scope Type](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.actions.groupByTestProduction.svg) | Group by Scope Type | Group items in the tree by scope (production, test, libraries, and so on). |
+| ![Filter](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.filter.svg)  | Show Illegals Only | Display only illegal and invalid dependencies. |
+| ![Mark Illegal](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.actions.lightning.svg)  | Mark Illegal | Mark the selected dependency as illegal. |
+| ![Settings](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.settings.svg) | Edit Rules | [Define rules](#validate-dependencies) for the dependencies analysis. |
+| ![Export to Text File](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.export.svg) | Export to Text File | Export the results of the analysis to a text file or copy them to the clipboard.  |
+
+<a id="validate-dependencies"></a>
+
+## Validate dependencies
+
+When analyzing dependencies, you might need to exclude some of them from the analysis process. You can do that using the Validate Dependencies option.
+
+Procedure:
+
+1. On the Dependency Viewer toolbar, click the ![Edit Rules](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.settings.svg) Edit Rules button.
+
+In the dialog that opens, declare the rules that describe invalid and valid dependencies.
+
+2. Click ![the Add button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) in the required section of the dialog depending on the rule that you want to create.
+
+Deny usages of:
+
+1.  From the Deny usages of list, select the dependencies that will be recognized as invalid.
+
+2.
+
+From the in list, select the scope of files in which the selected usages will be treated as invalid.
+
+If the necessary scopes are not created yet, click ![the Add scope (Insert) icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.general.ellipsis.svg) and [define new scopes](https://www.jetbrains.com/help/idea/configuring-scopes-and-file-colors.html.md#creating-a-new-custom-scope) in the dialog that opens.
+
+Allow usages of:
+
+1.  From the Allow usages of list, select the dependencies that will be recognized as valid.
+
+2.
+
+From the only in list, select the scope of files in which the selected usages will be treated as valid. These usages will be valid only in case they are used in this scope.
+
+If the necessary scopes are not created yet, click ![the Add scope (Insert) icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.general.ellipsis.svg) and [define new scopes](https://www.jetbrains.com/help/idea/configuring-scopes-and-file-colors.html.md#creating-a-new-custom-scope) in the dialog that opens.
+
+3. Select the Skip import statements checkbox if you want to ignore references in the import statements.
+
+4. Apply the changes and close the dialog.
+
+![the Dependency Validation dialog](https://resources.jetbrains.com/help/img/idea/2026.3/dependency-validation.png)
+
+Click ![the Rerun button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.run.rerun.svg) on the [Dependency viewer toolbar](#dependency-viewer) to rerun the analysis with the new rules.
+
+## See also
+
+### Procedures
+
+[Module dependencies](https://www.jetbrains.com/help/idea/working-with-module-dependencies.html.md) [Module dependency diagrams](https://www.jetbrains.com/help/idea/project-module-dependencies-diagram.html.md) [Dependency Structure Matrix](https://www.jetbrains.com/help/idea/dsm-analysis.html.md)
+

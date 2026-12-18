@@ -1,0 +1,142 @@
+# Get results and fix problems
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+If an inspection has detected a problem in your code, you can quickly apply a fix in the editor. Place the caret at the highlighted piece of code and press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions").
+
+IntelliJ IDEA shows an interactive preview next to the quick-fix for some inspections. You can hide and show this preview by pressing [Quick Documentation shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "QuickJavaDoc").
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/inspection-fix.mp4)
+
+<a id="apply-quick-fixes"></a>
+
+## Apply fixes in the Problems tool window
+
+If you have invoked inspections manually, you can examine the results in the Problems tool window that opens automatically after the analysis is finished. All detected problems are listed in the left part of the tool window. Click a problem to display inspection details on the right.
+
+Procedure:
+
+* To fix a problem, click the ![the Intention action button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.codeInsight.intentionBulb.png) icon on the toolbar or in the context menu. You can also press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions") and select a suitable fix from the popup menu.
+
+* If a problem occurs several times in a file, you can fix all the occurrences at once. Select the problem description, click ![the Intention action button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.codeInsight.intentionBulb.png) icon on the toolbar, select the relevant fix, and then select Fix all "<problem description>" in file from the list.
+
+![Problems tool window](https://resources.jetbrains.com/help/img/idea/2026.3/inspections_results_toolwindow.png)
+
+<a id="clean-up-code"></a>
+
+## Clean up your code
+
+You can streamline the process of fixing problems in your code by running Code Cleanup. This allows you to batch-apply quick-fixes to the selected scope without examining each problem individually.
+
+During the cleanup, the IDE applies fixes from the code cleanup inspections in the selected [inspection profile](https://www.jetbrains.com/help/idea/customizing-profiles.html.md). To view the list of these inspections, open the Settings dialog by pressing [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") and go to `Editor | Inspections`, click ![the Filter Inspections button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.filter.svg), and enable the Show only cleanup inspections option.
+
+<a id="code-cleanup"></a>
+
+Procedure: Batch-apply quick-fixes (Code Cleanup)
+
+1. In the main menu, go to `Code | Code Cleanup`.
+
+2. In the Specify Code Cleanup Scope dialog, select the scope to which you want to apply a profile.
+
+3. Select the inspection profile from the Inspection profile list, or click Configure… to create a new profile.
+
+You can also click Configure… to view all code cleanup inspections and their settings.
+
+4. Click Analyze to launch the cleanup.
+
+![the Specify Code Cleanup Scope dialog](https://resources.jetbrains.com/help/img/idea/2026.3/code-cleanup-dialog.png)
+
+IntelliJ IDEA performs code analysis and applies quick-fixes from the selected inspection profile to the detected issues.
+
+Alternatively, you can place the caret at an error in the source code that corresponds to a quick-fix, click the red bulb ![the quick-fix icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.quickfixBulb.png) (suggested quick-fix) that appears on the left, and select Code Cleanup from the menu.
+
+<a id="code-cleanup-dialog"></a>
+
+### The Specify Code Cleanup Scope dialog
+
+|  Item  | Description |
+| --- | --- |
+|  Whole project  |  Inspect the whole project.  |
+|  Module <name>  |  Inspect the module that is currently selected in the   Project tool window  ([ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow")) .  |
+|  File <name>  |  Inspect the file that is currently selected in the Project tool window or opened in the editor.  |
+|  Selected files |  Inspect the files that are currently selected in the Project tool window.  |
+|  Uncommitted files  |     This scope is only available for the projects under version control.       Inspect only the files that have not been committed to the version control system.     |
+| Directory | Inspect the directory that is currently selected in the Project tool window. |
+|  Custom scope  |     Inspect a custom scope of files. Select a pre-defined scope from the list, or click ![the Browse button](https://resources.jetbrains.com/help/img/idea/2026.3/app.general.ellipsis.svg) and define the scope in the [Scopes dialog](https://www.jetbrains.com/help/idea/settings-scopes.html.md) that opens.      > **Tip:** > Use a special [language](https://www.jetbrains.com/help/idea/scope-language-syntax-reference.html.md) to define a scope.    |
+| Include test sources | Inspect the test sources included in the analysis scope. |
+| Inspect injected code | Inspect [pieces of code in other languages](https://www.jetbrains.com/help/idea/using-language-injections.html.md) embedded in your code. |
+| Inspection profile |    Select a [profile](https://www.jetbrains.com/help/idea/customizing-profiles.html.md) that you want to use to inspect your code.      If the required profile is not in the list, click Configure and create a new profile.     |
+
+<a id="silent-cleanup"></a>
+
+Procedure: Run Silent Cleanup
+
+You can also run the code cleanup in the silent mode without displaying the Specify Code Cleanup Scope dialog. In this case, the IDE runs the cleanup inspections from the [profile](https://www.jetbrains.com/help/idea/customizing-profiles.html.md) that is currently configured in the settings.
+
+1. Select the node in which you want to clean up your code in the   Project tool window  ([ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow")) .
+
+Otherwise, the cleanup will run in the file that is currently opened in the editor.
+
+2. In the main menu, go to `Code | Analyze Code | Silent Code Cleanup`.
+
+<a id="quick-fix-before-commit"></a>
+
+Procedure: Clean up your code on commit
+
+You can clean up your code when you commit your changes to the repository if your project is under [version control](https://www.jetbrains.com/help/idea/version-control-integration.html.md).
+
+> **Note:**
+> This feature is only available for [Git](https://www.jetbrains.com/help/idea/using-git-integration.html.md) and [Mercurial](https://www.jetbrains.com/help/idea/using-mercurial-integration.html.md).
+
+1. Press [Commit shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateCommitToolWindow") to open the Commit tool window and click Show Commit Options ![the Settings button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.settings.svg).
+
+2. In the Commit Checks area, select the Cleanup checkbox.
+
+3. Click Configure and select the required [inspection profile](https://www.jetbrains.com/help/idea/customizing-profiles.html.md) from which the IDE will run inspections.
+
+4. Click Commit.
+
+<a id="clean-up-on-save"></a>
+
+Procedure: Automatically clean up your code on save
+
+You can configure the IDE to clean up your code in modified files automatically when your changes are [saved](https://www.jetbrains.com/help/idea/saving-and-reverting-changes.html.md).
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Tools | Actions on Save`.
+
+2. Enable the Run code cleanup option.
+
+Additionally, you can click Configure inspections… to specify the inspection [profile](https://www.jetbrains.com/help/idea/customizing-profiles.html.md) from which the IDE will run code cleanup inspections.
+
+<a id="export-inspection-results"></a>
+
+## Export results
+
+After you run inspections, results are displayed on a dedicated tab of the Problems tool window. You can export them to one of the available formats.
+
+Procedure:
+
+1. In the Problems tool window (`View | Tool Windows | Problems` or [ActivateProblemsViewToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProblemsViewToolWindow")), switch to the tab that contains the inspection results that you want to export and click ![the Export button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.export.svg).
+
+![The Export button in the Inspection Results tool window](https://resources.jetbrains.com/help/img/idea/2026.3/export-inspection-results.png)
+
+2. Select the format in which you want to save the report:  HTML  , Sarif (JSON file formatted according to the [SARIF](https://docs.oasis-open.org/sarif/sarif/v2.1.0/os/sarif-v2.1.0-os.html) specification),  or  XML .
+
+The Sarif format is available if the Qodana plugin is enabled.
+
+3. Specify the target directory and click Save.
+
+## See also
+
+### Concepts
+
+[Code inspections](https://www.jetbrains.com/help/idea/code-inspection.html.md)
+
+### How tos
+
+[Intention actions](https://www.jetbrains.com/help/idea/intention-actions.html.md)
+
+### Reference
+
+[Problems tool window](https://www.jetbrains.com/help/idea/problems-tool-window.html.md)
+

@@ -1,0 +1,252 @@
+# Auto import
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **Tip:**
+> This page describes Java imports. For more information about imports in Kotlin, refer to [Packages and Imports](https://kotlinlang.org/docs/reference/packages.html).
+
+If you are using a class, a static method, or a static field  that you have not imported yet, the IDE shows you a tooltip prompting you to add a missing import statement so that you do not have to add it manually. Press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions") to accept the suggestion.
+
+If there's more than one possible source of import, pressing [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions") will	open the list of suggestions.
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/auto-import.mp4)
+
+To change the background color for the import tooltip, press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") and go to `Editor | Color Scheme | General | Popups and Hints | Question hint`.
+
+> **Tip:**
+> Statically imported methods, classes, fields have a different style in the editor.
+
+<a id="automatically-add-import-statements"></a>
+
+## Automatically add import statements
+
+<a id="automatically-add-import-statements-procedure"></a>
+
+Procedure:
+
+You can configure the IDE to automatically add import statements if there are no options to choose from.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Editor | General | Auto Import`.
+
+2. Select the Add unambiguous imports on the fly checkbox, and apply the changes.
+
+When you are pasting blocks of code that contain references to classes or static methods and fields that are not yet imported, the IDE automatically inserts the missing import statements. If you want to change that, from the Insert imports on paste list, select Ask to confirm every insertion or Never to insert import statements manually.
+
+![Add unambiguous imports on the fly checkbox](https://resources.jetbrains.com/help/img/idea/2026.3/add-imports.png)
+
+<a id="import-packages-instead-of-single-classes"></a>
+
+## Import packages instead of single classes
+
+Procedure:
+
+IntelliJ IDEA suggests importing single classes by default. You can change the settings to import entire packages instead.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Editor | Code Style | Java | Imports`.
+
+2. Clear the Use single class import checkbox and apply the changes.
+
+<a id="disable-import-popups"></a>
+
+## Disable import tooltips
+
+When tooltips are disabled, unresolved references are underlined and marked with the red bulb icon ![the Quick-fix button](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.quickfixBulb.png). To view the list of suggestions, click this icon (or press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions")) and select Import class.
+
+<a id="disable-all"></a>
+
+Procedure: Disable all tooltips
+
+* Hover over the inspection widget in the top-right corner of the editor, click ![More](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.more.svg), and disable the Show Auto-Import Tooltip option.
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/auto-import-popups-disabled.mp4)
+
+<a id="disable-classes"></a>
+
+Procedure: Disable tooltips for classes or static methods and fields
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Editor | General | Auto Import`.
+
+2. Make sure the necessary options are selected for the Show auto-import tooltip for setting (both checkboxes, Classes and Static methods and fields, are enabled by default).
+
+<a id="disable-wildcard-imports"></a>
+
+## Disable wildcard imports
+
+When the number of classes that IntelliJ IDEA has imported from the same package reaches the limit (`5` by default), the IDE modifies the statements to import the entire package instead of importing several single classes from this package:
+
+![Wildcard imports](https://resources.jetbrains.com/help/img/idea/2026.3/wildcard-imports.png)
+
+<a id="disable-wildcards-for-class"></a>
+
+Procedure: Disable wildcard imports to always import single classes
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Editor | Code Style | Java`.
+
+2. Make sure that the Use single class import option is enabled.
+
+3. In the Class count to use import with '*' and Names count to use static import with '*' fields, specify values that definitely exceed the number of classes in a package and the number of names in a class (for example, `999`).
+
+To replace an import statement with single class imports in a file without changing the settings, place the caret at the import statement, press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions") (or use the intention action ![the Intention action icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.codeInsight.intentionBulb.svg) icon), and select Replace with single class imports.
+
+<a id="disable-imports"></a>
+
+## Disable auto import
+
+If you want to completely disable auto-import, make sure that:
+
+* [All import tooltips are disabled](#disable-import-popups).
+
+* The [automatic insertion of import statements](#automatically-add-import-statements) is disabled.
+
+<a id="prioritize-classes-in-auto-import"></a>
+
+## Prioritize classes for auto-import
+
+This option allows you to import frequently used static methods automatically. When you type a method from a prioritized class, the IDE shows completion suggestions. Selecting a suggestion from the list inserts the corresponding import statement without requiring manual edits.
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/ij_prioritized_class_auto_import.mp4)
+
+Procedure:
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Editor | General | Auto Import`.
+
+2. In the Include auto-import of static members in completion section, click ![the Add button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) or press [New Directory… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "FileChooser.NewFolder").
+
+3. Specify the class you want to add to the list.
+
+You can exclude some members that should never be added to static imports, such as `of`, `valueOf`, and so on. To do so, use `-`, for example:
+
+```GENERIC
+-java.util.Objects.requireNonNull
+```
+
+4. To the right from the class name, you can also select whether you want to prioritize it in the current project only or in all projects (globally).
+
+5. Apply the changes and close the dialog.
+
+<a id="exclude-from-auto-import"></a>
+
+## Exclude classes and packages from auto import
+
+The list of import suggestions may include classes and packages that you don't need. You can exclude redundant entries from automatic import so that the list of suggestions contains only relevant items.
+
+> **Tip:**
+> The list of excluded classes and packages is common for auto-import and [code completion](https://www.jetbrains.com/help/idea/auto-completing-code.html.md).
+
+Procedure:
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Editor | General | Auto Import`.
+
+2. In the Exclude from auto-import and completion section, click ![the Add button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) or press [New Directory… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "FileChooser.NewFolder") and specify a class or a package that you want to exclude.
+
+You can also select whether you want to exclude items from the current project or from all projects (globally).
+
+Procedure: Exclude a class or a package on the fly
+
+1. Press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions") on a missing class to open the list of import suggestions.
+
+2. Click the right arrow next to a package and select an item (a class or an entire package) that you want to exclude.
+
+3. In the Exclude from auto-import and completion section of the Auto Import dialog, select whether you want to exclude items from the current project or from all projects, and apply the changes.
+
+<a id="optimize-imports"></a>
+
+## Optimize imports
+
+The Optimize Imports feature helps you remove unused imports and organize import statements in the current file or in all files in a directory at once according to the rules specified in `Settings | Editor | Code Style | <language> | Imports`.
+
+> **Tip:**
+> You can exclude specific files and folders from import optimization. For more information, refer to [Exclude files from reformatting](https://www.jetbrains.com/help/idea/reformat-and-rearrange-code.html.md#exclude_file_from_reformat).
+
+<a id="optimize-all"></a>
+
+Procedure: Optimize all imports
+
+1. Select a file or a directory in the Project tool window (`View | Tool Windows | Project`).
+
+2. Do any of the following:
+
+* In the main menu, go to `Code | Optimize Imports` (or press [Optimize Imports shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "OptimizeImports")).
+
+* From the context menu, select Optimize Imports.
+
+3. (If you've selected a directory) Choose whether you want to optimize imports in all files in the directory, or only in locally modified files (if your project is under version control), and click Run.
+
+<a id="remove_unused_imports"></a>
+
+Procedure: Remove unused imports
+
+1. Place the caret at the unused import statement and press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions") or use the ![the Intention action button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.codeInsight.intentionBulb.svg) icon.
+
+Unused statements are greyed out by default.
+
+2. From the list of suggestions, select Remove unused imports.
+
+![Remove use statement](https://resources.jetbrains.com/help/img/idea/2026.3/optimize-imports.png)
+
+<a id="optimize-on-commit"></a>
+
+Procedure: Optimize imports on commit
+
+If your project is under version control, you can configure IntelliJ IDEA to optimize imports in modified files before committing them to VCS.
+
+> **Note:**
+> This feature is only available for [Git](https://www.jetbrains.com/help/idea/using-git-integration.html.md) and [Mercurial](https://www.jetbrains.com/help/idea/using-mercurial-integration.html.md).
+
+1. Press [Commit shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateCommitToolWindow") to open the Commit tool window and click Show Commit Options ![the Settings button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.settings.svg).
+
+2. Click ![Show Commit Options](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.settings.svg) and in the commit message area, select the Optimize imports checkbox.
+
+![Optimize imports before commit](https://resources.jetbrains.com/help/img/idea/2026.3/optimize-imports-before-commit.png)
+
+<a id="optimize-on-save"></a>
+
+Procedure: Automatically optimize imports on save
+
+You can configure the IDE to optimize imports in modified files automatically when your changes are [saved](https://www.jetbrains.com/help/idea/saving-and-reverting-changes.html.md).
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Tools | Actions on Save`.
+
+2. Enable the Optimize imports option.
+
+Additionally, from the All file types list, select the types of files in which you want to optimize imports.
+
+3. Apply the changes and close the dialog.
+
+<a id="ws_optimize_imports_file_during_reformatting"></a>
+
+Procedure: Optimize imports when reformatting a file
+
+You can tell IntelliJ IDEA to optimize imports in a file every time it is reformatted.
+
+* Open the file in the editor, press [Reformat File… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowReformatFileDialog"), and make sure the Optimize imports checkbox is selected in the Reformat File dialog that opens.
+
+![Reformat file dialog](https://resources.jetbrains.com/help/img/idea/2026.3/reformat-file-dialog.png)
+
+After that every time you press [Reformat Code shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ReformatCode") in this project, IntelliJ IDEA will optimize its imports automatically.
+
+<a id="optimize_imports_for_all_files_in_the_folder"></a>
+
+Procedure: Optimize imports for all files in the folder
+
+1. Right-click a folder in the Project tool window and select Optimize Imports.
+
+2. In the Optimize Imports dialog, click Run.
+
+Procedure: Optimize imports on the fly
+
+> **Note:**
+> When you create a class from a template with the Optimize imports on the fly option enabled, IntelliJ IDEA will optimize imports from this template only after you reopen the project.
+
+You can also configure the IDE to automatically optimize imports. IntelliJ IDEA will remove or modify import statements according to the rules specified in `Settings | Editor | Code Style | <language> | Imports` as you work in the editor.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Editor | General | Auto Import`.
+
+2. Enable the Optimize imports on the fly option and apply the changes.
+
+## See also
+
+### External Links
+
+[Imports in Kotlin](https://kotlinlang.org/docs/reference/packages.html) [Imports in Python](https://www.jetbrains.com/help/pycharm/creating-and-optimizing-imports.html) [Imports in PHP](https://www.jetbrains.com/help/phpstorm/creating-and-optimizing-imports.html) [Imports in JavaScript](https://www.jetbrains.com/help/webstorm/creating-and-optimizing-imports.html)
+

@@ -1,0 +1,77 @@
+# Debug code
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+IntelliJ IDEA provides a debugger for Java code. Depending on the [installed/enabled plugins](https://www.jetbrains.com/help/idea/managing-plugins.html.md), you can also debug code written in other languages.
+
+During a debugging session, you launch your program with the debugger attached to it. The purpose of the debugger is to interfere with the program execution and provide you with the information on what’s happening under the hood. This facilitates the process of detecting and fixing bugs in your program.
+
+> **Note:**
+> There is a variety of ways how you can run a debugging session, however, for simplicity this documentation assumes that you are building and running your project from IntelliJ IDEA. This is the most common case, and it has fewer limitations as compared to more advanced techniques. The procedures for attaching to a process and debugging a remote application are covered in separate sections.
+
+<a id="before-debugging"></a>
+
+Procedure: Before debugging
+
+1. Make sure the Generate debugging info option is turned on (the default setting) in `Settings | Build, Execution, Deployment | Compiler | Java Compiler`.
+
+This setting is not absolutely required for debugging, however, we recommend leaving it enabled. Disabling it allows you to save disk space at the cost of some debugger functionality.
+
+2. Configure common [debugging properties and behavior](https://www.jetbrains.com/help/idea/settings-debugger.html.md) in `Settings | Build, Execution, Deployment | Debugger`.
+
+> **Tip:**
+> If you are new to debugging, the out-of-the-box configuration will work for you. The topics about each debugger functionality provide references and explain the related settings where applicable. If you are an advanced user and looking for some particular property, see the [Debugger](https://www.jetbrains.com/help/idea/settings-debugger.html.md) reference section.
+
+3. Define a [run/debug configuration](https://www.jetbrains.com/help/idea/run-debug-configuration.html.md) if you are going to use a custom one. This is required if you need some arguments to be passed to the program or some special activity to be performed before launch. For more information about setting up run/debug configurations, refer to the [Run/debug configurations](https://www.jetbrains.com/help/idea/run-debug-configuration.html.md) section. Most of the time, you don't need this to debug a simple program that doesn't expect arguments or have any special requirements.
+
+<a id="general-procedure"></a>
+
+## General debugging procedure
+
+There is no one-size-fits-all procedure for debugging applications. Depending on actual requirements, you may have to use different actions in a different order. This topic provides general guidelines, which represent typical debugging steps. The details on how and when to use particular features are provided in the respective topics.
+
+<a id="workflow"></a>
+
+Procedure:
+
+1. Define where the program needs to be stopped. This is done using [breakpoints](https://www.jetbrains.com/help/idea/using-breakpoints.html.md). Breakpoints are special markers, which represent places and conditions when the debugger needs to step in and freeze the program state. A program, which has been frozen by the debugger is referred to as suspended.
+
+If you need to observe values without freezing the program, use [logpoints](https://www.jetbrains.com/help/idea/logpoints.html.md) instead. Logpoints are non-suspending breakpoints that write messages or expression values to the console.
+
+The alternative to using breakpoints is [manually suspending](https://www.jetbrains.com/help/idea/starting-the-debugger-session.html.md) the program at an arbitrary moment, however this method imposes some limitations on the debugger functionality and doesn't allow for much precision as to when to suspend the program.
+
+2. [Run your program in debug mode](https://www.jetbrains.com/help/idea/starting-the-debugger-session.html.md).  This might be a regular application, a unit test, or any other executable code, as long as the corresponding run configuration supports debugging.
+
+Just like with regular running of the program, you can run multiple debugging sessions
+
+at the same time.
+
+3. After the program has been suspended, use the debugger to [get the information about the state of the program](https://www.jetbrains.com/help/idea/examining-suspended-program.html.md) and how it changes during running.
+
+The debugger provides you with the information about variable values, the current state of the threads, breakdown of objects that are currently in the heap,  and so on. It also allows you to test your program in various conditions by throwing exceptions (for example, to check how they are handled) or running arbitrary code right in the middle of the program execution.
+
+While these tools let you examine the program state at a particular instant, the [stepping](https://www.jetbrains.com/help/idea/stepping-through-the-program.html.md) feature gives you the control over step-by-step execution of the program. By combining the tools you can deduce where the bug is coming from and test your program for robustness.
+
+4. When you have determined what needs to be fixed, you can do it without terminating the session. For this purpose, IntelliJ IDEA provides a functionality allowing you to adjust and reload pieces of your code on the fly. This approach is covered in the [Reload modified classes](https://www.jetbrains.com/help/idea/altering-the-program-s-execution-flow.html.md#reload_classes) topic.
+
+> **Note:**
+> If you are new to debugging, we recommend that you complete the [Debugging Your First Java Application](https://www.jetbrains.com/help/idea/debugging-your-first-java-application.html.md) tutorial.
+
+<a id="refreshers"></a>
+
+## Debugger refreshers
+
+If you are already familiar with IntelliJ IDEA debugger and want to get an overview of various useful features and approaches, take a look at Debugger Refresher video series.
+
+Debugger Essentials covers basic topics like line breakpoints, stepping, controlling the debug session, watches, expression evaluation, and breakpoint conditions.
+
+[Video](https://www.youtube.com/v/59RC8gVPlvk)
+
+Debugger Advanced covers breakpoint types and settings, advanced stepping, remote debug, renderers, and more.
+
+[Video](https://www.youtube.com/v/40Og3hTV--k)
+
+Debugger Professional covers advanced topics like using HotSwap, debug labels, asynchronous stack traces, and debugging decompiled code.
+
+[Video](https://www.youtube.com/v/JPR3w3Qtwzw)
+

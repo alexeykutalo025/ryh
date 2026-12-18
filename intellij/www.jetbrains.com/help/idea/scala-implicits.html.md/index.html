@@ -1,0 +1,74 @@
+# Scala implicits
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> Required plugin: Scala: [how to install](https://www.jetbrains.com/help/idea/get-started-with-scala.html.md#scala_plugin)
+
+<a id="implicit_conversions"></a>
+
+## Implicit conversions
+
+IntelliJ IDEA lets you invoke implicit conversion methods and arguments.
+
+<a id="implicit_methods_arguments"></a>
+
+### List implicit conversions
+
+Select an expression and press `Ctrl+Shift+Q` (`Ctrl+Q` for macOS) to invoke the list of applicable implicit conversions. The list shows the regular scope displayed on the top and the expanded scope displayed on the bottom of the list.
+
+> **Note:**
+> IntelliJ IDEA highlights an implicit conversion used for the selected expression. If IntelliJ IDEA cannot find the implicit conversion or if it finds more than one match, the list of Introduce Variable opens.
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/choose_implicit_conv.mp4)
+
+If you need, make the implicit conversion method explicit. Press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions") and select Make explicit or Make explicit (Import method).
+
+![Make explicit](https://resources.jetbrains.com/help/img/idea/2026.3/choose_implicit_with_make_exp.png)
+
+* If you select Make explicit, IntelliJ IDEA returns a method call with the class name. It might be helpful if you need to make sure that the compiler imports a particular implicit conversion method that you originally wanted: ![Make explicit result](https://resources.jetbrains.com/help/img/idea/2026.3/make_explicit.png)
+
+* If you select Make explicit (Import method), the method is imported statically, and IntelliJ IDEA returns just its call without the class name. Also, the next time you open the list of useful implicit conversions, you will see this method in the regular scope: ![Make explicit import method](https://resources.jetbrains.com/help/img/idea/2026.3/make_explicit_import_met.png)
+
+<a id="implicit_arg"></a>
+
+### List implicit arguments
+
+Place the caret at the method where implicit conversion was used and press [Type Info shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ExpressionTypeInfo") to invoke implicit arguments. It might be helpful for code analyzing when you want to find out what implicit arguments were passed to the particular call. It also lets you view the recursive implicit arguments.
+
+![Implicit arguments](https://resources.jetbrains.com/help/img/idea/2026.3/implicit_arguments.png)
+
+> **Note:**
+> IntelliJ IDEA highlights the method call where implicit arguments were used.
+
+If IntelliJ IDEA cannot find method calls where implicit parameters were passed, it displays a pop-up message:
+
+![No implicit arguments popup](https://resources.jetbrains.com/help/img/idea/2026.3/no_implicit_param.png)
+
+<a id="find_usages_implicits"></a>
+
+## Find Usages for implicits
+
+You can navigate from implicits definitions to their usages using the Find Usages action. In the editor, select the implicits definition and from the context menu, select Find Usages [Find Usages shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "FindUsages").
+
+This capability relies on bytecode indexes, and can also be used to locate the following hidden elements that are not present in the source code as is:
+
+* `apply` / `unapply` method calls
+
+* Single Abstract Method (SAM) type instantiations
+
+* `foreach` / `map`/ `flatMap` / `filter` / `withFilter` calls via a for-comprehension
+
+![Find usages for implicits](https://resources.jetbrains.com/help/img/idea/2026.3/implicit_find_usages.png)
+
+<a id="implicit_auto_import"></a>
+
+## Auto-import for implicits
+
+IntelliJ IDEA supports the auto-import for unresolved implicit conversions. Enter your code in the editor. Place the caret at the unresolved expression and press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions") and, from the list of the suggested options, select the conversion to import. As a result, IntelliJ IDEA adds the necessary import statements.
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/result_of_implicit_auto_import.mp4)
+
+> **Note:**
+> When you place the caret at the unresolved expression, IntelliJ IDEA displays a popup suggesting the importing option. You can disable the popup notification in the [Auto Import](https://www.jetbrains.com/help/idea/settings-auto-import.html.md) settings.
+

@@ -1,0 +1,349 @@
+# Terminal
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> Open: `View | Tool Windows | Terminal`  or [ActivateTerminalToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateTerminalToolWindow")
+>
+>
+>
+> Configure: `Settings [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") | Tools | Terminal`
+
+IntelliJ IDEA includes an embedded terminal emulator for working with your command-line tools directly from the IDE. Use it to manage Git repositories,  launch Java tools,    set file permissions, work with AI coding agents, and perform other command-line tasks without switching to a dedicated terminal application.
+
+Procedure: Enable the Terminal plugin
+
+This functionality relies on the [Terminal](https://plugins.jetbrains.com/plugin/13123-terminal)  plugin, which  is bundled and enabled in IntelliJ IDEA   by default. If the relevant features are not available, make sure that you did not disable the plugin.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Plugins`.
+
+2. Find the Terminal plugin and click Enable.
+
+The terminal is powered by `libghostty`, the terminal emulation library from the [Ghostty](https://ghostty.org/) project.
+
+Initially, the terminal emulator runs with your default system shell, but it supports many other shells, including Windows PowerShell, Command Prompt, `sh`, `bash`, `zsh`, `csh`, and so on. For more information about changing the shell, refer to [Terminal settings](https://www.jetbrains.com/help/idea/settings-tools-terminal.html.md). To run another shell in a single tab without changing the default one, refer to [Start a session in another shell](#new_predefined_session).
+
+<a id="open-terminal"></a>
+
+Procedure: Access the Terminal tool window
+
+* Go to `View | Tool Windows | Terminal` or press [ActivateTerminalToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateTerminalToolWindow").
+
+By default, the terminal emulator runs with the current directory set to the root directory of the current project.  For more information about changing the default start directory, refer to [Terminal settings](https://www.jetbrains.com/help/idea/settings-tools-terminal.html.md).
+
+* Right-click any file (for example, in the   Project tool window  ([ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow"))  or any open editor tab) and select `Open in | Terminal` to open the Terminal tool window with a new session in the directory of that file.
+
+> **Tip:**
+> You can also open terminal tabs in the editor or split the tool window into several groups of tabs. For more information, refer to [Customize the terminal layout](#terminal-layout).
+
+<a id="sessions"></a>
+
+## Terminal sessions
+
+<a id="new_session"></a>
+
+### Local session
+
+<a id="start-local-session"></a>
+
+Procedure: Start a new local session
+
+* To start a new session in a separate tab, click ![the Add button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) on the toolbar or press [New Tab shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Terminal.NewTab").
+
+![New session in the terminal](https://resources.jetbrains.com/help/img/idea/2026.3/terminal_tool_window.png)
+
+* To close a tab, click ![the Close button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.closeSmall.svg) on the terminal toolbar or press [Close Tab shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Terminal.CloseTab").
+
+* To terminate a running session, close the tab by clicking ![the Close button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.closeSmall.svg) and confirm the process termination.
+
+* To switch between active tabs, press [Select Next Tab shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "NextTab") and [Select Previous Tab shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "PreviousTab"). Alternatively, you can press [Show List of Tabs shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowContent") to see the list of all terminal tabs.
+
+* To clear the terminal screen, press [Terminal.ClearBuffer shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Terminal.ClearBuffer").
+
+The terminal saves tabs and sessions when you close the project or IntelliJ IDEA. It preserves tab names, the current working directory, and even the shell history.
+
+> **Tip:**
+> Configure shortcuts for the terminal actions in the IDE settings ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")), under `Keymap | Plugins | Terminal`.
+
+<a id="new_predefined_session"></a>
+
+### Predefined session
+
+IntelliJ IDEA automatically detects common shells for predefined sessions and can run any of them in a new tab. The shell that you select applies to the current tab only and does not affect other tabs. Newly created tabs keep using the default shell specified in the [terminal settings](https://www.jetbrains.com/help/idea/settings-tools-terminal.html.md).
+
+<a id="start-predefined-session"></a>
+
+Procedure: Start a session in a detected shell
+
+1. On the terminal toolbar, click ![the New Predefined Session button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.chevronDownLarge.svg) New Predefined Session.
+
+![Start a predefined session in a detected shell](https://resources.jetbrains.com/help/img/idea/2026.3/terminal_new_predefined_session.png)
+
+2. Select a shell from the list. IntelliJ IDEA opens a new tab named after the shell and starts the session in it.
+
+The list includes the following shells:
+
+* On Windows: Windows PowerShell, Command Prompt, PowerShell, Git Bash, and the installed WSL distributions.
+
+* On macOS and Linux: `bash`, `zsh`, `fish`, and `pwsh` found in `/bin`, `/usr/bin`, `/usr/local/bin`, and `/opt/homebrew/bin`.
+
+Shells outside these locations, as well as other shell types, are not detected automatically. To use them, specify the path to the executable in the [Shell path](https://www.jetbrains.com/help/idea/settings-tools-terminal.html.md#shell-path) option in `Settings | Tools | Terminal`.
+
+If several detected shells have the same name, IntelliJ IDEA appends their paths to the names, for example, `zsh (/bin/zsh)` and `zsh (/opt/homebrew/bin/zsh)`.
+
+If your project is located in WSL or in a Dev Container, the list groups the shells by environment so that you can start a session either in that environment or on the host machine.
+
+<a id="new_ssh_session"></a>
+
+### SSH session
+
+> **Note:**
+> Currently, IntelliJ IDEA uses the [Classic terminal engine](#terminal-engine) to run SSH sessions.
+
+Procedure: Enable the SSH Remote Run plugin
+
+This functionality relies on the [SSH Remote Run](https://plugins.jetbrains.com/plugin/26511-ssh-remote-run)  plugin, which  is bundled and enabled in IntelliJ IDEA   by default. If the relevant features are not available, make sure that you did not disable the plugin.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Plugins`.
+
+2. Find the SSH Remote Run plugin and click Enable.
+
+<a id="start-ssh-session"></a>
+
+Procedure: Start a new SSH session
+
+1. On the terminal toolbar, click ![Start a new SSH session](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.chevronDownLarge.svg) and select New SSH Session.
+
+![Start a new SSH session](https://resources.jetbrains.com/help/img/idea/2026.3/terminal_ssh_session.png)
+
+2. Enter the address of the host to which you want to connect and provide authentication data.
+
+![Providing data in the SSH Session dialog](https://resources.jetbrains.com/help/img/idea/2026.3/SSH_session_dialog.png)
+
+Or, if you have configured [SSH configurations](https://www.jetbrains.com/help/idea/settings-tools-ssh-configurations.html.md),  you can select one of them from the list.
+
+To terminate the connection, click ![Terminate session](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.closeSmall.svg) in the terminal tab.
+
+<a id="work-in-terminal"></a>
+
+## Work in the terminal
+
+<a id="search"></a>
+
+Procedure: Search in the terminal
+
+* To search for a certain string in a terminal session, press [Find… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Find"). This searches all text in the session: the prompt, commands, and output.
+
+By default, the search is not case-sensitive. You can click ![the Match Case icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.inline.matchCase.svg) (Match case) in the search field to make it case-sensitive.
+
+<a id="rename-terminal-tab"></a>
+
+Procedure: Rename a terminal tab
+
+* Right-click the tab and select Rename Session from the context menu.
+
+> **Tip:**
+> Just like with system terminal tabs, you can rename IntelliJ IDEA Terminal tabs programmatically. For example, use `title MyTitle` if your interpreter is Windows Command Prompt or `echo -en "\033]0;MyTitle\a"` for bash and zsh.
+
+<a id="terminal-completion"></a>
+
+Procedure: Use completion in the terminal
+
+> **Note:**
+> Completion is available for Bash, Zsh, and PowerShell when using the [Reworked terminal engine](#terminal-engine).
+>
+>
+>
+> The functionality is not supported in non-local environments, such as Remote Development, Docker, or WSL.
+
+IntelliJ IDEA provides completion for command names, options, and arguments, such as paths, Git branches, flags, and more.
+
+Suggestions automatically appear in the Terminal tool window as you type. By default, IntelliJ IDEA shows suggestions for parameters.
+
+* To enable completion for subcommands, parameters, and arguments, go to `Settings | Tools | Terminal | Command Completion`, and select Always for the [Show a completion popup
+as you type](https://www.jetbrains.com/help/idea/settings-tools-terminal.html.md#show_completion_popup) option.
+
+* To invoke the completion popup manually, press [Basic shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "CodeCompletion").
+
+> **Tip:**
+> You can change the default shortcut using the [Show completion popup
+> with](https://www.jetbrains.com/help/idea/settings-tools-terminal.html.md#completion-shortcut) option in `Settings | Tools | Terminal | Command Completion`.
+
+* To accept a suggestion, select it in the list and press [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEnter").
+
+> **Tip:**
+> The current shortcut for inserting a suggestion is shown in the hint at the bottom of the completion popup. You can change it using the [Insert suggestion with](https://www.jetbrains.com/help/idea/settings-tools-terminal.html.md#insert-suggestion-shortcut) option in `Settings | Tools | Terminal | Command Completion`.
+
+![Completion of commands in the terminal](https://resources.jetbrains.com/help/img/idea/2026.3/terminal-completion.png)
+
+<a id="navigate-to-files-and-folders"></a>
+
+Procedure: Navigate to files and folders from the terminal
+
+The terminal recognizes and highlights absolute and relative paths to files and folders. When you hover over them, they appear as hyperlinks. This allows you to quickly navigate to locations referenced in compilation messages, build errors, or AI coding agent responses.
+
+* Hold `Ctrl` and click a file name in the terminal to open it in the editor.
+
+* Hold `Ctrl` and click a link with the folder name in the terminal to locate it in the Project tool window. If a folder is outside the current project, IntelliJ IDEA will open the default file system explorer.
+
+* Alternatively, click a file or folder name and use the Open link in the tooltip.
+
+<a id="drag-and-drop-files-and-folders"></a>
+
+Procedure: Drag and drop files and folders to the terminal
+
+You can drag files and folders into the Terminal tool window from the   Project tool window  ([ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow"))  or your system file manager. The result depends on where you drop the item.
+
+> **Note:**
+> This functionality is available when using the [Reworked terminal engine](#terminal-engine).
+
+* Drop a file or folder on the terminal output area (1) to paste its path at the prompt of the current session.
+
+This is useful when you send file context to a CLI coding agent or run a command that takes a path as an argument.
+
+* Drop a file or folder on the terminal tab area (2) to open a new tab with the working directory set to the dropped folder, or to the parent folder of the dropped file.
+
+![Dragging a file into the Terminal tool window](https://resources.jetbrains.com/help/img/idea/2026.3/terminal-drag-drop-areas.png)
+
+<a id="terminal-layout"></a>
+
+### Customize the terminal layout
+
+Arrange terminal tabs to match your workflow: show several sessions side by side, open a session in the editor area, or detach the Terminal tool window from the main window.
+
+<a id="split-terminal-tabs"></a>
+
+Procedure: Split terminal tabs
+
+You can split the Terminal tool window into several groups of tabs and work with multiple sessions at once. For example, run a CLI coding agent in one group and other shell commands in another. A new tab opened with a split action starts a session in the working directory of the original tab.
+
+![The Terminal tool window split into two groups of tabs with Split Right](https://resources.jetbrains.com/help/img/idea/2026.3/ij_terminal_split_right.png)
+
+* To open a new tab next to the current one, right-click the tab and select Split Right or Split Down.
+
+* To move a tab to a separate group, right-click it and select Split and Move Right or Split and Move Down. These options are available when the group contains more than one tab.
+
+* Alternatively, drag a tab to any edge of the Terminal tool window. IntelliJ IDEA highlights the area where the new group appears. To move a tab to an existing group, drag it to the tab headers of that group.
+
+* To move the focus between groups, click a group or go to `Window | Active Tool Window | Go to Next Splitter` ([TW.MoveToNextSplitter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "TW.MoveToNextSplitter")) or Go to Previous Splitter ([TW.MoveToPreviousSplitter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "TW.MoveToPreviousSplitter")).
+
+* To merge split tab groups, right-click a tab and select Unsplit. If you previously split the tool window several times, repeat the action for each split. Alternatively, drag all tabs of a group to the tab headers of another group. When you close or move the last tab of a group, the group is automatically removed.
+
+> **Tip:**
+> In the default keymap, most split actions have no shortcuts. To assign shortcuts, open the IDE settings ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")), go to `Keymap | Main Menu | Window | Active Tool Window`, and configure necessary shortcuts.
+
+<a id="open-terminal-tab-in-editor"></a>
+
+Procedure: Open a terminal tab in the editor
+
+You can move a tab from the Terminal tool window to the editor area and use it as a regular editor tab.
+
+* Right-click the tab in the Terminal tool window and select Open as Editor Tab ([Open as Editor Tab shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "MoveToolWindowTabToEditorAction")) or drag the tab to the editor area.
+
+If you move the last tab in the tool window, the Terminal tool window hides automatically.
+
+* To move the tab back, right-click it in the editor and select Return to Tool Window, or drag it to the Terminal tool window.
+
+This gives the session the full height of the editor area, which helps when you follow the output of a long-running command or work with a CLI coding agent. The session keeps running while the tab moves, so the command history and output are preserved.
+
+> **Note:**
+> Closing the editor tab terminates the terminal session. If a command is still running, IntelliJ IDEA asks you to confirm before closing the tab.
+
+To float the Terminal tool window over the IDE or move it to a separate window, change its [view mode](https://www.jetbrains.com/help/idea/viewing-modes.html.md).
+
+<a id="terminal-engine"></a>
+
+## Terminal engine
+
+Currently, the following terminal engines are available in IntelliJ IDEA:
+
+* Reworked (default). Starting from version 2025.2, this is the default terminal engine in IntelliJ IDEA. It is designed to combine the stability of the Classic emulator with improved performance, compatibility, and modern enhancements.
+
+* Classic. This is a standard terminal emulator of the previous generation, built on the [JediTerm](https://github.com/JetBrains/jediterm) library, with user input (commands and keystrokes) sent directly to the underlying shell.
+
+The Experimental 2024 (deprecated) terminal engine, also known as New Terminal in IntelliJ IDEA 2024.*, has been deprecated due to compatibility challenges. The option to select this terminal engine is available only to users who had enabled it in IntelliJ IDEA 2024.*. You can find the documentation for it in the [earlier version of IntelliJ IDEA Help](https://www.jetbrains.com/help/idea/2024.3/terminal-emulator.html#new-terminal).
+
+> **Tip:**
+> Learn more about the terminal engines [from our blog
+> post](https://blog.jetbrains.com/idea/2025/04/jetbrains-terminal-a-new-architecture).
+
+<a id="select-terminal-engine"></a>
+
+Procedure: Select a Terminal engine
+
+1. Open the Terminal tool window: `View | Tool Windows | Terminal`.
+
+2. In the tool window header, click ![Options](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.moreVertical.svg) and select a terminal engine.
+
+![Terminal Select Engine](https://resources.jetbrains.com/help/img/idea/2026.3/terminal_select_engine.png)
+
+Alternatively, open the IDE settings ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")) and go to `Tools | Terminal | Terminal engine`.
+
+<a id="configure-terminal"></a>
+
+## Configure the terminal
+
+<a id="configure-the-terminal-emulator"></a>
+
+Procedure: Configure the terminal emulator
+
+* Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Tools | Terminal`.
+
+* Alternatively, click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.chevronDownLarge.svg) on the Terminal toolbar and select Settings.
+
+For more information, refer to [Terminal settings](https://www.jetbrains.com/help/idea/settings-tools-terminal.html.md).
+
+> **Tip:**
+> For advanced settings, select Advanced Settings and scroll down to the Terminal group. For more information about the available settings, refer to [Advanced Settings: Terminal](https://www.jetbrains.com/help/idea/advanced-settings.html.md#advanced_terminal).
+
+<a id="commands-separators"></a>
+
+Procedure: Configure separators between executed commands
+
+To better distinguish where commands start and end, you can enable separators in the terminal.
+
+> **Note:**
+> This option is supported for Bash, Zsh, and PowerShell when using the [Reworked terminal engine](#terminal-engine).
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Tools | Terminal`.
+
+2. Use the Show separators between executed commands option to enable or disable separators.
+
+Separators enabled:
+
+![Command separators are enabled](https://resources.jetbrains.com/help/img/idea/2026.3/terminal-separators-enabled.png)
+
+Separators disabled:
+
+![Command separators are disabled](https://resources.jetbrains.com/help/img/idea/2026.3/terminal-separators-disabled.png)
+
+3. Click Apply to save the changes.
+
+<a id="terminal-jdk"></a>
+
+## JDK in the Terminal
+
+IntelliJ IDEA makes the JDK configured for your project available in the built-in terminal. When you set up a [project SDK](https://www.jetbrains.com/help/idea/sdk.html.md#change-project-sdk), IntelliJ IDEA adds it to the `JAVA_HOME` and `PATH` environment variables of every terminal session. This way, you can run `java`, `javac`, and build tools such as `./gradlew` or `mvn` directly in the terminal without installing or configuring a JDK on your system separately.
+
+The terminal follows the project SDK: when you change it in `File | Project Structure | Project Settings | Project`, IntelliJ IDEA updates the JDK used for new terminal sessions.
+
+This behavior is controlled by the Add project JDK to PATH option in `Settings | Tools | Terminal`, which is enabled by default.
+
+Environment variables for a running shell session cannot be changed retroactively. If the Terminal tool window is open, when you switch a project JDK or toggle the Add project JDK to PATH option, IntelliJ IDEA prompts you to start a new terminal session.
+
+<a id="configure-jdk-from-terminal"></a>
+
+### Configure a JDK from the terminal
+
+If you run a Java command in the terminal and IntelliJ IDEA cannot find a JDK, it shows a Configure JDK link in the terminal output. Click it to open the Project Structure dialog, where you can download and [configure a
+JDK](https://www.jetbrains.com/help/idea/sdk.html.md#change-project-sdk).
+
+> **Note:**
+> On macOS, the Configure JDK link is not yet available. Instead, configure the project JDK in `File | Project Structure | Project Settings | Project`.
+
+## See also
+
+### External Links
+
+[Using the Terminal in IntelliJ IDEA](https://blog.jetbrains.com/idea/2020/09/using-the-terminal-in-intellij-idea/)
+

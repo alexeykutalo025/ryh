@@ -1,0 +1,167 @@
+# Query files
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+Procedure: Enable the Database Tools and SQL plugin
+
+This functionality relies on the  Database Tools and SQL plugin, which  is bundled and enabled in IntelliJ IDEA   by default. If the relevant features are not available, make sure that you did not disable the plugin.
+
+> **Note:**
+> Database Tools and SQL functionality support is limited in IntelliJ IDEA without the Ultimate subscription.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Plugins`.
+
+2. Find the Database Tools and SQL plugin and click Enable.
+
+<a id="overview"></a>
+
+## Overview
+
+Query files are SQL and JS files that you can create for a data source in the IDE and store them in an IDE project. In query files, you can write, run, and store your SQL statements. A query file is included in the project context if you choose to store it in the current project directory.  Also, query files can be detached from any data source if, for example, your tasks require the files as general SQL statements storage.
+
+![Query file](https://resources.jetbrains.com/help/img/idea/2026.3/query_file_overview.png)
+
+For more information about working with query results in query files, refer to  [Query results](https://www.jetbrains.com/help/idea/viewing-query-results.html.md).
+
+You can associate a query file with a different data source using the data source dropdown on the toolbar.
+
+<a id="location"></a>
+
+### Location
+
+You can specify the location for a query file when [creating it](#create_a_query_file). If a query file is stored in the current project directory or in a directory attached to the project, you can find it in the   Project tool window  ([ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow")) .
+
+![Query files in the tool window](https://resources.jetbrains.com/help/img/idea/2026.3/query_file_overview_tool_window.png)
+
+To store your new query file in another location, specify the directory when creating the query file. You can also move the existing query file to another directory.
+
+<a id="overview_code_editor"></a>
+
+### Code editor
+
+The code editor is where you compose your SQL statements using the [resolve modes](https://www.jetbrains.com/help/idea/run-a-query.html.md#resolve_modes) and coding assistance features, and execute them against the associated data source.
+
+Find the code editor toolbar controls in [Code editor controls](#reference). Read more about the editor in [Editor basics](https://www.jetbrains.com/help/idea/using-code-editor.html.md).
+
+<a id="sql-statement-execution"></a>
+
+### SQL statement execution
+
+When you execute a statement, the  Services   tool window opens. The  Services   tool window displays available connection sessions, Output and Result tabs.   For more information about the tool window, refer to  the [Services tool window](https://www.jetbrains.com/help/idea/services-tool-window.html.md) topic.
+
+* If the executed statement retrieves data (for example, `SELECT`), results are displayed in the Result tab that has a title of a qualified table name. For more information about creating custom titles for result tabs, refer to [Use custom titles for tabs with results](https://www.jetbrains.com/help/idea/viewing-query-results.html.md#use-custom-titles-for-tabs-with-results).
+
+* If the executed statement does not retrieve data, results are displayed in the Output tab. Result tab: ![Query console with an active Result tab of Services tool window](https://resources.jetbrains.com/help/img/idea/2026.3/db_ui_query_file_result_tab.png) 1. Code editor toolbar. 2. . 3. Services tool window. 4. [Output](https://www.jetbrains.com/help/idea/services-tool-window.html.md#db_output_tab) and [Result](https://www.jetbrains.com/help/idea/services-tool-window.html.md#db_result_tab) tabs. tabs. Result tab is active. 5. [Result tab toolbar](https://www.jetbrains.com/help/idea/services-tool-window.html.md#db_result_tab_toolbar) . Output tab: ![Query console with an active Output tab of Services tool window](https://resources.jetbrains.com/help/img/idea/2026.3/db_ui_query_file_output_tab.png) 1. Code editor toolbar. 2. . 3. Services tool window. 4. [Output](https://www.jetbrains.com/help/idea/services-tool-window.html.md#db_output_tab) and [Result](https://www.jetbrains.com/help/idea/services-tool-window.html.md#db_result_tab) tabs. tabs. Output tab is active. 5. [Right toolbar of the Output tab](https://www.jetbrains.com/help/idea/services-tool-window.html.md#db_output_tab_right_toolbar) .
+
+<a id="create_a_query_file"></a>
+
+Procedure: Create a query file
+
+To create a  query file, use one of the following actions in the    Database   tool window   .
+
+* Select a data source and select `File | New |  Query File` from the main menu.
+
+* Right-click a data source and select `New |  Query File`.
+
+* Select a data source, press [New… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "NewElement"), and select   Query File .
+
+<a id="open_a_query_file"></a>
+
+Procedure: Open a query file
+
+* In the   Project tool window  ([ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow")) ,  navigate to the query file you want to open, then double-click it.
+
+* In the   Database   tool window ,  expand the data source node, then expand the Query Files folder and double-click the query file you want to open.
+
+![Open a query console](https://resources.jetbrains.com/help/img/idea/2026.3/query_file_open.png)
+
+<a id="rename_a_query_file"></a>
+
+Procedure: Rename a query file
+
+To rename a  query file, do one of the following:
+
+* Right-click a  query file tab and select Rename File.
+
+* In the   Project tool window  ([ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow")) :
+
+1.  Navigate to the file. By default, it is located at the top of the file tree.
+
+2.  Right-click the file and select Rename ([Rename… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "RenameElement")).
+
+* In the    Database   tool window   :
+
+1.   Expand the data source node, then expand the Query Files folder.
+
+2.
+
+Right-click the query file and then select Rename ([Rename… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "RenameElement")).
+
+![Rename a query file](https://resources.jetbrains.com/help/img/idea/2026.3/query_file_rename.png)
+
+<a id="delete_a_query_file"></a>
+
+Procedure: Delete a query file
+
+1. In the   Project tool window  ([ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow")) :
+
+1.  Navigate to the query file you want to delete.
+
+2.  Right-click the  query file and select Delete. Alternatively, press [Delete shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "$Delete").
+
+2. In the    Database   tool window   :
+
+1.   Expand the data source node, then expand the Query Files folder.
+
+2.
+
+Right-click the query file and then select Delete ([Delete shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "$Delete")).
+
+![Rename a query console](https://resources.jetbrains.com/help/img/idea/2026.3/query_file_delete.png)
+
+<a id="attach_a_data_source_to_a_query_file"></a>
+
+Procedure: Attach a data source to a query file
+
+To attach a data source to a query file, do the following:
+
+* In code editor:
+
+1. On the toolbar of query file, click the data source dropdown.
+
+2.
+
+Navigate to the All submenu and select the data source you want to associate the query file with.
+
+* In the    Database   tool window   :
+
+1. Navigate to your query file and select it.
+
+2. Right-click the query file and select Attach Data Source.
+
+3. Select the data source you want to associate the query file with.
+
+IntelliJ IDEA automatically associates the query file with the data source you select. After the association, the query file name remains the same and data source is indicated new the query file name in the  Project tool window .
+
+<a id="reference"></a>
+
+## Query file reference
+
+Find information about query file  context menu and toolbar buttons in the [Code editor tips and reference](https://www.jetbrains.com/help/idea/code-editor-tips-and-ref-db-tools-and-sql.html.md) topic.
+
+Read more about code editor in [Editor basics](https://www.jetbrains.com/help/idea/using-code-editor.html.md).
+
+## See also
+
+### Language and Framework-Specific Guidelines
+
+[Database Tools and SQL](https://www.jetbrains.com/help/idea/relational-databases.html.md)
+
+### Procedures
+
+[Run queries](https://www.jetbrains.com/help/idea/run-a-query.html.md) [Query results](https://www.jetbrains.com/help/idea/viewing-query-results.html.md)
+
+### Reference
+
+[Query execution page](https://www.jetbrains.com/help/idea/query-execution.html.md) [Code editor tips and reference](https://www.jetbrains.com/help/idea/code-editor-tips-and-ref-db-tools-and-sql.html.md)
+

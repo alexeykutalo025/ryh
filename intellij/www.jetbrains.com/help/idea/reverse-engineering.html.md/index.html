@@ -1,0 +1,703 @@
+# Reverse Engineering
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> Required plugin: [Reverse
+> Engineering](https://plugins.jetbrains.com/plugin/23738-reverse-engineering) (bundled)
+
+Reverse engineering is the process of scaffolding JPA entity classes based on a database schema.
+
+[Video](https://www.youtube.com/v/Lr_zg_uhWW4)
+
+<a id="generate-entities-from-database"></a>
+
+Procedure: Generate entities from a database
+
+1. Make sure IntelliJ IDEA is [connected
+to your database](https://www.jetbrains.com/help/idea/managing-data-sources.html.md#create_a_data_source).
+
+> **Tip:**
+> If your project uses [Spring](https://www.jetbrains.com/help/idea/spring-support.html.md), [Micronaut](https://www.jetbrains.com/help/idea/micronaut.html.md), or [Quarkus](https://www.jetbrains.com/help/idea/quarkus.html.md), you can quickly create a database connection right from your configuration file (`application.properties` or `application.yml`).
+>
+>
+>
+>
+>
+> To do so, open the file in the editor and click ![Database connection icon](https://resources.jetbrains.com/help/img/idea/2026.3/javaee-persistence-impl.icons.expui.add-db-from-config.svg) Create new datasource from existing properties in the editor gutter.
+
+2. Open the [Database](https://www.jetbrains.com/help/idea/database-tool-window.html.md) tool window, right-click the database  , and select  ![Database icon with a blue table](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.ide.expui.javaee.persistenceEntity.svg) Create Entities from DB…   .
+
+![Create JPA Entities from DB action](https://resources.jetbrains.com/help/img/idea/2026.3/reverse_engineering_create_entity_action.png)
+
+* Alternatively, open the [Persistence](https://www.jetbrains.com/help/idea/persistence-tool-window.html.md) tool window, right-click a persistence unit or mapping context , and select `![Plus icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.ide.expui.general.add.svg) New | ![Database icon with a blue table](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.ide.expui.javaee.persistenceEntity.svg) Entities from DB…` .
+
+3. In the [Entities from
+DB dialog](#entities-from-db-dialog) that opens, configure the entity mappings and click OK.
+
+<a id="reverse-engineering-columns"></a>
+
+## Reverse Engineering Columns
+
+Some developers prefer the DB-first application development approach. First, they add columns directly to the database and then update the JPA model. IntelliJ IDEA can automate this process.
+
+<a id="generate-attributes-from-database"></a>
+
+Procedure: Generate entity attributes from a database
+
+1. Make sure IntelliJ IDEA is [connected
+to your database](https://www.jetbrains.com/help/idea/managing-data-sources.html.md#create_a_data_source).
+
+2. Open the [Database](https://www.jetbrains.com/help/idea/database-tool-window.html.md) tool window, right-click  a table , and select   ![Database icon with a blue table](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.ide.expui.javaee.persistenceEntity.svg) Create Entity Attributes from DB…  .
+
+![Create Entity Attributes from DB action](https://resources.jetbrains.com/help/img/idea/2026.3/create_entity_attributes_action.png)
+
+* Alternatively, open the [Persistence](https://www.jetbrains.com/help/idea/persistence-tool-window.html.md) tool window, right-click an entity , and select `![Plus icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.ide.expui.general.add.svg) New | ![Database icon with a blue table](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.ide.expui.javaee.persistenceEntity.svg) Entity Attributes from DB` .
+
+> **Tip:**
+> You can also invoke this action from any entity class. To do so, go to its declaration and select `![Database icon with a blue table](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.ide.expui.javaee.persistenceEntity.svg) Show entity actions | ![Database icon with a blue table](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.ide.expui.javaee.persistenceEntity.svg) Create Entity Attributes from DB…` in the editor gutter.
+
+3. In the [Entities from
+DB dialog](#entities-from-db-dialog) that opens, configure the entity mappings and click OK.
+
+<a id="smart-references-detection"></a>
+
+## Smart References Detection
+
+IntelliJ IDEA deeply understands your model. In certain cases, it's able to properly detect cardinality: `@OneToOne`, `@OneToMany`, `@ManyToOne`, `@ManyToMany`. The coolest thing is that IntelliJ IDEA can show references even when there are no corresponding columns in the current table.
+
+[Video](https://www.youtube.com/v/VYdpesbhND4)
+
+Let's look more closely at each of these cases.
+
+<a id="onetoone"></a>
+
+### @OneToOne
+
+There are two situations where we can confidently assume the cardinality of the relation as `@OneToOne`:
+
+1. Table has a column with the unique constraint that refers to the primary key of another table
+
+2. Primary key of the table is a foreign key
+
+Case 1:
+
+```SQL
+CREATE TABLE profiles
+  (
+      id        BIGINT GENERATED BY DEFAULT AS IDENTITY NOT NULL,
+      join_date date,
+      user_id BIGINT,
+      status    VARCHAR(255),
+      bio       VARCHAR(255),
+      CONSTRAINT pk_profiles PRIMARY KEY (id)
+  );
+
+  CREATE TABLE users
+  (
+      id         BIGINT GENERATED BY DEFAULT AS IDENTITY NOT NULL,
+      last_name  VARCHAR(255),
+      first_name VARCHAR(255),
+      CONSTRAINT pk_users PRIMARY KEY (id)
+  );
+
+  ALTER TABLE profiles
+      ADD CONSTRAINT uc_profiles_user UNIQUE (user_id);
+
+  ALTER TABLE profiles
+      ADD CONSTRAINT FK_PROFILES_ON_USER FOREIGN KEY (user_id) REFERENCES users (id);
+```
+
+![one-to-one-uc-diagram.jpeg](https://resources.jetbrains.com/help/img/idea/2026.3/one-to-one-uc-diagram.png)
+
+![one-to-one-uc-wizard](https://resources.jetbrains.com/help/img/idea/2026.3/one-to-one-uc-wizard.jpeg)
+
+IntelliJ IDEA will generate a `@OneToOne` association with a `@JoinColumn` annotation in the User entity, and a `@OneToOne` association with a `mappedBy` parameter in the Profile entity:
+
+```JAVA
+@Entity
+@Table(name = "users")
+public class User {
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  @Column(name = "id", nullable = false)
+  private Long id;
+
+  @OneToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "profile_id")
+  private Profile profile;
+}
+
+@Entity
+@Table(name = "profiles")
+public class Profile {
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  @Column(name = "id", nullable = false)
+  private Long id;
+
+  @OneToOne(fetch = FetchType.LAZY, mappedBy = "profile")
+  private User users;
+}
+```
+
+Case №2:
+
+```SQL
+CREATE TABLE users
+(
+    id BIGINT GENERATED BY DEFAULT AS IDENTITY NOT NULL,
+    last_name VARCHAR(255),
+    first_name VARCHAR(255),
+    CONSTRAINT pk_users PRIMARY KEY (id)
+);
+
+CREATE TABLE profiles
+(
+    user_id BIGINT NOT NULL,
+    status VARCHAR(255),
+    bio VARCHAR(255),
+    join_date date,
+    CONSTRAINT pk_profiles PRIMARY KEY (user_id)
+);
+
+ALTER TABLE profiles
+    ADD CONSTRAINT FK_PROFILES_ON_USER FOREIGN KEY (user_id) REFERENCES users (id);
+```
+
+![one-to-one-pk-fk-diagram.jpeg](https://resources.jetbrains.com/help/img/idea/2026.3/one-to-one-pk-fk-diagram.png)
+
+![one-to-one-pk-fk-wizard.jpeg](https://resources.jetbrains.com/help/img/idea/2026.3/one-to-one-pk-fk-wizard.jpeg)
+
+Since `@Id` should not be a persistence entity, IntelliJ IDEA will generate:
+
+* `id` attribute of a basic type and mark it with `@Id` annotation
+
+* `users` `@OneToOne` association and mark it with `@MapsId` annotation
+
+```JAVA
+@Entity
+@Table(name = "profiles")
+public class Profile {
+  @Id
+  @Column(name = "user_id", nullable = false)
+  private Long id;
+
+  @MapsId
+  @OneToOne(fetch = FetchType.LAZY, optional = false)
+  @JoinColumn(name = "user_id", nullable = false)
+  private User users;
+
+  //...
+}
+
+@Entity
+@Table(name = "users")
+public class User {
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  @Column(name = "id", nullable = false)
+  private Long id;
+
+  @OneToOne(fetch = FetchType.LAZY, mappedBy = "user")
+  private Profile profiles;
+
+  //...
+}
+```
+
+<a id="onetomany-manytoone"></a>
+
+### @OneToMany & @ManyToOne
+
+If a table has the column that refers to the primary key of another table, it is most likely a `@ManyToOne` association. But you are also able to change cardinality to `@OneToOne` if required. So, depending on which table you call the reverse engineering action, IntelliJ IDEA will detect mapping type as `@OneToMany` or `@ManyToOne`:
+
+```SQL
+CREATE TABLE users
+(
+    id BIGINT GENERATED BY DEFAULT AS IDENTITY NOT NULL,
+    last_name VARCHAR(255),
+    first_name VARCHAR(255),
+    CONSTRAINT pk_users PRIMARY KEY (id)
+);
+
+CREATE TABLE profiles
+(
+    id BIGINT GENERATED BY DEFAULT AS IDENTITY NOT NULL,
+    join_date date,
+    status VARCHAR(255),
+    bio VARCHAR(255),
+    user_id BIGINT,
+    CONSTRAINT pk_profiles PRIMARY KEY (id)
+);
+
+ALTER TABLE profiles
+    ADD CONSTRAINT FK_PROFILES_ON_USER FOREIGN KEY (user_id) REFERENCES users (id);
+```
+
+![one-to-many-many-to-one-diagram](https://resources.jetbrains.com/help/img/idea/2026.3/one-to-many-many-to-one-diagram.png)
+
+![one-to-many-many-to-one-wizard](https://resources.jetbrains.com/help/img/idea/2026.3/one-to-many-many-to-one-wizard.jpeg)
+
+IntelliJ IDEA will generate the following code:
+
+```JAVA
+@Entity
+@Table(name = "users")
+public class User {
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  @Column(name = "id", nullable = false)
+  private Long id;
+
+  @OneToMany(mappedBy = "user")
+  private Set<Profile> profiles = new LinkedHashSet<>();
+
+  //...
+}
+
+@Entity
+@Table(name = "profiles")
+public class Profile {
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  @Column(name = "id", nullable = false)
+  private Long id;
+
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "user_id")
+  private User user;
+
+  //...
+}
+```
+
+<a id="manytomany"></a>
+
+### @ManyToMany
+
+To establish a many-to-many relationship between two tables, you need to use a junction table. The junction table, in this case, contains only two columns - foreign keys. IntelliJ IDEA can automatically detect such a table and identify the relation cardinality between the two tables whose ids are represented as foreign keys in the junction table as `@ManyToMany`.
+
+```SQL
+CREATE TABLE users
+(
+    id BIGINT GENERATED BY DEFAULT AS IDENTITY NOT NULL,
+    last_name VARCHAR(255),
+    first_name VARCHAR(255),
+    CONSTRAINT pk_users PRIMARY KEY (id)
+);
+
+CREATE TABLE profiles
+(
+    id BIGINT GENERATED BY DEFAULT AS IDENTITY NOT NULL,
+    join_date date,
+    status VARCHAR(255),
+    bio VARCHAR(255),
+    CONSTRAINT pk_profiles PRIMARY KEY (id)
+);
+
+CREATE TABLE profiles_users
+(
+    profile_id BIGINT NOT NULL,
+    users_id BIGINT NOT NULL,
+    CONSTRAINT pk_profiles_users PRIMARY KEY (profile_id, users_id)
+);
+
+ALTER TABLE profiles_users
+    ADD CONSTRAINT fk_prouse_on_profile FOREIGN KEY (profile_id) REFERENCES profiles (id);
+
+ALTER TABLE profiles_users
+    ADD CONSTRAINT fk_prouse_on_user FOREIGN KEY (users_id) REFERENCES users (id);
+```
+
+![many-to-many-diagram](https://resources.jetbrains.com/help/img/idea/2026.3/many-to-many-diagram.png)
+
+![many-to-many-wizard](https://resources.jetbrains.com/help/img/idea/2026.3/many-to-many-wizard.jpeg)
+
+If this association does not exist in any of the entities, IntelliJ IDEA will generate it in the entity for which the reverse engineering action was called.
+
+```JAVA
+@Entity
+@Table(name = "users")
+public class User {
+   @Id
+   @GeneratedValue(strategy = GenerationType.IDENTITY)
+   @Column(name = "id", nullable = false)
+   private Long id;
+
+   @ManyToMany
+   @JoinTable(name = "profiles_users",
+      joinColumns = @JoinColumn(name = "users_id"),
+      inverseJoinColumns = @JoinColumn(name = "profile_id"))
+   private Set<Profile> profiles = new LinkedHashSet<>();
+
+   //...
+}
+```
+
+If this association already exists in one of the entities, then IntelliJ IDEA will generate the `@ManyToMany` attribute with the `mappedBy` parameter.
+
+```JAVA
+@Entity
+@Table(name = "profiles")
+public class Profile {
+   @Id
+   @GeneratedValue(strategy = GenerationType.IDENTITY)
+   @Column(name = "id", nullable = false)
+   private Long id;
+
+   @ManyToMany(mappedBy = "profiles")
+   private Set<User> users = new LinkedHashSet<>();
+
+   //...
+}
+```
+
+<a id="video-tutorials"></a>
+
+## Video tutorials
+
+The following videos demonstrate how to reverse engineer a database schema when the mapping requires some additional configuration.
+
+Reverse engineer a JPA entity and make it inherit from a parent class
+: IntelliJ IDEA offers the ability to define a parent entity by selecting a class annotated with `@MappedSuperclass` from the Parent drop-down box. This allows the generated entities to extend from the parent class and automatically inherit all attributes that have the same name and type.
+:
+:
+:
+: In cases where the column name in the `@MappedSuperclass` doesn't match the child entity's table, we can still inherit the attribute using the `@AttributeOverride` annotation. By simply selecting the attribute name and choosing the one to override, IntelliJ IDEA assists in managing the inheritance.
+:
+:
+:
+: ![Inheriting an attribute in the JPA Entities from DB dialog](https://resources.jetbrains.com/help/img/idea/2026.3/re_field_inheritance.png)
+:
+: During entity generation, IntelliJ IDEA alerts us if any inherited attributes from the `@MappedSuperclass` are missing in the database. To align the model with the database, access the Generate DDL by Entities action in the JPA Structure menu and select the Existing DB update option.
+:
+:
+:
+: [Video](https://www.youtube.com/v/a-K-53_8Pcg)
+
+Map a database-specific column type to an entity attribute
+: For some SQL types, there is no exact match to Java classes. In this case, IntelliJ IDEA does not set the type to prevent generating non-working code. You will need to choose the attribute type yourself. You can also configure default type mappings for each DBMS in the [Reference: JPA Reverse Engineering settings](#settings).
+:
+:
+:
+: If you have the [HibernateTypes library](https://github.com/vladmihalcea/hibernate-types) in your project dependencies list, IntelliJ IDEA can automatically suggest suitable types from the library for the unsupported SQL types during reverse engineering:
+:
+:
+:
+: [Video](https://www.youtube.com/v/uBjxdAmVDuI)
+
+Map database views to entities
+: IntelliJ IDEA follows all best practices providing the most efficient mapping for DB views while reverse engineering:
+:
+:
+:
+: 1.  As DB views do not have a primary key, IntelliJ IDEA allows you to select a field or a set of fields to use as the identifier for the target entity.
+:
+: 2.  Most DB views are immutable. So, IntelliJ IDEA adds `@Immutable` annotation to the entity and generates getters only. This helps to improve application performance.
+:
+: 3.  IntelliJ IDEA generates only a no-arg protected constructor for entities that are mapped to a DB view, as per JPA specifications, which prevents developers from creating a new instance of such entities in the business logic code.
+:
+:
+:
+: [Video](https://www.youtube.com/v/QUXgJSkBJO8)
+
+<a id="entities-from-db-dialog"></a>
+
+## Reference: Entities from DB dialog
+
+JPA / Spring Data JPA:
+
+The  JPA Entities from DB   dialog lets you map your database tables and views to JPA or Spring Data JPA entities.
+
+![JPA Entities from DB dialog](https://resources.jetbrains.com/help/img/idea/2026.3/jpa_entities_from_db_dialog.png)
+
+Spring Data JDBC:
+
+The   JDBC Entities from DB  dialog lets you map your database tables  to Spring Data JDBC entities.
+
+![JDBC Entities from DB dialog](https://resources.jetbrains.com/help/img/idea/2026.3/jdbc_entities_from_db_dialog.png)
+
+<a id="dialog-re-options"></a>
+
+### General options
+
+JPA / Spring Data JPA:
+
+The top part of the dialog displays options that apply to all generated entity classes:
+
+| Item | Description |
+| --- | --- |
+| DB connection |     Select which database schema you want to reverse engineer.       You need to select an existing [data                         source](https://www.jetbrains.com/help/idea/managing-data-sources.html.md) from the Database tool window or create a new one by clicking ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.add.svg).      > **Tip:** > To sync the IDE with the database, click ![](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.ide.expui.inline.refresh.svg) Refresh IDEA Data Source.    |
+| Source root | Select a [source root](https://www.jetbrains.com/help/idea/content-roots.html.md#sources-root) where the generated entity classes should be saved. |
+| Options |    Select which additional data to include in the generated entity classes:       * Migrate indexes and constraints: include [indexes](https://www.jetbrains.com/help/idea/indexes.html.md) and unique constraints from tables in [@Table annotations](https://jakarta.ee/specifications/persistence/3.2/apidocs/jakarta.persistence/jakarta/persistence/table).    * Migrate default values: include default column values in [@ColumnDefault annotations](https://docs.hibernate.org/orm/7.4/userguide/html_single/#schema-generation-column-default-value).    * Use table schema: explicitly specify the database schema in [@Table annotations](https://jakarta.ee/specifications/persistence/3.2/apidocs/jakarta.persistence/jakarta/persistence/table) .    |
+| Target package |     Select a package where the generated entity classes should be saved.      > **Tip:** > If there are no packages in your project, click ![Three dots icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.ide.general.ellipsis.svg) and then ![Folder icon with a plus in the lower-right corner](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.ide.expui.actions.newFolder.svg) New Package. In the dialog that opens, specify the package name and click OK.    |
+|  Other settings ![Arrow pointing down](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.ide.expui.general.chevronDown.svg)  |  Open [JPA Reverse Engineering settings](#settings).  |
+| Language |    > **Note:** > This option is displayed only if the project supports Kotlin.      Select whether entity classes should be generated in Java or Kotlin.     |
+
+Spring Data JDBC:
+
+The top part of the dialog displays options that apply to all generated entity classes:
+
+| Item | Description |
+| --- | --- |
+| DB connection |     Select which database schema you want to reverse engineer.       You need to select an existing [data                         source](https://www.jetbrains.com/help/idea/managing-data-sources.html.md) from the Database tool window or create a new one by clicking ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.add.svg).      > **Tip:** > To sync the IDE with the database, click ![](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.ide.expui.inline.refresh.svg) Refresh IDEA Data Source.    |
+| Source root | Select a [source root](https://www.jetbrains.com/help/idea/content-roots.html.md#sources-root) where the generated entity classes should be saved. |
+| Options |    Select which additional data to include in the generated entity classes:       * Use table schema: explicitly specify the database schema in [@Table annotations](https://docs.spring.io/spring-data/jdbc/docs/current/api/org/springframework/data/relational/core/mapping/Table.html) .    |
+| Target package |     Select a package where the generated entity classes should be saved.      > **Tip:** > If there are no packages in your project, click ![Three dots icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.ide.general.ellipsis.svg) and then ![Folder icon with a plus in the lower-right corner](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.ide.expui.actions.newFolder.svg) New Package. In the dialog that opens, specify the package name and click OK.    |
+| Language |    > **Note:** > This option is displayed only if the project supports Kotlin.      Select whether entity classes should be generated in Java or Kotlin.     |
+
+<a id="dialog-mapping-options"></a>
+
+### Entity mapping options
+
+JPA / Spring Data JPA:
+
+The bottom-left part of the dialog lists tables and views from the selected database, grouped by type and current mapping status:
+
+* Mapped Relations: tables and views already mapped to entities. Items that are not fully mapped are labeled with unmapped columns.
+
+* Tables: tables not mapped to any entities.
+
+* Views: views not mapped to any entities.
+
+When you select a table, view,  or relation, the bottom-right part of the dialog lists its mappable elements, also grouped by status:
+
+* Mapped Columns: columns already mapped to entity attributes.
+
+* Columns: columns not mapped to any entity attributes.
+
+* References: foreign keys in other tables that point to this table and are not mapped to any attributes in this table's entity.
+
+For each mappable item, the dialog displays the following options:
+
+| Item | Description |
+| --- | --- |
+| Class name |     Specify the name of the generated entity class.       IntelliJ IDEA fills this value automatically based on the table name and the [JPA Reverse Engineering settings](#settings).     |
+| Parent |    Select a [mapped superclass](https://jakarta.ee/specifications/persistence/3.2/jakarta-persistence-spec-3.2#mapped-superclasses) that will be the parent for the generated entity class.    |
+| ID generation |    > **Note:** > This option is displayed only for tables with a primary key of the UUID, Short, Integer, or Long type.      Select an ID generation strategy for primary keys:        * NONE: no automated strategy; the application must assign the ID before the entity is persisted.    * SEQUENCE: the ID is generated by the selected database sequence and assigned by the persistence provider when the entity is persisted (before the `INSERT` statement).    * IDENTITY: the ID is generated and assigned by the database using an auto-increment, serial, or identity column when the entity is persisted (during the `INSERT` statement).    * UUID: the ID is generated and assigned by the persistence provider when the entity is persisted (before the `INSERT` statement).                                                Learn more about ID generation strategies from [official Hibernate documentation](https://docs.hibernate.org/orm/7.4/userguide/html_single/#identifiers-generators).    |
+| Id columns |    > **Note:** > This option is displayed only for views and tables without a primary key.      Select which columns should be treated as primary key columns.     |
+|  Column/Reference Name  |     Read-only names of columns in the selected table or view and references to it in other tables.                            Use the checkboxes to select which columns and references to reverse engineer.     |
+|  Attribute  |     Specify names for the generated entity fields.       IntelliJ IDEA fills in these values automatically based on the column name and, if applicable, the [JPA                         Reverse Engineering settings](#settings).                            If you specified a parent class, you can decide for each matching column whether to inherit its attribute from the parent or generate a new one.                              ![Name attribute with a drop-down list showing options to inherit it from parent or create a new attribute](https://resources.jetbrains.com/help/img/idea/2026.3/re_field_inheritance.png)                             If an inherited attribute is not an exact match, the entity will use an [@AttributeOverride annotation](https://jakarta.ee/specifications/persistence/3.2/jakarta-persistence-spec-3.2#a14084).                       |
+|  Mapping Type  |     Select how to map the column or reference to an entity attribute.       For descriptions of all available values, refer to [Available mapping types](#re-mapping-types).                      |
+|   Attribute/Converter/Hibernate Type    |  Select which attribute types, JPA attribute converters, or Hibernate custom types to use for the generated entity fields.  |
+
+Spring Data JDBC:
+
+The bottom-left part of the dialog lists tables  from the selected database, grouped by type and current mapping status:
+
+* Mapped Relations: tables already mapped to entities. Items that are not fully mapped are labeled with unmapped columns.
+
+* Tables: tables not mapped to any entities.
+
+When you select a table or relation, the bottom-right part of the dialog lists its mappable elements, also grouped by status:
+
+* Mapped Columns: columns already mapped to entity attributes.
+
+* Columns: columns not mapped to any entity attributes.
+
+* References: foreign keys in other tables that point to this table and are not mapped to any attributes in this table's entity.
+
+For each mappable item, the dialog displays the following options:
+
+| Item | Description |
+| --- | --- |
+| Class name |     Specify the name of the generated entity class.       IntelliJ IDEA fills this value automatically based on the table name and the [JPA Reverse Engineering settings](#settings).     |
+| ID generation |    > **Note:** > This option is displayed only for tables with a primary key of the Short, Integer, or Long type.      Select an ID generation strategy for primary keys:                              * NONE: no automated strategy; the ID is generated and assigned by the database using an auto-increment, serial, or identity column when the entity is saved (during the `INSERT` statement).    * SEQUENCE: the ID is generated by the selected database sequence and assigned by Spring Data JDBC when the entity is saved (before the `INSERT` statement).                          |
+| Id columns |    > **Note:** > This option is displayed only for  tables without a primary key.      Select which columns should be treated as primary key columns.     |
+|  Column/Reference Name  |     Read-only names of columns in the selected table  and references to it in other tables.                            Use the checkboxes to select which columns and references to reverse engineer.     |
+|  Attribute  |     Specify names for the generated entity fields.       IntelliJ IDEA fills in these values automatically based on the column name and, if applicable, the [JPA                         Reverse Engineering settings](#settings).                                            |
+|  Mapping Type  |     Select how to map the column or reference to an entity attribute.       For descriptions of all available values, refer to [Available mapping types](#re-mapping-types).                      |
+|    Attribute Type   |  Select which attribute types to use for the generated entity fields.  |
+
+<a id="re-mapping-types"></a>
+
+### Available mapping types
+
+JPA / Spring Data JPA:
+
+The Mapping Type drop-down list lets you select how to map a column or reference to an entity attribute during reverse engineering. The available values depend on whether the item represents ordinary data, a database key, or a reference from another table.
+
+<a id="ordinary-columns-jpa"></a>
+
+#### Ordinary columns
+
+| Value | Description | Code example |
+| --- | --- | --- |
+|  Basic  | Map the column to a field of a basic type. |     ```JAVA @Column(name = "status", nullable = false, length = 20) private String status; ```    |
+|  Enum  | Map the column to a separate enum class and then reference it using the `@Enumerated` annotation.  |     ```JAVA Book.java @Enumerated(EnumType.STRING) @Column(name = "status", nullable = false, length = 20) private StatusType status;  StatusType.java public enum StatusType { } ```    |
+|   TODO   |    Map the column to a field of a basic type, but wrap it in a `TODO` comment.      You can invoke an action from the `TODO` comment by placing the caret at the action and pressing [Go to Declaration or Usages shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoDeclaration").     |     ```JAVA /*  TODO [Reverse Engineering] create field to map the 'status' column  Available actions: Uncomment as is \| Remove column mapping     @Column(name = "status", nullable = false, length = 20)     private java.lang.String status; */ ```    |
+
+<a id="primary-keys-jpa"></a>
+
+#### Primary keys
+
+| Value | Description | Code example |
+| --- | --- | --- |
+|  Basic  | Map the column to a field of a basic type and annotate it with `@Id`.  |     ```JAVA @Id @Column(name = "isbn", nullable = false, length = 13) private String isbn; ```    |
+
+<a id="composite-keys-jpa"></a>
+
+#### Composite keys
+
+| Value | Description | Code example |
+| --- | --- | --- |
+| EmbeddedId |  Map the column to a separate embeddable class and then reference it using the [@EmbeddedId annotation](https://jakarta.ee/specifications/persistence/3.2/jakarta-persistence-spec-3.2#a14687).  |     ```JAVA BookAuthor.java @EmbeddedId private BookAuthorId id;  BookAuthorId.java @Embeddable public class BookAuthorId implements Serializable {     @Serial     private static final long serialVersionUID = -8507207156423735624L;     @Column(name = "book_isbn", nullable = false, length = 13)     private String bookIsbn;      @Column(name = "author_id", nullable = false)     private Long authorId; } ```    |
+| IdClass |  Map the column to a separate class and then reference it using the [@IdClass annotation](https://jakarta.ee/specifications/persistence/3.2/jakarta-persistence-spec-3.2#a14836) and `@Id` annotations.  |     ```JAVA BookAuthor.java @IdClass(BookAuthorId.class) public class BookAuthor {     @Id     @Column(name = "book_isbn", nullable = false, length = 13)     private String bookIsbn;     @Id     @Column(name = "author_id", nullable = false)     private Long authorId; }  BookAuthorId.java public class BookAuthorId implements Serializable {     private String bookIsbn;     private Long authorId; } ```    |
+
+<a id="foreign-keys-jpa"></a>
+
+#### Foreign keys
+
+| Value | Description | Code example |
+| --- | --- | --- |
+| Basic | Map the column to a field of a basic type. |     ```JAVA @Column(name = "publisher_id") private Long publisher; ```    |
+| ManyToOne |  Map the column to a reference field with a `@ManyToOne` annotation.  |     ```JAVA @ManyToOne(fetch = FetchType.LAZY) @JoinColumn(name = "publisher_id") private Publisher publisher; ```    |
+| OneToOne |  Map the column to a reference field with a `@OneToOne` annotation.  |     ```JAVA @OneToOne(fetch = FetchType.LAZY) @JoinColumn(name = "publisher_id") private Publisher publisher; ```    |
+| TODO |     Map the column to a reference field with a relationship annotation , but wrap it in a `TODO` comment.       You can invoke an action from the `TODO` comment by placing the caret at the action and pressing [Go to Declaration or Usages shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoDeclaration").     |     ```JAVA /*  TODO [Reverse Engineering] create field to map the 'publisher_id' column  Available actions: Uncomment as is \| Remove column mapping     @ManyToOne(fetch = FetchType.LAZY)     @JoinColumn(name = "publisher_id")     private Publisher publisher; */ ```    |
+
+<a id="references-jpa"></a>
+
+#### References in other tables
+
+| Value | Description | Code example |
+| --- | --- | --- |
+| ManyToMany |  Map the reference to a set and annotate it with `@ManyToMany` and `@JoinTable` annotations.  |     ```JAVA @ManyToMany @JoinTable(name = "book_authors", joinColumns = {@JoinColumn(name = "book_isbn")}, inverseJoinColumns = {@JoinColumn(name = "author_id")}) private Set<Author> authors = new LinkedHashSet<>(); ```    |
+| OneToMany |  Map the reference to a set and point to its foreign key attribute in the `@OneToMany` annotation.  |     ```JAVA @OneToMany(mappedBy = "bookIsbn") private Set<Review> reviews = new LinkedHashSet<>(); ```    |
+| OneToOne |  Map the reference to a single field and point to its foreign key attribute in the `@OneToOne` annotation.  |     ```JAVA @OneToOne(mappedBy = "bookIsbn") private Review reviews; ```    |
+
+Spring Data JDBC:
+
+The Mapping Type drop-down list lets you select how to map a column or reference to an entity attribute during reverse engineering. The available values depend on whether the item represents ordinary data, a database key, or a reference from another table.
+
+<a id="ordinary-columns-jdbc"></a>
+
+#### Ordinary columns
+
+| Value | Description | Code example |
+| --- | --- | --- |
+|  Basic  | Map the column to a field of a basic type. |     ```JAVA private String status = ""; ```    |
+|  Enum  | Map the column to a separate enum class and then reference it.  |     ```JAVA Book.java @Nullable private StatusType status;  StatusType.java public enum StatusType { } ```    |
+|   TODO   |    Map the column to a field of a basic type, but wrap it in a `TODO` comment.      You can invoke an action from the `TODO` comment by placing the caret at the action and pressing [Go to Declaration or Usages shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoDeclaration").     |     ```JAVA /*  TODO [Reverse Engineering] create field to map the 'status' column  Available actions: Uncomment as is \| Remove column mapping     private java.lang.String status = ""; */ ```    |
+
+<a id="primary-keys-jdbc"></a>
+
+#### Primary keys
+
+| Value | Description | Code example |
+| --- | --- | --- |
+|  Basic  | Map the column to a field of a basic type and annotate it with `@Id`.  |     ```JAVA @Id private String isbn = ""; ```    |
+
+<a id="composite-keys-jdbc"></a>
+
+#### Composite keys
+
+| Value | Description | Code example |
+| --- | --- | --- |
+| EmbeddedId |  Map the column to a separate embeddable class and then reference it.  |     ```JAVA BookAuthor.java @Nullable @Id @Embedded.Nullable private BookAuthorId id;  BookAuthorId.java @NullMarked public class BookAuthorId {     private String bookIsbn = "";     private Long authorId = 0L; } ```    |
+
+<a id="foreign-keys-jdbc"></a>
+
+#### Foreign keys
+
+| Value | Description | Code example |
+| --- | --- | --- |
+| Basic | Map the column to a field of a basic type. |     ```JAVA @Nullable @Column("publisher_id") private Long publisher; ```    |
+| Reference |  Map the column to an [AggregateReference](https://docs.spring.io/spring-data/jdbc/docs/current/api/org/springframework/data/jdbc/core/mapping/AggregateReference.html) field.  |     ```JAVA @Nullable @Column("publisher_id") private AggregateReference<Publisher, Long> publisher; ```    |
+| TODO |     Map the column to  an `AggregateReference` field, but wrap it in a `TODO` comment.       You can invoke an action from the `TODO` comment by placing the caret at the action and pressing [Go to Declaration or Usages shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoDeclaration").     |     ```JAVA /* TODO [Reverse Engineering] create field to map the 'publisher_id' column Available actions: Uncomment as is \| Remove column mapping    @Nullable    @Column("publisher_id")    private AggregateReference<Publisher, Long> publisher;  */ ```    |
+
+<a id="references-jdbc"></a>
+
+#### References in other tables
+
+| Value | Description | Code example |
+| --- | --- | --- |
+| Set |  Map the reference to a set and point to its foreign key column in the [@MappedCollection annotation](https://docs.spring.io/spring-data/jdbc/docs/current/api/org/springframework/data/relational/core/mapping/MappedCollection.html).  |     ```JAVA @Nullable @MappedCollection(idColumn = "book_isbn") private Set<Review> reviews; ```    |
+| Single |  Map the reference to a single field and point to its foreign key column in the [@MappedCollection annotation](https://docs.spring.io/spring-data/jdbc/docs/current/api/org/springframework/data/relational/core/mapping/MappedCollection.html).  |     ```JAVA @Nullable @MappedCollection(idColumn = "book_isbn") private Review reviews; ```    |
+
+<a id="settings"></a>
+
+## Reference: JPA Reverse Engineering settings
+
+> **TL;DR**
+> Windows and Linux: `File | Settings | Tools | JPA Reverse Engineering`
+>
+>
+>
+> macOS: `IntelliJ IDEA | Settings | Tools | JPA Reverse Engineering`
+
+The JPA Reverse Engineering settings let you configure how IntelliJ IDEA should map database tables and columns into entities and entity fields during reverse engineering.
+
+![JPA Reverse Engineering settings](https://resources.jetbrains.com/help/img/idea/2026.3/reverse_engineering_settings.png)
+
+<a id="general"></a>
+
+### Base settings
+
+| Item | Description |
+| --- | --- |
+| Use FetchType.LAZY for @OneToOne and @ManyToOne associations | Set the [fetching strategy](https://jakarta.ee/specifications/persistence/4.0/apidocs/jakarta.persistence/jakarta/persistence/manytoone#fetch()) to `FetchType.LAZY` for `@OneToOne` and `@ManyToOne` associations. |
+| Use validation annotations (NotNull, Size, etc…) | Annotate entity fields with [Jakarta Bean Validation constraints](https://jakarta.ee/learn/docs/jakartaee-tutorial/current/beanvalidation/bean-validation/bean-validation.html#_using_jakarta_bean_validation_constraints) (such as `@NotNull` or `@Size`) inferred from column metadata. |
+| Convert the table name to a singular form to generate the class name |    When naming entity classes, convert plural table names to their singular form.     For example, if a table is named `users`, the generated entity class will be named `User` instead of `Users`.    |
+| Replace ORM references with basic type attributes |    Map foreign key columns as basic attributes instead of relationship fields.     For example, for a foreign key column named `customer_id`, this will generate a `Long customerId` attribute instead of a `@ManyToOne Customer customer` relationship field.    |
+
+<a id="tables-column-comments"></a>
+
+### Table & column comments
+
+The Table & column comments settings let you select what to do with comments from tables and columns:
+
+* @Comment annotation: insert them into Hibernate `@Comment` annotations. > **Note:** > If you plan to [generate DDL scripts](https://www.jetbrains.com/help/idea/database-versioning.html.md) from code in the future, this is the only comment type that can be included in the scripts.
+
+* Java Doc: insert them into [Javadoc comments](https://www.jetbrains.com/help/idea/javadocs.html.md).
+
+* Ignore: do not insert them into the code at all.
+
+<a id="naming-rules"></a>
+
+### Naming rules
+
+The Naming Rules settings let you configure how table and column names should be converted into the names of entity classes and fields. This is useful when your database follows specific naming conventions that you do not want to carry over to the generated code, such as prefixes or suffixes.
+
+You can select one of the following strategies:
+
+* Configs: configure settings related to prefixes and suffixes:
+
+| Item | Description |
+| --- | --- |
+| Prefixes to skip in table name |    Specify which prefixes should be stripped from table names when naming entity classes.     For example, if you enter `sys_` in this field and a table is named `sys_users`, the generated entity class will be named `User` instead of `SysUser`.      If you want to enter multiple values, separate them with commas.    |
+| Prefixes to skip in column name |    Specify which prefixes should be stripped from column names when naming entity fields.     If you want to enter multiple values, separate them with commas.    |
+| Suffixes to skip in table name |    Specify which suffixes should be stripped from table names when naming entity classes.     If you want to enter multiple values, separate them with commas.    |
+| Suffixes to skip in column name |    Specify which suffixes should be stripped from column names when naming entity fields.     If you want to enter multiple values, separate them with commas.    |
+| Reserved keyword field suffix |    Specify which suffix should be appended to the entity field name if it conflicts with a [reserved Java keyword](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/_keywords.html).     For example, if you set this suffix to `Field` and a column is named `class`, the generated entity field will be named `classField`.    |
+
+* Algorithm: write custom naming logic in Java. If you select this option, a code editor appears. It includes method stubs that you can adapt to your database's naming conventions.
+
+<a id="type-mappings"></a>
+
+### Mapping types
+
+The Mapping Types settings let you override the default SQL-to-Java type mappings. Depending on your needs, you can map an SQL type to a Java attribute type, a JPA attribute converter, or a Hibernate custom type. This is useful when your application will work with database-specific types, encrypt data, or support multiple database management systems that use different SQL types for the same kind of data.
+
+You can override the type mappings for the following database management systems:
+
+* [H2](https://www.jetbrains.com/help/idea/h2.html.md)
+
+* [HSQLDB](https://www.jetbrains.com/help/idea/hsqldb.html.md)
+
+* [IBM Db2 LUW](https://www.jetbrains.com/help/idea/ibm-db2-luw.html.md)
+
+* [MariaDB](https://www.jetbrains.com/help/idea/mariadb.html.md)
+
+* [Microsoft SQL Server](https://www.jetbrains.com/help/idea/microsoft-sql-server.html.md)
+
+* [MySQL](https://www.jetbrains.com/help/idea/mysql.html.md)
+
+* [Oracle](https://www.jetbrains.com/help/idea/oracle.html.md)
+
+* [PostgreSQL](https://www.jetbrains.com/help/idea/postgresql.html.md)
+
+The following video demonstrates how to override a type mapping to use the Hibernate `@JavaType` annotation:
+
+[Video](https://www.youtube.com/v/7vGgBHwm_Ck?t=89)
+

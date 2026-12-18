@@ -1,0 +1,238 @@
+# Code completion
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> Configure: Settings ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")) `| Editor | General | Code Completion | Popup`
+>
+>
+>
+> For automatic completion, enable Show suggestions as you type
+>
+>
+>
+> Basic completion: [Basic shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "CodeCompletion")
+>
+>
+>
+> To reject all suggestions, press [Escape shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEscape")
+
+Basic code completion helps you complete   the names of classes, methods,  fields,  and keywords within the visibility scope.
+
+IntelliJ IDEA analyzes the context and suggests the choices that are reachable from the current caret position.  Suggestions also include [Live
+templates](https://www.jetbrains.com/help/idea/using-live-templates.html.md). Completion is available for a non-English keyboard layout.
+
+<a id="invoke-basic-completion"></a>
+
+Procedure: Invoke basic completion
+
+* By default, IntelliJ IDEA displays the code completion popup automatically as you type.
+
+Alternatively, you can press [Basic shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "CodeCompletion") or select `Code | Code Completion | Basic` from the main menu.
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/ij_basic_completion_demo.mp4)
+
+* Invoking code completion for the second time shows inaccessible classes and members (these can be made public by [applying an intention action](https://www.jetbrains.com/help/idea/intention-actions.html.md)).
+
+* When invoked for the third time in a row, completion looks for suggestions for classes and interface names in the entire project, regardless of dependencies. If the necessary class is not yet [imported](https://www.jetbrains.com/help/idea/creating-and-optimizing-imports.html.md), it will be imported automatically.
+
+* Code completion is available for [custom file types](https://www.jetbrains.com/help/idea/creating-and-registering-file-types.html.md). However, IntelliJ IDEA does not recognize the structure of such files and suggests options regardless of whether they are appropriate in the current context.
+
+<a id="accept"></a>
+
+Procedure: Accept a suggestion from the list
+
+* Press [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEnter") or double-click the relevant list item to insert it to the left of the caret.
+
+* Press [Choose Lookup Item Replace shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorChooseLookupItemReplace") to replace the characters to the right from the caret.
+
+* Use [Complete Current Statement shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorCompleteStatement") to make the current code construct syntactically correct (balance parentheses, add missing braces and semicolons, and so on).
+
+* Use specific keys and custom characters to accept the selected completion suggestion. To enable these features, go to  the Editor | General | Code Completion | Popup settings page [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")  and do the following:
+
+1.  To use specific keys, select the Insert selected suggestion by pressing space, dot, or other context-dependent keys checkbox. These keys depend on the language, your context, and so on. For Java, such keys include `Space`, `Tab`, `[` and `]`, `(` and `)`, and some more.
+
+2.  To also use custom characters, enter the characters into the Additional characters to accept the completion field.
+
+> **Note:**
+> While this setting helps you save time, turning it on may result in items being inserted accidentally.
+
+> **Tip:**
+> Completion in the Stream API chains is aware of type casts, so the list will not only contain items based on the existing call `filter(String.class::isInstance)`, but also automatically typecasted suggestions.
+
+<a id="exclude-prioritize-for-completion"></a>
+
+## Exclude and prioritize classes for completion
+
+<a id="exclude"></a>
+
+Procedure: Exclude a class or package from completion
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Editor | General | Auto Import`.
+
+2. Under Exclude from import and completion, add the names of classes or packages that you want to exclude from completion. The classes you specify here will not appear in the suggestion list.
+
+You can also exclude items from the completion list: press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions") when the list with completion suggestions is open and select the item you want to exclude.
+
+<a id="prioritize-classes"></a>
+
+Procedure: Prioritize classes for completion
+
+This option allows you to import frequently used static methods automatically. When you type a method from a prioritized class, the IDE shows completion suggestions. Selecting a suggestion from the list inserts the corresponding import statement without requiring manual edits.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Editor | General | Auto Import`.
+
+2. In the Include auto-import of static members in completion section, click ![the Add button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) or press [New Directory… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "FileChooser.NewFolder").
+
+3. Specify the class you want to add to the list.
+
+You can exclude some members that should never be added to static imports, such as `of`, `valueOf`, and so on. To do so, use `-`, for example:
+
+```GENERIC
+-java.util.Objects.requireNonNull
+```
+
+4. To the right from the class name, you can also select whether you want to prioritize it in the current project only or in all projects (globally).
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/ij_prioritized_class_auto_import.mp4)
+
+<a id="code_completion_settings"></a>
+
+## Configure code completion settings
+
+To configure code completion options, go to  the Editor | General | Code Completion | Popup settings page [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") .
+
+You can choose the following settings:
+
+|    Item   |    Description   |
+| --- | --- |
+| Match case | Select if you want the letter case to be taken into account for completion suggestions. Choose whether you want to match the case for the first letter or for all letters.  |
+|  Automatically insert single suggestions for  | Automatically complete code if there is only one suggestion for basic and smart type-matching completion.  |
+| Sort suggestions alphabetically |     Select if you want to sort items in the suggestion list in the alphabetical order instead of sorting them by relevance.       You can change this behavior at any time by clicking ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.more.svg) in the suggestion list and toggling the Sort by Name option.     |
+|  Show suggestions as you type  | Select if you want the suggestion list to be invoked automatically, without having to call completion explicitly. This option is enabled by default.  |
+|  Insert selected suggestion by pressing space, dot, or other context-dependent keys | Select if you want to insert the selected suggestion by typing certain keys that depend on the language, your context, and so on.  For Java, such keys include Space, Tab, [ and ], ( and ), and some more.   |
+|  Show the documentation popup in  |     Automatically [show a popup](#doc-in-completion) for each item in the suggestion list with the documentation for the class, method, or field currently highlighted in the lookup list.      When this option is disabled, press [Quick Documentation shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "QuickJavaDoc") to display documentation for elements.      In the field to the right, specify the delay (in milliseconds), after which the popup should appear.     |
+|    Insert parentheses automatically when applicable    |     If this option is enabled, IntelliJ IDEA automatically inserts a pair of opening and closing parentheseswhen you complete a function/method.       ![Insert parentheses on completion is enabled](https://resources.jetbrains.com/help/img/idea/2026.3/ws_smart_keys_insert_parentheses_on.animated.gif)      Clear the checkbox to suppress inserting parentheses automatically.                        If you use an opening parentheses `(` instead of [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEnter") to apply the selected item from a completion list, parentheses will be inserted automatically no matter whether the option is turned on or off.      ![Insert parentheses on completion is disabled. Parentheses are still inserted on completion with an opening brace.](https://resources.jetbrains.com/help/img/idea/2026.3/ws_smart_keys_complete_with_parentheses.animated.gif)      To use an opening parentheses `(` instead of [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEnter") to apply the selected item from a completion list,   open the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")), go to `Editor \| General \| Code Completion \| Popup`, and select the Insert selected suggestion by pressing space, dot, or other context-dependent keys  checkbox.       For more information, refer to [Use specific keys to insert suggestions](#shortcuts_to_accept_suggestions).     |
+| Command Completion   |
+| Enable command completion   | Show command completion suggestions when you type a dot in the editor. [Command completion](https://www.jetbrains.com/help/idea/command-completion.html.md) serves as an entry point to various commands that represent common code actions.  |
+| Show command completion as a separate group | Group command completion suggestions separately to better distinguish them from other suggestions. |
+| Enable command completion for read-only files | Show command completion suggestions for navigating the codebase, searching for usages, and copying references in read-only files.  |
+|   HTML   |
+|   Enable the auto-popup of tag name code completion when typing in HTML text   |     In the HTML context, IntelliJ IDEA by default shows completion suggestions even when you type plain text without an opening angle bracket.       Clear the checkbox to turn the auto-popup off.     |
+|  JavaScript  |
+|  Only type-based completion  |     By default, IntelliJ IDEA suggests completion for symbols regardless of their types. With this approach, in complicated cases the list shows multiple completion variants.       To make completion more precise, select this option. The completion list will strongly depend on the IntelliJ IDEA inference. As a result, the list may remain empty in case of poor inference.     |
+|  Suggest items with optional chaining for nullable types  |    By default, IntelliJ IDEA suggests completion for symbols with the [optional chaining operator (?)](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Optional_chaining). Clear this checkbox to suppress this behavior.     |
+|  Expand method bodies in completion for overrides  |     By default,   when you want to override a method from the parent class or interface and select this method from the list of completion suggestions, IntelliJ IDEA automatically adds parameters, generates a `super()` call, and adds the type information, if possible.        Clear this checkbox to suppress automatic generation of method bodies for overrides during completion.     |
+|  Completion of names  |      * Suggest variable and parameter names: By default, the checkbox is cleared. When it is selected, IntelliJ IDEA suggests names for new class fields, variables, and parameters during their declaration. These suggestions are based on the names of classes, types, and interfaces that are defined in your project, in the libraries you are using, and in standard APIs.    * Suggest names for class fields The option is turned off by default.    * Add type annotations for suggested parameter names: Select this checkbox to supply each completion suggestion with information on its type. The checkbox is available only when the Suggest variable and parameter names checkbox is selected.    |
+|  Parameter Info  |
+|  Show parameter name hints on completion  |  Select if you want hints for parameter values to be displayed.  |
+|  Show the parameter info popup in  |     Select this checkbox to have IntelliJ IDEA automatically show a popup with all available method signatures when an opening bracket is typed in the editor, or a method is selected from the suggestion list.       In the text field to the right, specify the delay (in milliseconds) after when the popup window should appear.       If this checkbox is not selected, use [Parameter Info shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ParameterInfo") to show parameter info.     |
+|  Show full method signatures  |  If this checkbox is selected, the parameter info displays full signatures, including method name and returned type.  |
+|  SQL  |
+| Suggest objects from |    Select where the objects are suggested from:       * The current search path only: only the schema selected for a console. For more information about selecting a schema, refer to [Set the default schema for a query console](https://www.jetbrains.com/help/idea/schemas.html.md#set_default_schema_query_console).    * The current scope: the schema currently selected for a console and system schemas (for example, `pg_catalog` in PostgreSQL.    * All available schemas: all introspected schemas.     The current path only:     ![Objects suggested from the current path only](https://resources.jetbrains.com/help/img/idea/2026.3/suggest_objects_from_search_path.png)   The current scope:     ![Objects suggested from all the schemas](https://resources.jetbrains.com/help/img/idea/2026.3/suggest_objects_from_the_current_scope.png)   All schemas:     ![Objects suggested from all the schemas](https://resources.jetbrains.com/help/img/idea/2026.3/suggest_objects_from_all_schemas.png)    |
+| Qualify objects with |    Select when to qualify the objects with databases, schemas, tables and views, and aliases of tables and views.         * Always: the qualified object names are always used, for example `<schema_name>.<object_name>`.    * On collisions: the qualified object name is used only if the short name is ambiguous, for example, when there is the object with the same name in more than one schema.    * Never: the unqualified object names are always used.      Table/View: Always:    ![Objects always qualified with tables](https://resources.jetbrains.com/help/img/idea/2026.3/qualify_objects_with_tables_always.png)   Table/View: Never:    ![Objects never qualified with tables](https://resources.jetbrains.com/help/img/idea/2026.3/qualify_objects_with_tables_never.png)    |
+| Qualify objects in |    Select when to qualify the objects in the given cases.         * Always: the qualified object names are always used, for example `<schema_name>.<object_name>`.    * On collisions: the qualified object name is used only if the short name is ambiguous, for example, when there is the object with the same name in more than one schema.    * Never: the unqualified object names are always used.      JOIN completion: Always:    ![Objects in JOIN completions always qualified](https://resources.jetbrains.com/help/img/idea/2026.3/qualify_objects_in_join_completions_always.png)   JOIN completion: Never:    ![Objects in JOIN completions never qualified](https://resources.jetbrains.com/help/img/idea/2026.3/qualify_objects_in_join_completions_never.png)    |
+| Use aliases in completion for JOIN | Creates aliases for tables in the `JOIN` statement.     ![Use aliases in completion for JOIN](https://resources.jetbrains.com/help/img/idea/2026.3/db_use_aliases_in_completion_for_join.png)  |
+| Invert order of operands in auto-generated ON clause | Switches operands in the `ON` clause. When the checkbox is cleared, the `FROM` table comes the first in the `JOIN` condition.     ![Invert order of operands in auto-generated ON clause](https://resources.jetbrains.com/help/img/idea/2026.3/db_invert_order_of_operands_in_on_clause.png)  |
+| Suggest non-strict foreign keys based on the name matching |    Generates you a list of possible code completion suggestions for `JOIN` statements. The code completion list includes suggestions of the columns from other tables that have the same names as columns from the table in the `JOIN` statement.     Read more about debugging rules for this option in [Debug rules for virtual foreign keys](https://www.jetbrains.com/help/idea/virtual-foreign-keys.html.md#debug-rules-for-virtual-foreign-keys).     Checkbox selected:    ![Suggest Non Strict Foreign Keys Based On The Name Matching is On](https://resources.jetbrains.com/help/img/idea/2026.3/db_suggest_non_strict_foreign_keys_based_on_the_name_matching_on.png)   Checkbox cleared:    ![Suggest Non Strict Foreign Keys Based On The Name Matching is Off](https://resources.jetbrains.com/help/img/idea/2026.3/db_suggest_non_strict_foreign_keys_based_on_the_name_matching_off.png)    |
+| Automatically add aliases when completing table names | Creates an alias for a table name.     ![Automatically add aliases when completing table names](https://resources.jetbrains.com/help/img/idea/2026.3/db_add_aliases_for_table_names.png)  |
+| Suggest alias names in completion after table names | Suggests an alias for a table name when you use code completion ([Basic shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "CodeCompletion")).      ![Suggest alias names in completion after table names](https://resources.jetbrains.com/help/img/idea/2026.3/db_suggest_alias_names_in_completion.png)  |
+| Custom aliases (table) | You can add a table name and the alias that you want to use for this table. To add the table-alias pair, click the Add alias button (![the Add alias button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg)).     |
+
+<a id="completion_tips"></a>
+
+## Completion tips and tricks
+
+<a id="autocomplete_http_constants_by_typing_the_code_number"></a>
+
+Procedure: Autocomplete HTTP constants by typing the code number
+
+* After you specify an imported package name, such as `http`, you can type `404` to autocomplete the value to `http.StatusNotFound`.
+
+<a id="wildcards"></a>
+
+Procedure: Narrow down the suggestion list
+
+* Narrow down the suggestion list by typing any part of a word (even characters from somewhere in the middle) or invoking code completion after a dot separator .
+
+IntelliJ IDEA displays suggestions containing the characters you've entered, regardless of their position. This makes the use of wildcards unnecessary.
+
+![codeCompletionWildcard.png](https://resources.jetbrains.com/help/img/idea/2026.3/codeCompletionWildcard.png)
+
+In case of CamelCase or snake_case names, type the initial letters only. IntelliJ IDEA automatically recognizes and matches the initial letters.
+
+<a id="negate"></a>
+
+Procedure: Negate an expression
+
+You can negate an expression in Java by pressing `!` after you have selected it from the suggestion list. As a result, the expression will be negated:
+
+Negating an expression works this way if you have the Insert selected suggestion by pressing space, dot, or other context-dependent keys option enabled in the Code Completion settings
+page, or invoke code completion explicitly, or change a selection in the suggestion list explicitly.
+
+Procedure: Completion shortcuts
+
+You can use the following [live templates](https://www.jetbrains.com/help/idea/using-live-templates.html.md) shortcuts for one of the most frequently used statements:
+
+* `sout`: prints `System.out.printIn()`
+
+* `soutm`: adds the current class and method names
+
+* `soutp`: adds method parameter names and values
+
+* `soutv`: adds the last variable value
+
+* `soutc`: inserts the `System.out::printIn` method reference where a consumer function is expected
+
+<a id="info"></a>
+
+Procedure: View reference
+
+* You can use the [Quick Definition view](https://www.jetbrains.com/help/idea/viewing-definition.html.md) by pressing [Quick Definition shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "QuickImplementations") when you select an entry in the suggestion list:
+
+![Quick definition](https://resources.jetbrains.com/help/img/idea/2026.3/lookupListQuickDefView.png)
+
+* You can use the   [Quick Documentation view](https://www.jetbrains.com/help/idea/viewing-reference-information.html.md#inline-quick-documentation) by pressing [Quick Documentation shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "QuickJavaDoc") or [automatically](#docpopup) when you select an entry in the suggestion list:
+
+![Quick documentation](https://resources.jetbrains.com/help/img/idea/2026.3/lookupListQuickDocView.png)
+
+<a id="view_code_hierarchy"></a>
+
+Procedure: View code hierarchy
+
+You can view    [code hierarchy](https://www.jetbrains.com/help/idea/viewing-structure-and-hierarchy-of-the-source-code.html.md)  when you've selected an entry from the suggestion list:
+
+* [Type Hierarchy shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "TypeHierarchy"): view type hierarchy
+
+* [Call Hierarchy shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "CallHierarchy"): view call hierarchy.
+
+* [Method Hierarchy shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "MethodHierarchy"): view method hierarchy.
+
+Watch this video to learn more about how completion works in IntelliJ IDEA:
+
+[Video](https://www.youtube.com/v/jTud6GIqVgk)
+
+<a id="troubleshooting"></a>
+
+## Troubleshooting
+
+If code completion does not work, this may be due to one of the following reasons:
+
+* The Power Save Mode is on (`File | Power Save Mode`). Turning it on minimizes power consumption of your laptop by eliminating the background operations, including error highlighting, on-the-fly inspections, and code completion.
+
+* JDK is not [configured](https://www.jetbrains.com/help/idea/sdk.html.md) for your project.
+
+* Your file does not reside in a content root and is not [bound to a build path](https://www.jetbrains.com/help/idea/content-roots.html.md#specify_output_path), so it does not get the required class definitions and resources needed for code completion.
+
+* A file containing classes and methods that you want to appear in the completion suggestion list is marked as a plain text file.
+
+* External libraries that contain methods that you want to appear in the completion suggestion list are not [added as dependencies or global libraries](https://www.jetbrains.com/help/idea/library.html.md).
+
+* Code completion popup might not appear automatically if it takes too long to gather the completion options. For example, if the computer is busy with another task. In this case, you may still activate the completion popup manually via [Basic shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "CodeCompletion").
+
+## See also
+
+### Getting Started
+
+[Editor basics](https://www.jetbrains.com/help/idea/using-code-editor.html.md)
+

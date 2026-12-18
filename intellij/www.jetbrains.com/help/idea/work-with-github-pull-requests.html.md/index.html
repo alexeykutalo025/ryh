@@ -1,0 +1,209 @@
+# Review incoming GitHub pull requests
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+Pull requests are used in open-source projects or in some corporate workflows to manage changes from contributors and to initiate code review before such changes are merged.
+
+You can receive a request to review code changes from your colleague or a fellow contributor. As a pull request reviewer, you can give your feedback directly in IntelliJ IDEA:
+
+1.  [Select a pending review request](#incoming_pull_requests) in the Pull Requests tool window.
+
+2.  [Submit your comments and suggestions](#provide-feedback).
+
+3.  [Merge or close the pull request](#merge-or-close-an-incoming-pull-request).
+
+> **Tip:**
+> For information about creating a pull request, refer to [Create and merge GitHub pull requests](https://www.jetbrains.com/help/idea/create-and-merge-github-pull-requests.html.md).
+
+<a id="incoming_pull_requests"></a>
+
+## Manage incoming pull requests
+
+If you are a project maintainer, and you have a GitHub remote configured for your project, you can view and manage incoming pull requests directly from IntelliJ IDEA.
+
+To open the Pull Requests tool window, select `Git | GitHub | View Pull Requests` in the main menu.
+
+![GitHub Pull Requests tool window](https://resources.jetbrains.com/help/img/idea/2026.3/incoming_pull_requests.png)
+
+In the Pull Requests tool window, you can:
+
+* Filter requests by state, author, label, assignee, and review status.
+
+* Sort pull requests by their activity status: newest, oldest, most or least commented, recently or least recently updated.
+
+* Jump to a pull request on GitHub: select a pull request and choose View Pull Request in Browser from the context menu.
+
+When you double-click a pull request from the list, you can see the overview and timeline tabs.
+
+![Pull Requests tab with an open pull request](https://resources.jetbrains.com/help/img/idea/2026.3/pull_request_options.png)
+
+In this view, you can:
+
+* View the timeline of a selected pull request to track its progression.
+
+* Select a particular commit to filter the list of changes.
+
+* Mark files as viewed to track your review progress. For more information, refer to [Mark files as viewed](#mark-pull-request-files-as-viewed).
+
+* Create a local branch based on incoming changes: open a pull request, click the branch with incoming changes, and choose Checkout 'branch name' in the context menu.
+
+To learn about more options, refer to [Review a pull request](#provide-feedback).
+
+> **Tip:**
+> To make sure you always have the latest information about the pull requests, press [Refresh shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Refresh"). Alternatively, right-click the list of pull requests and select Refresh List.
+
+<a id="provide-feedback"></a>
+
+## Review a pull request
+
+When there are changes that require your attention, a white dot marks the Pull Requests tool window and the unseen pull requests are marked with blue dots.
+
+![A blue dot on the pull requests tool window icon](https://resources.jetbrains.com/help/img/idea/2026.3/gh_pending_updates.png)
+
+<a id="provide-feedback_steps"></a>
+
+Procedure:
+
+1. In the main menu, go to `Git | GitHub | View Pull Requests`.
+
+2. In the list of pull requests, select the one you want to work with and double-click it.
+
+IntelliJ IDEA opens an overview of the selected pull request.
+
+![Tab with an overview of the selected pull request](https://resources.jetbrains.com/help/img/idea/2026.3/view_pull_request.png)
+
+* Next to the title, there is the pull request number. Click it if you want to open the pull request on GitHub.
+
+* When you click View Timeline, a new tab opens that shows the pull request's progression and high-level comments on a pull request as a whole.
+
+* To filter the list of changed files, select the commit you want to investigate in Changes from.
+
+* To track your review progress, mark files as viewed: hover over a file in the list of changed files and select the checkbox next to it. Files that you have not viewed yet are marked with a dot. To mark a file as not viewed, clear its checkbox. Alternatively, right-click one or more files and select Mark as Viewed or Mark as Not Viewed. The viewed state is synchronized with GitHub. The viewed state is available only when all commits of the pull request are selected in Changes from. When you select a single commit, the list of files does not show whether files are viewed.
+
+* Right-click any file to open the context menu for this file.
+
+* In case there are any comments or suggestions, there is a counter with the number of comments in the list of files.
+
+3. To start your review, click the branch with incoming changes and choose Checkout 'branch name' in the context menu. Alternatively, right-click the pull request in the list and select Checkout Branch.
+
+![Checkout branch with incoming changes](https://resources.jetbrains.com/help/img/idea/2026.3/local_branch_from_pr.png)
+
+By checking out the branch, you get the full context to test the incoming changes and check how they work.
+
+> **Tip:**
+> To review the pull request without switching branches in your current project, [open it in a Git worktree](#open-pull-request-in-worktree).
+
+After the successful checkout, IntelliJ IDEA starts the Review mode. That means you can see the highlighted changes and comments not only in the Diff tab ([Show Diff shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Diff.ShowDiff")), but right in the editor ([Jump to Source shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Console.TableResult.NavigateAction")).
+
+> **Note:**
+> You can configure the review mode or disable it in the top-right corner of the editor by clicking Review Mode.
+>
+>
+>
+> ![Popup with options](https://resources.jetbrains.com/help/img/idea/2026.3/disable_review_mode.png)
+>
+> You can also customize the color used to indicate changed lines in `Settings | Editor | Color Scheme | Code Review`.
+
+4. Hover over the file you want to investigate and click ![the Edit Source icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.editSource.svg). Alternatively, right-click it and select Jump to Source [Jump to Source shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Console.TableResult.NavigateAction") from the context menu.
+
+In the file that opens, pink markers in the gutter indicate the changes and the comments that are available for review.
+
+Clicking the comment icons in the gutter will hide and open the comments.
+
+![Changes and comments in the review mode](https://resources.jetbrains.com/help/img/idea/2026.3/gh_review_mark_gutter.png)
+
+Clicking the pink markers reveals a popup displaying the original code.
+
+![Review mode - view differences](https://resources.jetbrains.com/help/img/idea/2026.3/github_pull_request_review_view_diff.png)
+
+5. Hover over the gutter and click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.add.svg) to leave a comment.
+
+![Comment field with a suggestion](https://resources.jetbrains.com/help/img/idea/2026.3/gh_add_suggestion.png)
+
+* Select Add Single Comment to post a comment immediately and get other reviewers notified.
+
+* Select Start Review to add multiple comments. Before you submit your review, your comments are marked as Pending, and you can edit or delete them. ![A comment with a thumbs-up reaction](https://resources.jetbrains.com/help/img/idea/2026.3/comment_options.png)
+
+To comment on multiple lines, either click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.add.svg) and drag the blue borders to cover the desired range, or highlight the text first and then click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.add.svg).
+
+> **Tip:**
+> To reduce the horizontal space around the comments, go to `Settings | Advanced Settings | Code Review Tools` and clear the Keep increased margins for Diff threads checkbox.
+
+For suggestions, add your version of the code wrapped in a Markdown code block with the `suggestion` specified as a language.
+
+```
+```suggestion
+Your suggestion for this code line
+```
+```
+
+Navigate between the comments by using ![the Up button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.up.svg) / ![the Down button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.down.svg) in the upper toolbar or pressing [Previous Occurrence shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "BookmarksView.MoveUp") / [Next Occurrence shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "BookmarksView.MoveDown").
+
+To mention a user, type `@` and select the required username from the suggestion popup. You can search by username or by full name. After the mention is added, you can click it to open the user's profile in the browser.
+
+> **Note:**
+> If you do not have the option to leave a comment, check your access rights to the GitHub repository.
+
+6. When you are ready to finish the review, click Submit in the pull request overview.
+
+![After clicking submit, three options appear](https://resources.jetbrains.com/help/img/idea/2026.3/approve-requestchanges-comment-gh.png)
+
+Alternatively, open the VCS widget and click Submit Review.
+
+Select one of the possible outcomes:
+
+* Approve: to approve merging changes.
+
+* Request changes: to submit feedback, a pull request author must apply the suggested changes before merging.
+
+* Comment: to submit a comment without an approval.
+
+If you review the pull request in a linked [Git worktree](https://www.jetbrains.com/help/idea/use-git-worktrees.html.md), you can delete the worktree once you submit the review. For that, select the Delete the worktree checkbox before submitting. IntelliJ IDEA closes the project and deletes the worktree without asking for confirmation.
+
+<a id="open-pull-request-in-worktree"></a>
+
+### Review a pull request in a Git worktree
+
+To review the changes without switching branches in your current project, open the pull request branch in a separate [Git worktree](https://www.jetbrains.com/help/idea/use-git-worktrees.html.md). For that, right-click the pull request in the list and select Open in Worktree. Alternatively, in the pull request details, click the branch with incoming changes and select Open in Worktree.
+
+IntelliJ IDEA fetches the branch, creates a worktree for it in the system temporary directory, and opens the worktree as a separate project with the pull request details.
+
+If the branch is already checked out in another worktree, select whether you want to open that worktree (Open Existing Worktree) or create a new one (Create Anyway).
+
+> **Note:**
+> The Open in Worktree action is available only in projects that contain a single Git repository. It is not available if the pull request branch is already checked out in the current project.
+
+<a id="merge-or-close-an-incoming-pull-request"></a>
+
+## Merge or close an incoming pull request
+
+If you have push access to the repository, after submitting your review and solving all the issues, you can merge or close the pull request.
+
+<a id="merge-or-close-a-pull-request_steps"></a>
+
+Procedure:
+
+1. In the main menu, go to `Git | GitHub | View Pull Requests`.
+
+2. In the list of pull requests, select the one you want to work with and double-click it.
+
+3. At the bottom of the overview, there is a button with merge options that differ depending on the stage of the review process and your push access rights.
+
+![Pull request overview with merge options](https://resources.jetbrains.com/help/img/idea/2026.3/gh_merge_pr.png)
+
+* If you have approved the updates after your review, you can merge the pull request by clicking Merge. For more merge options, click ![the Down arrow](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.chevronDown.svg) and select Squash and Merge to squash the commits with your changes into one before merging them or Rebase to rebase the commits from the pull request branch and add them to the base branch.
+
+* Click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.actions.more.svg) More and select Request Review if you need another opinion on this pull request or Close Pull Request if you do not want to merge it.
+
+* If you are ready to merge the pull request without submitting your review, in the pull request overview, click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.actions.more.svg) `More | Merge Review` and select Merge, Squash and Merge, or Rebase. ![Merge options available before submitting review](https://resources.jetbrains.com/help/img/idea/2026.3/gh_merge_pr_no_review.png)
+
+4. When the pull request is merged, you can delete the merged branch in the tab with the pull request's timeline.
+
+If necessary, you can restore the deleted branch using the browser link that appears in the same timeline view after the deletion.
+
+## See also
+
+### External Links
+
+[https://help.github.com/articles/about-pull-requests/](https://help.github.com/articles/about-pull-requests/)
+

@@ -1,0 +1,240 @@
+# Docker containers
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+Docker containers are runtime instances of the corresponding images. IntelliJ IDEA uses [Docker run configurations](https://www.jetbrains.com/help/idea/docker-run-configurations.html.md) to execute the commands that build Docker images and run containers.
+
+Procedure: Enable the Docker plugin
+
+This functionality relies on the [Docker](https://plugins.jetbrains.com/plugin/7724-docker)  plugin, which  is bundled and enabled in IntelliJ IDEA   by default. If the relevant features are not available, make sure that you did not disable the plugin.
+
+> **Note:**
+> The Docker plugin is available by default only in IntelliJ IDEA  with the Ultimate subscription. For IntelliJ IDEA, you need to install the Docker plugin as described in [Plugins](https://www.jetbrains.com/help/idea/managing-plugins.html.md).
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Plugins`.
+
+2. Find the Docker plugin and click Enable.
+
+<a id="run_image"></a>
+
+Procedure: Run a container from an existing image
+
+You can run a container from any locally existing Docker image that you either [pulled](https://www.jetbrains.com/help/idea/docker-images.html.md#pull-image) or [built](https://www.jetbrains.com/help/idea/docker-images.html.md#build-image) previously.
+
+1. In the Services tool window, select an image and click ![The Create container button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) or select Create Container from the context menu.
+
+2. In the Create Container popup, click Create….
+
+> **Tip:**
+> If you already have a Docker run configuration for this image, the Create Container popup will also contain the name of that run configuration as an option.
+
+3. In the Create Docker Configuration dialog that opens, you can provide a unique name for the configuration and specify a name for the container. If you leave the Container name field empty, Docker will give it a random unique name.
+
+4. When you are done, click Run to launch the new configuration.
+
+This creates and starts the [Docker Image run configuration](https://www.jetbrains.com/help/idea/docker-image-run-configuration.html.md).
+
+<a id="run_image_dockerfile"></a>
+
+Procedure: Run a container from a Dockerfile
+
+1. Open the Dockerfile from which you want to run the container.
+
+2. Click ![Run on Docker](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.gutter.rerun.svg) in the gutter and select to run the container from this Dockerfile.
+
+![The Run on Docker popup](https://resources.jetbrains.com/help/img/idea/2026.3/56_DockerfileRun.png)
+
+This creates and starts the [Dockerfile run configuration](https://www.jetbrains.com/help/idea/dockerfile-run-configuration.html.md) with default settings, which first builds an image based on the Dockerfile and then runs a container based on this image.
+
+To create a run configuration with custom settings, click ![Run on Docker](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.rerun.svg) in the gutter and select New Run Configuration…. You can specify a custom tag for the built image, as well as a name for the container, and a context folder from which to read the Dockerfile. The context folder can be useful, for example, if you have some artifacts outside the scope of your Dockerfile that you would like to add to the file system of the image.
+
+> **Tip:**
+> You can also right-click the Dockerfile in the Project tool window to run a container from it.
+
+<a id="interacting-with-containers"></a>
+
+## Interacting with containers
+
+Created containers are listed in the [Services](https://www.jetbrains.com/help/idea/services-tool-window.html.md#docker) tool window. By default, the Services tool window displays all containers, including those that are not running. To hide stopped containers from the list, click ![The View Options button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.show.svg) in the toolbar, select Docker, and then click Stopped Containers to remove the checkbox.
+
+![Services tool window - Docker - filter](https://resources.jetbrains.com/help/img/idea/2026.3/services_tool_window_docker_filter.png)
+
+When you select a container, you can view the Build Log tab that shows the deployment log produced by the corresponding [Docker run configuration](https://www.jetbrains.com/help/idea/docker-run-configurations.html.md) while creating and starting the container.
+
+![The Build Log tab of a container selected in the Services tool window](https://resources.jetbrains.com/help/img/idea/2026.3/docker-container-build-log-tab.png)
+
+The Dashboard tab provides important information about the container. Besides its name and hash ID, it also lists the environment variables, ports, and volume bindings. You can add, edit, and remove the environment variables, ports, and volume bindings. However, these changes require you to recreate the container and do not change in the [Docker run configuration](https://www.jetbrains.com/help/idea/docker-run-configurations.html.md) that is used to create this container. This means that the changes will not persist when you run the configuration next time.
+
+![The Dashboard tab of a container selected in the Services tool window](https://resources.jetbrains.com/help/img/idea/2026.3/docker-container-dashboard.png)
+
+For more information, refer to [Container dashboard](https://www.jetbrains.com/help/idea/services-tool-window.html.md#docker-container-dashboard).
+
+<a id="execute-command"></a>
+
+Procedure: Execute a command inside a running container
+
+1. In the  Services  tool window, right-click the container name and then click  Exec .
+
+2. In the  Run Command in Container  popup, click  Create and Run…  to create and execute a new command.
+
+Alternatively, you can select one of the commands that you ran previously.
+
+3. In the  Exec  dialog, type the command and click  OK . For example:
+
+|  `ls /tmp`  |    List the contents of the `/tmp` directory     |
+|  `mkdir /tmp/my-new-dir`  |    Create the `my-new-dir` directory inside the `/tmp` directory     |
+|  `/bin/bash`  | Start a `bash` session  |
+
+For more information, refer to the [docker
+exec](https://docs.docker.com/engine/reference/commandline/exec/) command reference.
+
+<a id="inspect"></a>
+
+Procedure: View detailed information about a running container
+
+* In the  Services  tool window, right-click the container name and then click  Inspect  .
+
+The output is rendered as a JSON object on the  Inspection  tab.
+
+For more information, refer to the [docker inspect](https://docs.docker.com/engine/reference/commandline/inspect/) command reference.
+
+<a id="view-processes"></a>
+
+Procedure: View processes running in a container
+
+* In the  Services  tool window, right-click the container name and then click  Show Processes  .
+
+The output is rendered as a JSON array on the  Processes  tab.
+
+For more information, refer to the [docker
+top](https://docs.docker.com/engine/reference/commandline/top/) command reference.
+
+<a id="attach-console"></a>
+
+Procedure: Attach a console to the container output
+
+* In the  Services  tool window, right-click the container and then click  Attach .
+
+The console is attached to the output of the [ENTRYPOINT](https://docs.docker.com/engine/reference/builder/#entrypoint) process running inside a container, and is rendered on the  Attached Console  tab.
+
+For more information, refer to the [docker attach](https://docs.docker.com/engine/reference/commandline/attach/) command reference.
+
+<a id="browse_files"></a>
+
+Procedure: Browse files in a container
+
+You can browse and manage files only in a running container.
+
+1. In the Services tool window, right-click the container and then click Show Files.
+
+2. On the Files tab, expand the nodes of the container's file system, or type a path in the field above the tree.
+
+![The Files tab showing the files in a running container](https://resources.jetbrains.com/help/img/idea/2026.3/docker_container_files.png)
+
+To go to the home directory of the container user, click ![The Home Directory button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.nodes.homeFolder.png) Home Directory. To show or hide hidden files, click ![The Show Hidden Files button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.actions.toggleVisibility.svg) Show Hidden Files.  To reload the tree, click ![The Refresh button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.refresh.svg) Refresh.
+
+For the full list of actions, refer to [Files tab](https://www.jetbrains.com/help/idea/services-tool-window.html.md#docker-container-files) .
+
+<a id="edit_files"></a>
+
+Procedure: Edit container files
+
+1. On the Files tab, double-click a file, or select it and click ![The Open in Editor button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.actions.preview.svg) Open in Editor.
+
+2. Edit the file in the editor. IntelliJ IDEA saves the changes directly to the file in the container.
+
+<a id="manage_files"></a>
+
+Procedure: Manage files and directories
+
+1. On the Files tab, select a file or directory.
+
+2. On the toolbar or in the context menu, click one of the following:
+
+* ![The Create Directory button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.actions.newFolder.svg) Create Directory: create a directory inside the selected directory. To create nested directories, separate their names with a slash, for example, `config/local`.
+
+* ![The Rename button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.edit.svg) Rename ([Rename… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "RenameElement")): rename the selected file or directory.
+
+* ![The Delete button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.delete.svg) Delete: delete the selected file or directory with all its contents.
+
+These actions are available only for files and directories that the container user has permission to modify.
+
+<a id="copy_files_to_container"></a>
+
+Procedure: Copy files to a container
+
+1. In the Services tool window, right-click the container and click Show Files.
+
+2. Drag files or directories from the file manager of your operating system to a directory on the Files tab.
+
+If you drop them on a file, IntelliJ IDEA copies them to the directory that contains this file.
+
+The files are copied, not moved. If a file with the same name already exists in the target directory, IntelliJ IDEA asks whether to overwrite it. If you click No, none of the dragged files are copied.
+
+<a id="copy_files_from_container"></a>
+
+Procedure: Copy files from a container
+
+1. In the Services tool window, right-click the container and click Show Files.
+
+2. On the Files tab, select files or directories and click ![The Download to Scratch button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.download.svg) Download to Scratch.
+
+IntelliJ IDEA copies the selected items to the Docker Files directory under Scratches and Consoles (for more details, refer to [Scratch files](https://www.jetbrains.com/help/idea/scratches.html.md)), into a subdirectory named after the container.
+
+<a id="manage_projects"></a>
+
+## Work with project files in a container
+
+You can open projects in a Docker container and also view the recently opened ones.
+
+![Open Project](https://resources.jetbrains.com/help/img/idea/2026.3/container_open_project.png)
+
+<a id="open_project_in_container"></a>
+
+Procedure: Open a project in a container
+
+1. Open a project that contains `Dockerfile`.
+
+2. Open `Dockerfile` and click ![Run on Docker](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.actions.runAll.svg) in the left gutter to run the project on Docker.
+
+3. In the Services tool window, right-click the container and then click Open Project | Select Directory.
+
+Alternatively, on the `Logs` tab, click Open Project.
+
+4. In the window that opens, select the directory you want to open and click OK.
+
+5. Select where to open your project and confirm that you trust it. The project will open, and you can continue working with it.
+
+<a id="open_recent_projects"></a>
+
+Procedure: Open recent projects in a container
+
+* In the Services tool window, right-click the container, click Open Project | Recent Projects, and select the one you want to open.
+
+Alternatively, on the `Logs` tab, click Open Project drop-down and then click Recent Projects. Then select the one you want to open.
+
+The list of the recent project files is also available on the IntelliJ IDEA Home screen, and you can open it even if your main Docker project is closed.
+
+![Recent Projects](https://resources.jetbrains.com/help/img/idea/2026.3/welcome_screen_recent_projects.png)
+
+<a id="bind_mounts_selinux"></a>
+
+## Bind mounts on SELinux
+
+If the host machine uses [SELinux](https://en.wikipedia.org/wiki/Security-Enhanced_Linux), the security module might prevent processes running inside the container from accessing the mounted files and directories. To avoid this, label the mounted files and directories with the `:z` option. For more information, refer to [Configure the SELinux label](https://docs.docker.com/storage/bind-mounts/#configure-the-selinux-label).
+
+When running Docker containers, IntelliJ IDEA can automatically add the `:z` flag to all volume bindings on the host machine except top-level directories, such as `/bin`.
+
+> **Warning:**
+> This can have security consequences outside the scope of Docker containers that access these bind mounts. Make sure that you [understand the consequences](https://github.com/moby/moby/issues/30934).
+
+<a id="apply_selinux_labels"></a>
+
+Procedure: Apply SELinux labels for bind mounts
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Advanced Settings | Docker`.
+
+2. Select Apply :z mount option to almost any bind volume for SELinux systems..
+
+![Binding for SELinux systems](https://resources.jetbrains.com/help/img/idea/2026.3/docker_selinux_advsetting.png)
+

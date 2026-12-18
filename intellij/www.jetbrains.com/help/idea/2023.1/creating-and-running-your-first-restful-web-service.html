@@ -1,0 +1,262 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat"><html lang="en-US" data-preset="contrast" data-primary-color="#307FFF">
+<!-- Mirrored from www.jetbrains.com/help/idea/2023.1/creating-and-running-your-first-restful-web-service.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 16 Dec 2026 13:36:23 GMT -->
+<head><meta name="robots" content="noindex"><meta charset="UTF-8">  <meta name="built-on" content="2023-07-25T08:23:36.129815816"/><meta name="build-number" content="9771"/>       <script> (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0], j=d.createElement(s),dl=l!='dataLayer'?'&amp;l='+l:'';j.async=true;j.src= '../../../../www.googletagmanager.com/gtm5445.html?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-5P98'); </script><script src="../../../../resources.jetbrains.com/storage/help-app/v6/analytics.js"></script>  <title>Tutorial: Your first RESTful web service | IntelliJ IDEA Documentation</title><script id="virtual-toc-data" type="application/json">[{"id":"new_project","level":0,"title":"Create a new Java Enterprise project","anchor":"#new_project"},{"id":"source_code","level":0,"title":"Explore the default project structure","anchor":"#source_code"},{"id":"app-server","level":0,"title":"Configure the application server","anchor":"#app-server"},{"id":"run_config","level":0,"title":"Create a run configuration","anchor":"#run_config"},{"id":"troubleshooting","level":0,"title":"Troubleshooting","anchor":"#troubleshooting"}]</script><script id="topic-shortcuts" type="application/json">{"ChooseRunConfiguration-ij":{"windows":{"keystrokes":[{"keys":["mod-Alt","mod-Shift","key-F10"]}],"platform":"PC"},"macos":{"keystrokes":[{"keys":["mod-Control","mod-Alt","char-R"]}],"platform":"MAC"},"intellij_idea_classic_macos":{"keystrokes":[{"keys":["mod-Alt","mod-Shift","key-F10"]}],"platform":"MAC"},"macos_system_shortcuts":{"platform":"PC"},"xwin":{"keystrokes":[{"keys":["mod-Alt","mod-Shift","key-F10"]}],"platform":"PC"},"gnome":{"keystrokes":[{"keys":["mod-Alt","mod-Shift","key-F10"]}],"platform":"PC"},"kde":{"keystrokes":[{"keys":["mod-Alt","mod-Shift","key-F10"]}],"platform":"PC"},"emacs":{"keystrokes":[{"keys":["mod-Alt","mod-Shift","key-F10"]}],"platform":"PC"},"sublime_text":{"keystrokes":[{"keys":["mod-Alt","mod-Shift","key-F10"]}],"platform":"PC"},"sublime_text_macos":{"keystrokes":[{"keys":["mod-Control","mod-Alt","char-R"]}],"platform":"MAC"},"netbeans":{"keystrokes":[{"keys":["mod-Alt","mod-Shift","key-F10"]}],"platform":"PC"},"visual_studio":{"keystrokes":[{"keys":["mod-Control","mod-Alt","mod-Shift","char-R"]}],"platform":"PC"},"visual_studio_macos":{"keystrokes":[{"keys":["mod-Command","mod-Alt","mod-Shift","char-R"]}],"platform":"MAC"},"eclipse":{"keystrokes":[{"keys":["mod-Alt","mod-Shift","key-F10"]}],"platform":"PC"},"eclipse_macos":{"keystrokes":[{"keys":["mod-Control","mod-Alt","char-R"]}],"platform":"MAC"}},"ShowSettings-ij":{"windows":{"keystrokes":[{"keys":["mod-Control","mod-Alt","char-S"]}],"platform":"PC"},"macos":{"keystrokes":[{"keys":["mod-Command","char-,"]}],"platform":"MAC"},"intellij_idea_classic_macos":{"keystrokes":[{"keys":["mod-Command","char-,"]}],"platform":"MAC"},"macos_system_shortcuts":{"platform":"PC"},"xwin":{"keystrokes":[{"keys":["mod-Control","mod-Alt","char-S"]}],"platform":"PC"},"gnome":{"keystrokes":[{"keys":["mod-Control","mod-Alt","char-S"]}],"platform":"PC"},"kde":{"keystrokes":[{"keys":["mod-Control","mod-Alt","char-S"]}],"platform":"PC"},"emacs":{"keystrokes":[{"keys":["mod-Control","mod-Alt","char-S"]}],"platform":"PC"},"sublime_text":{"keystrokes":[{"keys":["mod-Control","mod-Alt","char-S"]}],"platform":"PC"},"sublime_text_macos":{"keystrokes":[{"keys":["mod-Command","char-,"]}],"platform":"MAC"},"netbeans":{"keystrokes":[{"keys":["mod-Control","mod-Alt","char-S"]}],"platform":"PC"},"visual_studio":{"keystrokes":[{"keys":["mod-Control","mod-Alt","char-S"]}],"platform":"PC"},"visual_studio_macos":{"keystrokes":[{"keys":["mod-Command","char-,"]}],"platform":"MAC"},"eclipse":{"keystrokes":[{"keys":["mod-Control","mod-Alt","char-S"]}],"platform":"PC"},"eclipse_macos":{"keystrokes":[{"keys":["mod-Command","char-,"]}],"platform":"MAC"}},"Run-ij":{"windows":{"keystrokes":[{"keys":["mod-Shift","key-F10"]}],"platform":"PC"},"macos":{"keystrokes":[{"keys":["mod-Control","char-R"]}],"platform":"MAC"},"intellij_idea_classic_macos":{"keystrokes":[{"keys":["mod-Shift","key-F10"]}],"platform":"MAC"},"macos_system_shortcuts":{"platform":"PC"},"xwin":{"keystrokes":[{"keys":["mod-Shift","key-F10"]}],"platform":"PC"},"gnome":{"keystrokes":[{"keys":["mod-Shift","key-F10"]}],"platform":"PC"},"kde":{"keystrokes":[{"keys":["mod-Shift","key-F10"]}],"platform":"PC"},"emacs":{"keystrokes":[{"keys":["mod-Shift","key-F10"]}],"platform":"PC"},"sublime_text":{"keystrokes":[{"keys":["mod-Shift","key-F10"]}],"platform":"PC"},"netbeans":{"keystrokes":[{"keys":["key-F6"]}],"platform":"PC"},"visual_studio":{"keystrokes":[{"keys":["mod-Control","key-F5"]}],"platform":"PC"},"visual_studio_macos":{"keystrokes":[{"keys":["mod-Control","key-F5"]}],"platform":"MAC"},"eclipse":{"keystrokes":[{"keys":["mod-Alt","mod-Shift","char-X"]}],"platform":"PC"},"eclipse_macos":{"keystrokes":[{"keys":["mod-Command","mod-Shift","key-F11"]}],"platform":"MAC"},"sublime_text_macos":{"platform":"PC"}},"GotoFile-ij":{"windows":{"keystrokes":[{"keys":["mod-Control","mod-Shift","char-N"]}],"platform":"PC"},"macos":{"keystrokes":[{"keys":["mod-Command","mod-Shift","char-O"]}],"platform":"MAC"},"intellij_idea_classic_macos":{"keystrokes":[{"keys":["mod-Command","mod-Shift","char-N"]}],"platform":"MAC"},"macos_system_shortcuts":{"platform":"PC"},"xwin":{"keystrokes":[{"keys":["mod-Control","mod-Shift","char-N"]}],"platform":"PC"},"gnome":{"keystrokes":[{"keys":["mod-Control","mod-Shift","char-N"]}],"platform":"PC"},"kde":{"keystrokes":[{"keys":["mod-Control","mod-Shift","char-N"]}],"platform":"PC"},"emacs":{"keystrokes":[{"keys":["mod-Control","char-X"]},{"keys":["mod-Control","char-F"]}],"platform":"PC"},"sublime_text":{"keystrokes":[{"keys":["mod-Control","char-P"]}],"platform":"PC"},"sublime_text_macos":{"keystrokes":[{"keys":["mod-Command","char-P"]}],"platform":"MAC"},"netbeans":{"keystrokes":[{"keys":["mod-Alt","mod-Shift","char-O"]}],"platform":"PC"},"visual_studio":{"keystrokes":[{"keys":["mod-Control","mod-Shift","char-T"]}],"platform":"PC"},"visual_studio_macos":{"keystrokes":[{"keys":["mod-Command","mod-Shift","char-T"]}],"platform":"MAC"},"eclipse":{"keystrokes":[{"keys":["mod-Control","mod-Shift","char-R"]}],"platform":"PC"},"eclipse_macos":{"keystrokes":[{"keys":["mod-Command","mod-Shift","char-R"]}],"platform":"MAC"}}}</script>   <link href="../../../../resources.jetbrains.com/storage/help-app/v6/app.css" rel="stylesheet"/>   <link rel="icon" href="https://resources.jetbrains.com/storage/products/jetbrains/img/icons/favicon.ico" sizes="any"/><!-- 32×32 --><link rel="icon" href="https://resources.jetbrains.com/storage/products/jetbrains/img/icons/icon.svg" type="image/svg+xml"/><link rel="apple-touch-icon" href="../../../../resources.jetbrains.com/storage/products/jetbrains/img/icons/apple-touch-icon.png"/><!-- 180×180 --><link rel="manifest" href="https://www.jetbrains.com/site.webmanifest"/><meta name="apple-mobile-web-app-title" content="JetBrains"/><meta name="application-name" content="JetBrains"/><meta name="msapplication-TileColor" content="#000000"/><meta name="theme-color" content="#000000"/>  <meta name="image" content="https://resources.jetbrains.com/storage/products/intellij-idea/img/meta/preview.png"/><!-- Open Graph --><meta property="og:title" content="Tutorial: Your first RESTful web service | IntelliJ IDEA"/><meta property="og:description" content=""/><meta property="og:image" content="https://resources.jetbrains.com/storage/products/intellij-idea/img/meta/preview.png"/><meta property="og:site_name" content="IntelliJ IDEA Help"/><meta property="og:type" content="website"/><meta property="og:locale" content="en_US"/><meta property="og:url" content="https://www.jetbrains.com/help/idea/2023.1/creating-and-running-your-first-restful-web-service.html"/><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:site" content="@IntelliJIDEA"/><meta name="twitter:title" content="Tutorial: Your first RESTful web service | IntelliJ IDEA"/><meta name="twitter:description" content=""/><meta name="twitter:creator" content="@IntelliJIDEA"/><meta name="twitter:image:src" content="https://resources.jetbrains.com/storage/products/intellij-idea/img/meta/preview.png"/><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json"> { "@context": "http://schema.org", "@type": "WebPage", "@id": "https://www.jetbrains.com/help/idea/2023.1/creating-and-running-your-first-restful-web-service.html#webpage", "url": "https://www.jetbrains.com/help/idea/2023.1/creating-and-running-your-first-restful-web-service.html", "name": "Tutorial: Your first RESTful web service | IntelliJ IDEA", "description": "", "image": "https://resources.jetbrains.com/storage/products/intellij-idea/img/meta/preview.png", "inLanguage":"en-US" }</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json"> { "@type": "WebSite", "@id": "https://www.jetbrains.com/help/idea/#website", "url": "https://www.jetbrains.com/help/idea/", "name": "IntelliJ IDEA Help" }</script><!-- End Schema.org --></head>        <body data-id="Creating_and_running_your_first_RESTFul_web_service" data-main-title="Tutorial: Your first RESTful web service"  data-template="article"  data-breadcrumbs="JVM frameworks///Java_EE.xml|Java Enterprise///RESTful_WebServices.xml|RESTful web services" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}"   data-section-switcher="[GlassFish;Tomcat]" data-sections-label="Application server" >  <div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>IntelliJ IDEA 2023.1 Help</h3><div class="shortcuts-switcher"><label for="switch-shortcuts">Keymap:</label><select class="select _shortcuts" height="1" id="switch-shortcuts">    <option data-group="primary" value="windows" selected>Windows</option>   <option data-group="primary" value="gnome" selected>GNOME</option>   <option data-group="primary" value="kde" selected>KDE</option>   <option data-group="primary" value="xwin" selected>XWin</option>   <option data-group="primary" value="eclipse" selected>Eclipse</option>   <option data-group="primary" value="emacs" selected>Emacs</option>   <option data-group="primary" value="netbeans" selected>NetBeans</option>   <option data-group="primary" value="sublime_text" selected>Sublime Text</option>   <option data-group="primary" value="visual_studio" selected>Visual Studio</option>    <option data-group="secondary" value="macos" selected>macOS</option>   <option data-group="secondary" value="eclipse_macos" selected>Eclipse (macOS)</option>   <option data-group="secondary" value="intellij_idea_classic_macos" selected>IntelliJ IDEA Classic (macOS)</option>   <option data-group="primary" value="macos_system_shortcuts" selected>macOS System Shortcuts</option>   <option data-group="secondary" value="sublime_text_macos" selected>Sublime Text (macOS)</option>   <option data-group="secondary" value="visual_studio_macos" selected>Visual Studio (macOS)</option>  </select></div><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="Creating_and_running_your_first_RESTFul_web_service" data-label-id="Ultimate"  id="Creating_and_running_your_first_RESTFul_web_service.xml">Tutorial: Your first RESTful web service</h1> <div class="micro-format" data-content="{}"></div> <p id="ad8909e" >This tutorial describes how to create a simple RESTful web service in IntelliJ IDEA and deploy it to the <span class="emphasis " id="4950d1db"  data-section="GlassFish">GlassFish</span><span class="emphasis " id="6eb01f14"  data-section="Tomcat">Tomcat</span> application server. The service will output <code class="code "   >Hello, World!</code> when you access a specific URL through the web browser or otherwise send a GET request to this URL. Use the switcher at the top of this page for instructions for a different application server.</p><p id="5673c334" >You will create a new Java Enterprise project, add the necessary Java code, tell IntelliJ IDEA where your <span class="emphasis " id="f7266bb"  data-section="GlassFish">GlassFish</span><span class="emphasis " id="4d15c03c"  data-section="Tomcat">Tomcat</span> server is located, then use a run configuration to build the artifact, start the server, and deploy the artifact to it.</p><p id="eeba4a53" >Here is what you will need:</p><dl id="f7b7226a"  data-style="title-top"  ><dt id="9273c57c"  data-expandable="false"   data-anchors="[9273c57c]">IntelliJ IDEA Ultimate</dt><dd><p>Java Enterprise development is not supported in the free IntelliJ IDEA Community Edition. For more information, see <a href="https://www.jetbrains.com/products/compare?product=idea&amp;product=idea-ce" id="7d75e4f2"   data-external="true" rel="noopener noreferrer" >IntelliJ IDEA Ultimate vs IntelliJ IDEA Community Edition</a></p></dd><dt id="5cf307db"  data-expandable="false"   data-anchors="[ddeee837,bc51f71d,899c5901,e16e5c63,e382e0a7,28d4dff7,491596aa,be1ed655,e683efe,5cf307db]">Relevant bundled plugins</dt><dd><p id="ddeee837" >By default, all necessary plugins are bundled and enabled in IntelliJ IDEA Ultimate. If something does not work, make sure that the following plugins are enabled:</p><ul class="list _bullet" id="bc51f71d"    ><li class="list__item" id="899c5901" ><p><span class="emphasis " id="fe6c35a8"  >Jakarta EE Platform</span></p></li><li class="list__item" id="e16e5c63" ><p><span class="emphasis " id="4cd50ad9"  >Jakarta EE: Application Servers</span></p></li><li class="list__item" id="e382e0a7" ><p><span class="emphasis " id="14139b32"  >Jakarta EE: Web/Servlets</span></p></li><li class="list__item" id="28d4dff7" ><p><span class="emphasis " id="63d396dc"  >Jakarta EE: RESTful Web Services (JAX-RS)</span></p></li><li class="list__item" id="491596aa" data-section="GlassFish"><p><span class="emphasis " id="b69e9d4d"  >GlassFish</span></p></li><li class="list__item" id="be1ed655" data-section="Tomcat"><p><span class="emphasis " id="f1def6d6"  >Tomcat and TomEE</span></p></li></ul><p id="e683efe" >For more information, see <a href="managing-plugins.html" id="cf1fdda6"   >Install plugins</a>.</p></dd><dt id="395f7048"  data-expandable="false"   data-anchors="[395f7048]">Java SE Development Kit (JDK) version 1.8 or later</dt><dd><p>You can get the JDK directly from IntelliJ IDEA as described in <a href="sdk.html#jdk" id="321afe46"   >Java Development Kit (JDK)</a> or download and install it manually, for example: <a href="http://www.oracle.com/technetwork/java/javase/downloads/index.html" id="55f03bfd"   data-external="true" rel="noopener noreferrer" >Oracle JDK</a> or <a href="https://openjdk.java.net/" id="841fed05"   data-external="true" rel="noopener noreferrer" >OpenJDK</a>.</p></dd><dt id="164ed0c0" data-section="GlassFish" data-expandable="false"   data-anchors="[3bf757a1,3c99188b,164ed0c0]">GlassFish</dt><dd><p id="3bf757a1" >The <a href="https://projects.eclipse.org/projects/ee4j.glassfish" id="8fa58be1"   data-external="true" rel="noopener noreferrer" >GlassFish</a> application server version 4.0 or later. You can get the latest release from the <a href="https://github.com/eclipse-ee4j/glassfish" id="b213735b"   data-external="true" rel="noopener noreferrer" >official repository</a>. The <span class="emphasis " id="9be3d85b"  >Web Profile</span> subset should be enough for the purposes of this tutorial.</p><aside data-type="note" class="prompt" data-title="" id="3c99188b" ><p>This tutorial uses Oracle OpenJDK 17, Jakarta EE 9.1, and GlassFish 6.2.5. For more information about the compatibility between other GlassFish, Java, and Jakarta EE versions, see <a href="https://github.com/eclipse-ee4j/glassfish#compatibility" id="8e4fc527"   data-external="true" rel="noopener noreferrer" >https://github.com/eclipse-ee4j/glassfish#compatibility</a>.</p></aside></dd><dt id="9e7689bc" data-section="Tomcat" data-expandable="false"   data-anchors="[4fa469e3,5fa0832d,9e7689bc]">Tomcat</dt><dd><p id="4fa469e3" >The <a href="http://tomcat.apache.org/" id="3f762702"   data-external="true" rel="noopener noreferrer" >Tomcat</a> application server version 7 or later.</p><aside data-type="note" class="prompt" data-title="" id="5fa0832d" data-section="Tomcat"><p>This tutorial uses JDK 17, Jakarta EE 10, and Tomcat 10.1. For more information about the compatibility between other Tomcat, Java, and Jakarta EE versions, see <a href="https://tomcat.apache.org/whichversion.html" id="a4516517"   data-external="true" rel="noopener noreferrer" >https://tomcat.apache.org/whichversion.html</a>.</p></aside></dd><dt id="973d07cf"  data-expandable="false"   data-anchors="[973d07cf]">Web browser</dt><dd><p>You will need a web browser to view your web application.</p></dd></dl><section class="procedure-steps"  > <h3 id="new_project" data-toc="new_project"  >Create a new Java Enterprise project</h3> <p id="a2eb02a6" >IntelliJ IDEA includes a dedicated wizard for creating Java Enterprise projects based on various Java EE and Jakarta EE implementations. In this tutorial, we will create a simple web application.</p><ol class="list _decimal"><li class="list__item" id="8fc00be6" ><p>From the main menu, select <span class="menupath " id="85f026ab"  >File | New | Project</span>.</p></li><li class="list__item" id="2bdb1052" ><p id="60f55034" >In the <span class="control " id="fb31d4e1"  >New Project</span> dialog, select <span class="control " id="c4f182dc"  >Jakarta EE</span>.</p><figure data-section="GlassFish" class=" " id="bfbcf8a4"><img alt="New Java Enterprise project wizard" title="New Java Enterprise project wizard" src="../../../../resources.jetbrains.com/help/img/idea/2023.1/java_enterprise_new_project_step_1_rest_glassfish.png"  class=" article__bordered-element--rounded " width="706" height="637"/></figure><figure data-section="Tomcat" class=" " id="a349a980"><img alt="New Java Enterprise project wizard" title="New Java Enterprise project wizard" src="../../../../resources.jetbrains.com/help/img/idea/2023.1/java_enterprise_new_project_step_1_rest_tomcat.png" data-dark-src="https://resources.jetbrains.com/help/img/idea/2023.1/java_enterprise_new_project_step_1_rest_tomcat_dark.png" class=" article__bordered-element--rounded " width="706" height="664"/></figure><p id="117c885a" >Enter a name for your project: <code class="code "   data-section="GlassFish">RestGlassfishHelloWorld</code><code class="code "   data-section="Tomcat">RestTomcatHelloWorld</code>. For this tutorial, use Oracle OpenJDK 17 as the project <a href="sdk.html" id="db4edc30"   >SDK</a> and select the <span class="control " id="5e40b26a"  >REST service</span> template. Don't select or add an application server, we will do it later. Select <span class="control " id="60007487"  >Java</span> and <span class="control " id="c8df4d47"  >Maven</span>. Click <span class="control " id="95858d8b"  >Next</span> to continue.</p></li><li class="list__item" id="9af2d840" ><p id="207e4da2" data-section="Tomcat">In the <span class="control " id="91d7740c"  >Version</span> field, select <span class="control " id="d4a4dcb1"  >Jakarta EE 10</span> because that's what Tomcat 10.1 used in this tutorial is compatible with.</p><aside data-type="tip" class="prompt" data-title="" id="77b8e768" data-section="Tomcat"><p>For Tomcat 9, select <span class="control " id="bc6aa368"  >Java EE 8</span>. For Tomcat 10, select <span class="control " id="8ad60f0a"  >Jakarta EE 9.1</span>.</p></aside><p id="690b5457" data-section="GlassFish">In the <span class="control " id="e40afa7c"  >Version</span> field, select <span class="control " id="6d0db976"  >Jakarta EE 9.1</span> because that's what GlassFish 6.2.5 used in this tutorial is compatible with.</p><aside data-type="tip" class="prompt" data-title="" id="9594979b" data-section="GlassFish"><p>For GlassFish 5, select the <span class="control " id="6c3a16a6"  >Java EE 8</span> specification. For GlassFish 7, select <span class="control " id="a90763db"  >Jakarta EE 10</span>.</p></aside><p id="e76b427" >In the <span class="control " id="4002b260"  >Dependencies</span> list, select the following:</p><ul class="list _bullet" id="d4c5f69c"    ><li class="list__item" id="febf84be" data-section="GlassFish"><p><span class="control " id="1d44ebd0"  >Contexts and Dependency Injection (CDI)</span></p></li><li class="list__item" id="39dc335c" data-section="GlassFish"><p><span class="control " id="80461b8"  >RESTful Web Services (JAX-RS)</span></p></li><li class="list__item" id="9ddc591f" ><p><span class="control " id="16c4ce5c"  >Servlet</span></p></li><li class="list__item" id="ffa657b3" data-section="Tomcat"><p><span class="control " id="f9c8c240"  >Eclipse Jersey Server</span></p></li><li class="list__item" id="d72d2c02" data-section="Tomcat"><p><span class="control " id="8de848dc"  >Weld SE</span></p></li></ul><figure data-section="GlassFish" class=" " id="5fccd25"><img alt="New Java Enterprise project wizard" title="New Java Enterprise project wizard" src="../../../../resources.jetbrains.com/help/img/idea/2023.1/java_enterprise_new_project_step_2_rest_glassfish.png"  class=" article__bordered-element--rounded " width="706" height="637"/></figure><figure data-section="Tomcat" class=" " id="16964330"><img alt="New Java Enterprise project wizard" title="New Java Enterprise project wizard" src="../../../../resources.jetbrains.com/help/img/idea/2023.1/java_enterprise_new_project_step_2_rest_tomcat.png" data-dark-src="https://resources.jetbrains.com/help/img/idea/2023.1/java_enterprise_new_project_step_2_rest_tomcat_dark.png" class=" article__bordered-element--rounded " width="706" height="661"/></figure><p id="bab95e15" >Click <span class="control " id="1529c844"  >Create</span>.</p></li></ol> </section><section class="procedure-steps"  > <h3 id="source_code" data-toc="source_code"  >Explore the default project structure</h3> <p id="9c1f3a11" >IntelliJ IDEA creates a project with some boilerplate code that you can build and deploy successfully.</p><aside data-type="tip" class="prompt" data-title="" id="f344f91" ><p id="7cf4abc7" >Use the <span class="control " id="723965a2"  >Project</span> tool window to browse and open files in your project or press <kbd data-key="GotoFile-ij" id="b62a5c69" >Control+Shift+N</kbd> and type the name of the file.</p></aside><ul class="list"><li class="list__item" id="60afe87b" ><p id="67bc4d38" ><span class="filepath " id="46f4b133"  >pom.xml</span> is the <span class="emphasis " id="95832d10"  >Project Object Model</span> with Maven configuration information, including dependencies and plugins necessary for building the project.</p><div class="code-collapse" data-lang="markup"   data-section="GlassFish"  data-is-expanded="false" data-anchors="[8c294cf3]" data-synopsis="pom.xml"    >                
+&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;project xmlns=&quot;http://maven.apache.org/POM/4.0.0&quot;
+         xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot;
+         xsi:schemaLocation=&quot;http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd&quot;&gt;
+    &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
+
+    &lt;groupId&gt;com.example&lt;/groupId&gt;
+    &lt;artifactId&gt;RestGlassfishHelloWorld&lt;/artifactId&gt;
+    &lt;version&gt;1.0-SNAPSHOT&lt;/version&gt;
+    &lt;name&gt;RestGlassfishHelloWorld&lt;/name&gt;
+    &lt;packaging&gt;war&lt;/packaging&gt;
+
+    &lt;properties&gt;
+        &lt;project.build.sourceEncoding&gt;UTF-8&lt;/project.build.sourceEncoding&gt;
+        &lt;maven.compiler.target&gt;11&lt;/maven.compiler.target&gt;
+        &lt;maven.compiler.source&gt;11&lt;/maven.compiler.source&gt;
+        &lt;junit.version&gt;5.9.2&lt;/junit.version&gt;
+    &lt;/properties&gt;
+
+    &lt;dependencies&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;jakarta.enterprise&lt;/groupId&gt;
+            &lt;artifactId&gt;jakarta.enterprise.cdi-api&lt;/artifactId&gt;
+            &lt;version&gt;3.0.0&lt;/version&gt;
+            &lt;scope&gt;provided&lt;/scope&gt;
+        &lt;/dependency&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;jakarta.ws.rs&lt;/groupId&gt;
+            &lt;artifactId&gt;jakarta.ws.rs-api&lt;/artifactId&gt;
+            &lt;version&gt;3.0.0&lt;/version&gt;
+            &lt;scope&gt;provided&lt;/scope&gt;
+        &lt;/dependency&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;jakarta.servlet&lt;/groupId&gt;
+            &lt;artifactId&gt;jakarta.servlet-api&lt;/artifactId&gt;
+            &lt;version&gt;5.0.0&lt;/version&gt;
+            &lt;scope&gt;provided&lt;/scope&gt;
+        &lt;/dependency&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;org.junit.jupiter&lt;/groupId&gt;
+            &lt;artifactId&gt;junit-jupiter-api&lt;/artifactId&gt;
+            &lt;version&gt;${junit.version}&lt;/version&gt;
+            &lt;scope&gt;test&lt;/scope&gt;
+        &lt;/dependency&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;org.junit.jupiter&lt;/groupId&gt;
+            &lt;artifactId&gt;junit-jupiter-engine&lt;/artifactId&gt;
+            &lt;version&gt;${junit.version}&lt;/version&gt;
+            &lt;scope&gt;test&lt;/scope&gt;
+        &lt;/dependency&gt;
+    &lt;/dependencies&gt;
+
+    &lt;build&gt;
+        &lt;plugins&gt;
+            &lt;plugin&gt;
+                &lt;groupId&gt;org.apache.maven.plugins&lt;/groupId&gt;
+                &lt;artifactId&gt;maven-war-plugin&lt;/artifactId&gt;
+                &lt;version&gt;3.3.2&lt;/version&gt;
+            &lt;/plugin&gt;
+        &lt;/plugins&gt;
+    &lt;/build&gt;
+&lt;/project&gt;
+                </div><div class="code-collapse" data-lang="markup"   data-section="Tomcat"  data-is-expanded="false" data-anchors="[89b57568]" data-synopsis="pom.xml"    >                
+&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;project xmlns=&quot;http://maven.apache.org/POM/4.0.0&quot;
+         xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot;
+         xsi:schemaLocation=&quot;http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd&quot;&gt;
+    &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
+
+    &lt;groupId&gt;com.example&lt;/groupId&gt;
+    &lt;artifactId&gt;RestTomcatHelloWorld&lt;/artifactId&gt;
+    &lt;version&gt;1.0-SNAPSHOT&lt;/version&gt;
+    &lt;name&gt;RestTomcatHelloWorld&lt;/name&gt;
+    &lt;packaging&gt;war&lt;/packaging&gt;
+
+    &lt;properties&gt;
+        &lt;project.build.sourceEncoding&gt;UTF-8&lt;/project.build.sourceEncoding&gt;
+        &lt;maven.compiler.target&gt;11&lt;/maven.compiler.target&gt;
+        &lt;maven.compiler.source&gt;11&lt;/maven.compiler.source&gt;
+        &lt;junit.version&gt;5.9.2&lt;/junit.version&gt;
+    &lt;/properties&gt;
+
+    &lt;dependencies&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;jakarta.servlet&lt;/groupId&gt;
+            &lt;artifactId&gt;jakarta.servlet-api&lt;/artifactId&gt;
+            &lt;version&gt;5.0.0&lt;/version&gt;
+            &lt;scope&gt;provided&lt;/scope&gt;
+        &lt;/dependency&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;org.glassfish.jersey.containers&lt;/groupId&gt;
+            &lt;artifactId&gt;jersey-container-servlet&lt;/artifactId&gt;
+            &lt;version&gt;3.0.4&lt;/version&gt;
+        &lt;/dependency&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;org.glassfish.jersey.media&lt;/groupId&gt;
+            &lt;artifactId&gt;jersey-media-json-jackson&lt;/artifactId&gt;
+            &lt;version&gt;3.0.4&lt;/version&gt;
+        &lt;/dependency&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;org.glassfish.jersey.inject&lt;/groupId&gt;
+            &lt;artifactId&gt;jersey-cdi2-se&lt;/artifactId&gt;
+            &lt;version&gt;3.0.4&lt;/version&gt;
+        &lt;/dependency&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;org.jboss.weld.se&lt;/groupId&gt;
+            &lt;artifactId&gt;weld-se-core&lt;/artifactId&gt;
+            &lt;version&gt;4.0.3.Final&lt;/version&gt;
+        &lt;/dependency&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;org.junit.jupiter&lt;/groupId&gt;
+            &lt;artifactId&gt;junit-jupiter-api&lt;/artifactId&gt;
+            &lt;version&gt;${junit.version}&lt;/version&gt;
+            &lt;scope&gt;test&lt;/scope&gt;
+        &lt;/dependency&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;org.junit.jupiter&lt;/groupId&gt;
+            &lt;artifactId&gt;junit-jupiter-engine&lt;/artifactId&gt;
+            &lt;version&gt;${junit.version}&lt;/version&gt;
+            &lt;scope&gt;test&lt;/scope&gt;
+        &lt;/dependency&gt;
+    &lt;/dependencies&gt;
+
+    &lt;build&gt;
+        &lt;plugins&gt;
+            &lt;plugin&gt;
+                &lt;groupId&gt;org.apache.maven.plugins&lt;/groupId&gt;
+                &lt;artifactId&gt;maven-war-plugin&lt;/artifactId&gt;
+                &lt;version&gt;3.3.2&lt;/version&gt;
+            &lt;/plugin&gt;
+        &lt;/plugins&gt;
+    &lt;/build&gt;
+&lt;/project&gt;
+                </div></li><li class="list__item" id="36d3593f" ><p id="2a400b10" ><span class="filepath " id="33d53bbe"  >HelloResource.java</span> is a <span class="emphasis " id="3290eaa6"  >root resource class</span>, which uses the following JAX-RS annotations to implement the RESTful web service:</p><ul class="list _bullet" id="d60711c"    ><li class="list__item" id="4470342e" ><p>The <code class="code "   >@Path</code> annotation identifies the URI for accessing this resource, relative to the application root.</p></li><li class="list__item" id="e3d62bce" ><p>The <code class="code "   >@GET</code> annotation indicates that the <code class="code "   >hello()</code> method will process HTTP GET requests to the specified URI.</p></li><li class="list__item" id="2cfead9c" ><p>The <code class="code "   >@Produces</code> annotation specifies the MIME media type that the method produces and returns.</p></li></ul><div class="code-collapse" data-lang="java"   data-section="GlassFish"  data-is-expanded="false" data-anchors="[c1969f22]" data-synopsis="src/main/java/com/example/RestGlassfishHelloWorld/HelloResource.java"    >package com.example.restglassfishhelloworld;
+
+import jakarta.ws.rs.GET;
+import jakarta.ws.rs.Path;
+import jakarta.ws.rs.Produces;
+
+@Path(&quot;/hello-world&quot;)
+public class HelloResource {
+    @GET
+    @Produces(&quot;text/plain&quot;)
+    public String hello() {
+        return &quot;Hello, World!&quot;;
+    }
+}</div><div class="code-collapse" data-lang="java"   data-section="Tomcat"  data-is-expanded="false" data-anchors="[20569e8c]" data-synopsis="src/main/java/com/example/RestTomcatHelloWorld/HelloResource.java"    >package com.example.resttomcathelloworld;
+
+import jakarta.ws.rs.GET;
+import jakarta.ws.rs.Path;
+import jakarta.ws.rs.Produces;
+
+@Path(&quot;/hello-world&quot;)
+public class HelloResource {
+@GET
+@Produces(&quot;text/plain&quot;)
+public String hello() {
+return &quot;Hello, World!&quot;;
+}
+}</div></li><li class="list__item" id="1576b4dc" ><p id="75928196" ><span class="filepath " id="87b0bc63"  >HelloApplication.java</span> is a subclass of <code class="code "   >javax.ws.rs.core.Application</code>, which is used to configure the environment where the application runs REST resources defined in your resource classes. The <code class="code "   >@ApplicationPath</code> annotation identifies the URL mapping for the application root (by default, it is set to <code class="code "   >/api</code>).</p><div class="code-collapse" data-lang="java"   data-section="GlassFish"  data-is-expanded="false" data-anchors="[1265f8d0]" data-synopsis="src/main/java/com/example/RestGlassfishHelloWorld/HelloApplication.java"    >package com.example.restglassfishhelloworld;
+
+import jakarta.ws.rs.ApplicationPath;
+import jakarta.ws.rs.core.Application;
+
+@ApplicationPath(&quot;/api&quot;)
+public class HelloApplication extends Application {
+
+}</div><div class="code-collapse" data-lang="java"   data-section="Tomcat"  data-is-expanded="false" data-anchors="[68132bf2]" data-synopsis="src/main/java/com/example/RestTomcatHelloWorld/HelloApplication.java"    >package com.example.resttomcathelloworld;
+
+import jakarta.ws.rs.ApplicationPath;
+import jakarta.ws.rs.core.Application;
+
+@ApplicationPath(&quot;/api&quot;)
+public class HelloApplication extends Application {
+
+}</div></li></ul> </section><section class="procedure-steps"  > <h3 id="app-server" data-toc="app-server"  >Configure the application server</h3> <p id="c13567c" >Let IntelliJ IDEA know where the <span class="emphasis " id="dfbedc40"  data-section="GlassFish">GlassFish</span><span class="emphasis " id="8b6b6de8"  data-section="Tomcat">Tomcat</span> application server is located.</p><ol class="list _decimal"><li class="list__item" id="ee4ada2" ><p>Press <kbd data-key="ShowSettings-ij" id="e78a5e6f" >Control+Alt+S</kbd> to open the IDE settings and select <span class="menupath " id="fc77b23d"  >Build, Execution, Deployment | Application Servers</span>.</p></li><li class="list__item" id="fffa49a4" ><p id="9e963973" >Click <img class="inline-icon-" id="96717144" src="https://resources.jetbrains.com/help/img/idea/2023.1/app.general.add.svg" data-dark-src="https://resources.jetbrains.com/help/img/idea/2023.1/app.general.add_dark.svg" alt="the Add button"  width="16px" height="16px"/> and select <span class="control " id="10fb6698"  data-section="GlassFish">Glassfish Server</span><span class="control " id="16b942c9"  data-section="Tomcat">Tomcat</span>.</p></li><li class="list__item" id="4e1ac312" ><p id="e59c6295" >Specify the path to the <span class="emphasis " id="ed00361f"  data-section="GlassFish">GlassFish</span><span class="emphasis " id="4794c14c"  data-section="Tomcat">Tomcat</span> server install location. IntelliJ IDEA detects and sets the name and version appropriately.</p><figure data-section="GlassFish" class=" " id="255e3f3"><img alt="GlassFish application server configuration" title="GlassFish application server configuration" src="../../../../resources.jetbrains.com/help/img/idea/2023.1/rest_ws_glassfish_configure.png"  class=" article__bordered-element--rounded " width="1800" height="1400"/></figure><figure data-section="Tomcat" class=" " id="ecfe3d54"><img alt="Tomcat application server configuration" title="Tomcat application server configuration" src="../../../../resources.jetbrains.com/help/img/idea/2023.1/rest_ws_tomcat_configure.png" data-dark-src="https://resources.jetbrains.com/help/img/idea/2023.1/rest_ws_tomcat_configure_dark.png" class=" article__bordered-element--rounded " width="1800" height="1400"/></figure></li></ol> </section><section class="procedure-steps"  > <h3 id="run_config" data-toc="run_config"  >Create a run configuration</h3> <p id="6192ce81" >IntelliJ IDEA needs a run configuration to build the artifacts and deploy them to your application server.</p><ol class="list _decimal"><li class="list__item" id="84ed8e3d" ><p>From the main menu, select <span class="menupath " id="f4f3dd51"  >Run | Edit Configurations</span>.</p></li><li class="list__item" id="f4df30b0" ><p>In the <span class="control " id="714e611f"  >Run/Debug Configurations</span> dialog, click <img class="inline-icon-" id="31b90f2" src="https://resources.jetbrains.com/help/img/idea/2023.1/app.general.add.svg" data-dark-src="https://resources.jetbrains.com/help/img/idea/2023.1/app.general.add_dark.svg" alt="the Add button"  width="16px" height="16px"/>, expand the <span class="control " id="ab3ae926"  data-section="GlassFish">Glassfish Server</span><span class="control " id="a7c0b84f"  data-section="Tomcat">Tomcat Server</span> node, and select <span class="control " id="501fd2be"  >Local</span>.</p></li><li class="list__item" id="7ab45238" ><p id="af627bc2" >Fix any warnings that appear at the bottom of the run configuration settings dialog.</p><figure  class=" " id="658de7e5"><img alt="Run configuration warning" title="Run configuration warning" src="../../../../resources.jetbrains.com/help/img/idea/2023.1/rest_ws_glassfish_run_config_warning.png" data-dark-src="https://resources.jetbrains.com/help/img/idea/2023.1/rest_ws_glassfish_run_config_warning_dark.png" class=" " width="706" height="39"/></figure><p id="16e7beae" >Most likely, you will need to fix the following:</p><ul class="list _bullet" id="8f3e2986"    ><li class="list__item" id="bb6d982f" data-section="GlassFish"><p>On the <span class="control " id="855607c4"  >Server</span> tab, set the <span class="control " id="58ad7e06"  >Server Domain</span> to <code class="code "   >domain1</code>.</p></li><li class="list__item" id="ab0280d4" ><p>On the <span class="control " id="1bfb400c"  >Deployment</span> tab, add the artifact that you want to deploy: <code class="code "   data-section="GlassFish">RestGlassfishHelloWorld:war exploded</code> <code class="code "   data-section="Tomcat">RestTomcatHelloWorld:war exploded</code></p></li></ul></li><li class="list__item" id="56b8d2a9" ><p id="7b18ab37" >On the <span class="control " id="3e802147"  >Server</span> tab, set the URL to point to the <a href="#source_code" id="6e13606a"   >root resource</a>:</p><div class="code-block" data-lang="none"   data-section="GlassFish"   data-anchors="[7449e8ed]"  data-disable-link-processing="true"   >http://localhost:8080/RestGlassfishHelloWorld-1.0-SNAPSHOT/api/hello-world</div><div class="code-block" data-lang="none"   data-section="Tomcat"   data-anchors="[b6ecdd17]"  data-disable-link-processing="true"   >http://localhost:8080/RestTomcatHelloWorld_war_exploded/api/hello-world</div><figure data-section="GlassFish" class=" " id="7b616b88"><img alt="GlassFish run configuration done" title="GlassFish run configuration done" src="../../../../resources.jetbrains.com/help/img/idea/2023.1/rest_ws_glassfish_run_config_url.png"  class=" article__bordered-element--rounded " width="706" height="737"/></figure><figure data-section="Tomcat" class=" " id="6adebe61"><img alt="Tomcat run configuration done" title="Tomcat run configuration done" src="../../../../resources.jetbrains.com/help/img/idea/2023.1/rest_ws_tomcat_run_config_url.png" data-dark-src="https://resources.jetbrains.com/help/img/idea/2023.1/rest_ws_tomcat_run_config_url_dark.png" class=" article__bordered-element--rounded " width="706" height="720"/></figure></li><li class="list__item" id="984d7458" ><p>Click <span class="control " id="ef5c6aed"  >OK</span> to save the run configuration.</p></li><li class="list__item" id="f52172f8" ><p id="ec3b83c4" >To run the configuration, press <kbd data-key="ChooseRunConfiguration-ij" id="81eb6e09" >Alt+Shift+F10</kbd> and select the created application server configuration.</p><p id="47db14f8" >Alternatively, if you have your run configuration selected in the main toolbar at the top, you can press <kbd data-key="Run-ij" id="8a8f8951" >Shift+F10</kbd> to run it.</p></li></ol><p id="237c294d" >This run configuration builds the artifacts, then starts the <span class="emphasis " id="229329a4"  data-section="GlassFish">GlassFish</span><span class="emphasis " id="1cbd8211"  data-section="Tomcat">Tomcat</span> server, and deploys the artifacts to the server. You should see the corresponding output in the <span class="control " id="4a985c0b"  >Run</span> tool window.</p><figure data-section="GlassFish" class=" " id="c3943fa4"><img alt="Started GlassFish server and deployed application in the Run tool window" title="Started GlassFish server and deployed application in the Run tool window" src="../../../../resources.jetbrains.com/help/img/idea/2023.1/rest_ws_glassfish_run_tool_window.png"  class=" " width="706" height="159"/></figure><figure data-section="Tomcat" class=" " id="abd3799c"><img alt="Started Tomcat server and deployed application in the Run tool window" title="Started Tomcat server and deployed application in the Run tool window" src="../../../../resources.jetbrains.com/help/img/idea/2023.1/rest_ws_tomcat_run_tool_window.png" data-dark-src="https://resources.jetbrains.com/help/img/idea/2023.1/rest_ws_tomcat_run_tool_window_dark.png" class=" " width="706" height="150"/></figure><p id="db19c692" >Once this is done, IntelliJ IDEA opens the specified URL in your web browser.</p><figure data-section="GlassFish" class=" " id="4f7a4cd3"><img alt="Deployed application output in the web browser" title="Deployed application output in the web browser" src="../../../../resources.jetbrains.com/help/img/idea/2023.1/rest_ws_glassfish_web_browser_output.png"  class=" " width="706" height="212"/></figure><figure data-section="Tomcat" class=" " id="248ff524"><img alt="Deployed application output in the web browser" title="Deployed application output in the web browser" src="../../../../resources.jetbrains.com/help/img/idea/2023.1/rest_ws_tomcat_web_browser_output.png"  class=" " width="706" height="222"/></figure><p id="70005eb" data-section="GlassFish">If not, try opening the URL yourself: <a href="http://localhost:8080/RestGlassfishHelloWorld-1.0-SNAPSHOT/api/hello-world" id="50246a74"   data-external="true" rel="noopener noreferrer" >http://localhost:8080/RestGlassfishHelloWorld-1.0-SNAPSHOT/api/hello-world</a></p><p id="68809c5b" data-section="Tomcat">If not, try opening the URL yourself: <a href="http://localhost:8080/RestTomcatHelloWorld_war_exploded/api/hello-world" id="7fba1115"   data-external="true" rel="noopener noreferrer" >http://localhost:8080/RestTomcatHelloWorld_war_exploded/api/hello-world</a></p> </section><section class="chapter"  ><h2 id="troubleshooting" data-toc="troubleshooting"   >Troubleshooting</h2><section class="chapter" data-section="GlassFish" ><h3 id="compatibility" data-toc="compatibility"   >Compatibility with Jakarta EE</h3><p id="a5e5f1dc" >If you get a <code class="code "   >404</code> error, make sure you have selected the Jakarta EE specification version that is compatible with your version of GlassFish when <a href="#new_project" id="4d22f41a"   >creating the project</a>.</p><p id="a41f57a7" >For more information, see the <a href="https://github.com/eclipse-ee4j/glassfish#compatibility" id="c83ff8fc"   data-external="true" rel="noopener noreferrer" >GlassFish version compatibility</a>.</p></section><section class="chapter" data-section="Tomcat" ><h3 id="older-versions" data-toc="older-versions"   >Older IntelliJ IDEA versions</h3><p id="4f8157a8" >If you are using IntelliJ IDEA version 2020.2.2 or earlier, the <span class="control " id="e172f656"  >New Project</span> wizard will not add all of the necessary dependencies required for Tomcat. In this case, open <span class="filepath " id="502744d3"  >pom.xml</span> and add the following dependencies:</p><div class="code-block" data-lang="markup"      data-anchors="[c771ea93]"     >
+&lt;dependency&gt;
+    &lt;groupId&gt;org.glassfish.jersey.media&lt;/groupId&gt;
+    &lt;artifactId&gt;jersey-media-json-jackson&lt;/artifactId&gt;
+    &lt;version&gt;2.31&lt;/version&gt;
+&lt;/dependency&gt;
+&lt;dependency&gt;
+    &lt;groupId&gt;org.glassfish.jersey.inject&lt;/groupId&gt;
+    &lt;artifactId&gt;jersey-hk2&lt;/artifactId&gt;
+    &lt;version&gt;2.31&lt;/version&gt;
+&lt;/dependency&gt;
+</div><p id="c3958d92" >For example, in version 2020.2.3, the generated <span class="filepath " id="14a6b42f"  >pom.xml</span> looks like this:</p><div class="code-block" data-lang="markup"      data-anchors="[fa08a153]"     >
+&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;project xmlns=&quot;http://maven.apache.org/POM/4.0.0&quot;
+         xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot;
+         xsi:schemaLocation=&quot;http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd&quot;&gt;
+    &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
+
+    &lt;groupId&gt;com.example&lt;/groupId&gt;
+    &lt;artifactId&gt;RestTomcatHelloWorld&lt;/artifactId&gt;
+    &lt;version&gt;1.0-SNAPSHOT&lt;/version&gt;
+    &lt;name&gt;RestTomcatHelloWorld&lt;/name&gt;
+    &lt;packaging&gt;war&lt;/packaging&gt;
+
+    &lt;properties&gt;
+        &lt;maven.compiler.target&gt;1.8&lt;/maven.compiler.target&gt;
+        &lt;maven.compiler.source&gt;1.8&lt;/maven.compiler.source&gt;
+        &lt;junit.version&gt;5.6.2&lt;/junit.version&gt;
+    &lt;/properties&gt;
+
+    &lt;dependencies&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;javax.ws.rs&lt;/groupId&gt;
+            &lt;artifactId&gt;javax.ws.rs-api&lt;/artifactId&gt;
+            &lt;version&gt;2.1.1&lt;/version&gt;
+            &lt;scope&gt;provided&lt;/scope&gt;
+        &lt;/dependency&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;org.glassfish.jersey.containers&lt;/groupId&gt;
+            &lt;artifactId&gt;jersey-container-servlet&lt;/artifactId&gt;
+            &lt;version&gt;2.31&lt;/version&gt;
+        &lt;/dependency&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;org.glassfish.jersey.media&lt;/groupId&gt;
+            &lt;artifactId&gt;jersey-media-json-jackson&lt;/artifactId&gt;
+            &lt;version&gt;2.31&lt;/version&gt;
+        &lt;/dependency&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;org.glassfish.jersey.inject&lt;/groupId&gt;
+            &lt;artifactId&gt;jersey-hk2&lt;/artifactId&gt;
+            &lt;version&gt;2.31&lt;/version&gt;
+        &lt;/dependency&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;org.glassfish.jersey.core&lt;/groupId&gt;
+            &lt;artifactId&gt;jersey-client&lt;/artifactId&gt;
+            &lt;version&gt;2.31&lt;/version&gt;
+        &lt;/dependency&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;org.junit.jupiter&lt;/groupId&gt;
+            &lt;artifactId&gt;junit-jupiter-api&lt;/artifactId&gt;
+            &lt;version&gt;${junit.version}&lt;/version&gt;
+            &lt;scope&gt;test&lt;/scope&gt;
+        &lt;/dependency&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;org.junit.jupiter&lt;/groupId&gt;
+            &lt;artifactId&gt;junit-jupiter-engine&lt;/artifactId&gt;
+            &lt;version&gt;${junit.version}&lt;/version&gt;
+            &lt;scope&gt;test&lt;/scope&gt;
+        &lt;/dependency&gt;
+    &lt;/dependencies&gt;
+
+    &lt;build&gt;
+        &lt;plugins&gt;
+            &lt;plugin&gt;
+                &lt;groupId&gt;org.apache.maven.plugins&lt;/groupId&gt;
+                &lt;artifactId&gt;maven-war-plugin&lt;/artifactId&gt;
+                &lt;version&gt;3.3.0&lt;/version&gt;
+            &lt;/plugin&gt;
+        &lt;/plugins&gt;
+    &lt;/build&gt;
+&lt;/project&gt;
+</div></section></section><div class="last-modified"> Last modified: 21 June 2023</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom">   <a class="navigation-links__prev" href="restful-webservices.html">RESTful web services</a>   <a class="navigation-links__next" href="preparing-for-rest-development.html">Get started with REST development</a>   </div></article>  </div></section></main></div>  <script src="../../../../resources.jetbrains.com/storage/help-app/v6/app.js"></script>  </body>
+<!-- Mirrored from www.jetbrains.com/help/idea/2023.1/creating-and-running-your-first-restful-web-service.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 16 Dec 2026 13:36:29 GMT -->
+</html>

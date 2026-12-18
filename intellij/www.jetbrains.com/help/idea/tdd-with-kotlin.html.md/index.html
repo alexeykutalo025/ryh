@@ -1,0 +1,168 @@
+# Tutorial: Test-driven development with Kotlin
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> Required plugin: Kotlin (bundled)
+
+Whether you like to write your tests before writing production code, or like to create the tests afterwards, IntelliJ IDEA makes it easy to create and run unit tests. In this tutorial we’re going to show how to use IntelliJ IDEA to write tests first ([Test Driven Development or TDD](http://martinfowler.com/bliki/TestDrivenDevelopment.html)). Learn more in the [Kotlin documentation](https://kotlinlang.org/docs/jvm-test-using-junit.html).
+
+<a id="new-project"></a>
+
+Procedure: Create new project
+
+1. Launch IntelliJ IDEA.
+
+On the IntelliJ IDEA Home screen, click `New | Project`. If you already have a project open, select `File | New Project` from the main menu.
+
+2. From the list on the left, select Kotlin. Name the new project `TDD-in-Kotlin` and change its location if necessary.
+
+3. Select Gradle as a build tool and Kotlin as a DSL.
+
+4. From the JDK  list, select the [JDK](https://www.jetbrains.com/help/idea/sdk.html.md#jdk) that you want to use in your project.
+
+* If the JDK is installed on your computer, but not defined in the IDE, select ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.nodes.jdk.png) Add JDK from Disk… and specify the path to the JDK home directory.
+
+* If you don't have the necessary JDK on your computer, select ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.download.svg) Download JDK .
+
+> **Tip:**
+> If you don't know which distribution to choose, and you don't have specific requirements that instruct you to use one of the existing distributions, use Oracle OpenJDK.
+
+For more information about JDK and how to install it, see the [Java Development
+Kit
+(JDK) guide](https://www.jetbrains.com/help/idea/sdk.html.md#jdk).
+
+5. Click Create.
+
+IntelliJ IDEA creates a project with pre-configured structure and essential libraries.
+
+<a id="create-package"></a>
+
+Procedure: Create a new package
+
+1. Right-click the `main | kotlin` folder in the Project tool window and select `New | Package`.
+
+2. Name the new package `com.example.demo` and press [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEnter").
+
+<a id="write-test-body"></a>
+
+## Write the test body
+
+<a id="first-test"></a>
+
+Procedure: Create your first test
+
+Given that we’re writing our tests first without necessarily having the code we’re testing available to us yet, we’ll create our first test via the project panel.
+
+1. Right-click the test root folder ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.nodes.testRoot.svg) and select `New | Kotlin Class/File`.
+
+In the popup that opens, name the new package and test class: `com.example.demo.CalculatorTest`.
+
+![Test class created](https://resources.jetbrains.com/help/img/idea/2026.3/ij_tdd_create_test_kotlin.png)
+
+2. Place the caret inside the curly braces in the class, press [Generate… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Generate").
+
+3. Select Test Function from the menu to create a test function from the default template. Select JUnit 5 as the test framework.
+
+Name the  function `testMultiplyBy2`, press [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEnter"), and the caret will end up in the function body.
+
+![Creating your first test](https://resources.jetbrains.com/help/img/idea/2026.3/generate-method-kotlin.png)
+
+You can alter the [default test function template](https://www.jetbrains.com/help/idea/using-file-and-code-templates.html.md) - for example, if you wish to change the start of the function name from `test` to `should`.
+
+<a id="writing-test-body"></a>
+
+Procedure: Write the test body
+
+It may seem counter-intuitive to write test code for classes and functions that don’t exist, but IntelliJ IDEA makes this straightforward while keeping the compiler happy. IntelliJ IDEA can create classes and functions for you if they don’t already exist.
+
+Write your tests describing what you want to achieve, pressing [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions") on any classes that do not exist and selecting Create class. This will give you a minimum implementation that keeps the compiler happy.
+
+1. Type `val calculator = Calculator()`, press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions"), and select Create class 'Calculator'.
+
+![Creating a new class](https://resources.jetbrains.com/help/img/idea/2026.3/create-new-class-kotlin.png)
+
+2. From the Choose class container, select Extract to separate file. In the dialog that opens, select the `com.example.demo` package in `main` that we have [created earlier](#create-package).
+
+3. Continue writing the test body, including names of functions that you need that do not exist.
+
+Type `val result = calculator.parse("2 * 2")` and press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions"). Select Create member function to have IntelliJ IDEA create a bare skeleton function.
+
+![Creating a function](https://resources.jetbrains.com/help/img/idea/2026.3/create-function-via-intention.png)
+
+4. Implement the tested function so that it returns the required type and compiles without issues. The correctness of the result is not important now.
+
+![Implementing the function in the tested class](https://resources.jetbrains.com/help/img/idea/2026.3/implement_function.png)
+
+5. Add an assertion to the test function. This statement will compare the actual return of the function with the expected one and thus determine the outcome of the test. Type `assertEquals(4, result)`
+
+If the function has not been imported automatically, place the caret at `assertEquals`, press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions"), select Import function, and then select `org.jetbrains.kotlin:kotlin-test`.
+
+![assertEquals() checks if the parameters are equal and fails the test if they are not](https://resources.jetbrains.com/help/img/idea/2026.3/add-assertion.png)
+
+<a id="running-tests"></a>
+
+## Run the tests
+
+When following a TDD approach, typically you go through a cycle of [Red-Green-Refactor](https://martinfowler.com/articles/workflowsOfRefactoring/#tdd). You’ll run a test, see it fail (go red), implement the simplest code to make the test pass (go green), and then refactor the code so your test stays green and your code is sufficiently clean.
+
+The first step in this cycle is to run the test and see it fail.
+
+Given that we’ve used IntelliJ IDEA features to create the simplest empty implementation of the method we’re testing, we do not expect our test to pass.
+
+Procedure:
+
+* From inside the test, press [Run context configuration shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "RunClass") to run this individual test.
+
+The results will be shown in the [run dialog](https://www.jetbrains.com/help/idea/viewing-and-exploring-test-results.html.md). The test name will have an icon next to it — either red for an exception, or yellow for an assertion that fails. For either type of failure, a message stating what went wrong is also shown.
+
+![Running the test](https://resources.jetbrains.com/help/img/idea/2026.3/ij_tdd_run_failing_tests_kotlin.png)
+
+<a id="implementing-code"></a>
+
+Procedure: Implement the code
+
+The next step is to make the tests pass, which means implementing the simplest thing that works.
+
+1. You can navigate to the code being tested using the usual functions - clicking through on the function name, pressing [Go to Implementation(s) shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoImplementation") while the caret is on the function name, or pressing [Go to Test shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoTest") to switch between the test and the production code.
+
+2. Make a change to the function to make the test pass. Often with TDD, the simplest thing that works might be hard-coding your expected value. We will see later how iterating over this process will lead to more realistic production code.
+
+![Fixing the code of the method to satisfy test conditions](https://resources.jetbrains.com/help/img/idea/2026.3/implement-code-kotlin.png)
+
+3. Use [Run shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Run") to re-run the last test.
+
+4. Wait until the icon next to the test function goes green to make sure the test passes. If the icon does not go green, keep changing the code until the test passes.
+
+![Rerunning tests](https://resources.jetbrains.com/help/img/idea/2026.3/rerun-test-kotlin.png)
+
+<a id="iterate"></a>
+
+Procedure: Iterate
+
+Developing code is an iterative process. When following the TDD-style approach, this is even more true. To drive out more complex behaviour, we add tests for other cases.
+
+1. In your test class, use [Generate… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Generate") again to create a new test function.
+
+2. Pick a second test case that specifies more requirements of the function you’re testing. Remember that you can use IntelliJ IDEA’s features to create classes and functions to keep the compiler happy.
+
+![Creating a new test](https://resources.jetbrains.com/help/img/idea/2026.3/add-another-test-kotlin.png)
+
+3. Run this second test case to show how it fails for the correct reason.
+
+4. Change the code in the function being tested to make this test pass.
+
+![Improving the code so that the second test passes](https://resources.jetbrains.com/help/img/idea/2026.3/improve-code-kotlin.png)
+
+5. Re-run both tests by pressing [Run context configuration shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "RunClass") inside the test class, not inside a single function, and see that both tests now pass. If either test fails, make the changes needed to the code to ensure the tests pass.
+
+![The second test passes](https://resources.jetbrains.com/help/img/idea/2026.3/test-successful-kotlin.png)
+
+<a id="summary"></a>
+
+## Summary
+
+Writing your first test in a test-first style takes a small amount of setup – creating the test class, creating the test functions, and then creating empty implementations of the code that will eventually become production code. IntelliJ IDEA automates a lot of this initial setup.
+
+As you iterate through the process, creating tests and then making the changes required to get those tests to pass, you build up a comprehensive suite of tests for your required functionality, and the simplest solution that will meet these requirements.
+

@@ -1,0 +1,293 @@
+# Read the profiler snapshot
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> Profiler home page: `View | Tool Windows | Profiler`
+
+The snapshot [made](https://www.jetbrains.com/help/idea/create-a-profiling-report.html.md) with the IntelliJ Profiler configuration can be viewed in the following modes:
+
+* CPU Time – the subset of samples that corresponds to actual CPU work, excluding IO, waiting on locks, context-switching, and the like. Useful for identifying CPU-intensive sections, where you can get the most benefit from optimizations such as improving algorithm complexity.
+
+* Total Time – all samples, including those for sleeping threads. This mode is useful to consider perceived performance and actual runtime, including IO, context-switching overhead, synchronization, and so on. With it, you can spot sections that may be slowed down by external factors or suboptimal concurrency.
+
+* Memory Allocations – the subset of samples that corresponds to memory allocation events. This mode is useful to identify memory-intensive sections, where you can get the most benefit from optimizing the amount of primitives boxing, objects creation, and so on.
+
+> **Tip:**
+> For more information about sampling, see: [How IntelliJ Profiler works](https://www.jetbrains.com/help/idea/cpu-and-allocation-profiling-basic-concepts.html.md#how-profiler-works)
+
+<a id="switch"></a>
+
+Procedure: Switch viewing mode
+
+* Use the menu in the top-right corner of the tool window.
+
+![The Show menu in the top-right corner of the Profiler tool window](https://resources.jetbrains.com/help/img/idea/2026.3/switch-between-cpu-and-allocations.png)
+
+> **Note:**
+> If there is no Total Time in the menu, make sure your [profiler configuration](https://www.jetbrains.com/help/idea/custom-profiler-configurations.html.md) has the `event=wall` agent option. This option enables the Total Time mode and switches the measurement unit to milliseconds.
+
+IntelliJ IDEA provides several views to analyze the snapshot:
+
+* [In-editor hints](#line-profiler) – an intuitive way to assess the performance of the particular lines of code right in the editor
+
+* [Call tree](#profiler-call-tree) – a tree representing the code paths and their share in the overall CPU/memory usage
+
+* [Flame graph](#profiler-flame-chart) – a graphic representation of the code paths that facilitates analysis and navigation by representing stack frames as visual elements
+
+* [Method list](#profiler-method-list) – a flat view providing aggregated statistics for individual methods rather than code paths
+
+* [Timeline](#profiler-timeline) – a visual representation of threads' activity over time
+
+<a id="browse-report"></a>
+
+## Navigate the snapshot
+
+By default, library and framework methods are shown collapsed. You can expand the collapsed calls by clicking the expand button in the corresponding frame.
+
+![Pointing at the 'expand' button in a flame graph's frame](https://resources.jetbrains.com/help/img/idea/2026.3/collapsed-flame-graph-calls.png)
+
+When you focus on a specific method in a tab of the Profiler tool window, IntelliJ IDEA opens the corresponding source in the editor. Also, you can right-click it and select another Profiler tool window tab to open it in.
+
+![Jumping between tabs in the Profiler tool window](https://resources.jetbrains.com/help/img/idea/2026.3/focus-on-method-call.png)
+
+<a id="threads"></a>
+
+### Threads
+
+The profiling data in the Profiler tool window tabs is grouped by thread. You can select to view merged data for the entire process (All threads merged) or select a specific thread for closer investigation.
+
+Procedure: Show threads
+
+By default, the list of threads is hidden, and the data is shown for all threads combined.
+
+* To select a particular thread or review the list of threads, click the Show Threads View in the left-hand toolbar.
+
+> **Note:**
+> In-editor profiler hints always show the combined runtime for all threads.
+
+![The Threads panel in the Profiler tool window](https://resources.jetbrains.com/help/img/idea/2026.3/profiler-threads.png)
+
+The threads are listed on the left-hand side of the Profiler tool window and sorted by the number of collected samples. Thus, you can find the most busy threads at the top of the list.
+
+<a id="line-profiler"></a>
+
+## Line profiler
+
+When you open a snapshot, IntelliJ IDEA shows the Profiler tool window and adds runtime hints near the corresponding lines in the editor.
+
+Lines with significant values get gray labels, while those with the highest values are marked with red labels with the fire icon.
+
+![Line profiler hints appear on opening a snapshot](https://resources.jetbrains.com/help/img/idea/2026.3/line_profiler_hints.png)
+
+[Switching the viewing mode](#switch) in the Profiler tool window also changes the mode for the labels in the editor. You can choose to view the total execution time of the method, its CPU time, or the amount of memory allocated as the result of executing this line.
+
+To inspect a labeled method, click its hint. The IDE opens the declaration, where you can inspect the lines that contribute to the selected value.
+
+![Method implementation marked with runtime labels](https://resources.jetbrains.com/help/img/idea/2026.3/profiler_line_hints_goto.png)
+
+> **Tip:**
+> To quickly measure the line-by-line performance of a code fragment, you can use the [Run to
+> Cursor](https://www.jetbrains.com/help/idea/stepping-through-the-program.html.md#measure_execution_time_with_run_to_cursor) feature, which is available in debug mode.
+
+<a id="profiler-flame-chart"></a>
+
+## Flame Graph
+
+The flame graph visualizes the application call tree with the rectangles that stand for frames of the call stack, ordered by width. Frames that consume more resources are wider than the others and are placed on the left.
+
+![A portion of the flame graph](https://resources.jetbrains.com/help/img/idea/2026.3/flame-graph-example.png)
+
+For example, we can make the following observations from the flame graph above:
+
+* The execution time of `main()` was contributed to by the methods `a()` and `b()`. In its turn `a()` called `c()`.
+
+* `c()` is mostly adding elements to an `ArrayList`, which could take less time if the capacity of the `ArrayList` was adequate – `add` is mostly busy growing the list.
+
+* Most of the time `b()` is processing `IndexOutOfBoundsException`. It may be a good idea to analyze where these exceptions come from and see if we can do anything about it.
+
+> **Note:**
+> The flame graph only reflects the execution summary. It aggregates stack traces, ignoring their chronological order. Thus, details such as when exactly a method was executed are out-of-scope for this type of analysis
+
+IntelliJ Profiler uses color-coding to differentiate between the different types of frames:
+
+| Frame type | Light theme | Dark theme |
+| --- | --- | --- |
+| Project code | Yellow | Yellow |
+| Library code | Purple | Grey |
+| Native code | Blue | Blue |
+
+![Color coding for different types of frames on the flame graph](https://resources.jetbrains.com/help/img/idea/2026.3/ij_profiler_flamegraph_color_coding.png)
+
+> **Note:**
+> Native profiling is turned off by default. To enable it, go to `Settings | Build, Execution, Deployment | Java Profiler` and check the Collect native calls option.
+
+<a id="tooltips"></a>
+
+Procedure: Get call details
+
+* Hover over a block to see the tooltip with frame details. The tooltip shows the share of time in the entire snapshot and in the frame's direct parent.
+
+![A tooltip with details appears on hovering a frame in the flame graph](https://resources.jetbrains.com/help/img/idea/2026.3/flame-graph-tooltip.png)
+
+<a id="zoom"></a>
+
+Procedure: Zoom the graph
+
+* Use the ![the Zoom in button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.general.zoomIn.svg) and ![the Zoom out button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.general.zoomOut.svg) buttons on the flame graph's toolbar or the scroll wheel to zoom the graph.
+
+* To focus on a specific method, double-click the corresponding block on the graph.
+
+* To restore the original size of the graph, click 1:1 on the toolbar.
+
+![Buttons to the left of the flame graph allowing you to zoom in and out](https://resources.jetbrains.com/help/img/idea/2026.3/flame-graph-zoom-options.png)
+
+Procedure: Set node threshold
+
+It may be difficult to tell if a node accounts for a substantial portion of time or samples in the snapshot, particularly when the view zoomed in, and the scale is not easily identifiable. In this case, you can set a threshold to grey out nodes that are not heavy enough.
+
+1. Click ![the Presentation Settings button](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.show.svg) and select Show Nodes Filter.
+
+2. Use the slider to the right of the flame graph. The nodes that do not pass this threshold will appear colorless.
+
+![Setting nodes filter in the Presentation Settings menu](https://resources.jetbrains.com/help/img/idea/2026.3/nodes-threshold.png)
+
+<a id="search"></a>
+
+Procedure: Search the graph
+
+* If you want to locate a specific method on the graph, start typing its name or click ![Show Search Toolbar](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.actions.search.svg) and type the name in the search bar.
+
+The graph highlights all blocks with method names matching your search request.
+
+![Using the search in the Flame Graph tab](https://resources.jetbrains.com/help/img/idea/2026.3/flame-graph-search.png)
+
+Use ![Previous Occurrence](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.up.svg) and ![Next Occurrence](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.down.svg) for fast navigation between search results. Using the buttons on the toolbar, you can also search either the whole graph or a specific subtree and navigate to the results as soon as something was found.
+
+<a id="export-flame-graph"></a>
+
+Procedure: Capture the graph
+
+You can capture and export the graph separately from other data in the snapshot.
+
+* Click ![Capture Image](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.dump.svg) and select Copy to Clipboard or click Save to export the graph as an image in the `.png` format.
+
+> **Tip:**
+> For more information about flame graphs, refer to [Flame Graphs](http://www.brendangregg.com/flamegraphs.html).
+
+<a id="profiler-call-tree"></a>
+
+## Call Tree
+
+The Call Tree tab organizes the sampled data in a tree-like structure.
+
+![call tree tab in the profiler results](https://resources.jetbrains.com/help/img/idea/2026.3/ij_profiler_calltree.png)
+
+For each method, the tab shows the following information:
+
+* Share in the total execution time or parent's execution time
+
+* The aggregated execution time
+
+* [Recursive calls](#recursive-calls)
+
+* [Filtered calls](#filter-call-tree)
+
+By default, the percentage is relative to the total execution time. You can choose to view the numbers relative to the parent frame.
+
+Procedure: Switch the percentage between total and parent
+
+* Click ![the Presentation Settings button](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.show.svg) and select Show Percent of Total Time or Show Percent of Parent.
+
+<a id="filter-call-tree"></a>
+
+### Filter Call Tree results
+
+The Call Tree tab allows you to collapse the frames you are not interested in at the moment. For example, you can hide library classes or the classes that come from specific frameworks to focus on the application code.
+
+<a id="filtering-rules"></a>
+
+Procedure: Configure filtering rules
+
+1. In the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")), select `Build, Execution, Deployment | Java Profiler | Filters`.
+
+In this dialog, you can modify the existing rules and add new ones.
+
+2. Configure the packages or specific classes that you want to hide in the output.
+
+* To filter all methods in a class, specify the fully qualified class name (for example: `org.bar.ClassName`).
+
+* To filter specific methods in a class, use the following format: `fully qualified class name : method name` (for example: `* : myMethod()`).
+
+<a id="recursive-calls"></a>
+
+### Collapse recursive calls
+
+A stack that involves recursion may be difficult to analyze. In a regular Call Tree view, recursive calls are displayed as they are called – one after another, which may lead to almost infinite stack scrolling.
+
+IntelliJ IDEA detects recursion when the same method is called higher up in the call stack. In this case, the subtree is taken out of the call tree and then attached back to the first invocation of that method. This way you can bypass recursion and focus on methods that consume most of the resources and calls that they make.
+
+Collapsing recursive calls allows you to see the total amount of time spent in these calls as if there was no recursion.
+
+![Collapse recursive calls button](https://resources.jetbrains.com/help/img/idea/2026.3/collapse-recursion.png)
+
+Folded recursive calls are marked with the ![the Recursion icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.gutter.recursiveMethod.svg) icon on the Call Tree tab. Click it to open the recursive call tree in a separate tab. You can preview the number of merged calls in the tooltip that appears on hovering over the recursion icon.
+
+<a id="what-if"></a>
+
+### What-if: focus on specific methods
+
+IntelliJ IDEA allows you to examine specific nodes and subtrees in the Call Tree: you can exclude particular methods or the other way round, focus only on the nodes in which you are interested at the moment.
+
+Right-click the necessary node on the Call Tree tab and select one of the following options to open the results in a dedicated tab:
+
+* Focus On Subtree: show only the selected method call. Parent method sample counter shows only the time spent in the selected subtree.
+
+* Focus On Call: show the selected method and the methods that call it. When this option is enabled, every frame shows only the time spent in the selected method.
+
+* Exclude Subtree: ignore the selected method call.
+
+* Exclude Call: ignore all calls to the selected method.
+
+<a id="profiler-method-list"></a>
+
+## Method List
+
+The Method List collects all methods in the profile data and sorts them by cumulative sample time. Every item in this list has several views:
+
+* Back Traces shows the hierarchy of callers. Use this view to trace which methods call the selected method.
+
+* Merged Callees is the call tree summarizing the methods down the call hierarchy.
+
+* Callee List is the method list summarizing the methods down the call hierarchy.
+
+![method list tab in the profiler results](https://resources.jetbrains.com/help/img/idea/2026.3/ij_profiler_method_list.png)
+
+<a id="profiler-timeline"></a>
+
+## Timeline
+
+The timeline provides the ability to monitor the activity of individual threads. It visualizes CPU activity and memory allocation over time, which is useful for a range of tasks, such as finding out the most active threads, investigating concurrency issues, and profiling I/O.
+
+![Timeline in the Profiler tool window](https://resources.jetbrains.com/help/img/idea/2026.3/profiler-cpu-timeline.png)
+
+* Red vertical bars indicate thread sleeping state
+
+* Green vertical bars indicate thread running state
+
+* Blue vertical bars indicate memory allocation events
+
+* The chart at the top shows the CPU load. To switch the chart to heap memory usage, select the [Memory Allocations](#switch) mode.
+
+Procedure: Filter events on the timeline
+
+* Open the Filter menu in the top-right corner of the tool window and select the types of events that have to be visible.
+
+Procedure: Get the stacktrace for an event
+
+* Click an event on the timeline. The stack trace appears on the right-hand side of the  Profiler  tool window.
+
+![A panel opens showing the stack trace for the selected instant](https://resources.jetbrains.com/help/img/idea/2026.3/timeline-stack-trace.png)
+
+To navigate to the method declaration, click the corresponding stack frame. To copy the stack, right-click it and select Copy Stack.
+

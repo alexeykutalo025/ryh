@@ -1,0 +1,804 @@
+# Services tool window
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> `View | Tool Windows | Services` or [ActivateServicesToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateServicesToolWindow")
+
+The Services tool window lets you manage various services used in your development workflow, such as run/debug configurations, application servers,  database sessions, connections to Kubernetes clusters and Docker. Plugin developers can add other services through the IntelliJ platform API.
+
+![The Services tool window](https://resources.jetbrains.com/help/img/idea/2026.3/services_tool_window.png)
+
+The main toolbar contains the following buttons and menus that are common for all service types:
+
+![The Add Service menu](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg)
+: Add Service [New… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "NewElement")
+:
+: Choose a service type to add.
+
+![The Group By menu](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.show.svg)
+: Group By
+:
+: Choose how you want to organize the list of services:
+:
+:
+:
+: * Group Services by Type: arrange services by type, such as Run Dashboard, Docker, or Database
+
+![The Open in New Tab button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.openNewTab.svg)
+: Open in New Tab
+:
+: Move the selected items to a separate tab.
+
+![The Expand All button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.expandAll.svg)
+: Expand All [Expand All shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ExpandAll")
+:
+: Expand all items in the list.
+
+![The Collapse All button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.collapseAll.svg)
+: Collapse All [Collapse All shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "CollapseAll")
+:
+: Collapse all items in the list.
+
+<a id="configure_services_tool_window"></a>
+
+Procedure: Display services in separate tool windows
+
+You can adjust the layout of the Services tool window by moving services to their own separate tool windows.
+
+Right-clicking a service and selecting Open in Separate Tool Window from the context menu moves the service to a dedicated tool window. To move a service back to the Services tool window, right-click the service and select Add to Services Tool Window.
+
+As another option, you can configure the layout for one or several services in a dedicated dialog.
+
+1. In the Services tool window, click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.moreVertical.svg) and select Configure Services Tool Window.
+
+Alternatively, press [Find Action… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoAction") and start typing `Configure Services Tool Window`.
+
+2. Use the Exclude and Include buttons to move services from the Services tool window to a separate tool window and back.
+
+![Configure Services tool window](https://resources.jetbrains.com/help/img/idea/2026.3/services_configuration_dialog.png)
+
+Configurations from the Run/Debug section don't have their own tool windows — instead, they appear in the Run or Debug tool window when they are not included in the Services tool window.
+
+3. Click OK to save the changes.
+
+<a id="run-configs"></a>
+
+## Run/debug configurations
+
+[Run/debug configurations](https://www.jetbrains.com/help/idea/run-debug-configuration.html.md) are not listed in the Services tool window by default. You need to explicitly specify the types of configurations you want to be available and create the corresponding configurations.
+
+<a id="add-run-debug-configurations-to-the-services-window"></a>
+
+Procedure: Add Run/Debug configurations to the Services window
+
+1. Select `View | Tool Windows | Services` from the main menu or press [ActivateServicesToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateServicesToolWindow").
+
+2. In the Services tool window, click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.add.svg) Add service, then select Run Configuration.
+
+![Services tool window: Add run configuration](https://resources.jetbrains.com/help/img/idea/2026.3/services-add-rc.png)
+
+3. Select a run/debug configuration type from the list to add all configurations of this type to the window.
+
+If you have already created one or more configurations of the selected type, IntelliJ IDEA displays them in a dedicated node. If there are no configurations of the selected type yet, the IDE opens the Add New Configuration dialog, where you can [create a new run/debug configuration](https://www.jetbrains.com/help/idea/run-debug-configuration.html.md#createExplicitly).
+
+Buttons on the toolbar depend on the selected type of the run/debug configuration and can include the following:
+
+![The Run button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.run.svg)
+: Run [Run context configuration shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "RunClass")
+:
+: Run the selected configuration.
+
+![The Debug button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.debug.svg)
+: Debug [DebugClass shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "DebugClass")
+:
+: Run the selected configuration in Debug mode.
+
+![The Stop button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.stop.svg)
+: Stop [Stop shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Stop")
+:
+: Stop the selected configuration.
+
+![The Rerun button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.rerun.svg)
+: Rerun [Run context configuration shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "RunClass")
+:
+: Rerun the selected configuration.
+
+![The Rerun in Debug Mode button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.restartDebug.svg)
+: Rerun in Debug Mode [DebugClass shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "DebugClass")
+:
+: Rerun the selected configuration in Debug mode.
+
+![The Filters menu](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.show.svg)
+: Filters
+:
+: Filter the output for the selected configuration. For example, you can select to show warnings and successful steps.
+
+![The More menu](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.moreVertical.svg)
+: More
+:
+: Additional actions related to the configuration. For example, you can open and modify the settings of the selected configuration.
+
+<a id="app-servers"></a>
+
+## Application servers
+
+All types of application server run/debug configurations are available in the Services tool window by default. Create an application server configuration, and it will be available in the list of services.
+
+| Icon | Action | Description |
+| --- | --- | --- |
+| ![The Run button](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.execute.svg) | Run [Run context configuration shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "RunClass") | Run the selected application server configuration. |
+| ![The Rerun button](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.restart.svg) | Rerun [Run context configuration shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "RunClass") | Restart the selected application server configuration. |
+| ![The Debug button](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.startDebugger.svg) | Debug [DebugClass shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "DebugClass") | Debug the selected application server configuration. |
+| ![The Stop button](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.suspend.svg) | Stop [Stop shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Stop") | Stop the selected application server configuration. |
+| ![The Deploy All button](https://resources.jetbrains.com/help/img/idea/2026.3/app.nodes.deploy.svg) | Deploy All | Deploy all artifacts of the selected application server configuration. |
+| ![The Artifacts button](https://resources.jetbrains.com/help/img/idea/2026.3/app.nodes.artifact.svg) | Artifacts | Configure which artifacts to deploy for the selected application server configuration. |
+| ![The Update Running Application button](https://resources.jetbrains.com/help/img/idea/2026.3/app.javaee.updateRunningApplication.svg) | Update Running Application [Update Running Application shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "UpdateRunningApplication") | Update a running application after modifying the source code. |
+
+<a id="clouds"></a>
+
+## Cloud providers
+
+This type of service is available if you have configured the corresponding cloud provider settings.
+
+Procedure: Add a cloud provider
+
+1. Click ![the New Service menu](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg), select Cloud Connection, and then select the necessary cloud provider.
+
+2. Configure the cloud provider connection settings and click OK to apply the new configuration.
+
+| Icon | Action | Description |
+| --- | --- | --- |
+| ![The Connect button](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.execute.svg) | Connect | Connect to the selected cloud provider. |
+| ![The Disconnect button](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.suspend.svg) | Disconnect | Disconnect from the selected cloud provider. |
+| ![The Edit Configuration button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.edit.svg) | Edit Configuration [Open Tab in New Window shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditSourceInNewWindow") | Configure the selected cloud provider connection settings. |
+| ![The Deploy button](https://resources.jetbrains.com/help/img/idea/2026.3/app.nodes.deploy.svg) | Deploy | Deploy artifacts to the selected cloud provider. |
+
+<a id="db-sessions"></a>
+
+## Database
+
+> **Note:**
+> To learn where and how to use database services in Services tool window, refer to the [Sessions](https://www.jetbrains.com/help/idea/managing-connection-sessions.html.md), [Query results](https://www.jetbrains.com/help/idea/viewing-query-results.html.md), and [Run SQL files](https://www.jetbrains.com/help/idea/run-sql-files.html.md) topics topic.
+
+![Database services in the Services tool window](https://resources.jetbrains.com/help/img/idea/2026.3/db_services_tool_window_database_services_intro.png)
+
+1. [Main toolbar.](#main_toolbar)
+
+2. [Left toolbar.](#db_left_toolbar)
+
+3. [Context menu.](#db_context_menu)
+
+4. [Output tab.](#db_output_tab)
+
+5. [Result tab.](#db_result_tab)
+
+6. [Right toolbar.](#db_output_tab_right_toolbar)
+
+<a id="db_left_toolbar"></a>
+
+### Left toolbar
+
+Buttons on the toolbar depend on the selected item and can include the following:
+
+| Icon | Action and shortcut | Description |
+| --- | --- | --- |
+|  ![The Jump to Query Console icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.sqlScript.svg)  |  Jump to Query Console [Open Console shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Console.Open")  |     Open the Query Consoles popup. In the Query Consoles popup, you can select a query console that you want to open in the editor.     |
+| ![the Deactivate icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.killDataSourceProcess.svg) |  Deactivate [Stop shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Stop")  |  Close the database connection for the selected data source or data sources. (The data sources with connected sessions are indicated with a green dot in the corner of their icon.) |
+|  `Tx`    | Transaction Mode     and     Transaction Isolation    |    Select the [isolation level](https://en.wikipedia.org/wiki/Isolation_(database_systems)) for database transactions and the way the transactions are committed.       * Auto: the current transaction is committed automatically when you submit your local changes to the database server.    * Manual: the changes submitted to the database server are accumulated in a transaction that can either be committed or rolled back explicitly by means of ![the Submit and Commit icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.commit.svg) Submit and Commit or ![the Roll Back button](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.rollback.svg) Roll Back buttons on the toolbar.      For more information about database transaction modes and isolation, refer to [Submit changes to a database](https://www.jetbrains.com/help/idea/submitting-and-reverting-changes.html.md).     |
+|     ![the Commit icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.commit.svg)    |     Commit    |     (For the Manual transaction mode.)  Commit the current transaction. This button is available only for the manual transaction mode. See also, [transaction mode and                     isolation](https://www.jetbrains.com/help/idea/submitting-and-reverting-changes.html.md).     |
+|    ![the Roll back icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.rollback.svg)  |       Roll back     |  (For the Manual transaction mode.) Roll back changes. This button is available only for the manual transaction mode. See also, [transaction modes and isolation](https://www.jetbrains.com/help/idea/submitting-and-reverting-changes.html.md).  |
+|     ![the Cancel Running Statements icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.run.stop.svg)          |  Cancel Running Statements    [Stop shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Stop")  |  Terminate execution of the current statement or statements.   |
+
+<a id="db_context_menu"></a>
+
+### Context menu
+
+Actions of the context menu depend on the selected item and can include the following:
+
+| Icon | Action and shortcut | Description |
+| --- | --- | --- |
+|  ![The Jump to Query Console icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.sqlScript.svg)  |  Jump to Query Console [Open Console shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Console.Open")  |     Open the Query Consoles popup. In the Query Consoles popup, you can select a query console that you want to open in the editor.     |
+| ![the Deactivate icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.killDataSourceProcess.svg) |  Deactivate [Stop shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Stop")  |  Close the database connection for the selected data source or data sources. (The data sources with connected sessions are indicated with a green dot in the corner of their icon.) |
+|  | Close All Sessions | Close all opened sessions to a data source.   |
+|    | Open in New Tab | Move the selected items to a separate tab. |
+|   | Open Each in New Tab | Split the selected items into separate tabs. |
+|   | Open Each Type in New Tab | Create separate tabs for each type of service. |
+|  |  Delete [Delete shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorDelete")  |     Close all opened sessions to a data source. Identical to Close All Sessions.     |
+|  `Tx`    | Transaction Mode     and     Transaction Isolation    |    Select the [isolation level](https://en.wikipedia.org/wiki/Isolation_(database_systems)) for database transactions and the way the transactions are committed.       * Auto: the current transaction is committed automatically when you submit your local changes to the database server.    * Manual: the changes submitted to the database server are accumulated in a transaction that can either be committed or rolled back explicitly by means of ![the Submit and Commit icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.commit.svg) Submit and Commit or ![the Roll Back button](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.rollback.svg) Roll Back buttons on the toolbar.      For more information about database transaction modes and isolation, refer to [Submit changes to a database](https://www.jetbrains.com/help/idea/submitting-and-reverting-changes.html.md).     |
+|     ![the Commit icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.commit.svg)    |     Commit    |     (For the Manual transaction mode.)  Commit the current transaction. This button is available only for the manual transaction mode. See also, [transaction mode and                     isolation](https://www.jetbrains.com/help/idea/submitting-and-reverting-changes.html.md).     |
+|    ![the Roll back icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.rollback.svg)  |       Roll back     |  (For the Manual transaction mode.) Roll back changes. This button is available only for the manual transaction mode. See also, [transaction modes and isolation](https://www.jetbrains.com/help/idea/submitting-and-reverting-changes.html.md).  |
+|     ![the Cancel Running Statements icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.run.stop.svg)          |  Cancel Running Statements    [Stop shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Stop")  |  Terminate execution of the current statement or statements.   |
+|  | Close Session | Close the selected session. |
+|  | Switch session |    Attach the selected file to one of the available sessions.    |
+|    | Open in New Tab | Move the selected items to a separate tab. |
+|   | Open Each in New Tab | Split the selected items into separate tabs. |
+|   | Open Each Type in New Tab | Create separate tabs for each type of service. |
+|  |  Delete [Delete shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorDelete")  |     Close all opened sessions to a data source. Identical to Close All Sessions.     |
+| ![the Jump to Source button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.edit.svg) |  Jump to Source [Jump to Source shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditSource")  | Open the file in the editor.   |
+
+<a id="db_output_tab"></a>
+
+### Output tab
+
+Use the Output tab of Services tool window to view  information about SQL statements and other operations that you performed in a query console.  Also, the  Output tab displays information about errors, timestamps, affected rows, query duration, the autocommit mode, and other operations.
+
+![The Output tab](https://resources.jetbrains.com/help/img/idea/2026.3/db_output_tab_services.png)
+
+<a id="db_output_tab_right_toolbar"></a>
+
+#### Right toolbar
+
+| Item | Tooltip | Description |
+| --- | --- | --- |
+| ![the Soft-wrap icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.softWrap.svg) | Soft-Wrap   | Wrap long lines of text. |
+| ![the Scroll to End icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.scrollDown.svg) | Scroll to End   | Scroll the output log to the end. |
+| ![the Print icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.print.svg) | Print…   | Print a console file, a selected text, or all the files in a directory. |
+| ![the Clear All icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.delete.svg) | Clear All   | Clear the Output tab. |
+
+<a id="db_output_tab_context_menu"></a>
+
+#### Context menu
+
+| Item | Description |
+| --- | --- |
+| ![Copy](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.copy.svg) Copy   | Copy the selected text. |
+| Copy Path/Reference | Copy a reference link to a file or a line. |
+| ![Compare with clipboard](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.actions.diffWithClipboard.svg) Compare with Clipboard   | Open the Clipboard vs Editor dialog where you can see the diff between the selected text and the text that you copied to a clipboard. |
+| Search with Google   | Open a browser and run a search on Google for the selected text. |
+| Fold Lines Like This   | Fold the lines that include the selected text. |
+| Pause Output | Pause the output logging. |
+| ![Delete](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.delete.svg) Clear All   | Clear the output log. |
+
+<a id="db_result_tab"></a>
+
+### Result tab
+
+Use the Result tab of Services tool window to  see the data that was retrieved from the database in a table format.  You can sort, add, edit, and remove data as well as perform other associated table tasks. For more information about working with tables, rows, columns, and cells, refer to [Tables](https://www.jetbrains.com/help/idea/working-with-the-data-editor.html.md).
+
+![Result tab in the Services tool window](https://resources.jetbrains.com/help/img/idea/2026.3/db_result_tab_services_tool_window.png)
+
+<a id="db_result_tab_toolbar"></a>
+
+#### Toolbar controls
+
+| Icon | Action and shortcut | Description |
+| --- | --- | --- |
+|    ![the Switch to Table icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.nodes.dataTables.svg)    |    Switch to Table    |     View the query results as a [table in data editor.](https://www.jetbrains.com/help/idea/data-editor-and-viewer.html.md)     |
+|    ![the Switch to Chart icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.charts.icons.chart.chart.svg)    |    Switch to Chart    | View the query results as a [chart](https://www.jetbrains.com/help/idea/tables-view-data.html.md#visualize_data).   |
+|    ![First page](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.actions.playFirst.svg)     ![Previous page](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.actions.playBack.svg)    	![the Change page size button](https://resources.jetbrains.com/help/img/idea/2026.3/db_page_size.png)   ![Next page](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.actions.playForward.svg)     ![Last page](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.actions.playLast.svg)    | First Page     Previous Page [Previous Page shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Console.TableResult.PreviousPage")     Change page size     Next Page [Next Page shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Console.TableResult.NextPage")     Last Page    |     Available on the toolbar if the position is selected in the IDE settings ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")) under `Database \| Data editor and viewer \| Controls Customization \| Position of the grid pagination toolbar`.      Use navigation icons and corresponding commands for switching between pages that show the   retrieved data  and change the page size.      A number of rows that you see on the Result tab  are referred to as a result set page. If this number is less than the number of rows  that satisfy the query, only a subset of all the rows is shown at a time. If all the rows are currently shown, navigation icons and the corresponding commands are inactive. You can see the limit between the navigation buttons. You can change it here by clicking and selecting the necessary limit or [in settings](https://www.jetbrains.com/help/idea/data-editor-and-viewer.html.md#change_limit_in_settings).        * ![First page](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.actions.playFirst.svg) First Page: jump to the first page of results.    * ![Previous page](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.actions.playBack.svg) Previous Page: go to the previous page of results.    * ![Next page](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.actions.playForward.svg) Next Page: go to the next page of results.    * ![Last page](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.actions.playLast.svg) Last Page: jump to the last page of results.      To change the size of a result set page, click the Change page size button and select the size. Alternatively, open settings ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")) and navigate to  `Tools \| Database \| Data Editor and Viewer`. In the Limit page size to field, type a new size of a result set page. Alternatively, to disable the page size restriction, clear the Limit page size to checkbox.     |
+|    ![the Reload Page icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.refresh.svg)    |    Reload Page   [Refresh shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Refresh")  |    [Reload data](https://www.jetbrains.com/help/idea/tables-view-data.html.md#updating_table_view) for the table view to synchronize the data that you see in the editor with the contents of the database. Also, use the Reload Page button when you want to apply a new [page                     size limit](https://www.jetbrains.com/help/idea/rows.html.md#making_all_rows_visible_proc) setting after its change.    |
+| ![the Update Interval icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.history.svg) | Update Interval | Select, pause, or disable update interval for the current table. You can also set a custom one. |
+|     ![the Cancel Running Statements icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.run.stop.svg)          |  Cancel Running Statements    [Stop shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Stop")  |  Terminate execution of the current statement or statements.   |
+|    ![the Add Row icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.add.svg)    |    Add Row   [New… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "NewElement")  |    Add a row to the table.      To save a new row, click ![the Submit button](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.submitDB.svg) Submit on the toolbar.       The Add Row button is disabled in the inappropriate context. For example, if the current table does not permit adding rows.       For more information about working with rows, refer to  [Rows](https://www.jetbrains.com/help/idea/rows.html.md).      |
+|    ![the Delete Row icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.remove.svg)    |    Delete Row   [Delete Line shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorDeleteLine")  | Delete the selected row or rows.       To select multiple rows, click numbers in the gutter. Also, you can press `Ctrl` and click the necessary rows.        The Delete Row button is disabled in the inappropriate context. For example, if the current table does not permit removing rows.     |
+| ![the Revert Selected button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.reset.svg) | Revert Selected     [Rollback… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ChangesView.Revert")   |    Revert changes that you made to a cell value. You can select a scope of different cells and revert values in this scope.     For more information about reverting changes, refer to [Submit changes to a database](https://www.jetbrains.com/help/idea/submitting-and-reverting-changes.html.md).    |
+| ![the Preview Pending Changes icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.previewChanges.svg) | Preview Pending Changes   | [Preview DML](https://www.jetbrains.com/help/idea/tables-view-data.html.md#preview-dml) of changes that you made to the table.     |
+|    ![the Submit button](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.submitDB.svg)    |     Submit     [Execute Current Statement in Multiline Console shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Console.Execute.Multiline")      |  Submit local changes to the database server. For more information about submitting and reverting changes, refer to [Submit changes to a database](https://www.jetbrains.com/help/idea/submitting-and-reverting-changes.html.md).  |
+| ![Transaction mode](https://resources.jetbrains.com/help/img/idea/2026.3/buttonTransactionControlDB.png)     | Transaction Mode     and     Transaction Isolation    |    Select the [isolation level](https://en.wikipedia.org/wiki/Isolation_(database_systems)) for database transactions and the way the transactions are committed.       * Auto: the current transaction is committed automatically when you submit your local changes to the database server.    * Manual: the changes submitted to the database server are accumulated in a transaction that can either be committed or rolled back explicitly by means of ![the Submit and Commit icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.commit.svg) Submit and Commit or ![the Roll Back button](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.rollback.svg) Roll Back buttons on the toolbar.      For more information about database transaction modes and isolation, refer to [Submit changes to a database](https://www.jetbrains.com/help/idea/submitting-and-reverting-changes.html.md).     |
+|    ![the Submit and Commit icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.commit.svg)     |    Submit and Commit[Submit and Commit shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Console.TableResult.SubmitAndCommit")     |     (For the Manual transaction mode.) Submit and commit  the current transaction. This button is available only for the manual transaction mode. See also, [transaction mode and                     isolation](https://www.jetbrains.com/help/idea/submitting-and-reverting-changes.html.md).     |
+|   ![the Roll Back icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.rollback.svg)   |      Roll Back      |  (For the Manual transaction mode.) Roll back changes. This button is available only for the manual transaction mode. See also, [transaction modes and isolation](https://www.jetbrains.com/help/idea/submitting-and-reverting-changes.html.md).  |
+|  ![the Find on Current Page icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.search.svg)  |  Find on Current Page  |    Client side text search for the current page.    |
+|  ![the Enable Local Filter icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.grid.core.impl.icons.expui.columnFilter.svg)  |  Enable Local Filter  |    Enables a local filter for every column of the grid.       For more information about local filter, refer to  the [Filter data](https://www.jetbrains.com/help/idea/tables-filter.html.md#use_the_local_filter) topic.     |
+|   ![the Show Record View icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.grid.core.impl.icons.expui.singleRecordView.svg)   |  Record View  |     View and edit values of a certain record in a side panel.       For more information about the action, refer to  the [View data](https://www.jetbrains.com/help/idea/tables-view-data.html.md#single_record_view) topic.      |
+|  ![the Show Geo Viewer icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.nodes.ppWeb.svg)  |  Show Geo Viewer  |    Enables a graphic viewer to explore geospatial data in your database.       For more information about the Geo viewer, refer to  the Using Geo viewer for geographical data in PostgreSQL.     |
+|  ![the Show Chart icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.charts.icons.chart.chart.svg)  |  Show Chart  |    Opens data visualization.       For more information about about charts, refer to  [Visualize data](https://www.jetbrains.com/help/idea/tables-view-data.html.md#visualize_data).     |
+|   	![Data Extractor](https://resources.jetbrains.com/help/img/idea/2026.3/DataExtractorButton.png)  | Data Extractors   |    Select an output format for your data. For the list of available formats and full information about data extractors, refer to the [Data extractors](https://www.jetbrains.com/help/idea/data-extractors.html.md) topic.     Also, you can configure the following options:       * Skip Computed Columns: do not include virtual columns that are not physically stored in the table (for example, the identity column).    * Skip Generated Columns: for `INSERT` and `UPDATE` statements, do not include auto-increment fields when copying or saving data.    * Configure CSV Formats: open the [CSV Formats](https://www.jetbrains.com/help/idea/data-extractors.html.md#csv_formats_dialog) dialog where you can manage your delimiter-separated values formats (for example, CSV, TSV).    * Go To Scripts Directory: open a directory with scripts that convert table data into different output formats.      For more information about data extractors, refer to the [Data extractors](https://www.jetbrains.com/help/idea/data-extractors.html.md) topic.    |
+|    ![the Export Data icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.download.svg)    |    Export Data   |  Export the table data to the clipboard or save to a file.  |
+|  ![the Copy to Database icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.upload.svg)   | Copy to Database   |     Copy the data to another table, schema or database. Select the target schema (a new table will be created) or table (the data will be added to the selected table). In the dialog that opens, specify the data mapping info and the settings for the target table.     |
+|    ![the Compare Data icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.vcs.diff.svg)    |    Compare Data   |    Compare the current table with a table from the list.     For more information about comparing tables, refer to [Compare table data](https://www.jetbrains.com/help/idea/compare-data.html.md#compare-table-data).    |
+| ![the View as icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.show.svg) | View as | Select the mode for browsing and editing table data.       * Transpose: viewing mode in which rows and columns are [interchanged](https://www.jetbrains.com/help/idea/tables-view-data.html.md#transposing_table). You can combine this checkbox with other viewing modes. To make this mode a default for tables and views, open settings by pressing [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") and navigate to `Tools \| Database \| Data Editor and Viewer`. From the Automatically transpose tables list, select Always. When this option is enabled, query results are not transposed.    * Table: the default viewing mode of table data. Data in a table is stored in a cell that is an intersection of a vertical column and horizontal row.    * Tree: viewing mode in which data is displayed in the key-value table with the possibility to expand the key cell if it contains children nodes. Data from the expanded children node is distributed between key and value columns. You might consider using this mode to work with JSON and array data.    * Text: viewing mode in which data is displayed as a text. This mode uses data extractors to represent the data. For example, if the CSV data extractor is selected in the Data extractors list on the toolbar, the database object data is displayed in the CSV format. For more information about data extractors, refer to the [Data extractors](https://www.jetbrains.com/help/idea/data-extractors.html.md) topic.     For more information about viewing data, refer to [View data](https://www.jetbrains.com/help/idea/tables-view-data.html.md).    |
+|    ![the Show Options Menu icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.settings.svg)    | Show Options Menu   |    The Show Options Menu list includes the following options:       * Show Value Editor: open a separate editor where you can edit data that is stored in the cell. For more information about the editor, refer to [Value editor](https://www.jetbrains.com/help/idea/tables-view-data.html.md#value-editor).    * Show Aggregate View: open the aggregate view where you can select values of multiple cells and get a single summary value. For more information about the view, refer to [Aggregate view](https://www.jetbrains.com/help/idea/tables-view-data.html.md#aggregate-view).    * Paste Format: select how you want to treat the text from the clipboard on paste.    * Reset View: restore the initial table view if you customized the table view before (for example, hidden columns or sorted data).    * View Query: [view the query](https://www.jetbrains.com/help/idea/tables-view-data.html.md#view-the-query-that-generated-the-result-table) that generated the table.    * Copy Query to Console: copy the query that generated the table to query console.    * Copy Query to Clipboard: copy the query that generated the table to the clipboard.    * Open Data View Settings...: open the Data Editor and Viewer section in settings, where you can define how table data are shown and modified in your query consoles and data editors. For more information about the Data Editor and Viewer settings section, refer to [Data editor and viewer](https://www.jetbrains.com/help/idea/settings-tools-database-data-views.html.md).    |
+
+<a id="db_result_tab_context_menu"></a>
+
+#### Context menu
+
+You can find all basic actions for working with cells under the context menu. To call the context menu, right-click the cell that you want to modify. The following table lists all the actions.
+
+![Context menu of a cell in data editor](https://resources.jetbrains.com/help/img/idea/2026.3/db_cell_context_menu_result_set.png)
+
+| Action | Shortcut | Description |
+| --- | --- | --- |
+|    Edit    |  [Edit shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Console.TableResult.EditValue")   |    Edit a value in the selected cell or cells. Alternatively, you can double-click the cell and start typing a value. The Edit command is unavailable for read-only values.       * To open the auto-completion list, press [Basic shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "CodeCompletion").    * To confirm your changes, press [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEnter").    * To cancel editing, press [Escape shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEscape").      For more information about editing cells, refer to [Cells](https://www.jetbrains.com/help/idea/cells.html.md).     |
+|   ![the Show Record View icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.grid.core.impl.icons.expui.singleRecordView.svg)  Show Record View  |  |     View and edit values of a certain record in a side panel.       For more information about the action, refer to  the [View data](https://www.jetbrains.com/help/idea/tables-view-data.html.md#single_record_view) topic.      |
+|  Open in Value Editor | [Show Value Editor shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Console.TableResult.EditValueMaximized") |    Open in a separate value editor where you can edit data that is stored in the cell.      For more information about the editor, refer to [Value editor](https://www.jetbrains.com/help/idea/tables-view-data.html.md#value-editor).    |
+|  Show Aggregate View |  |    Open the aggregate view where you can select values of multiple cells and get a single summary value.     For more information about the view, refer to Aggregate view.    |
+| ![the Revert Selected button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.reset.svg) Revert Selected | [Rollback… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ChangesView.Revert") |    Revert changes that you made to a cell value. You can select a scope of different cells and revert values in this scope.     For more information about reverting changes, refer to [Submit changes to a database](https://www.jetbrains.com/help/idea/submitting-and-reverting-changes.html.md).    |
+| Set Highlighting Language |  | Select a language that the IDE should use to highlight data in a cell. |
+| Change Display Type |  | Select how the IDE should display binary data in the column. 16-byte data is displayed as UUID by default. |
+| Set DEFAULT |  [Set DEFAULT shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Console.TableResult.SetDefault")   | Set the current cell value to the default value or the value that you specified for the column.     For more information about viewing or set a default value, refer to [Manage default and NULL values                             for a cell](https://www.jetbrains.com/help/idea/cells.html.md#manage-default-values-for-a-cell).    |
+| NULL | [NULL shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Console.TableResult.SetNull") | Set the current cell value to NULL.     For more information about allowing a NULL value, refer to [Manage default and NULL values for a cell](https://www.jetbrains.com/help/idea/cells.html.md#manage-default-values-for-a-cell).    |
+| Generate UUID |  | Generates the UUID for the selected cell.    |
+| Load File… |  | Load a file into the field.    |
+| Save LOB… |  | For the cells that contain a binary large object ([LOB](http://en.wikipedia.org/wiki/Binary_large_object)). Save content of a cell into a file. |
+| ![the Copy icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.copy.svg) Copy | [Copy shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "$Copy") | Copy selection to the clipboard. |
+| Change Data Extractor |  |  Change the [data extractor](https://www.jetbrains.com/help/idea/data-extractors.html.md) currently selected from the Data Extractors list on the toolbar.  |
+| ![the Copy Aggregation Result (SUM) icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.copy.svg) Copy Aggregation Result (SUM) |    | Copy a summary value for a range of cells. By default, IntelliJ IDEA copies the `SUM` aggregation result. To change the default, right-click the status bar and ensure that the Aggregator option is selected. Click the aggregator widget on the status bar and select the aggregator to use as default.     |
+| ![the Paste icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.paste.svg) Paste | [Paste shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "$Paste") | Paste the contents of clipboard into the table. |
+| ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) Add Row |    | Add a row to the end of a table. |
+| ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.remove.svg) Delete Row | `Alt+Delete`  | Delete selected rows. |
+| ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.copy.svg) Clone Row |    | Create a duplicate of the selected row and adds the duplicate to the end of a table. |
+| Go To | Navigation Bar | [Jump to Navigation Bar shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ServiceView.JumpToServices") | Jump to a navigation bar. |
+| Database | `Alt+Shift+B` | Open the selected object in the   Database   tool window . |
+| Related Symbol… | [Related Symbol… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoRelated") | Navigate to one of the related objects. |
+| DDL | [Related Symbol… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoRelated") | Open an object definition (DDL). |
+| Row… | [Go to Line:Column… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoLine") | Jump to a specified row.     In the Go to Row dialog, specify the column and row number (use the `column:row` pattern).   |
+| ![the Related Rows icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.goToTable.svg) Related Rows | [Jump to Source shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditSource") |    Navigates to the related records:       * Records that the current record references.    * Records that reference the current record.     If more than one record is referenced or referencing the current one, select the target record in the popup that appears.     The action is not available if there are no related records.       For more information about related data, refer to  [Navigate between related rows](https://www.jetbrains.com/help/idea/rows.html.md#navigate-between-related-rows).        For more information about action behavior options, refer to  [Advanced Settings](https://www.jetbrains.com/help/idea/advanced-settings.html.md#related_rows_action_behavior).     |
+| ![the Open URL icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.toolwindows.web.svg) Open URL | [Jump to Source shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditSource") |    Opens URL in OS default browser.      Requires the links opening URL Click Settings enabled in  the Tools \| Database \| Data Editor and Viewer settings page [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") .     |
+| ![the Open File icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.inline.browse.svg) Open File | [Jump to Source shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditSource") |    Open file URI in OS default file browser. For example, `file:///Users/Username/image.png`.      Requires the links opening URL Click Settings enabled in  the Tools \| Database \| Data Editor and Viewer settings page [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") .     |
+| Filter by |  |     > **Note:** > Server side  filtering is only available for the [database objects data](https://www.jetbrains.com/help/idea/data-editor-and-viewer.html.md#open_database_object_data), not for the [query results set](https://www.jetbrains.com/help/idea/data-editor-and-viewer.html.md#view_query_result_set).      Select a filter that you want to a column.    |
+| ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.search.svg) Full-Text Search… | `Ctrl+Alt+Shift+F` | Open a search window where you can search for data in your database or a group of databases. For more information about full-text search, refer to [Full-text search in databases](https://www.jetbrains.com/help/idea/full-text-search-for-databases.html.md).     |
+| ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.download.svg) Export Table to Clipboard |  | Copy the whole table to the clipboard. This action does not depend on Limit page size to setting. |
+| Switch Session |  | Open a window to select another session or create a new one. For more information about sessions, refer to [Sessions](https://www.jetbrains.com/help/idea/managing-connection-sessions.html.md). |
+| Quick Documentation | [Quick Documentation shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "QuickJavaDoc") | Show information about selected objects. For different database objects, Quick Documentation shows corresponding information. For example, for a group of cells, you will see a summary for the selection. You can preview it in a regular or in a transposed view and also see the related records by their foreign keys.     |
+
+<a id="query_plan_tab"></a>
+
+### Query Plan tab
+
+In the Query Plan tab of the Services tool window, IntelliJ IDEA displays the [query execution plan](https://www.jetbrains.com/help/idea/query-execution-plan.html.md). You can access details of each plan row in a separate panel on the right-hand side of the tab.
+
+For the cells that contain a table name, [Quick Documentation](https://www.jetbrains.com/help/idea/viewing-reference-information.html.md#inline-quick-documentation) is available in a popup when you hover the cursor over it.
+
+<a id="left_toolbar"></a>
+
+#### Left toolbar
+
+| Icon | Action and shortcut | Description |
+| --- | --- | --- |
+| ![the Copy Original Query Plan icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.copy.svg) | Copy Original Query Plan | Copies the query plan in the database’s native format, for example, JSON or XML. |
+| ![the Raw icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.consoleShowPlan.svg) | Raw |  Opens the raw explain plan in the Raw inner tab.  |
+| ![the Show Diagram icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.fileTypes.diagram.svg) | Show Diagram… | Opens a diagram in a separate editor tab. |
+| ![the Flame Graph icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.sqlGroupByType.svg) | Flame Graph |     Opens one of the following [graphs](https://www.jetbrains.com/help/idea/query-execution-plan.html.md#generate-a-flame-graph-for-explain):        * Total Cost: how long it takes to return all the rows.    * Startup Cost: how long it takes before the first row can be processed.    |
+| ![the Analyze SQL Plan with AI icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.ml.llm.core.icons.aiAssistantColored.svg) | Analyze SQL Plan with AI |  Ask AI Assistant to [explain your query plan](https://www.jetbrains.com/help/ai-assistant/use-ai-with-databases.html#explanation-for-query-plans).  |
+
+<a id="docker"></a>
+
+## Docker
+
+This type of service is available if you have configured connection settings for at least one Docker instance.  For more information, refer to [Connect to the Docker daemon](https://www.jetbrains.com/help/idea/docker.html.md#connect_to_docker).
+
+<a id="add-docker-connection"></a>
+
+Procedure: Add a Docker connection
+
+1. Click ![The Add Service menu](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) Add Service and select `Docker | Connection…`.
+
+2. Configure the Docker connection settings and click OK.
+
+For more information, refer to [Docker connection settings](https://www.jetbrains.com/help/idea/settings-docker.html.md).
+
+> **Tip:**
+> If you have [Docker contexts](https://docs.docker.com/engine/context/working-with-contexts/) configured, you can select `Docker | Connections From Contexts` to add the corresponding connections.
+
+<a id="main-docker-node"></a>
+
+### Main Docker node
+
+These are the main actions for working with the selected Docker connection:
+
+![The Connect button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.run.svg) Connect [Start shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Docker.RemoteServers.ConnectServer")
+: Connect to the selected Docker daemon and list all available images and containers.
+
+![The Disconnect button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.stop.svg) Disconnect
+: Disconnect the selected Docker daemon.
+
+![The Edit Configuration button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.edit.svg) Edit Configuration [Open Tab in New Window shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Docker.RemoteServers.EditServerConfig")
+: Edit the selected Docker connection settings.
+
+![The Delete Connections button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.remove.svg) Delete Connections
+: Delete the connection to the selected Docker daemon.
+
+![The Pull Image button](https://resources.jetbrains.com/help/img/idea/2026.3/clouds-docker-impl.icons.expui.pullImage.png) Pull Image…
+: Pull an image from a Docker registry. For more information, refer to [Pull a public image from Docker Hub](https://www.jetbrains.com/help/idea/docker-images.html.md#pull-image).
+
+![Delete Connections](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.delete.svg) Clean Up
+: Remove all stopped containers, unused volumes and networks, dangling images, and all build caches.
+
+<a id="docker-containers"></a>
+
+### Containers
+
+This node lists all containers managed by the corresponding Docker daemon.
+
+![Delete Connections](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.delete.svg) Clean Up
+: Remove all stopped containers.
+
+When you select a container, the following actions are available:
+
+![The Start button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.run.svg) Start
+: Run the selected container.
+
+![The Open Project button](https://resources.jetbrains.com/help/img/idea/2026.3/clouds-docker-impl.icons.Docker.svg) Open Project
+: Open the selected project in a Docker container.
+:
+:
+:
+: For more details, refer to [Work with project files in a container](https://www.jetbrains.com/help/idea/docker-containers.html.md#manage_projects).
+
+![The Restart button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.run.restart.svg) Restart
+: Restart the selected container.
+
+![The Stop button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.stop.svg) Stop
+: Stop the selected container.
+
+![The Terminal button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.fileTypes.shell.svg) Terminal
+: Open a tab with the Terminal in the selected container.
+:
+:
+:
+: You can choose between creating a Terminal with the current container user privileges or log in with `root` user privileges.
+
+More actions are available under the ![More actions](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.moreVertical.svg) menu:
+
+Show Files
+: Open the Files tab to browse and manage files in the container: edit, create, rename, delete, and copy them to and from the container.
+:
+:
+:
+: For more information, refer to [Browse files in a container](https://www.jetbrains.com/help/idea/docker-containers.html.md#browse_files).
+
+![The Inspect button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.toolwindow.find.svg) Inspect
+: Open the Inspection tab with detailed information about the container in JSON format.
+:
+:
+:
+: For more information, refer to [View detailed information about a running container](https://www.jetbrains.com/help/idea/docker-containers.html.md#inspect).
+
+![The Copy Image ID button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.copy.svg) Copy Image ID
+: Copy the ID of the image that was used to run this container.
+
+![The Copy Container ID button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.copy.svg) Copy Container ID
+: Copy the ID of the container.
+
+<a id="docker-container-dashboard"></a>
+
+#### Container dashboard
+
+The Dashboard tab provides important information about the selected container:
+
+* Name and hash ID of the container. You can click the image name to highlight the image that was used to run the selected container.
+
+* Names and values of environment variables defined in the container.
+
+* Ports mappings between the container and the host.
+
+* Volume bindings between the container and the host.
+
+Click Add… to add a new variable, port binding, or volume binding, and recreate the container.
+
+Click ![the More button](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.more.svg) to open a menu with some additional actions:
+
+<a id="docker-container-files"></a>
+
+#### Files tab
+
+The Files tab shows the file system of a running container. To open it, select Show Files in the context menu of the container. For more information, refer to [Browse files in a container](https://www.jetbrains.com/help/idea/docker-containers.html.md#browse_files).
+
+The toolbar contains the following actions, which are also available in the context menu:
+
+![The Home Directory button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.nodes.homeFolder.png) Home Directory
+: Go to the home directory of the container user.
+
+![The Create Directory button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.actions.newFolder.svg) Create Directory
+: Create a directory inside the selected directory.
+:
+:
+:
+: To create nested directories, separate their names with a slash, for example, `config/local`.
+
+![The Rename button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.edit.svg) Rename [Rename… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "RenameElement")
+: Rename the selected file or directory.
+
+![The Delete button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.delete.svg) Delete
+: Delete the selected file or directory with all its contents.
+
+![The Refresh button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.refresh.svg) Refresh
+: Reload the file tree.
+
+![The Show Hidden Files button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.actions.toggleVisibility.svg) Show Hidden Files
+: Show or hide hidden files and directories.
+
+![The Download to Scratch button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.download.svg) Download to Scratch
+: Copy the selected items to the Docker Files directory under Scratches and Consoles ([scratch files](https://www.jetbrains.com/help/idea/scratches.html.md)).
+
+![The Open in Editor button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.actions.preview.svg) Open in Editor
+: Open the selected files in the editor. You can edit them, and IntelliJ IDEA saves the changes directly to the container.
+
+The Create Directory, Rename, and Delete actions are available only for files and directories that the container user has permission to modify.
+
+<a id="docker-images"></a>
+
+### Images
+
+This node lists all images managed by the corresponding Docker daemon.
+
+Type the image name in the Image to pull field and click ![The Pull button](https://resources.jetbrains.com/help/img/idea/2026.3/clouds-docker-impl.icons.expui.pullImage.png) Pull to pull a new image from a configured Docker registry.  For more information, refer to [Pull a public image from Docker Hub](https://www.jetbrains.com/help/idea/docker-images.html.md#pull-image).
+
+When you select an image, the following actions are available:
+
+![The Create Container button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) Create Container
+: Create a Docker container from the selected image.
+
+![The Show Layers button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.showCurrentFrame.svg) Show Layers
+: Open the Layers tab that shows the layers (intermediate internal untagged images) from which the selected image consists.
+
+![The Push Image button](https://resources.jetbrains.com/help/img/idea/2026.3/clouds-docker-impl.icons.expui.pushImage.svg) Push Image
+: Push an image to a Docker registry.  For more information, refer to [Push an image to a Docker registry](https://www.jetbrains.com/help/idea/docker-images.html.md#push-image).
+
+More actions are available under the ![More actions](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.moreVertical.svg) menu:
+
+![The Copy Image ID button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.copy.svg) Copy Image ID
+: Copy the hash ID of the selected image.
+
+![The Inspect button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.toolwindow.find.svg) Inspect
+: Open the Inspection tab with detailed information about the image in JSON format.
+:
+:
+:
+: For more information, refer to the [docker inspect](https://docs.docker.com/engine/reference/commandline/inspect/) command reference.
+
+![The Show Labels button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.listFiles.svg) Show Labels
+: Open the Labels tab with the image's [labels](https://docs.docker.com/engine/reference/builder/#label).
+
+<a id="docker-image-dashboard"></a>
+
+#### Image dashboard
+
+The Dashboard tab provides important information about the selected image:
+
+* Name, hash ID, date of latest changes, and size of the image.
+
+* List of tags that point to the image.
+
+* List of existing containers created from this image.
+
+<a id="docker-networks"></a>
+
+### Networks
+
+This node lists all networks managed by the corresponding Docker daemon.
+
+![The Create Network button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) Create Network
+: Create a Docker network for your containers to operate in.
+
+![The Clean Up button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.delete.svg) Clean Up
+: Remove all unused networks.
+
+<a id="docker-network-dashboard"></a>
+
+#### Network dashboard
+
+The Dashboard tab provides important information about the selected network:
+
+* Name and hash ID of the network.
+
+* List of containers connected to this network.
+
+* List of labels assigned to this network.
+
+Click Inspect to run `docker inspect` on the selected network and output it to a separate tab.
+
+<a id="docker-volumes"></a>
+
+### Volumes
+
+This node lists all volumes managed by the corresponding Docker daemon.
+
+![The Create Volume button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) Create Volume
+: Create a Docker volume for your containers to use.
+
+![The Clean Up button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.delete.svg) Clean Up
+: Remove all unused volumes.
+
+When you select a volume, the following actions are available:
+
+![The Inspect button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.toolwindow.find.svg) Inspect
+: Open the Inspection tab with detailed information about the volume in JSON format.
+:
+:
+:
+: For more information, refer to the [docker inspect](https://docs.docker.com/engine/reference/commandline/inspect/) command reference.
+
+![The Delete Volume button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.remove.svg) Remove
+: Remove the selected volume.
+
+<a id="docker-volume-dashboard"></a>
+
+#### Volume dashboard
+
+The Dashboard tab provides important information about the selected volume:
+
+* Name or hash ID of the volume.
+
+* List of containers that use this volume.
+
+* List of this volume's [labels](https://docs.docker.com/engine/reference/builder/#label).
+
+<a id="docker-compose"></a>
+
+### Docker Compose
+
+![The Start All button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.actions.runAll.svg) Start All
+: Deploy your selected Docker Compose services using the associated run/debug configuration.  For more information, refer to [Docker Compose](https://www.jetbrains.com/help/idea/docker-compose.html.md).
+
+![The Stop button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.stop.svg) Stop
+: Stop all containers in the selected Docker Compose services.
+
+![The Down button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.actions.undeploy.svg) Down
+: Stop and remove all containers in the selected Docker Compose services, including all related networks, volumes, and images.
+
+<a id="kubernetes"></a>
+
+## Kubernetes
+
+This type of service is available if the [Kubernetes plugin](https://plugins.jetbrains.com/plugin/10485-kubernetes) is installed and enabled. For more information about the Kubernetes integration in IntelliJ IDEA, refer to [Kubernetes](https://www.jetbrains.com/help/idea/kubernetes.html.md).
+
+![The Connect Cluster button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.run.run.svg) Connect Cluster
+: Connect to the selected cluster.
+
+![The Disconnect button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.run.stop.svg) Disconnect
+: Disconnect from the selected cluster.
+
+![The Set Cluster as Current button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.locate.svg) Set Cluster as Current
+: Set the selected cluster as the current one.
+
+![The Open Cluster Logs Tab button](https://resources.jetbrains.com/help/img/idea/2026.3/clouds-kubernetes.icons.newui.showLogs.svg) Open Cluster Logs Tab or Open Logs Tab
+: Open cluster or resource logs in a new editor tab. For more details, refer to [View logs](https://www.jetbrains.com/help/idea/kubernetes.html.md#view-logs).
+
+![The Namespace button](https://resources.jetbrains.com/help/img/idea/2026.3/clouds-kubernetes.icons.newui.namespace.svg) Namespace
+: Select a namespace to filter the resources available in the cluster.
+
+![The Open Kubeconfig button](https://resources.jetbrains.com/help/img/idea/2026.3/clouds-kubernetes.icons.kubernetes_Y.svg) Open Kubeconfig File in Editor
+: Open the Kubernetes cluster configuration file. By default, this is a file named `config` in the `$HOME/.kube` directory. For more details, refer to [Edit kubeconfig](https://www.jetbrains.com/help/idea/kubernetes.html.md#edit-kubeconfig).
+
+![The Add Cluster button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.add.svg) Add Clusters
+: [Add a Kubernetes cluster](https://www.jetbrains.com/help/idea/kubernetes.html.md#add-cluster) to the Services tool window.
+
+![The Show Cluster Settings button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.settings.svg) Show Cluster Settings
+: Navigate to `Settings | Build, Execution, Deployment | Kubernetes`.
+
+![the Connect Telepresence button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.actions.split.svg) Connect Telepresence
+: [Connect to a cluster using Telepresence](https://www.jetbrains.com/help/idea/debugging-in-kubernetes.html.md).
+
+![The View YAML button](https://resources.jetbrains.com/help/img/idea/2026.3/clouds-kubernetes.icons.kubernetes_J.svg) View YAML
+: Open a resource YAML file where the following actions are available:
+:
+:
+:
+: * ![the Apply icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.actions.deploy.svg): Apply changes to the current context and namespace.
+:
+: * ![the Delete icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.actions.undeploy.svg): Delete the resource from the current context and namespace.
+:
+: * ![the Refresh icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.refresh.svg): Reload the file content from the cluster
+:
+: * ![the Diff icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.vcs.diff.svg): Show the differences between the opened file and the corresponding cluster resource in the diff viewer.
+:
+:
+:
+: For more details, refer to [Resource configuration files](https://www.jetbrains.com/help/idea/kubernetes.html.md#resource-config-files).
+
+![The Describe Resource button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.export.svg) Describe Resource
+: Displays detailed information about the selected resource, similarly to the `kubectl describe` command.
+
+![The Delete Resource button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.delete.svg) Delete Resource
+: Remove the selected resource from the cluster.
+
+![The Download Log button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.download.svg) Download Log
+: Save the selected pod’s container log to a [scratch file](https://www.jetbrains.com/help/idea/scratches.html.md) and open it in the editor.
+:
+:
+:
+:
+:
+: Instead of using a scratch file, you can configure the default path for saving logs or choose the location every time. To configure the download location for pod logs, click ![The Show Settings button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.settings.svg) or open Settings | Build, Execution, Deployment | Kubernetes.
+
+![The Open Console button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.fileTypes.shell.svg) Open Console
+: Attach to the console of a process running in a container within the selected pod.
+
+![The Run Shell button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.actions.changeView.svg) Run Shell
+: Run an interactive shell for the container in the selected pod.
+:
+:
+:
+:
+:
+: By default, IntelliJ IDEA runs `/bin/bash`. To run a different shell, open Settings | Build, Execution, Deployment | Kubernetes and specify the shell that your pods use in the Pod shell field.
+
+![The Ephemeral Debug Containers button](https://resources.jetbrains.com/help/img/idea/2026.3/clouds-kubernetes.icons.newui.ephemeralStoppedContainer.png) Ephemeral Debug Containers
+: Attach an ephemeral debug container to the current pod without restarting it. For more details, refer to [Ephemeral containers](https://www.jetbrains.com/help/idea/debugging-in-kubernetes.html.md#ephemeral-containers).
+
+![The Forward Ports button](https://resources.jetbrains.com/help/img/idea/2026.3/clouds-kubernetes.icons.newui.forwardPorts.svg) Forward Ports
+: Forward one or more local ports to remote ports. For more details, refer to [Forward ports](https://www.jetbrains.com/help/idea/kubernetes.html.md#forward-ports).
+
+![The Stop Port Forwarding button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.run.stop.svg) Stop Port Forwarding
+: Stop the selected port-forwarding session.
+
+![The Restart Port Forwarding button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.run.resume.svg) Restart Port Forwarding
+: Restart the selected port-forwarding session.
+
+<a id="k8s-container-files"></a>
+
+### Files tab
+
+The Files tab shows the file system of a running pod container. To open it, select a container under a pod. For more information, refer to [Work with files in containers](https://www.jetbrains.com/help/idea/kubernetes.html.md#container-files).
+
+The toolbar contains the following actions, which are also available in the context menu:
+
+![The Create File button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.actions.addFile.svg) Create File
+: Create a file at the specified absolute path.
+
+![The Rename button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.edit.svg) Rename
+: Rename the selected file or directory.
+
+![The Delete button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.delete.svg) Delete
+: Delete the selected file or directory with all its contents.
+
+![The Refresh button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.refresh.svg) Refresh
+: Reload the file tree.
+
+![The Download button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.download.svg) Download
+: Copy the selected items to the Kubernetes Files directory under Scratches and Consoles ([scratch files](https://www.jetbrains.com/help/idea/scratches.html.md)).
+
+<a id="dev_containers"></a>
+
+## Dev Containers
+
+This service becomes available when you start a Dev Container from the opened IDE. For more information, refer to [Create Dev Container and mount sources](https://www.jetbrains.com/help/idea/start-dev-container-inside-ide.html.md#create-dev-container-from-ide).
+
+Besides the regular Services tool window actions, you can use the Dev Container specific ones to manage your containers.
+
+| Action | Description |
+| --- | --- |
+| Connect | After your Dev Container is built, you can use this action to connect to your created or existed container. |
+| Restart | Use this action to rebuild a Dev Container. |
+| Stop | Use this action to stop running the Dev Container. |
+
+Click ![the More button](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.more.svg) to open a menu with some additional actions:
+
+| Action | Description |
+| --- | --- |
+| Terminal | Use this option to open the terminal session inside the selected Dev Container. |
+| Show Files | Use this option to browse and manage files and directories in the selected Dev Container. For more information, refer to [Browse files in a container](https://www.jetbrains.com/help/idea/docker-containers.html.md#browse_files). |
+| Inspect | Use this option to display the information of the selected Dev Container. |
+| Copy Image ID | This option copies the ID of the selected Dev Container image. |
+| Copy Container ID | This option copies the ID of the selected Dev Container. |
+
+<a id="language_servers"></a>
+
+## Language servers
+
+[Language servers](https://www.jetbrains.com/help/idea/language-servers.html.md) that you connect in the settings appear under Language Servers (LSP). Select a server to view its log and the messages that IntelliJ IDEA and the server exchange, or to restart or stop the server. For more information, refer to [Services tool window](https://www.jetbrains.com/help/idea/language-servers.html.md#services-tool-window).
+
+<a id="tips"></a>
+
+## Productivity tips
+
+Use tabs
+: The Services tool window can include a lot of services, which you can group according to their type or create separate tabs for your own custom grouping. For example, you can create a tab that will include the following: the run configuration for the application that you are developing, the Docker container that runs the database used as a backend for your application, and a console for accessing the database.
+
+Hide the services tree
+: Click ![The Show Options Menu button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.moreVertical.svg) in the right part of the Services tool window toolbar and then click Show Services Tree to remove the checkbox.  You can also press [Show Services Tree shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ServiceView.ShowServices") to toggle the services tree.
+:
+:
+:
+:
+:
+: If you hide the services tree, it is replaced by a services navigation bar. Press [Jump to Navigation Bar shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowNavBar") to focus the services navigation bar.
+
+Hide, remove, and delete services
+: Right-click any service and select Delete [Delete shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorDelete") to completely remove the corresponding run configuration, cloud provider, Docker connection, and so on.
+:
+:
+:
+:
+:
+: If you don't want to show run/debug configurations of a certain type in the Services tool window, right-click the corresponding configuration and select Remove Configuration Type from Services. This will not remove the actual configuration.
+:
+:
+:
+:
+:
+: To hide a specific run configuration from the Services tool window, right-click the corresponding configuration and select Hide Configuration. To see all hidden run configurations, click ![the Add Service menu](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) and select Restore Hidden Configurations.
+

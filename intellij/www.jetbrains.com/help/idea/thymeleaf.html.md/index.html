@@ -1,0 +1,218 @@
+# Thymeleaf
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> Required plugin: Thymeleaf (bundled)
+
+[Thymeleaf](http://www.thymeleaf.org/) is a server-side Java template engine for both web and standalone environments. Its main goal is to bring natural templates to your development workflow — HTML that can be correctly displayed in browsers and also work as static prototypes.
+
+Basic syntax highlighting is available in IntelliJ IDEA without the Ultimate subscription.
+
+<a id="check-thymeleaf-enabled"></a>
+
+Procedure: Make sure the Thymeleaf plugin is enabled
+
+1. In the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")) select Plugins | Installed.
+
+2. Make sure that the Thymeleaf plugin is enabled.
+
+Otherwise, select the checkbox to enable the plugin.
+
+3. Apply the changes and close the dialog.  Restart the IDE if prompted.
+
+For more information, refer to [Plugins](https://www.jetbrains.com/help/idea/managing-plugins.html.md).
+
+<a id="add-thymeleaf"></a>
+
+## Add Thymeleaf support
+
+You can add Thymeleaf support when creating a project or module, or for an existing project or module. IntelliJ IDEA downloads the selected Thymeleaf library files and adds them to the dependencies of the corresponding module.
+
+You can also create a Thymeleaf project by opening an appropriate `pom.xml` file. In this case, Maven will manage the dependencies in your project. For more information, refer to [Maven](https://www.jetbrains.com/help/idea/maven-support.html.md).
+
+<a id="new-project-or-module"></a>
+
+Procedure: New Java Enterprise project or module with Thymeleaf
+
+1. In the main menu, go to `File | New | Project` or `File | New | Module`.
+
+2. In the dialog that opens, select Jakarta EE from the list on the left and click Next.
+
+3. In the Dependencies list, under Implementations, select Thymeleaf, and click Next.
+
+4. Enter a name for your project or module and click Finish.
+
+For more information about Java Enterprise projects, refer to [Tutorial: Your first Jakarta EE application](https://www.jetbrains.com/help/idea/creating-and-running-your-first-jakarta-ee-application.html.md).
+
+<a id="add-thymeleaf-creating-project"></a>
+
+Procedure: New Spring project or module with Thymeleaf
+
+1. Go to `File | New | Project` or `File | New | Module`.
+
+2. In the dialog that opens, select Spring Initializr from the list on the left and click Next.
+
+3. From the Dependencies list, click Template Engines and select the Thymeleaf option.
+
+![Add Thymeleaf](https://resources.jetbrains.com/help/img/idea/2026.3/add_thymeleaf_new_project.png)
+
+4. Click Create.
+
+For more information about Spring projects, refer to [Tutorial: Create your first Spring application](https://www.jetbrains.com/help/idea/your-first-spring-application.html.md).
+
+<a id="add-to-existing-project"></a>
+
+Procedure: Add Thymeleaf to an existing project
+
+1. Open the build file in the editor (`pom.xml` or `build.gradle` depending on the [build tool](https://www.jetbrains.com/help/idea/build-tools.html.md) used in your project).
+
+2. Add the Thymeleaf dependency, and make sure the version matches the rest of your project:
+
+Maven:
+
+```XML
+<dependency>
+    <groupId>org.thymeleaf</groupId>
+    <artifactId>thymeleaf</artifactId>
+    <version>3.1.3.RELEASE</version>
+</dependency>
+```
+
+Gradle (Groovy):
+
+```GROOVY
+implementation 'org.thymeleaf:thymeleaf:3.1.3.RELEASE'
+```
+
+Gradle (Kotlin):
+
+```KOTLIN
+implementation("org.thymeleaf:thymeleaf:3.1.3.RELEASE")
+```
+
+3. Press `Ctrl+Shift+O` to import the changes.
+
+For more information about working with build tools, refer to [Maven](https://www.jetbrains.com/help/idea/maven-support.html.md) or [Gradle](https://www.jetbrains.com/help/idea/gradle.html.md).
+
+<a id="thymeleaf-support-features"></a>
+
+### Thymeleaf support features
+
+Support for [Thymeleaf](https://www.thymeleaf.org/) in IntelliJ IDEA includes the following:
+
+Code completion
+: [Code completion](https://www.jetbrains.com/help/idea/auto-completing-code.html.md) for expressions and `th:*` attributes.
+
+Navigation from a reference
+: Navigation from a reference in a template to the corresponding getter method, message in a `.properties` file, or another appropriate code fragment. Go to `Navigate | Declaration or Usages` or press [Go to Declaration or Usages shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoDeclaration").
+
+Navigation to type definitions
+: Go to `Navigate | Type Declaration` or press [Go to Type Declaration shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoTypeDeclaration").
+
+Refactorings
+: The Rename refactoring for referenced properties, getter methods, iteration and status variables, and so on. Go to `Refactor | Rename` or press [Rename… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "RenameElement").
+
+Inspections
+: [Code inspections](https://www.jetbrains.com/help/idea/code-inspection.html.md) that help you find and fix unresolved references and errors in expression syntax.
+
+Intention actions
+: [Intention actions](https://www.jetbrains.com/help/idea/intention-actions.html.md), such as Create property for unresolved message references or Import class for adding the `import` statements to `org.thymeleaf.*` classes.
+
+Prototypes preview
+: [Preview of your prototypes](#preview-feature-with-thymeleaf) (the static part of your templates) in a web browser from the editor.
+
+<a id="preview-feature-with-thymeleaf"></a>
+
+## Preview Thymeleaf prototypes in a browser
+
+IntelliJ IDEA allows you to preview the static part of your templates in a web browser or in the built-in preview in the same way do it [with
+regular HTML files](https://www.jetbrains.com/help/idea/editing-html-files.html.md#ws_html_preview_output).
+
+![The created HTML file in the IDE editor](https://resources.jetbrains.com/help/img/idea/2026.3/use_preview_thymeleaf.png)
+
+If you want to preview dynamic data in templates, you'll need to run your application. In the example below, we'll create a simple Thymeleaf template and use it as a view in a Spring MVC application.
+
+<a id="create-thymeleaf-template"></a>
+
+Procedure: Create Thymeleaf template
+
+1. Create a new Spring Boot project with Thymeleaf as described in [Add Thymeleaf support](#add-thymeleaf) and name it `demo`.
+
+2. In the Project tool window ([ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow")), right-click the `demo` package located in `src|main|java` and select `New | Java Class`.
+
+3. Name the class `MyFirstApp`.
+
+![Creating a new class for Thymeleaf preview feature](https://resources.jetbrains.com/help/img/idea/2026.3/use_preview_thymeleaf_1.png)
+
+4. Add a controller to the new class, for example:
+
+```JAVA
+package org.example.demo;
+
+import org.springframework.ui.Model;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
+import java.util.Arrays;
+
+@Controller
+public class MyFirstApp {
+
+    @RequestMapping("/home")
+    public String index(Model model) {
+        model.addAttribute("message", "Hello Thymeleaf");
+        model.addAttribute("items", Arrays.asList("Item 1", "Item 2", "Item 3"));
+        return "start_page";
+    }
+}
+```
+
+> **Tip:**
+> If `@RequestMapping` is highlighted as unresolved, place the caret at the annotation, press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions"), and select Add 'spring-boot-starter-web' to classpath.
+
+5. Under the resources directory, create a directory named `templates`.
+
+6. In `templates`, create an HTML file named `start_page`.
+
+This template uses the `${message}` and `${items}` variables (passed in a controller we've added earlier) and the `#dates` Thymeleaf object, which is used to handle dates.
+
+```HTML
+
+<!DOCTYPE HTML>
+<html lang="">
+<head><link rel="canonical" href="https://www.jetbrains.com/help/idea/thymeleaf.html.md/" data-react-helmet="true"/>
+    <title>Hello</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+</head>
+    <body>
+
+        <h1 th:text="${message}"></h1>
+
+        <p>Thymeleaf Iteration:</p>
+        <ul>
+            <li th:each="item : ${items}" th:text="${item}"></li>
+        </ul>
+        <p th:text="'Current Year: ' + ${#dates.format(#dates.createNow(), 'yyyy')}"></p>
+    </body>
+</html>
+    
+```
+
+IntelliJ IDEA recognizes the template and allows you to navigate from the variables to the controller code where they were declared by pressing [Go to Declaration or Usages shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoDeclaration").
+
+You can also navigate from the controller to the template: In `MyFirstApp.java`, click ![](https://resources.jetbrains.com/help/img/idea/2026.3/spring.icons.expui.gutter.requestMapping%4014x14.svg) in the gutter and select Navigate to related views. Notice that `start_page` is marked as a link with an underline, which means IntelliJ IDEA detects such a template in your project: You can `Ctrl`-click this link (or press [Go to Declaration or Usages shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoDeclaration") on it) to navigate to the template.
+
+![Navigate to related views action](https://resources.jetbrains.com/help/img/idea/2026.3/spring_navigate_to_related_views.png)
+
+<a id="preview-template"></a>
+
+Procedure: Preview template
+
+1. Run the application: press [Run shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Run") or make sure the DemoApplication is selected in the Run widget in the window header and click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.run.svg) next to it.
+
+2. Open [localhost:8080/home](http://localhost:8080/home) in your browser.
+
+Spring will render the `start_page` template and replace the variables with their values.
+
+![The created HTML file in the browser](https://resources.jetbrains.com/help/img/idea/2026.3/thymeleaf_hello_browser.png)
+

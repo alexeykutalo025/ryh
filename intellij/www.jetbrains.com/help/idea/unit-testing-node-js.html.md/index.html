@@ -1,0 +1,341 @@
+# Testing Node.js
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> Required plugins:
+>
+>
+>
+> `JavaScript and TypeScript`:   the plugin is bundled with IntelliJ IDEA and enabled by default.
+>
+>
+>
+> `Node.js` (only for developing Node.js applications):   the plugin is bundled with IntelliJ IDEA and enabled by default.
+
+With IntelliJ IDEA, you can test Node.js applications using numerous frameworks.
+
+The current page describes testing with the [built-in Node.js
+test runner](https://nodejs.org/en/blog/announcements/v20-release-announce#stable-test-runner) or with [Mocha](http://mochajs.org/), which  is a JavaScript test framework that is especially helpful for executing asynchronous test scenarios. You can run Mocha tests from outside IntelliJ IDEA, examine test results arranged in a treeview, and easily navigate to the test source from there. Next to the test, in the editor, IntelliJ IDEA shows the status of the test with an option to quickly run or debug it.
+
+> **Note:**
+> Since May 2018, Nodeunit is deprecated. For more information, refer to the [Nodeunit official website](https://github.com/caolan/nodeunit#nodeunit).
+
+<a id="node_test_before_you_start"></a>
+
+## Before you start
+
+<a id="node_test_before_you_start_steps"></a>
+
+Procedure:
+
+1. Download and install [Node.js](http://nodejs.org/#download).
+
+2. Make sure the  JavaScript and TypeScript plugin is enabled in the settings.   Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Plugins`.  In the search field, type JavaScript and TypeScript. For more information about plugins, refer to [Managing plugins](https://www.jetbrains.com/help/idea/managing-plugins.html.md).
+
+3. Install and enable the Node.js plugin on the Settings | Plugins page, as described in [Installing plugins from
+JetBrains Marketplace](https://www.jetbrains.com/help/idea/managing-plugins.html.md#install_plugin_from_repo).     The plugin is available only in IntelliJ IDEA with the Ultimate subscription.
+
+<a id="node_test_native_test_runner"></a>
+
+## Built-in Node.js test runner
+
+Starting with version 20, Node.js comes shipped with a stable version of the [built-in
+Node.js test runner](https://nodejs.org/en/blog/announcements/v20-release-announce#stable-test-runner). IntelliJ IDEA supports integration with the built-in test runner, so you can run your tests without installing and configuring any third-party frameworks.
+
+Testing TypeScript code is also supported, see [Testing TypeScript](https://www.jetbrains.com/help/idea/testing-typescript.html.md) for details.
+
+<a id="node_test_native_test_runner_steps"></a>
+
+Procedure:
+
+1. Make sure you have Node.js version 20 or later installed on your computer and configured as a [local Node.js runtime](https://www.jetbrains.com/help/idea/developing-node-js-applications.html.md#ws_node_configure_local_node_interpreter).
+
+2. Create test files as described on the [Node.js official website](https://nodejs.org/dist/latest-v18.x/docs/api/test.html).
+
+3. In the gutter:
+
+* Click ![the Run test icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.gutter.run.svg) next to a single test to run it.
+
+* Click ![the Run All tests icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.actions.runAll.svg) next to a test suite to run all tests in it.
+
+![Run tests from the editor with Node.js built-in test runner](https://resources.jetbrains.com/help/img/idea/2026.3/node_test_runner_gutter_icons.png)
+
+4. Examine the test results in the Run tool window, learn more from [Explore test results](https://www.jetbrains.com/help/idea/viewing-and-exploring-test-results.html.md).
+
+5. Rerun tests:
+
+* To rerun a single test, select it in the Run tool window and select Run '<test name>' from its context menu or press [Rerun Tests shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "RerunTests"). ![Rerun a single test from the Run tool window](https://resources.jetbrains.com/help/img/idea/2026.3/node_test_runner_rerun_test_from_run_tool_window.png) Alternatively, use the gutter icon next to the test to rerun. Click ![the Run Ignored Test icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.gutter.runFailed.svg), ![the Rerun Failed Test icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.gutter.runError.svg) or ![the Rerun Successful Test icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.gutter.runSuccess.svg) to rerun an ignored, failed, or successful test. ![Rerun a single test from the gutter](https://resources.jetbrains.com/help/img/idea/2026.3/node_test_runner_rerun_test_gutter.png)
+
+* To rerun the whole suite, click ![The Rerun '<suite name>' icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.rerun.svg) on the toolbar of the Run tool window. ![Rerun test suite](https://resources.jetbrains.com/help/img/idea/2026.3/node_test_runner_rerun_suite_toolbar_icon.png) Alternatively, click the gutter icon next to the suite. ![Rerun suite from the gutter](https://resources.jetbrains.com/help/img/idea/2026.3/node_test_runner_rerun_suite_gutter.png)
+
+<a id="node_test_download_testing_framework"></a>
+
+## Test your code with a third-party testing framework
+
+Although you can use any framework, the recommended one is Mocha.
+
+<a id="node_test_install_mocha"></a>
+
+Procedure: Install Mocha
+
+1. In your command-line shell or in the embedded Terminal ([ActivateTerminalToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateTerminalToolWindow")) , type one of the following commands:
+
+* `npm install mocha` for local installation in your project.
+
+* `npm install -g mocha` for global installation.
+
+* `npm install --save-dev mocha` to install Mocha as a [development dependency](https://docs.npmjs.com/getting-started/using-a-package.json#specifying-packages).
+
+Learn more from [Getting Started on the Mocha official website](https://mochajs.org/#installation).
+
+2. Install the [Chai expectation library](https://www.chaijs.com/) as an efficient replacement for [Node.js standard assert function](https://nodejs.org/api/assert.html).
+
+In your command-line shell or in the embedded Terminal ([ActivateTerminalToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateTerminalToolWindow")) , type:
+
+`npm install --save-dev chai`
+
+<a id="node_test_create_mocha_tests"></a>
+
+### Write Mocha tests
+
+Procedure:
+
+1. Create tests according to the instructions from the [Mocha
+official website](https://mochajs.org/).
+
+2. Mark the folder where the unit tests are stored as a test source folder, see [Content roots](https://www.jetbrains.com/help/idea/content-roots.html.md).
+
+<a id="ws_node_test_overview"></a>
+
+### Run Mocha tests
+
+With IntelliJ IDEA, you can quickly run a single Mocha test right from the editor or create a run/debug configuration to execute some or all of your tests.
+
+<a id="ws_node_test_run_test_from_editor"></a>
+
+Procedure: Run a single Mocha test from the editor
+
+* Click ![the Run button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.run.run.svg) or ![the Rerun button](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.rerun.svg) in the gutter and select Run <test_name> from the list.
+
+![Run a Mocha test from the editor](https://resources.jetbrains.com/help/img/idea/2026.3/ws_node_test_run_single_test.png)
+
+You can also see whether a test has passed or failed right in the editor, thanks to the test status  icons ![Test passed](https://resources.jetbrains.com/help/img/idea/2026.3/app.runConfigurations.testState.green2.svg) and ![Test failed](https://resources.jetbrains.com/help/img/idea/2026.3/app.runConfigurations.testState.red2.svg) in the gutter.
+
+![Test status in the gutter](https://resources.jetbrains.com/help/img/idea/2026.3/ws_node_test_mocha_status_gutter.png)
+
+<a id="createRunConfigMocha"></a>
+
+Procedure: Create a Mocha run configuration
+
+1. Open the [Run/Debug Configuration](https://www.jetbrains.com/help/idea/run-debug-configurations-dialog.html.md) dialog (`Run | Edit Configurations` in the main menu), click ![the Add button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) in the left-hand pane, and select Mocha from the list.  The [Run/Debug Configuration: Mocha](https://www.jetbrains.com/help/idea/run-debug-configuration-mocha.html.md) dialog opens.
+
+2. Specify the Node.js runtime to use and the location of the `mocha` package.
+
+3. Specify the  working directory of the application. By default, the Working directory field shows the project root folder. To change this predefined setting, specify the path to the desired folder.
+
+4. Optionally:
+
+Configure rerunning tests automatically on changes in the related source files. To do that, add the `--watch` flag in the Extra Mocha options field.
+
+5. Specify the tests to run. This can be a specific test or suite, an entire test file, or a folder with test files.
+
+You can also define patterns to run only the tests from matching files, for example, `*.test.js`.  If the files with tests are stored in a separate folder, for example, `test`, specify the path to this folder in the pattern relative to the working directory:
+
+```SHELL
+./folder1/folder2/test/*.test.js
+```
+
+6. Choose the [interface](http://mochajs.org/#interfaces) used in the test to run.
+
+<a id="ws_node_test_run_tests_with_run_config"></a>
+
+Procedure: Run tests via a Mocha run configuration
+
+1. Select the Mocha run/debug configuration from the list of configurations and click ![the Run icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.run.svg) in the list or on the toolbar.
+
+2. Monitor test execution and analyze test results in the Test Runner tab of the Run tool window. For more information, refer to [Explore test results](https://www.jetbrains.com/help/idea/viewing-and-exploring-test-results.html.md).
+
+* Use the Click to see the difference link to open the Difference viewer and compare the actual result with the expectation.
+
+* The name of file with the selected test is show as a link. Click this link to jump to the source code.
+
+3. Monitor test execution and analyze test results in the Test Runner tab of the Run tool window. For more information, refer to [Explore test results](https://www.jetbrains.com/help/idea/viewing-and-exploring-test-results.html.md).
+
+![Monitor test execution](https://resources.jetbrains.com/help/img/idea/2026.3/ws_node_test_mocha_monitor_tests_and_navigation.png)
+
+![Mocha: Monitor tests](https://resources.jetbrains.com/help/img/idea/2026.3/ws_node_test_mocha_monitor_tests_and_navigation.png)
+
+<a id="ws_node_test_rerun_failed_tests"></a>
+
+Procedure: Rerun failed Mocha tests
+
+* Click ![the Rerun Failed Tests icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.run.restartFailedTests.svg) on the test results toolbar. IntelliJ IDEA will execute all the tests that failed during the previous session.
+
+![Mocha: rerun all failed tests](https://resources.jetbrains.com/help/img/idea/2026.3/ws_node_test_mocha_rerun_failed_tests.png)
+
+* To rerun a specific failed test, select `Run <test name>` on its context menu.
+
+![Rerun single failed test from the editor: context menu](https://resources.jetbrains.com/help/img/idea/2026.3/ws_node_test_mocha_rerun_one_failed_test_context_menu.png)
+
+* Alternatively, click ![the Failed Test icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.runConfigurations.testState.red2.svg) in the gutter next to a failed test and select `Run <test name>` from the list.
+
+![Rerun single failed test from the editor: gutter icon](https://resources.jetbrains.com/help/img/idea/2026.3/ws_node_test_mocha_rerun_one_failed_test_gutter_icon.png)
+
+<a id="ws_node_test_navigation"></a>
+
+### Navigation
+
+With IntelliJ IDEA, you can jump between a file and the related test file or from a test result in the Test Runner Tab to the test.
+
+> **Tip:**
+> Such navigation works only if the test file follows popular naming conventions, for example, has a `.test.`, `.spec.`, or `_spec.` suffix and is located either next to the source file or in a `test` folder.
+
+Procedure:
+
+* To jump between a test and its subject or vice versa, open the file in the editor and select `Go to | Test` or `Go to | Test Subject` from the context menu, or just press [Go to Test shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoTest").
+
+* To jump from a test result to the test definition, click the test name in the Test Runner tab twice, or select `Jump to Source` from the context menu, or just press [Jump to Source shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditSource"). The test file opens in the editor with the caret placed at the test definition.
+
+* For failed tests, IntelliJ IDEA brings you to the failure line in the test from the stack trace. If the exact line is not in the stack trace, you will be taken to the test definition.
+
+<a id="ws_node_test_mocha_debug"></a>
+
+### Debug tests
+
+If a test fails for unclear reason you can debug the test to find out whether the test is outdated or the changes you made to the source code break the intended behavior of your application.
+
+With IntelliJ IDEA, you can quickly start debugging a single Mocha test right from the editor or create a run/debug configuration to debug some or all of your tests.
+
+<a id="ws_node_test_mocha_debug_single_test_from_editor"></a>
+
+Procedure: Start debugging a single test from the editor
+
+1. Set a breakpoint in the gutter next to the test you want to debug.  You can jump to a failed test by double-clicking it in the Run tool window or by pressing [Jump to Source shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditSource").
+
+2. Click ![the Run button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.run.run.svg) or ![the Rerun button](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.rerun.svg) in the gutter and select Debug <test_name> from the list.
+
+3. In the Debug tool window,   proceed as usual: [step through the program](https://www.jetbrains.com/help/idea/stepping-through-the-program.html.md),  [stop
+and resume](https://www.jetbrains.com/help/idea/starting-the-debugger-session.html.md#pause-resume)  program execution, [examine it when suspended](https://www.jetbrains.com/help/idea/examining-suspended-program.html.md), explore the call stack and variables, set watches, evaluate variables, [view actual HTML DOM](https://www.jetbrains.com/help/idea/viewing-actual-html-dom.html.md), and so on.
+
+![Debug Mocha test](https://resources.jetbrains.com/help/img/idea/2026.3/ws_node_test_mocha_debug.animated.gif)
+
+<a id="ws_node_test_mocha_debug_with_run_config"></a>
+
+Procedure: Debug test with a Mocha run/debug configuration
+
+1. Set the breakpoints next to the tests that you want to debug.  You can jump to a failed test by double-clicking it in the Run tool window or by pressing [Jump to Source shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditSource").
+
+2. Create a Mocha run/debug configuration [as described
+above](#createRunConfigMocha).
+
+3. Select the Mocha run/debug configuration from the list of configurations and click ![the Debug icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.run.svg) in the list or on the toolbar.
+
+4. In the [Debug tool window](https://www.jetbrains.com/help/idea/debug-tool-window.html.md) that opens,   proceed as usual: [step through the program](https://www.jetbrains.com/help/idea/stepping-through-the-program.html.md),  [stop
+and resume](https://www.jetbrains.com/help/idea/starting-the-debugger-session.html.md#pause-resume)  program execution, [examine it when suspended](https://www.jetbrains.com/help/idea/examining-suspended-program.html.md), explore the call stack and variables, set watches, evaluate variables, [view actual HTML DOM](https://www.jetbrains.com/help/idea/viewing-actual-html-dom.html.md), and so on.
+
+To ignore source maps and step through the actually executed code, press ![the Disable Source Maps toggle button](https://resources.jetbrains.com/help/img/idea/2026.3/sourceMapDisable.png) on the toolbar of the Debug tool window.
+
+Learn more from [Debug failed
+tests](https://www.jetbrains.com/help/idea/performing-tests.html.md#RedebugFailedTests).
+
+<a id="ws_node_test_mocha_code_coverage"></a>
+
+### Monitor code coverage
+
+With IntelliJ IDEA,    you can also monitor how much of your code is [covered with Mocha tests](http://en.wikipedia.org/wiki/Code_coverage). IntelliJ IDEA displays this statistics in a dedicated Coverage tool window and marks covered and uncovered lines visually in the editor and in the   Project tool window  ([ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow")) .  To monitor coverage, you need to install [nyc](https://github.com/istanbuljs/nyc), the command-line interface for [Istanbul](https://istanbul.js.org/).
+
+<a id="install_nyc"></a>
+
+Procedure: Install nyc
+
+* In your command-line shell or in the embedded Terminal ([ActivateTerminalToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateTerminalToolWindow")) , type:
+
+`npm install --save-dev nyc`
+
+> **Tip:**
+> You can also install Istanbul itself, version 1.1.0 or later. These versions have support for ES6 and TypeScript.
+
+<a id="ws_node_test_mocha_code_coverage_run_tests"></a>
+
+Procedure: Run tests with coverage
+
+1. Launch the tests:
+
+* Create a Mocha run/debug configuration [as described above](#createRunConfigMocha), select it from the list on the main toolbar, and click ![Run with Coverage](https://resources.jetbrains.com/help/img/idea/2026.3/app.general.runWithCoverage.svg) to the right of the list. ![Launch Mocha tests with coverage](https://resources.jetbrains.com/help/img/idea/2026.3/ws_node_test_mocha_run_with_coverage.png)
+
+* Alternatively, run a specific suite or a test with coverage from the editor: click ![the Run button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.run.run.svg) or ![the Rerun button](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.rerun.svg) in the left gutter and select Run <test_name> with Coverage from the list.
+
+2. Monitor the code coverage in the Coverage tool window. The report shows how many files were covered with tests and the percentage of covered lines in them. From the report you can jump to the file and see what lines were covered – marked green – and what lines were not covered – marked red.
+
+![Mocha tests: coverage report](https://resources.jetbrains.com/help/img/idea/2026.3/ws_mocha-coverage-report.png)
+
+<a id="ws_node_test_docker"></a>
+
+### Run tests with Node.js inside a Docker container
+
+With IntelliJ IDEA, you can run [Mocha](http://mochajs.org/) tests inside a Docker container just in the same way as you do it locally.
+
+<a id="before_you_start"></a>
+
+Procedure: Before you start
+
+1. Install and enable the Node.js Remote Interpreter plugin on the Settings | Plugins page, as described in [Installing plugins from
+JetBrains Marketplace](https://www.jetbrains.com/help/idea/managing-plugins.html.md#install_plugin_from_repo).
+
+2. Make sure the Node.js and Docker required plugins are enabled on the Settings | Plugins page. For more information, refer to [Plugins](https://www.jetbrains.com/help/idea/managing-plugins.html.md).
+
+3. Download, install, and configure Docker as described in [Docker](https://www.jetbrains.com/help/idea/docker.html.md).
+
+4. [Configure a Node.js remote
+runtime in Docker](https://www.jetbrains.com/help/idea/node-with-docker.html.md#ws_node_docker_configure_interpreter) or via [Docker Compose](https://www.jetbrains.com/help/idea/node-with-docker-compose.html.md#ws_node_docker_compose_configure_interpreter) and [set it as default](https://www.jetbrains.com/help/idea/node-with-docker.html.md#ws_node_docker_manage_dependencies) in your project. Also make sure the package manager associated with this remote runtime is [set as project default](https://www.jetbrains.com/help/idea/node-with-docker.html.md#ws_node_docker_manage_dependencies).
+
+5. Open your `package.json` and make sure the required test framework is listed in the `devDependencies` section:
+
+```JSON
+{
+    "name": "node-express",
+    "version": "0.0.0",
+    "private": true,
+    "dependencies": {
+        "cookie-parser": "~1.4.4",
+        "debug": "~2.6.9",
+        "express": "~4.16.1",
+        "http-errors": "~1.6.3",
+        "morgan": "~1.9.1",
+        "pug": "^3.0.2"
+    },
+    "devDependencies": {
+        "chai": "^4.3.4",
+        "concurrently": "^6.3.0",
+        "eslint": "^8.1.0",
+        "http-server": "^14.0.0",
+        "jest": "^27.3.1",
+        "mocha": "^9.1.3",
+        "nyc": "^15.1.0"
+    }
+}
+```
+
+6. Right-click anywhere in the editor and select Run '<package manager> install' from the context menu.
+
+Procedure: Run tests
+
+1. Create tests according to the instructions from the [Mocha
+official website](https://mochajs.org/).
+
+2. Mark the folder where the unit tests are stored as a test source folder, see [Content roots](https://www.jetbrains.com/help/idea/content-roots.html.md).
+
+3. Proceed as with local development: run and debug single tests right from the editor or create a run/debug configuration to launch some or all of your tests as described in [Run tests](#ws_node_test_overview) and [Debug
+tests](#ws_node_test_mocha_debug) above.
+
+## See also
+
+### Reference
+
+[Run/Debug Configuration: NodeUnit](https://www.jetbrains.com/help/idea/run-debug-configuration-nodeunit.html.md)
+
+### Procedures
+
+[Testing JavaScript](https://www.jetbrains.com/help/idea/unit-testing-javascript.html.md) [Node.js](https://www.jetbrains.com/help/idea/developing-node-js-applications.html.md) [Run/debug configurations](https://www.jetbrains.com/help/idea/run-debug-configuration.html.md)
+

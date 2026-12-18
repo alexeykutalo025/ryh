@@ -1,0 +1,300 @@
+# OAuth 2.0 authorization
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+The HTTP Client supports OAuth 2.0 authorization. You can get an access token and authenticate your request to OAuth 2.0 protected resources. To let you enter the user credentials, the HTTP Client displays the login form in the built-in JCEF browser. This non-modal browser doesn't prevent you from working in the IDE, allowing you, for example, to copy and paste your username and password.
+
+A typical flow includes the following steps:
+
+1.  [Specify authentication settings](#create-authentication-configuration), such as the grant type and token URL, in JSON format in a public environment file.
+
+2.  [Refer to this authentication configuration](#use-authentication-configuration) in your HTTP requests using the `$auth.token` variable.
+
+3.  Run the request. If authentication is successful, you will access the protected resource. You can check the received access token and refresh token in the HTTP Client Authentication Log or in the Services tool window.
+
+4.  You can also [manually refresh the access token](#manually-acquire-access-token) or re-initialize the authentication procedure by [requesting a new token](#force-acquire).
+
+<a id="create-authentication-configuration"></a>
+
+Procedure: Create authentication configuration
+
+1. In an `.http` file, in the Run with list, select an environment to which you want to add an authentication configuration.
+
+2. In the toolbar, click ![the Add icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.add.svg) and select Auth Configuration.
+
+This will add an authentication configuration template to the public environment file, in the `"Auth"` object under `"Security"` of the selected environment. For example:
+
+```JSON
+ {
+    "dev": {
+        "Security": {
+          "Auth": {
+            "auth-id": {
+              "Type": "OAuth2",
+              "Grant Type": "",
+              "Client ID": ""
+            }
+          }
+        }
+      }
+}
+```
+
+3. Replace the placeholder `auth-id` with a meaningful name that you will use to refer to this configuration in your `.http` file.
+
+4. Specify the [authentication parameters](#authentication-configuration-parameters). The required parameters depend on the selected `"Grant Type"`. Use IntelliJ IDEA coding assistance while filling out the authentication parameters: Start typing a parameter name or press [Basic shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "CodeCompletion") to get the list of available JSON keys.
+
+> **Tip:**
+> You can also use the dedicated live template: under `"Auth"`, start typing `auth` and press [Execute Current Statement in Console shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Console.Execute"). Depending on the value that you select in `"Grant Type"`, IntelliJ IDEA will add the required fields to the configuration.
+>
+>
+>
+> If you want to quickly add all parameters available for the authentication configuration, press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions") (Show Context Actions) and select Fill in all properties from JSON schema.
+
+<a id="use-authentication-configuration"></a>
+
+Procedure: Use authentication configuration in HTTP requests
+
+Once an authentication configuration is created, you can use it to get an access token and authenticate your requests.
+
+1. Pass the name of an authentication configuration to the `{{$auth.token()}}` variable, for example, `{{$auth.token("my-config")}}`. You can use this variable in the request `Authorization` header or in query parameters.
+
+2. Click ![Run](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.gutter.run.svg) to send the request. Before accessing the protected resource, the HTTP Client will send a request to the authorization server to obtain an access token.
+
+3. When prompted, complete the authentication process. If the authentication is successfully completed, the HTTP Client will access the protected resource.
+
+To quickly add the `{{$auth.token()}}` variable, you can use live templates: Under the HTTP method, in the header section, start typing `AuthorizationToken` and select an available authentication from the list of suggestions that appears.
+
+![HTTP Client auth configuration](https://resources.jetbrains.com/help/img/idea/2026.3/http_client_auth_config.animated.gif)
+
+When you run such a request, the Show Auth Log button will be available in the Services tool window. It lets you view the redirect page, access token, and other authentication details.
+
+<a id="manually-acquire-access-token"></a>
+
+Procedure: Manually acquire access token
+
+When you refer to an authentication configuration in an HTTP request, the HTTP Client automatically gets (or refreshes) an access token before accessing the protected resource. If you want to get an access token without sending an actual request to the protected resource, you can acquire the access token manually.
+
+1. In the `http-client.env.json` file, click ![Run](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.gutter.run.svg) next to your authentication configuration name.
+
+> **Tip:**
+> Alternatively, place the caret on the `$auth.token` variable in an HTTP request, press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions") (Show Context Actions), and select Acquire or refresh Auth token.
+
+2. If the authentication configuration contains [private variables](https://www.jetbrains.com/help/idea/http-client-variables.html.md), select a private environment file in the popup that appears.
+
+3. When prompted, complete the authentication process.
+
+If the authentication is completed successfully, IntelliJ IDEA will get the access token. If you already have the access token, but it has expired, IntelliJ IDEA will refresh it.
+
+<a id="force-acquire"></a>
+
+Procedure: Get new access token
+
+Besides refreshing the token, you can get a new one by re-authenticating, that is, by repeating the original flow that you used to get the initial access token.
+
+1. In the `http-client.env.json` file, place the caret on the authentication configuration name.
+
+2. Press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions") (Show Context Actions), and select Force Acquire Auth Token.
+
+3. If the authentication configuration contains [private variables](https://www.jetbrains.com/help/idea/http-client-variables.html.md), select a private environment file in the popup that appears.
+
+You can invoke the same action when your caret is on the `$auth.token` variable in the `.http` file. In this case, you don't need to select a private environment file because the HTTP Client will use the one located in the same folder as your `.http` file.
+
+> **Tip:**
+> The authorization server may store your authentication data in cookies of the built-in JCEF browser. In this case, you will be automatically authenticated and won't need to enter user credentials until the cookies expire.
+
+When you refresh or get a new token, the access and refresh token and other authentication details are displayed in the HTTP Client Authentication Log tool window (`View | Tool Windows | HTTP Client Authentication Log`).
+
+![HTTP Client Authentication Log tool window](https://resources.jetbrains.com/help/img/idea/2026.3/http_client_authentication_log_tool_window.png)
+
+<a id="clear-browser-cookies"></a>
+
+Procedure: Clear browser cookies
+
+Your authorization server may store authentication data in the browser cookies. If you want to test the authentication flow with different data, you may need to clear cookies of the built-in JCEF browser.
+
+1. In the `http-client.env.json` file, place the caret on the authentication configuration name and press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions") (Show Context Actions).
+
+2. Select Clear browser cookies.
+
+Alternatively, you can clear cookies by clicking ![Clear cookies](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.delete.svg) in the HTTP Client Authentication Log tool window.
+
+<a id="use-id-token"></a>
+
+Procedure: Use ID token instead of access token
+
+If your server requires the use of an ID token instead of an access token, you can configure the HTTP Client to do this in any of the following ways:
+
+* In your authentication configuration, use the `"Use ID Token": true` parameter.
+
+* In an `.http` file, use the `$auth.idToken` variable, for example, `Authorization: Bearer {{$auth.idToken("auth-id-1")}}`.
+
+<a id="custom-authentication-parameters"></a>
+
+Procedure: Use custom authentication parameters
+
+The HTTP Client provides an option to define custom request parameters that your authorization server may require. This includes, for example, `resource` and `audience` that extend the OAuth 2.0 Authorization framework.
+
+1. In your authentication configuration, add the `"Custom Request Parameters"` object.
+
+2. Inside `"Custom Request Parameters"`, enter your parameter name and value (a string or an array).
+
+3. If you want to restrict the parameter usage to certain requests, define the value as an object with two keys:
+
+* `"Value"` (parameter value)
+
+* `"Use"` — The scope for using the parameter. It has three possible values: * `"Use": "Everywhere"` (in any request) * `"Use": "In Auth Request"` (in authentication requests only) * `"Use": "In Token Request"` (in token requests only)
+
+For example:
+
+```JSON
+"auth-id-1": {
+    "Type": "OAuth2",
+    "Custom Request Parameters": {
+        "audience": {
+          "Value": "https://my-audience.com/",
+          "Use": "In Token Request"
+        },
+        "resource": [
+          "https://my-resource/resourceId1",
+          "https://my-resource/resourceId2"
+        ],
+        "my-custom-parameter": "my-custom-value"
+      },
+}
+```
+
+Use the HTTP Client Authentication Log tool window to view parameters and their values used in the request.
+
+<a id="use-custom-request-headers"></a>
+
+Procedure: Use custom request headers
+
+The HTTP Client provides an option to use custom request headers that your authorization server may require.
+
+1. In your authentication configuration, add the `"Custom Request Headers"` object.
+
+2. Inside `"Custom Request Headers"`, enter your header name and its value.
+
+Press [Basic shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "CodeCompletion") to get the list of suggestions for popular headers, such as `Accept`, `Cookie`, or `User-Agent`.
+
+3. If you want to restrict the header usage to certain requests, define the value as an object with two keys:
+
+* `"Value"` (header value)
+
+* `"Use"` — The scope for using the header. It has three possible values: * `"Use": "Everywhere"` (in any request) * `"Use": "In Auth Request"` (in authentication requests only) * `"Use": "In Token Request"` (in token requests only)
+
+For example:
+
+```JSON
+"auth-id-1": {
+    "Type": "OAuth2",
+      "Custom Request Headers": {
+        "Accept": {
+          "Use": "Everywhere",
+          "Value": "application/javascript"
+        },
+        "my-custom-header": "my-custom-value"
+      },
+}
+```
+
+<a id="authentication-configuration-parameters"></a>
+
+## Authentication configuration parameters
+
+Type
+: Authentication type. Possible values:
+:
+:
+:
+: * `"OAuth2"`: authenticate your request using OAuth2.
+:
+: * `"Mock"` (for development or testing environments): emulate an authentication process — instead of access tokens provided by an OAuth2 server, IntelliJ IDEA will use tokens from the authentication configuration. Provide `"Token"` to be used as an access token and, optionally, `"ID Token"` as an ID token. For example: ```JSON "my-auth-id": { "Type": "Mock", "Token": "my-token" } ```
+
+Grant Type
+: Method to get access tokens. Possible values: `"Authorization Code"`, `"Client Credentials"`, `"Device Authorization"`, `"Implicit"`, and `"Password"`.
+
+Auth URL
+: Authorization URL to which the application will redirect the client request to get the auth code. `"Auth URL"` is required for Authorization Code and Implicit grant types.
+
+Token URL
+: The provider's authentication server, to exchange an authorization code for an access token. `"Token URL"` is required for Authorization Code, Client Credentials, Device Authorization, and Password grant types.
+
+Redirect URL
+: Client application callback URL to which the request should be redirected after authentication. This can be a URL from your client application settings, or, if the authorization server accepts any URL, use an arbitrary URL, for example `http://localhost:12345/foo/bar`.
+
+Client ID
+: Public identifier of your client registered with the API provider. The parameter is required for all [grant types](#grant-type).
+
+Client Secret
+: Confidential identifier used by a client application to authenticate to an authorization server. The parameter is required for the Client Credentials [grant type](#grant-type).
+
+Client Credentials
+: Enter one of the following:
+:
+:
+:
+: * `"none"` if you do not want to specify client credentials in the request.
+:
+: * `"in body"` if you want to send client credentials in the request body.
+:
+: * `"basic"` to send a Basic authentication request in the request header (default value).
+
+Device Auth URL
+: The URL to which the client device makes a request in order to obtain the device code and user code.
+:
+:
+:
+: Applicable and required for the Device Authorization grant type.
+
+Open Complete URI
+: When set to `true`, the browser opens a verification URI that includes the user code ([verification_uri_complete](https://datatracker.ietf.org/doc/html/rfc8628#section-3.2)). The default value is `false`: the browser opens the verification URI (without embedded user code) where users are usually supposed to manually enter the code.
+:
+:
+:
+: Applicable with the Device Authorization grant type.
+
+Start Polling After Browser
+: When set to `true`, the client device should send access token requests to the token endpoint (polling) only after the browser is closed. The default value is `false`: The device continuously polls the token endpoint until the user completes the interaction or the code expires.
+:
+:
+:
+: Applicable with the Device Authorization grant type.
+
+PKCE
+: Enables [Proof Key for Code
+: Exchange (PKCE)](https://www.rfc-editor.org/rfc/rfc7636). Applicable with the Authorization Code grant type.
+:
+:
+:
+: Enter `"PKCE": true` to use the default algorithm (SHA-256 hashing the autogenerated code verifier). Or customize the behavior using `"Code Challenge Method"` (plain or SHA-256) and `"Code Verifier"`. For example:
+:
+:
+:
+:
+: ```JSON
+: "PKCE": {
+: "Code Challenge Method": "Plain",
+: "Code Verifier": "YYLzIBzrXpVaH5KRx86itubKLXHNGnJBPAogEwkhveM"
+: },
+: ```
+
+Scope
+: A scope to limit an application's access to a user's account. Possible values depend on the service you are trying to access.
+
+Acquire Automatically
+: By default, the HTTP Client refreshes or acquires an access token automatically before sending the request. Enter `"Acquire Automatically": false` if you do not want to automatically refresh or acquire an access token before sending the request. You can refresh or acquire manually.
+
+Username
+: The username sent as part of authorization, used with the Password grant type.
+
+Password
+: The user's password sent as part of authorization, used with the Password grant type. To avoid sharing your password, you can use a [private variable](https://www.jetbrains.com/help/idea/http-client-variables.html.md) instead of the value, for example, `"Password": "{{password}}"`.
+
+Custom Request Parameters
+: Specify [custom request parameters](#custom-authentication-parameters)
+
+Custom Request Headers
+: Specify [custom request headers](#use-custom-request-headers)
+

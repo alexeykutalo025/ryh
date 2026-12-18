@@ -1,0 +1,139 @@
+# Create a CockroachDB data source for a CockroachDB Basic cluster
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+Procedure: Enable the Database Tools and SQL plugin
+
+This functionality relies on the  Database Tools and SQL plugin, which  is bundled and enabled in IntelliJ IDEA   by default. If the relevant features are not available, make sure that you did not disable the plugin.
+
+> **Note:**
+> Database Tools and SQL functionality support is limited in IntelliJ IDEA without the Ultimate subscription.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Plugins`.
+
+2. Find the Database Tools and SQL plugin and click Enable.
+
+<a id="official_information_links"></a>
+
+Procedure: Official documentation
+
+* For full information about CockroachDB, refer to [the official documentation](https://www.cockroachlabs.com/docs/stable/).
+
+Supported DBMS versions: 19–26.
+
+<a id="connecting-to-cockroachdb-basic"></a>
+
+## Connecting to CockroachDB Basic
+
+<a id="step-1-get-the-cluster-connection-details"></a>
+
+Procedure: Step 1. Get the cluster connection details
+
+* As soon as you create a CockroachDB Basic  cluster at [cockroachlabs.cloud](https://cockroachlabs.cloud/), you will see a connection string with credentials needed for the IDE.
+
+You can call this dialog later again, but it does not contain your password. Be sure to copy it as you create a cluster.
+
+![cockroachlabs.cloud](https://resources.jetbrains.com/help/img/idea/2026.3/db_cockroachlabs_cloud.png)
+
+<a id="step-2-create-a-data-source-in-product"></a>
+
+Procedure: Step 2. Create a data source in IntelliJ IDEA
+
+1. In the    Database   tool window   ,  click ![the New icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg)  New  on the toolbar. Navigate to  Data Source     and select CockroachDB  .
+
+2. In the General tab of Data Sources and Drivers dialog right pane, specify the driver and connection type.
+
+1.
+
+In the Driver list, leave the default driver option, unless another driver is required for your connection.
+
+2.
+
+From the Connection type list, select the connection type depending on the connection details that you have:
+
+* default: connect by using Host, Port, Database, and URL.
+
+* URL only: connect by using only the URL.
+
+For the URL only [connection type](https://www.jetbrains.com/help/idea/data-sources-and-drivers-dialog.html.md#connection_type), the JDBC URL that you enter is used as is, including the database credentials.
+
+> **Note:**
+> For the URL only connection type, the JDBC URL  is stored in plain text as is, and is also available in [IDE log file](https://www.jetbrains.com/help/idea/troubleshooting-materials.html.md#locate-ide-log) and [data source information](https://www.jetbrains.com/help/idea/managing-data-sources.html.md#share-data-sources-between-different-ide-instances).
+
+For the other connection types, the JDBC URL is broken down into connection details. You can either specify them separately and use the automatically generated URL, or you can enter the URL directly in the corresponding field.
+
+![General tab of the Data Sources and Drivers dialog](https://resources.jetbrains.com/help/img/idea/2026.3/db_connection_general_tab.png)
+
+3. If the Driver field says Not downloaded , click Download next to it to download drivers that are required to interact with a database. For a direct download link, refer to the [JetBrains JDBC drivers](https://www.jetbrains.com/datagrip/jdbc-drivers/) page.
+
+Location for the downloaded JDBC drivers is the [IntelliJ IDEA configuration directory](https://www.jetbrains.com/help/idea/directories-used-by-the-ide-to-store-settings-caches-plugins-and-logs.html.md#config-directory).
+
+You can also use your drivers for the database instead of the provided ones. For more information about connecting to a database with your driver, refer to [Add a user driver to an existing connection](https://www.jetbrains.com/help/idea/jdbc-drivers.html.md#configure_a_jdbc_driver_for_an_existing_data_source).
+
+4. Specify the database connection details. Alternatively, paste the JDBC URL in the URL field.
+
+1. In the Host field, type the name of your host. The host name goes after the at sign (`@`) before the port number. In our case, it is `free-tier5.gcp-europe-west1.cockroachlabs.cloud`.
+
+2. From the Authentication list, select User & Password.
+
+3. In the User field, type the name of your user (for example, `user`).
+
+4. In the Password field, type your password. You receive it as you create a new CockroachDB Basic cluster.
+
+For the reference information about connection settings and properties  on the General and other tabs of   Data Sources and Drivers  dialog (  [Data Source Properties shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "DatabaseView.PropertiesAction") ) , see [Connection settings and DBMS-specific properties](#reference) .
+
+5. In the Advanced tab, do the following:
+
+1. Click the table with parameters and start typing `options`.
+
+2. Double-click the Value cell of the options parameter and type the name of your cluster. For example, `wan-tapir-2723`.
+
+![add options parameter](https://resources.jetbrains.com/help/img/idea/2026.3/db_add_options_parameter.png)
+
+6. Ensure that the database connection can be established using the provided details. To do this, click the Test Connection  link at the bottom of the connection details section.
+
+![Test Connection link](https://resources.jetbrains.com/help/img/idea/2026.3/db_test_connection_link.png)
+
+If you encounter any connection issues, refer to the [Cannot connect to a database](https://www.jetbrains.com/help/idea/connectivity-problems.html.md) page.
+
+7. (Optional) By default, only the default database and schema are      introspected and available to work with. If you also want to work with other databases and schemas      , in the Schemas tab, select them for the introspection.
+
+![Schemas tab of the Data Sources and Drivers dialog](https://resources.jetbrains.com/help/img/idea/2026.3/db_connection_schemas_tab.png)
+
+8. Click OK to create the data source.
+
+![Connecting to CockroachDB Serverless](https://resources.jetbrains.com/help/img/idea/2026.3/db_connecting_to_cockroachdb_serverless.png)
+
+<a id="reference"></a>
+
+## Connection settings and DBMS-specific properties
+
+<a id="connection_settings"></a>
+
+### Connection settings
+
+For the reference information about  connection settings (for example, Host, Port, and so on) on the General and other tabs of   Data Sources and Drivers  dialog (  [Data Source Properties shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "DatabaseView.PropertiesAction") ) , see  [Data Sources](https://www.jetbrains.com/help/idea/data-sources-and-drivers-dialog.html.md#db).
+
+<a id="dbms_specific_properties"></a>
+
+### DBMS-specific properties
+
+<a id="schemas_tab"></a>
+
+#### Schemas tab
+
+| Item | Description |
+| --- | --- |
+| Show internal system schemas | Show internal system schemas like `pg_temp` or `pg_toast`.   |
+| Show template databases | Show template databases.   |
+
+## See also
+
+### Reference
+
+[Data sources and their elements](https://www.jetbrains.com/help/idea/database-tool-window.html.md#icons-for-data-sources-and-their-elements) [Data Sources and Drivers dialog](https://www.jetbrains.com/help/idea/data-sources-and-drivers-dialog.html.md)
+
+### Tool Windows
+
+[Database tool window](https://www.jetbrains.com/help/idea/database-tool-window.html.md)
+

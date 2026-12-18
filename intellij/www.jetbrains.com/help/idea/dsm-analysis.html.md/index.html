@@ -1,0 +1,137 @@
+# Dependency Structure Matrix
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+Working on complicated projects with many dependencies makes it difficult to understand where to look for problems. You might encounter complex relationships or cyclic dependencies that may seriously affect application performance and behavior. This is where DSM helps.
+
+DSM stands for Dependency Structure Matrix – a method that helps you visualize dependencies between the parts of your project (modules, classes, and so on) and highlight the information flow.
+
+DSM analysis can be used to see how changes will affect the project. For example, if one of the classes needs to be changed, you can identify all dependencies and see how this change will propagate through the project.
+
+Procedure: Install the Dependency Structure Matrix plugin
+
+This functionality relies on the [Dependency Structure Matrix](https://plugins.jetbrains.com/plugin/20224-dependency-structure-matrix)  plugin, which   you need to install and enable.
+
+> **Note:**
+> The Dependency Structure Matrix plugin is not available in IntelliJ IDEA without the Ultimate subscription.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Plugins`.
+
+2. Find the Dependency Structure Matrix plugin, and click Install. Restart the IDE if prompted.
+
+<a id="run-dsm"></a>
+
+Procedure: Build dependency matrix
+
+1. In the main menu, go to `Code | Analyze Code | Dependency Matrix`.
+
+Alternatively, right-click an item in the Project tool window and select Analyze Dependency Matrix.
+
+2. In the dialog that opens, select the scope that you want to analyze and click Analyze.
+
+If your project class files are out of date, the analysis may result in incomplete or incorrect data. To avoid this, IntelliJ IDEA prompts you to compile a project before continuing the DSM analysis.
+
+The DSM tool window will open, enabling you to examine dependencies. By clicking the cells in the tool window, you can go into more detail.
+
+![DSM tool window](https://resources.jetbrains.com/help/img/idea/2026.3/dsm-legend.png)
+
+DSM tool window sorts dependencies in a special way: classes, which are used most are moved to the bottom.
+
+On the matrix, all dependencies always flow from green to yellow: when you select a row, green annotations show dependent components, while the yellow ones show components on which the selected components depend. Mutual dependencies are shown in red. Various shades correspond to the number of dependencies. The more dependencies there are, the darker the corresponding cell is.
+
+<a id="dsm-explore-dependencies"></a>
+
+Procedure: Explore dependencies
+
+You can limit the view to see only selected dependencies. In contrary to the Limit Scope option, only classes which produce selected dependencies are left.
+
+* In the main menu, go to `View | Tool Windows | DSM`, right-click the necessary dependency and select Explore Dependencies Between.
+
+The classes that produce these dependencies will be opened in a new tab in the DSM tool window.
+
+Note that the DSM tool window becomes available only after you have [built the matrix](#run-dsm).
+
+<a id="dsm-find-usages"></a>
+
+Procedure: Find usages for dependencies
+
+You can open selected dependencies for further source-code analysis.
+
+* In the main menu, go to `View | Tool Windows | DSM`, right-click the necessary dependency and select Find Usages for Dependencies.
+
+Note that the DSM tool window becomes available only after you have [built the matrix](#run-dsm).
+
+<a id="dsm-limit-scope"></a>
+
+Procedure: Limit the DSM scope
+
+You can limit the scope of your DSM to the selected rows. Only these will remain in the new matrix.
+
+* Select the rows you want to keep, and from the context menu, select Limit Scope To Selection.
+
+The limited scope will be opened on a new tab in the DSM tool window.
+
+<a id="dsm-tool-window"></a>
+
+## DSM tool window
+
+`View | Tool Windows | DSM`
+
+Note that the DSM tool window becomes available only after you have [built the matrix](#run-dsm).
+
+Here you can see the typical matrix view.
+
+![Matrix View](https://resources.jetbrains.com/help/img/idea/2026.3/dsmView.png)
+
+The row headers represent the program structure. Everything is collapsed now, and only modules are shown. When expanded, the header is tree-like, allowing you to expand modules and dig into program packages. * — node groups classes inside the package. The column headers are the same as the corresponding row headers. Thus, they are not shown to save space. Instead, different visual aids are used on the row headers.
+
+If you select a row, the matrix will look like this.
+
+![Matrix view when a row is selected](https://resources.jetbrains.com/help/img/idea/2026.3/dsmView2.png)
+
+Here you can learn the following:
+
+1. The selected row and corresponding column are highlighted to visualize row dependencies.
+
+2. The ellipsis in the cell means that the `maven-core` module has many (more than 99) dependencies on `maven-project` module.
+
+3. The column shows the dependencies of the selected row.
+
+4. The row shows the dependencies on the selected row.
+
+5. This means that the `maven-project` module has 16 dependencies on `maven-settings` module.
+
+6. Various shades correspond to the number of dependencies.
+
+![Dependencies](https://resources.jetbrains.com/help/img/idea/2026.3/dsmView3.png)
+
+* Color annotations help to visualize row dependencies at a glance.
+
+* `maven-core` depends on `maven-project`.
+
+* `maven-project` depends on `maven-profile`.
+
+* The dashes on the diagonal correspond to self-dependencies which are not shown.
+
+You can select any cell to explore the dependencies indicated in it.
+
+![Cell dependencies](https://resources.jetbrains.com/help/img/idea/2026.3/dsmView4.png)
+
+The cell #1 was selected. These color annotations mean that `maven-project` has 16 dependencies on`maven-settings`. The symmetrical cell (cell #2) shows dependencies in the other direction — in this case zero.
+
+There is a simple mnemonic rule — all dependencies always flow from Green to Yellow.
+
+Instead of alphabetically sorting rows, DSM view sorts dependencies in a special way: classes, which are used most are moved to the bottom. In a project with good structure this creates a triangular shape in the lower left half of the matrix.
+
+### Cycles
+
+![Cycles](https://resources.jetbrains.com/help/img/idea/2026.3/dsmCycles.png)
+
+Mutual dependencies are shown in red. It means that the plugin and usability packages are both dependent on each other.
+
+## See also
+
+### Concepts
+
+[Module dependencies](https://www.jetbrains.com/help/idea/working-with-module-dependencies.html.md) [DSM: Prepare Your Application for Modularity](https://blog.jetbrains.com/idea/2020/01/dsm-prepare-your-application-for-modularity/)
+

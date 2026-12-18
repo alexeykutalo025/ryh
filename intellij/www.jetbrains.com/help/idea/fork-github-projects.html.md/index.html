@@ -1,0 +1,55 @@
+# Fork GitHub projects
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+If you want to contribute to a project that is hosted on GitHub and that you cannot push to directly, follow this workflow:
+
+1.  [Create a fork](#fork) of the project you want to contribute to.
+
+2.  [Clone](https://www.jetbrains.com/help/idea/manage-projects-hosted-on-github.html.md#clone-from-GitHub) this fork to create a local repository.
+
+3.  Make changes to your copy of the original project, [commit](https://www.jetbrains.com/help/idea/commit-and-push-changes.html.md#commit) and [push](https://www.jetbrains.com/help/idea/commit-and-push-changes.html.md#push) them.
+
+4.  When you are ready to share the results of your work, run [Sync Fork](#rebase-fork) to rebase your fork on the current HEAD of the main branch in the original project. This is needed to make sure your changes do not conflict with new commits that were pushed after you created your fork.
+
+5.  [Create a pull request](https://www.jetbrains.com/help/idea/create-and-merge-github-pull-requests.html.md#create-pull-request) to suggest your changes to the original project.
+
+6.  [Display and apply](https://www.jetbrains.com/help/idea/create-and-merge-github-pull-requests.html.md#work-with-received-feedback) suggestions locally.
+
+<a id="fork"></a>
+
+## Fork a project
+
+A fork is your copy of a GitHub repository that allows you to make changes to code without affecting the original project.
+
+Procedure: Create a fork
+
+* Open the project that you want to fork on [GitHub](https://github.com) and click ![fork icon](https://resources.jetbrains.com/help/img/idea/2026.3/github_fork.png).
+
+A copy of the original project will be created under your account. To make changes to this project, you need to [clone](https://www.jetbrains.com/help/idea/manage-projects-hosted-on-github.html.md#clone-from-GitHub) it to create a local repository.
+
+<a id="rebase-fork"></a>
+
+Procedure: Sync fork with the original project
+
+* In the main menu, go to `Git | GitHub | Sync Fork`. Your fork will be rebased onto the HEAD commit in the `main` branch of the original project you created your fork from.
+
+If Sync Fork does not complete
+: If the sync does not complete, check the remotes of your local repository and note that:
+:
+:
+:
+: * Multi-repository projects are not supported.
+:
+: * IntelliJ IDEA treats the `origin` remote as the one that points to your fork. If there is no such remote, or if it does not point to a GitHub fork, IntelliJ IDEA shows the corresponding message.
+:
+: * To read the URL and the default branch of the original project, IntelliJ IDEA uses a GitHub account registered for the `origin` server. If there are several such accounts, it asks you to choose one.
+:
+: * IntelliJ IDEA adds a remote called `upstream` for the original project, or reuses an existing remote that already points to it, fetches it, and rebases the current branch onto the default branch. If the repository already has an `upstream` remote with a different URL, IntelliJ IDEA shows an error message.
+:
+: * The `upstream` URL uses HTTPS, or SSH if Clone git repositories using ssh is enabled in `Settings | Version Control | GitHub`.
+
+Watch this video tutorial on how to keep your fork of a project up to date:
+
+[Video](https://www.youtube.com/v/o-2fvj7GsOQ)
+

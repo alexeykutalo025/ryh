@@ -1,0 +1,90 @@
+# TypeScript tool window
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> `View | Tool Windows | TypeScript`
+>
+>
+>
+> Required plugin:
+>
+>
+>
+> `JavaScript and TypeScript` -    the plugin is bundled with IntelliJ IDEA and enabled by default.
+
+> **Warning:**
+> It is not recommended that you invoke compilation with the Compile actions from the TypeScript widget on the Status bar, or from the context menu of a file in the editor or in the Project tool window.    Instead, [invoke compilation via a tsc script](https://www.jetbrains.com/help/idea/running-and-debugging-typescript.html.md#ts_compiler_compile_code_manually) or [enable automatic compilation on save](https://www.jetbrains.com/help/idea/running-and-debugging-typescript.html.md#ts_compiler_compile_code_automatically).
+
+The TypeScript tool window lists compilation errors in TypeScript code. This list is not affected by changes you make to your code and is updated only when you invoke compilation again.
+
+> **Note:**
+> Note that descriptions of the errors detected in the current file and quick-fixes for them are shown in the File tab of the [Problems](https://www.jetbrains.com/help/idea/linters.html.md#ws_js_linters_general_problems_tool_window) tool window as well as right in the editor. Learn more from [Verify TypeScript](https://www.jetbrains.com/help/idea/typescript-support.html.md#ws_verify_typescript).
+
+IntelliJ IDEA shows the TypeScript tool window only when the TypeScript language service is activated on the [TypeScript page](https://www.jetbrains.com/help/idea/settings-languages-typescript.html.md) as described in [TypeScript](https://www.jetbrains.com/help/idea/typescript-support.html.md).
+
+The tool window shows up only after you first compile your TypeScript code manually. After that, the tool window is accessible via `View | Tool Windows | TypeScript` in the main menu or via the tool window bar.
+
+See [Compiling TypeScript into JavaScript](https://www.jetbrains.com/help/idea/running-and-debugging-typescript.html.md#ws_ts_compile).
+
+<a id="ws_ts_tool_window_compile_errors_pane"></a>
+
+## Compile Errors
+
+The tool window shows up only after you first compile your TypeScript code manually. This can be done in two ways:
+
+* Click the TypeScript widget on the Status bar, select Compile, and then select the compilation scope. By default, Compile All stands for Compile all TypeScript files in the whole project. To change this behavior, define another scope under the `files` property of your `tsconfig.json` file. Type the names of the files to process in the following format: ```JSON "files" : ["<file1.ts>","<file2.ts>"], ``` ![TypeScript: monitor compilation errors](https://resources.jetbrains.com/help/img/idea/2026.3/ws_ts_toolwindow_compilation_errors.animated.gif)
+
+* Select Compile TypeScript from the context menu of any TypeScript file. All the TypeScript files in the default scope will be compiled, as when you select Compile All from the TypeScript widget,
+
+After that the tool window is accessible via `View | Tool Windows | TypeScript` in the main menu or via the tool window bar.
+
+The tool window lists all the compilation errors detected in the chosen scope. This list is not affected by changes you make to your code and is updated only when you invoke compilation manually again.
+
+Error messages are grouped by files in which they were detected.  To navigate to the code in question, double-click the corresponding error message or select it and choose Jump to Source from the context menu.
+
+<a id="ws_ts_typescript_widget"></a>
+
+## TypeScript widget
+
+![Compile TypeScript code](https://resources.jetbrains.com/help/img/idea/2026.3/ws_ts_compile.png)
+
+| Item | Description |
+| --- | --- |
+|     Compile       ![The Compile icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.compile.svg)     |    Select this option to invoke manual TypeScript compilation and then select the range of files to compile.       * To compile the file in the active editor tab, choose the path to the file.    * To use the scope defined in a `tsconfig.json` file, choose the path to the required `tsconfig.json`.    * If you select Compile All, by default, the compiler runs in the whole project. To change this behavior, define another scope under the `files` property of your `tsconfig.json` file. Type the names of the files to process in the following format: ```JSON "files" : ["<file1.ts>","<file2.ts>"], ```     |
+|    Configure TypeScript   ![The Configure button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.settings.svg)  |  Select this option to open the [TypeScript](https://www.jetbrains.com/help/idea/settings-languages-typescript.html.md) page and edit the TypeScript settings.  |
+|    Restart TypeScript Service    ![the Restart Service icon](https://resources.jetbrains.com/help/img/idea/2026.3/app_client_expui_run_restart_language_service.png)  |  Select this option to clear run the TypeScript language service anew.  |
+
+<a id="ws_ts_tool_window_toolbar"></a>
+
+## Toolbar
+
+| Item | Tooltip and shortcut | Description |
+| --- | --- | --- |
+|  ![Expand all](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.expandAll.svg) / ![Collapse all](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.collapseAll.svg)  |    Expand all   [Expand All shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ExpandAll")   Collapse all   [Collapse All shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "CollapseAll")  |  Use these buttons to have all nodes expanded or collapsed.  |
+|  ![The Clear All button](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.gc.svg)  |  Clear All  |  Click this button to remove all the error messages from the tool window.  |
+|  ![The Close button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.closeSmall.svg)  |  Close [Close Active Tab shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "CloseActiveTab")  |  Click this button to terminate the compiler and the TypeScript language service and close the tool window.  |
+
+<a id="ws_ts_tool_window_context_menu"></a>
+
+## Context menu
+
+|  Item  |  Icon and shortcut  |  Description  |
+| --- | --- | --- |
+|  Jump to source  |     ![Jump to source](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.edit.svg)    [Jump to Source shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditSource")  |  Open the file where the selected error was detected and navigate to the fragment of code which caused the error.  |
+|  Copy  |     ![Copy](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.copy.svg)    [Copy shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "$Copy")  |  Copy the selected error message with the information on the file, the line, and the column where the error was detected.  |
+| Navigate with single click |  When this option is selected, clicking an error message brings you to the code which caused the problem.  |
+|  Collapse All  |     ![Collapse all](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.collapseAll.svg)    [Collapse All shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "CollapseAll")  |  Hide the error messages and show only the files where compilation errors are detected.  |
+|  Expand All  |     ![Expand all](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.expandAll.svg)    [Expand All shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ExpandAll")  |  Unfold all the nodes in the tool window and show the error messages for each file.  |
+|  Export to text file  |     ![Export to text file](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.export.svg)    [Export to Text File shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ExportToTextFile")  |    Save a list of files where compilation errors occurred.        1.     In the Export Preview dialog that opens, specify the path to the text file where you want to store the list of files with compilation problems.       To have the corresponding error messages saved as well, make sure the Details checkbox is selected.       To save the list of erroneous files to the clipboard, click Copy.      ![TypeScript tool window: Export Preview](https://resources.jetbrains.com/help/img/idea/2026.3/ws_ts_typescript_tw_save_errors.png)     2.     Click Save. If the specified file already exists, IntelliJ IDEA asks you whether you want to overwrite this file or to append the new file list to it.        |
+
+## See also
+
+### Procedures
+
+[TypeScript](https://www.jetbrains.com/help/idea/typescript-support.html.md)
+
+### Reference
+
+[TypeScript](https://www.jetbrains.com/help/idea/settings-languages-typescript.html.md)
+

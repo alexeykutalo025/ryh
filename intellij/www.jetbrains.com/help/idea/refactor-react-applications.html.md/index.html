@@ -1,0 +1,113 @@
+# Refactor React applications
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+Besides the [common IntelliJ IDEA
+refactorings](https://www.jetbrains.com/help/idea/refactoring-source-code.html.md),  in a React application, you can also run Rename for React components and use Extract Component to create new components.
+
+<a id="ws_react_rename_component"></a>
+
+## Rename a component
+
+Below is an example of renaming a component that is defined and used in only one file:
+
+![Rename component used in one file](https://resources.jetbrains.com/help/img/idea/2026.3/ws_react_rename_component.animated.gif)
+
+In the same way, you can rename components defined in one file and then imported to another file using a named export:
+
+![Rename a component defined in another file and imported through a named import](https://resources.jetbrains.com/help/img/idea/2026.3/ws_react_rename_component_from_another_file.animated.gif)
+
+<a id="ws_react_rename_component_steps"></a>
+
+Procedure:
+
+1. Place the caret within the component name and press [Rename… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "RenameElement") or select `Rename` from the context menu.
+
+2. Specify the new component name in compliance with [React
+naming conventions](https://reactjs.org/docs/jsx-in-depth.html#specifying-the-react-element-type).
+
+<a id="ws_react_rename_state_value"></a>
+
+## Rename a state value
+
+When you rename a state value, IntelliJ IDEA suggests renaming the corresponding setter (the function that updates this state value in a [React useState
+hook](https://reactjs.org/docs/hooks-state.html)).
+
+![Renaming a state value and the corresponding setter](https://resources.jetbrains.com/help/img/idea/2026.3/ws_react_rename_state.animated.gif)
+
+<a id="ws_react_rename_state_value_steps"></a>
+
+Procedure:
+
+1. Place the caret within the name of the state value and press [Rename… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "RenameElement") or select `Refactor | Rename` from the main menu of from the context menu.
+
+2. Specify the new value name and press [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEnter"). The focus moves to the setter where the new name of the value is suggested. Press [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEnter") to accept the suggestion.
+
+<a id="ws_react_extract_component"></a>
+
+## Extract a component
+
+You can create a new React component by extracting the JSX code from the render method of an existing component. The new component can be defined as a function or as a class, refer to [Function
+and Class Components](https://reactjs.org/docs/components-and-props.html#function-and-class-components) on the React official website. You can also have IntelliJ IDEA move the new component and all the required imports to a separate file.
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/ws_react_extract_component.mp4)
+
+<a id="ws_react_extract_component_steps"></a>
+
+Procedure:
+
+1. Select the code you want to extract and choose `Refactor | Extract Component` from the context menu.
+
+Alternatively, press [Refactor This… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Refactorings.QuickListPopupAction") and select Extract Component from the popup or go to `Refactor | Extract/Introduce | Extract Component` in the main menu.
+
+2. In the dialog that opens, specify the name of the new component and its type. By default, a functional component is created. If you want to define the new component as a class, select Class.
+
+3. To move the new component and all the required imports to a separate file, select the Create in separate file checkbox. By default, a new file with the name of the new component is created next to the current file, in the same folder. If necessary, specify another name in the Target file field.
+
+4. Click OK. IntelliJ IDEA creates a new component and places a reference to it instead of the previously selected code fragment.
+
+5. Optionally: modify the code templates that IntelliJ IDEA uses for new components.   In the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")), go to `Editor | File and Code Templates`, open the Code  tab, and update the templates as necessary using the [Apache Velocity template language](https://velocity.apache.org/).
+
+<a id="ws_react_convert_function_to_class"></a>
+
+## Convert a function to a class component
+
+With the Convert to Class Component refactoring, IntelliJ IDEA generates a ES6 class with the name of the function which you want to convert. This class extends `React .Component` and contains a `render()` method where the function body is moved. Learn more from the [React
+official website](https://reactjs.org/docs/state-and-lifecycle.html#converting-a-function-to-a-class).
+
+![Convert a function to a class component](https://resources.jetbrains.com/help/img/idea/2026.3/ws_react_convert_to_class_component.animated.gif)
+
+<a id="ws_react_convert_function_to_class_steps"></a>
+
+Procedure:
+
+* Place the caret anywhere inside the function to convert and select `Refactor | Convert to Class Component` from the main menu or from the context menu.
+
+* Alternatively, press [Refactor This… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Refactorings.QuickListPopupAction") and select Convert to Class Component from the popup.
+
+<a id="ws_react_convert_class_to_functional_component"></a>
+
+## Convert a class to a functional component
+
+With the Convert to Functional Component refactoring, IntelliJ IDEA generates a function with the name of the class which you want to convert and moves the contents of the `render()` method to the function body.
+
+![Convert a class to a functional component](https://resources.jetbrains.com/help/img/idea/2026.3/ws_react_convert_to_functional_component.animated.gif)
+
+<a id="ws_react_convert_class_to_functional_component_steps"></a>
+
+Procedure:
+
+* Place the caret anywhere inside the class to convert and select `Refactor | Convert to Functional Component` from the main menu or from the context menu.
+
+* Alternatively, press [Refactor This… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Refactorings.QuickListPopupAction") and select Convert to Functional Component from the popup.
+
+<a id="react_destructuring"></a>
+
+## Destructuring in a React application
+
+Destructuring lets you easily unpack values from arrays and objects into variables. This functionality has a very concise syntax that is often used when you need to pass data in your application.
+
+When working with React class components, consider using the Introduce object/array destructuring  intention action. Learn more from [Destructuring in JavaScript](https://www.jetbrains.com/help/idea/specific-javascript-refactorings.html.md#ws_js_introduce_object_or_array_destructuring).
+
+![Destructuring with intention action: Introduce object destructuring in a React class](https://resources.jetbrains.com/help/img/idea/2026.3/ws_js_destructuring_react_class_706.animated.gif)
+

@@ -1,0 +1,371 @@
+# Linting TypeScript
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> Required plugin:
+>
+>
+>
+> `JavaScript and TypeScript` -    the plugin is bundled with IntelliJ IDEA and enabled by default.
+
+The recommended linter for TypeScript code is [ESLint](http://eslint.org/)   which brings a wide range of linting rules that can also be extended with plugins. IntelliJ IDEA shows warnings and errors reported by ESLint right in the editor, as you type.  Learn more from [ESLint](https://www.jetbrains.com/help/idea/eslint.html.md).
+
+> **Note:**
+> You can also use TSLint [as described below](#ws_tslint_linting_typescript_files_with_ts_lint). Note that TSLint has been deprecated as of 2019. For more information, refer to the [TSLint official website](https://palantir.github.io/tslint/).
+
+IntelliJ IDEA highlights errors reported by ESLint in `.ts` and `.tsx` files when `@typescript-eslint/parser` is set as a parser in your project ESLint configuration. Learn more from the [readme file in the
+typescript-eslint repo](https://github.com/typescript-eslint/typescript-eslint).
+
+<a id="ws_ts_linters_eslint_before_you_start"></a>
+
+## Before you start
+
+<a id="ws_ts_linters_eslint_before_you_start_steps"></a>
+
+Procedure:
+
+1. Download and install [Node.js](http://nodejs.org/#download).
+
+2. Configure a Node.js runtime in your project as described in [Configuring a local Node.js
+interpreter](https://www.jetbrains.com/help/idea/developing-node-js-applications.html.md#ws_node_configure_local_node_interpreter), in [Using
+Node.js on Windows Subsystem for Linux](https://www.jetbrains.com/help/idea/developing-node-js-applications.html.md#ws_node_wsl), or in [Configuring remote Node.js runtimes](https://www.jetbrains.com/help/idea/configuring-remote-node-interpreters.html.md).
+
+3. Make sure the  JavaScript and TypeScript bundled plugin is enabled in the settings.   Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Plugins`.  In the search field, type JavaScript and TypeScript. For more information about plugins, refer to [Managing plugins](https://www.jetbrains.com/help/idea/managing-plugins.html.md).
+
+<a id="ts_lint_eslint_install"></a>
+
+## Install ESLint
+
+<a id="ts_lint_eslint_install_version_9_steps"></a>
+
+Procedure: ESLint version 9 and later
+
+* In your command-line shell or in the embedded Terminal ([ActivateTerminalToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateTerminalToolWindow")) , type:
+
+npm:
+`npm install --save-dev eslint @eslint/js typescript typescript-eslint`
+
+pnpm:
+`pnpm add --save-dev eslint @eslint/js typescript typescript-eslint`
+
+yarn:
+`yarn add --dev eslint @eslint/js typescript typescript-eslint`
+
+Learn more from the [typescript-eslint
+official website](https://typescript-eslint.io/getting-started/).
+
+<a id="ts_lint_eslint_install_version_8_steps"></a>
+
+Procedure: ESLint version 8 and earlier
+
+* In your command-line shell or in the embedded Terminal ([ActivateTerminalToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateTerminalToolWindow")) , type:
+
+npm:
+`npm install --save-dev @typescript-eslint/parser @typescript-eslint/eslint-plugin eslint typescript`
+
+pnpm:
+`pnpm add --save-dev eslint @eslint/js typescript-eslint`
+
+yarn:
+`yarn add --dev eslint @eslint/js typescript-eslint`
+
+Learn more from the [typescript-eslint
+official website](https://typescript-eslint.io/getting-started/legacy-eslint-setup/).
+
+<a id="ts_lint_eslint_configure_edit_config"></a>
+
+## Configuration file
+
+Depending on the ESLint version you are using, IntelliJ IDEA recognizes configurations in the following file types:
+
+<a id="eslint_config_version_9_and_later"></a>
+
+### ESLint version 9 and later
+
+`eslint.config.js`, `eslint.config.mjs`, `eslint.config.cjs` (flat format), `eslint.config.ts`, `eslint.config.mts`, or `eslint.config .cts`. Learn more from the [ESLint official website](https://eslint.org/docs/latest/use/configure/configuration-files#configuration-file).
+
+<a id="eslint_config_version_8_and_earlier"></a>
+
+### ESLint version 8 and earlier
+
+* `.eslintrc.*` (`.eslintrc`, `.eslintrc.json`, or `.eslintrc.yaml` file, or a file in another supported format).
+
+* `.eslintignore`
+
+* `package.json` with a `eslintIgnore` or a `eslintConfig` property. This configuration system is deprecated, learn more from the [ESLint official website](https://eslint.org/docs/latest/use/configure/configuration-files-deprecated).
+
+Learn how to switch to the flat format from [ESLint configuration migration
+guide](https://eslint.org/docs/latest/use/configure/migration-guide).
+
+<a id="ts_lint_eslint_create_config_file"></a>
+
+### Create and edit a configuration file
+
+<a id="ts_lint_eslint_create_config_file_steps"></a>
+
+Procedure:
+
+* Open a configuration file or create a new one in the root of your project. Populate the configuration file depending on the ESLint version you are using:
+
+ESLint version 9 and later:
+
+```JAVASCRIPT
+// @ts-check
+
+import eslint from '@eslint/js';
+import tseslint from 'typescript-eslint';
+
+export default tseslint.config(
+        eslint.configs.recommended,
+        tseslint.configs.recommended,
+);
+```
+
+Learn more from the [typescript-eslint official website.](https://typescript-eslint.io/getting-started/)
+
+ESLint version 8 and earlier:
+
+```JAVASCRIPT
+/* eslint-env node */
+module.exports = {
+    extends: ['eslint:recommended', 'plugin:@typescript-eslint/recommended'],
+    parser: '@typescript-eslint/parser',
+    plugins: ['@typescript-eslint'],
+    root: true,
+};
+```
+
+Learn more from the [typescript-eslint official website](https://typescript-eslint.io/getting-started/legacy-eslint-setup/).
+
+<a id="ts_lint_eslint_configure"></a>
+
+## Configure ESLint in IntelliJ IDEA
+
+By default, ESLint is configured [automatically](https://www.jetbrains.com/help/idea/eslint.html.md#ws_js_eslint_automatic_configuration). You can choose to specify all the configuration settings [manually](https://www.jetbrains.com/help/idea/eslint.html.md#ws_js_eslint_manual_configuration) or disable ESLint.
+
+Learn more from [ESLint](https://www.jetbrains.com/help/idea/eslint.html.md#ws_js_eslint_activate).
+
+<a id="ws_eslint_suppress_linting_typescript"></a>
+
+### Suppress linting TypeScript code with ESLint
+
+<a id="ws_eslint_suppress_linting_typescript_steps"></a>
+
+Procedure:
+
+* If you are already using `@typescript-eslint/parser` but you do not want to check TypeScript code with ESLint, add `.ts` or `.tsx` to the `.eslintignore` file.
+
+<a id="ts_lint_your_code"></a>
+
+## Lint your code
+
+When installed and enabled, ESLint activates automatically every time you open a TypeScript file. You can also configure ESLint to [detect and fix
+problems automatically on save](https://www.jetbrains.com/help/idea/eslint.html.md#ws_eslint_configure_run_eslint_on_save).
+
+By default, IntelliJ IDEA marks detected problems based on the severity levels from the ESLint configuration. See [Configuring ESLint highlighting](https://www.jetbrains.com/help/idea/eslint.html.md#ws_eslint_configure_highlighting) to learn how to override these settings.
+
+Descriptions of the errors detected in the current file and quick-fixes for them are available from the editor and from the File tab of the [Problems](https://www.jetbrains.com/help/idea/linters.html.md#ws_js_linters_general_problems_tool_window) tool window.
+
+Errors in all previously opened files and quick-fixes for them are shown in the Project Errors tab of the Problems tool window. To open the tool window, click the Inspection widget in the upper-right corner of the editor:
+
+![Inspection widget](https://resources.jetbrains.com/help/img/idea/2026.3/inspection-widget.png)
+
+For more information, refer to [View problems and
+apply quick-fixes in the editor](https://www.jetbrains.com/help/idea/linters.html.md#ws_js_linters_editor) and [Problems tool window](https://www.jetbrains.com/help/idea/linters.html.md#ws_js_linters_general_problems_tool_window).
+
+<a id="ws_ts_eslint_steps"></a>
+
+Procedure:
+
+* To view the description of a problem in the editor, hover over the highlighted code.
+
+![ESLint: errors and warnings are highlighted, the description of a problem is shown in a tooltip.](https://resources.jetbrains.com/help/img/idea/2026.3/ws_ts_eslint_show_description.png)
+
+To resolve the detected problem, click ESLint: Fix '<rule name>' or press `Alt+Shift+Enter`.
+
+To resolve all the detected problems in the current file, click More actions ([Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions")) and select `ESLint: Fix current file` from the list.
+
+![ESLint: resolving problems](https://resources.jetbrains.com/help/img/idea/2026.3/ws_ts_eslint_show_description_intention_actions.png)
+
+* Alternatively, open the File tab of the Problems tool window [ActivateProblemsViewToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProblemsViewToolWindow"), where you can view problem descriptions, apply quick-fixes, navigate to the fragments in the source code where errors occurred, as well as fix them in the Editor Preview pane without leaving the tool window.
+
+![Quick-fixes in the Problems tool window](https://resources.jetbrains.com/help/img/idea/2026.3/ws_ts_eslint_problems_tw.png)
+
+Learn more from [Problems tool window](https://www.jetbrains.com/help/idea/problems-tool-window.html.md).
+
+* You can also configure ESLint to fix all the problems in a file when this file is saved. To configure such behavior, select the Run eslint --fix on save checkbox on the ESLint page of the Settings dialog as described in [Activating and configuring ESLint in IntelliJ IDEA](https://www.jetbrains.com/help/idea/eslint.html.md#ws_js_eslint_activate).
+
+Learn more from [View problems and
+apply quick-fixes in the editor](https://www.jetbrains.com/help/idea/linters.html.md#ws_js_linters_editor) and from [ESLint](https://www.jetbrains.com/help/idea/eslint.html.md#ws_js_eslint_verify_code).
+
+<a id="ws_tslint_linting_typescript_files_with_ts_lint"></a>
+
+## TSLint
+
+You can also use the [TSLint](https://palantir.github.io/tslint/) code verification tool from inside IntelliJ IDEA and check your TypeScript code for the most common mistakes without running the application. When the tool is activated, it lints all the opened TypeScript files and marks the detected problems.
+
+> **Warning:**
+> TSLint has been deprecated as of 2019. For more information, refer to the [TSLint
+> official website](https://palantir.github.io/tslint/).
+>
+>
+>
+> It is recommended that you check your TypeScript code using ESLint [as described above](#ws_eslint_linting_typescript_files_with_eslint_intro).
+
+To view the description of a problem, hover over the highlighted code. By default, IntelliJ IDEA marks detected problems based on the severity levels from the TSLint configuration file. See [Configuring TSLint highlighting](#ws_tslint_configure_highlighting) to learn how to override these settings.
+
+![TSLint: errors and warnings are highlighted, the description of a problem is shown in a tooltip.](https://resources.jetbrains.com/help/img/idea/2026.3/ws_tslint_severity_highlighting.png)
+
+<a id="tslint_before_you_start"></a>
+
+### Before you start
+
+Procedure:
+
+1. Download and install [Node.js](http://nodejs.org/#download).
+
+2. Make sure a local Node.js runtime is configured in your project:   open the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")) and go to `Languages & Frameworks | JavaScript Runtime`. The Node runtime field shows the default project Node.js runtime.  Learn more from [Configuring a local Node.js
+interpreter](https://www.jetbrains.com/help/idea/developing-node-js-applications.html.md#ws_node_configure_local_node_interpreter).
+
+3. Make sure the JavaScript and TypeScript and TSLint required plugins are enabled on the Settings | Plugins page. For more information, refer to [Plugins](https://www.jetbrains.com/help/idea/managing-plugins.html.md).
+
+<a id="ws_tslint_install"></a>
+
+### Install TSLint
+
+<a id="ws_tslint_install_steps"></a>
+
+Procedure:
+
+* In your command-line shell or in the embedded Terminal ([ActivateTerminalToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateTerminalToolWindow")) , type:
+
+`npm install tslint typescript --save-dev`
+
+Learn more from the [TSLint official website](https://palantir.github.io/tslint/usage/cli/).
+
+<a id="ws_tslint_create_config"></a>
+
+### Create TSLint configuration file
+
+<a id="ws_tslint_create_config_steps"></a>
+
+Procedure:
+
+* In your command-line shell or in the embedded Terminal ([ActivateTerminalToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateTerminalToolWindow")) , type:
+
+```SHELL
+cd <project root>
+tslint --init
+```
+
+<a id="ws_tslint_activate_and_configure"></a>
+
+### Activate and configure TSLint in IntelliJ IDEA
+
+By default,    IntelliJ IDEA uses the TSLint package from the project `node_modules` folder and the `tslint.json` configuration file from the folder where the current file is stored. If no `tslint.json` configuration file is found in the current file folder, IntelliJ IDEA will look for one in its parent folders up to the project root.
+
+If you have several `package.json` files with TSLint listed as a dependency, IntelliJ IDEA starts a separate process for each `package.json` and processes everything below it. This lets you apply a specific TSLint version or a specific set of plugins to each path in a monorepo or a project with multiple TSLint configurations.
+
+This behavior is default in all new IntelliJ IDEA projects. To enable it in a previously created project, go to `Languages & Frameworks | TypeScript | TSLint`   in the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")) and select the Automatic TSLint configuration option.
+
+You can also configure TSLint manually  to use a custom TSLint package and `tslint.json` and specify some additional rules.
+
+<a id="ws_tslint_activate_and_configure_steps"></a>
+
+Procedure:
+
+1. In the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")), go to `Languages & Frameworks | TypeScript | TSLint`.
+
+2. Select the Manual Configuration option.
+
+3. Specify the path to the TSLint package.
+
+4. In the Configuration File area, appoint the configuration to use.
+
+By default, IntelliJ IDEA first looks for a `tslint.json`,  `tslint.yaml`, or `tslint.yml` configuration file. IntelliJ IDEA starts the search from the folder where the file to be checked is stored, then searches in the parent folder, and so on until reaches the project root. If no `tslint.json`,  `tslint.yaml`, or `tslint.yml` configuration file is found, TSLint uses its default embedded configuration file. Accordingly, you have to define the configuration to apply either in a `tslint.json`,  `tslint.yaml`, or `tslint.yml` configuration file, or in a custom configuration file, or rely on the default embedded configuration.
+
+* To have IntelliJ IDEA look for a `tslint.json`, `tslint.yaml`, or `tslint.yml` file, choose the Automatic search option.
+
+* To use a custom file, choose the Configuration File option and specify the location of the file in the Path field. Choose the path from the list, or type it manually, or click ![the Browse button](https://resources.jetbrains.com/help/img/idea/2026.3/app.general.ellipsis.svg) and select the relevant file from the dialog that opens.
+
+Learn more about configuring TSLint from the [TSLint official website](https://palantir.github.io/tslint/usage/configuration/).
+
+5. If necessary, in the Additional Rules Directory field,  specify the location of the files with additional code verification rules. These rules will be applied after the rules from `tslint.json`, `tslint.yaml`, `tslint.yml`, or from the above specified custom configuration file and accordingly will override them.
+
+<a id="ws_tslint_configure_highlighting"></a>
+
+### Configure highlighting for TSLint
+
+By default, IntelliJ IDEA marks the detected errors and warnings based on the severity levels from the TSLint configuration file. For example, errors are highlighted with a red squiggly line, while warnings are marked with a yellow background.   For more information, refer to [Code inspections](https://www.jetbrains.com/help/idea/code-inspection.html.md) and [Change inspection severity](https://www.jetbrains.com/help/idea/configuring-inspection-severities.html.md).
+
+<a id="ws_tslint_change_severity"></a>
+
+Procedure: Change the severity level of a rule in the TSLint configuration
+
+* In TSLint configuration file, locate the rule you want to edit and set its ID to `warning` or to `error`. Learn more from the [TSLint official website](https://palantir.github.io/tslint/usage/configuration/).
+
+You can override the severities from the TSLint configuration file so that IntelliJ IDEA ignores them and shows everything reported by the linter as errors, warnings, or in a custom color.
+
+<a id="ws_tslint_ignore_severity"></a>
+
+Procedure: Ignore the severity levels from the configuration
+
+1. In the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")), go to `Editor | Inspections`. The [Inspections page](https://www.jetbrains.com/help/idea/inspections-settings.html.md) opens.
+
+2. In the central pane, go to JavaScript and TypeScript | Code quality tools | TSLint.
+
+3. In the right pane, clear the Use rule severity from the configuration file checkbox and select the severity level to use instead of the default one.
+
+![Specifying a custom severity level for TSLint](https://resources.jetbrains.com/help/img/idea/2026.3/ws_tslint_override_severity_from_linter_config.png)
+
+<a id="ws_tslint_import_code_style"></a>
+
+### Import code style from a TSLint configuration file
+
+IntelliJ IDEA understands some TSLint rules that are described in `tslint.json`,  `tslint .yaml`, or `tslint.yml` configuration files and lets you apply them to the TypeScript code style configuration in your project.
+
+* When you open your project for the first time, IntelliJ IDEA imports the code style from the project `tslint.json`, `tslint.yaml`, or `tslint.yml` automatically.
+
+* If `tslint.json`, `tslint.yaml`, or `tslint.yml` is updated (manually or from your version control), open it in the editor and choose Apply TSLint Code Style Rules from the context menu. ![Import TSLint code style rules from the editor: context menu](https://resources.jetbrains.com/help/img/idea/2026.3/ws_tslint_apply_code_style_context_menu.png)
+
+<a id="ws_tslint_quick_fixes"></a>
+
+### TSLint quick-fixes
+
+IntelliJ IDEA lets you automatically fix some of the issues that TSLint reports.
+
+![ws_tslint_quick_fixes.png](https://resources.jetbrains.com/help/img/idea/2026.3/ws_tslint_quick_fixes.png)
+
+<a id="ws_tslint_quick_fixes_proc"></a>
+
+Procedure:
+
+* To fix a specific error, place the caret at the highlighted code, press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions"), and then select TSLint: Fix '<current error>' from the list.
+
+* To fix all the issues detected in the file, choose TSLint: Fix current file.
+
+You can suppress TSLint rules for the current file and even for the current line. IntelliJ IDEA automatically generates disable comments in the format `/* tslint:disable:<rule name>` or `// tslint:disable-next-line:<rule name>` and places them on top of the file or above the current line respectively.
+
+![Disabling TSLint rules on the fly by adding disable comments](https://resources.jetbrains.com/help/img/idea/2026.3/ws_add_tslint_disable_comment.png)
+
+<a id="ws_tslint_suppress_inspection"></a>
+
+Procedure: Suppress a TSLint rule on the fly
+
+1. Place the caret at an error or a warning reported by TSLint and press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions").
+
+2. Select the quick-fix for the rule that you want to disable and press [Right shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorRight").
+
+3. From the list, select Suppress <rule name> for current file or Suppress <rule name> for current line.
+
+## See also
+
+### Procedures
+
+[TypeScript](https://www.jetbrains.com/help/idea/typescript-support.html.md)
+
+### External Links
+
+[TSLint official website](https://github.com/palantir/tslint) [TSLint on npm](https://www.npmjs.org/package/tslint)
+

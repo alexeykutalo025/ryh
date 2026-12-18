@@ -1,0 +1,229 @@
+# Database Output tool window
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> `View | Tool Windows | Database Output`
+
+Procedure: Enable the Database Tools and SQL plugin
+
+This functionality relies on the  Database Tools and SQL plugin, which  is bundled and enabled in IntelliJ IDEA   by default. If the relevant features are not available, make sure that you did not disable the plugin.
+
+> **Note:**
+> Database Tools and SQL functionality support is limited in IntelliJ IDEA without the Ultimate subscription.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Plugins`.
+
+2. Find the Database Tools and SQL plugin and click Enable.
+
+The Database Output tool window displays execution output, query results, and query execution plans. You can use it to switch between results from query consoles and SQL files, view the queries that produced them, and open result sets in separate editor tabs.
+
+The tool window opens automatically when you [run a query](https://www.jetbrains.com/help/idea/run-a-query.html.md), a database [run configuration](https://www.jetbrains.com/help/idea/run-debug-configuration.html.md#launch-run-configuration), an [SQL file](https://www.jetbrains.com/help/idea/run-sql-files.html.md), or generate a [query
+execution plan](https://www.jetbrains.com/help/idea/query-execution-plan.html.md). By default, it opens at the bottom of the IDE.
+
+![Database Output tool window](https://resources.jetbrains.com/help/img/idea/2026.3/database_output_tool_window.png)
+
+You can switch from displaying query results in the Services tool window to displaying them in the Database Output tool window. To do this,  press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and select Tools | Database | Query Execution | Output and Results . In Show results in, select Database Output tool window.
+
+[Session management](https://www.jetbrains.com/help/idea/managing-connection-sessions.html.md) remains in the Services tool window.
+
+<a id="contents_overview"></a>
+
+## Contents overview
+
+The tool window contains the following elements:
+
+Output tab:
+
+![Output tab of the Database Output tool window](https://resources.jetbrains.com/help/img/idea/2026.3/db_database_output_tw_contents_tab_output.png)
+
+Result tab:
+
+![Result tab of the Database Output tool window](https://resources.jetbrains.com/help/img/idea/2026.3/db_database_output_tw_contents_tab_result.png)
+
+Query Plan tab:
+
+![Result tab of the Database Output tool window](https://resources.jetbrains.com/help/img/idea/2026.3/db_database_output_tw_contents_tab_query_plan.png)
+
+1. [Output tab](#output_tab).
+
+2. [Result tab](#result_tab).
+
+3. [Query Plan tab](#query_plan_tab).
+
+4. [Session client dropdown](#session_client_dropdown).
+
+By default, the contents of the tool window follow the active editor tab, showing the corresponding output, query results, and query plan. When you switch to a query console that has no results, the tool window displays its Output tab. Running a query automatically selects the relevant result tab.
+
+<a id="open_session_details"></a>
+
+Procedure: Open session details
+
+* To open session details for the selected query console or file, open the sessions dropdown on the right side of the toolbar and select Manage Sessions.
+
+IntelliJ IDEA opens the corresponding session details in the Services tool window.
+
+For more information about managing sessions and attaching clients to them, refer to  [Sessions](https://www.jetbrains.com/help/idea/managing-connection-sessions.html.md).
+
+<a id="output_tab"></a>
+
+## Output tab
+
+The Output tab displays a log of executed SQL statements and database operations, including execution messages and errors. Depending on the operation and output settings, the log can also include timestamps, affected row counts, and execution times.
+
+The tab also displays output from queries that IntelliJ IDEA runs when you open a database table in the data editor. For output settings, refer to [Output and Results](https://www.jetbrains.com/help/idea/output-and-results.html.md).
+
+![Output tab of the Database Output tool window](https://resources.jetbrains.com/help/img/idea/2026.3/db_database_output_tw_tab_output.png)
+
+<a id="output_tab_toolbar"></a>
+
+### Toolbar
+
+`Tx` Transaction Mode and Transaction Isolation
+: Select the [isolation level](https://en.wikipedia.org/wiki/Isolation_(database_systems)) for database transactions and the way the transactions are committed.
+:
+:
+:
+: * Auto: the current transaction is committed automatically when you submit your local changes to the database server.
+:
+: * Manual: the changes submitted to the database server are accumulated in a transaction that can either be committed or rolled back explicitly by means of ![the Submit and Commit icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.commit.svg) Submit and Commit or ![the Roll Back button](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.rollback.svg) Roll Back buttons on the toolbar.
+:
+:
+:
+: For more information about database transaction modes and isolation, refer to  [Submit changes to a database](https://www.jetbrains.com/help/idea/submitting-and-reverting-changes.html.md).
+
+![the Cancel Running Statements icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.run.stop.svg) Cancel Running Statements [Stop shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Stop")
+: Terminate execution of the current statement or statements.
+
+![the Restore General Layout icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.layout.svg) Restore Default Layout
+: Restore default positions of visual elements in the tab.
+
+<a id="output_tab_right_toolbar"></a>
+
+### Right toolbar
+
+![the Soft-wrap icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.softWrap.svg) Soft-Wrap
+: Wrap long lines of text.
+
+![the Scroll to End icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.scrollDown.svg) Scroll to End
+: Scroll the output log to the end.
+
+![the Print icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.print.svg) Print…
+: Print a console file, a selected text, or all the files in a directory.
+
+![the Clear All icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.delete.svg) Clear All
+: Clear the Output tab.
+
+<a id="result_tab"></a>
+
+## Result tab
+
+Each Result tab displays a query result set in a data editor. You can browse the data and use the data editor controls to work with it.  For more information about data editor and viewing and working with result sets, refer to  [Data editor and viewer](https://www.jetbrains.com/help/idea/data-editor-and-viewer.html.md) and [Query results](https://www.jetbrains.com/help/idea/viewing-query-results.html.md).
+
+![Result tab of the Database Output tool window](https://resources.jetbrains.com/help/img/idea/2026.3/db_database_output_tw_tab_result.png)
+
+<a id="result_tab_toolbar"></a>
+
+### Toolbar controls
+
+| Icon | Action and shortcut | Description |
+| --- | --- | --- |
+|    ![the Switch to Table icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.nodes.dataTables.svg)    |    Switch to Table    |     View the query results as a [table in data editor.](https://www.jetbrains.com/help/idea/data-editor-and-viewer.html.md)     |
+|    ![the Switch to Chart icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.charts.icons.chart.chart.svg)    |    Switch to Chart    | View the query results as a [chart](https://www.jetbrains.com/help/idea/tables-view-data.html.md#visualize_data).   |
+|    ![First page](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.actions.playFirst.svg)     ![Previous page](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.actions.playBack.svg)    	![the Change page size button](https://resources.jetbrains.com/help/img/idea/2026.3/db_page_size.png)   ![Next page](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.actions.playForward.svg)     ![Last page](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.actions.playLast.svg)    | First Page     Previous Page [Previous Page shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Console.TableResult.PreviousPage")     Change page size     Next Page [Next Page shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Console.TableResult.NextPage")     Last Page    |     Available on the toolbar if the position is selected in the IDE settings ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")) under `Database \| Data editor and viewer \| Controls Customization \| Position of the grid pagination toolbar`.      Use navigation icons and corresponding commands for switching between pages that show the   retrieved data  and change the page size.      A number of rows that you see on the Result tab  are referred to as a result set page. If this number is less than the number of rows  that satisfy the query, only a subset of all the rows is shown at a time. If all the rows are currently shown, navigation icons and the corresponding commands are inactive. You can see the limit between the navigation buttons. You can change it here by clicking and selecting the necessary limit or [in settings](https://www.jetbrains.com/help/idea/data-editor-and-viewer.html.md#change_limit_in_settings).        * ![First page](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.actions.playFirst.svg) First Page: jump to the first page of results.    * ![Previous page](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.actions.playBack.svg) Previous Page: go to the previous page of results.    * ![Next page](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.actions.playForward.svg) Next Page: go to the next page of results.    * ![Last page](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.actions.playLast.svg) Last Page: jump to the last page of results.      To change the size of a result set page, click the Change page size button and select the size. Alternatively, open settings ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")) and navigate to  `Tools \| Database \| Data Editor and Viewer`. In the Limit page size to field, type a new size of a result set page. Alternatively, to disable the page size restriction, clear the Limit page size to checkbox.     |
+|    ![the Reload Page icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.refresh.svg)    |    Reload Page   [Refresh shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Refresh")  |    [Reload data](https://www.jetbrains.com/help/idea/tables-view-data.html.md#updating_table_view) for the table view to synchronize the data that you see in the editor with the contents of the database. Also, use the Reload Page button when you want to apply a new [page                     size limit](https://www.jetbrains.com/help/idea/rows.html.md#making_all_rows_visible_proc) setting after its change.    |
+| ![the Update Interval icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.history.svg) | Update Interval | Select, pause, or disable update interval for the current table. You can also set a custom one. |
+|     ![the Cancel Running Statements icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.run.stop.svg)          |  Cancel Running Statements    [Stop shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Stop")  |  Terminate execution of the current statement or statements.   |
+|    ![the Add Row icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.add.svg)    |    Add Row   [New… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "NewElement")  |    Add a row to the table.      To save a new row, click ![the Submit button](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.submitDB.svg) Submit on the toolbar.       The Add Row button is disabled in the inappropriate context. For example, if the current table does not permit adding rows.       For more information about working with rows, refer to  [Rows](https://www.jetbrains.com/help/idea/rows.html.md).      |
+|    ![the Delete Row icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.remove.svg)    |    Delete Row   [Delete Line shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorDeleteLine")  | Delete the selected row or rows.       To select multiple rows, click numbers in the gutter. Also, you can press `Ctrl` and click the necessary rows.        The Delete Row button is disabled in the inappropriate context. For example, if the current table does not permit removing rows.     |
+| ![the Revert Selected button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.reset.svg) | Revert Selected     [Rollback… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ChangesView.Revert")   |    Revert changes that you made to a cell value. You can select a scope of different cells and revert values in this scope.     For more information about reverting changes, refer to [Submit changes to a database](https://www.jetbrains.com/help/idea/submitting-and-reverting-changes.html.md).    |
+| ![the Preview Pending Changes icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.previewChanges.svg) | Preview Pending Changes   | [Preview DML](https://www.jetbrains.com/help/idea/tables-view-data.html.md#preview-dml) of changes that you made to the table.     |
+|    ![the Submit button](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.submitDB.svg)    |     Submit     [Execute Current Statement in Multiline Console shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Console.Execute.Multiline")      |  Submit local changes to the database server. For more information about submitting and reverting changes, refer to [Submit changes to a database](https://www.jetbrains.com/help/idea/submitting-and-reverting-changes.html.md).  |
+| ![Transaction mode](https://resources.jetbrains.com/help/img/idea/2026.3/buttonTransactionControlDB.png)     | Transaction Mode     and     Transaction Isolation    |    Select the [isolation level](https://en.wikipedia.org/wiki/Isolation_(database_systems)) for database transactions and the way the transactions are committed.       * Auto: the current transaction is committed automatically when you submit your local changes to the database server.    * Manual: the changes submitted to the database server are accumulated in a transaction that can either be committed or rolled back explicitly by means of ![the Submit and Commit icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.commit.svg) Submit and Commit or ![the Roll Back button](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.rollback.svg) Roll Back buttons on the toolbar.      For more information about database transaction modes and isolation, refer to [Submit changes to a database](https://www.jetbrains.com/help/idea/submitting-and-reverting-changes.html.md).     |
+|    ![the Submit and Commit icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.commit.svg)     |    Submit and Commit[Submit and Commit shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Console.TableResult.SubmitAndCommit")     |     (For the Manual transaction mode.) Submit and commit  the current transaction. This button is available only for the manual transaction mode. See also, [transaction mode and                     isolation](https://www.jetbrains.com/help/idea/submitting-and-reverting-changes.html.md).     |
+|   ![the Roll Back icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.rollback.svg)   |      Roll Back      |  (For the Manual transaction mode.) Roll back changes. This button is available only for the manual transaction mode. See also, [transaction modes and isolation](https://www.jetbrains.com/help/idea/submitting-and-reverting-changes.html.md).  |
+|  ![the Find on Current Page icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.search.svg)  |  Find on Current Page  |    Client side text search for the current page.    |
+|  ![the Enable Local Filter icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.grid.core.impl.icons.expui.columnFilter.svg)  |  Enable Local Filter  |    Enables a local filter for every column of the grid.       For more information about local filter, refer to  the [Filter data](https://www.jetbrains.com/help/idea/tables-filter.html.md#use_the_local_filter) topic.     |
+|   ![the Show Record View icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.grid.core.impl.icons.expui.singleRecordView.svg)   |  Record View  |     View and edit values of a certain record in a side panel.       For more information about the action, refer to  the [View data](https://www.jetbrains.com/help/idea/tables-view-data.html.md#single_record_view) topic.      |
+|  ![the Show Geo Viewer icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.nodes.ppWeb.svg)  |  Show Geo Viewer  |    Enables a graphic viewer to explore geospatial data in your database.       For more information about the Geo viewer, refer to  the Using Geo viewer for geographical data in PostgreSQL.     |
+|  ![the Show Chart icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.charts.icons.chart.chart.svg)  |  Show Chart  |    Opens data visualization.       For more information about about charts, refer to  [Visualize data](https://www.jetbrains.com/help/idea/tables-view-data.html.md#visualize_data).     |
+|   	![Data Extractor](https://resources.jetbrains.com/help/img/idea/2026.3/DataExtractorButton.png)  | Data Extractors   |    Select an output format for your data. For the list of available formats and full information about data extractors, refer to the [Data extractors](https://www.jetbrains.com/help/idea/data-extractors.html.md) topic.     Also, you can configure the following options:       * Skip Computed Columns: do not include virtual columns that are not physically stored in the table (for example, the identity column).    * Skip Generated Columns: for `INSERT` and `UPDATE` statements, do not include auto-increment fields when copying or saving data.    * Configure CSV Formats: open the [CSV Formats](https://www.jetbrains.com/help/idea/data-extractors.html.md#csv_formats_dialog) dialog where you can manage your delimiter-separated values formats (for example, CSV, TSV).    * Go To Scripts Directory: open a directory with scripts that convert table data into different output formats.      For more information about data extractors, refer to the [Data extractors](https://www.jetbrains.com/help/idea/data-extractors.html.md) topic.    |
+|    ![the Export Data icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.download.svg)    |    Export Data   |  Export the table data to the clipboard or save to a file.  |
+|  ![the Copy to Database icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.upload.svg)   | Copy to Database   |     Copy the data to another table, schema or database. Select the target schema (a new table will be created) or table (the data will be added to the selected table). In the dialog that opens, specify the data mapping info and the settings for the target table.     |
+|    ![the Compare Data icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.vcs.diff.svg)    |    Compare Data   |    Compare the current table with a table from the list.     For more information about comparing tables, refer to [Compare table data](https://www.jetbrains.com/help/idea/compare-data.html.md#compare-table-data).    |
+| ![the View as icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.show.svg) | View as | Select the mode for browsing and editing table data.       * Transpose: viewing mode in which rows and columns are [interchanged](https://www.jetbrains.com/help/idea/tables-view-data.html.md#transposing_table). You can combine this checkbox with other viewing modes. To make this mode a default for tables and views, open settings by pressing [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") and navigate to `Tools \| Database \| Data Editor and Viewer`. From the Automatically transpose tables list, select Always. When this option is enabled, query results are not transposed.    * Table: the default viewing mode of table data. Data in a table is stored in a cell that is an intersection of a vertical column and horizontal row.    * Tree: viewing mode in which data is displayed in the key-value table with the possibility to expand the key cell if it contains children nodes. Data from the expanded children node is distributed between key and value columns. You might consider using this mode to work with JSON and array data.    * Text: viewing mode in which data is displayed as a text. This mode uses data extractors to represent the data. For example, if the CSV data extractor is selected in the Data extractors list on the toolbar, the database object data is displayed in the CSV format. For more information about data extractors, refer to the [Data extractors](https://www.jetbrains.com/help/idea/data-extractors.html.md) topic.     For more information about viewing data, refer to [View data](https://www.jetbrains.com/help/idea/tables-view-data.html.md).    |
+|    ![the Show Options Menu icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.settings.svg)    | Show Options Menu   |    The Show Options Menu list includes the following options:       * Show Value Editor: open a separate editor where you can edit data that is stored in the cell. For more information about the editor, refer to [Value editor](https://www.jetbrains.com/help/idea/tables-view-data.html.md#value-editor).    * Show Aggregate View: open the aggregate view where you can select values of multiple cells and get a single summary value. For more information about the view, refer to [Aggregate view](https://www.jetbrains.com/help/idea/tables-view-data.html.md#aggregate-view).    * Paste Format: select how you want to treat the text from the clipboard on paste.    * Reset View: restore the initial table view if you customized the table view before (for example, hidden columns or sorted data).    * View Query: [view the query](https://www.jetbrains.com/help/idea/tables-view-data.html.md#view-the-query-that-generated-the-result-table) that generated the table.    * Copy Query to Console: copy the query that generated the table to query console.    * Copy Query to Clipboard: copy the query that generated the table to the clipboard.    * Open Data View Settings...: open the Data Editor and Viewer section in settings, where you can define how table data are shown and modified in your query consoles and data editors. For more information about the Data Editor and Viewer settings section, refer to [Data editor and viewer](https://www.jetbrains.com/help/idea/settings-tools-database-data-views.html.md).    |
+
+<a id="result_tab_context_menu"></a>
+
+### Context menu
+
+You can find all basic actions for working with cells under the context menu. To call the context menu, right-click the cell that you want to modify. The following table lists all the actions.
+
+![Context menu of a cell in data editor](https://resources.jetbrains.com/help/img/idea/2026.3/db_cell_context_menu_result_set.png)
+
+| Action | Shortcut | Description |
+| --- | --- | --- |
+|    Edit    |  [Edit shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Console.TableResult.EditValue")   |    Edit a value in the selected cell or cells. Alternatively, you can double-click the cell and start typing a value. The Edit command is unavailable for read-only values.       * To open the auto-completion list, press [Basic shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "CodeCompletion").    * To confirm your changes, press [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEnter").    * To cancel editing, press [Escape shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEscape").      For more information about editing cells, refer to [Cells](https://www.jetbrains.com/help/idea/cells.html.md).     |
+|   ![the Show Record View icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.grid.core.impl.icons.expui.singleRecordView.svg)  Show Record View  |  |     View and edit values of a certain record in a side panel.       For more information about the action, refer to  the [View data](https://www.jetbrains.com/help/idea/tables-view-data.html.md#single_record_view) topic.      |
+|  Open in Value Editor | [Show Value Editor shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Console.TableResult.EditValueMaximized") |    Open in a separate value editor where you can edit data that is stored in the cell.      For more information about the editor, refer to [Value editor](https://www.jetbrains.com/help/idea/tables-view-data.html.md#value-editor).    |
+|  Show Aggregate View |  |    Open the aggregate view where you can select values of multiple cells and get a single summary value.     For more information about the view, refer to Aggregate view.    |
+| ![the Revert Selected button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.reset.svg) Revert Selected | [Rollback… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ChangesView.Revert") |    Revert changes that you made to a cell value. You can select a scope of different cells and revert values in this scope.     For more information about reverting changes, refer to [Submit changes to a database](https://www.jetbrains.com/help/idea/submitting-and-reverting-changes.html.md).    |
+| Set Highlighting Language |  | Select a language that the IDE should use to highlight data in a cell. |
+| Change Display Type |  | Select how the IDE should display binary data in the column. 16-byte data is displayed as UUID by default. |
+| Set DEFAULT |  [Set DEFAULT shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Console.TableResult.SetDefault")   | Set the current cell value to the default value or the value that you specified for the column.     For more information about viewing or set a default value, refer to [Manage default and NULL values                             for a cell](https://www.jetbrains.com/help/idea/cells.html.md#manage-default-values-for-a-cell).    |
+| NULL | [NULL shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Console.TableResult.SetNull") | Set the current cell value to NULL.     For more information about allowing a NULL value, refer to [Manage default and NULL values for a cell](https://www.jetbrains.com/help/idea/cells.html.md#manage-default-values-for-a-cell).    |
+| Generate UUID |  | Generates the UUID for the selected cell.    |
+| Load File… |  | Load a file into the field.    |
+| Save LOB… |  | For the cells that contain a binary large object ([LOB](http://en.wikipedia.org/wiki/Binary_large_object)). Save content of a cell into a file. |
+| ![the Copy icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.copy.svg) Copy | [Copy shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "$Copy") | Copy selection to the clipboard. |
+| Change Data Extractor |  |  Change the [data extractor](https://www.jetbrains.com/help/idea/data-extractors.html.md) currently selected from the Data Extractors list on the toolbar.  |
+| ![the Copy Aggregation Result (SUM) icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.copy.svg) Copy Aggregation Result (SUM) |    | Copy a summary value for a range of cells. By default, IntelliJ IDEA copies the `SUM` aggregation result. To change the default, right-click the status bar and ensure that the Aggregator option is selected. Click the aggregator widget on the status bar and select the aggregator to use as default.     |
+| ![the Paste icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.paste.svg) Paste | [Paste shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "$Paste") | Paste the contents of clipboard into the table. |
+| ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) Add Row |    | Add a row to the end of a table. |
+| ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.remove.svg) Delete Row | `Alt+Delete`  | Delete selected rows. |
+| ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.copy.svg) Clone Row |    | Create a duplicate of the selected row and adds the duplicate to the end of a table. |
+| Go To | Navigation Bar | [Jump to Navigation Bar shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ServiceView.JumpToServices") | Jump to a navigation bar. |
+| Database | `Alt+Shift+B` | Open the selected object in the   Database   tool window . |
+| Related Symbol… | [Related Symbol… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoRelated") | Navigate to one of the related objects. |
+| DDL | [Related Symbol… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoRelated") | Open an object definition (DDL). |
+| Row… | [Go to Line:Column… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoLine") | Jump to a specified row.     In the Go to Row dialog, specify the column and row number (use the `column:row` pattern).   |
+| ![the Related Rows icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.goToTable.svg) Related Rows | [Jump to Source shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditSource") |    Navigates to the related records:       * Records that the current record references.    * Records that reference the current record.     If more than one record is referenced or referencing the current one, select the target record in the popup that appears.     The action is not available if there are no related records.       For more information about related data, refer to  [Navigate between related rows](https://www.jetbrains.com/help/idea/rows.html.md#navigate-between-related-rows).        For more information about action behavior options, refer to  [Advanced Settings](https://www.jetbrains.com/help/idea/advanced-settings.html.md#related_rows_action_behavior).     |
+| ![the Open URL icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.toolwindows.web.svg) Open URL | [Jump to Source shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditSource") |    Opens URL in OS default browser.      Requires the links opening URL Click Settings enabled in  the Tools \| Database \| Data Editor and Viewer settings page [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") .     |
+| ![the Open File icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.inline.browse.svg) Open File | [Jump to Source shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditSource") |    Open file URI in OS default file browser. For example, `file:///Users/Username/image.png`.      Requires the links opening URL Click Settings enabled in  the Tools \| Database \| Data Editor and Viewer settings page [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") .     |
+| Filter by |  |     > **Note:** > Server side  filtering is only available for the [database objects data](https://www.jetbrains.com/help/idea/data-editor-and-viewer.html.md#open_database_object_data), not for the [query results set](https://www.jetbrains.com/help/idea/data-editor-and-viewer.html.md#view_query_result_set).      Select a filter that you want to a column.    |
+| ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.search.svg) Full-Text Search… | `Ctrl+Alt+Shift+F` | Open a search window where you can search for data in your database or a group of databases. For more information about full-text search, refer to [Full-text search in databases](https://www.jetbrains.com/help/idea/full-text-search-for-databases.html.md).     |
+| ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.download.svg) Export Table to Clipboard |  | Copy the whole table to the clipboard. This action does not depend on Limit page size to setting. |
+| Switch Session |  | Open a window to select another session or create a new one. For more information about sessions, refer to [Sessions](https://www.jetbrains.com/help/idea/managing-connection-sessions.html.md). |
+| Quick Documentation | [Quick Documentation shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "QuickJavaDoc") | Show information about selected objects. For different database objects, Quick Documentation shows corresponding information. For example, for a group of cells, you will see a summary for the selection. You can preview it in a regular or in a transposed view and also see the related records by their foreign keys.     |
+
+<a id="query_plan_tab"></a>
+
+## Query Plan tab
+
+The Query Plan tab displays the execution plan generated by an Explain Plan or Explain Analyse action.  For more information about generating plans and working with their tree, raw, and graphical representations, refer to  [Query execution plan](https://www.jetbrains.com/help/idea/query-execution-plan.html.md).
+
+![Query Plan tab of the Database Output tool window](https://resources.jetbrains.com/help/img/idea/2026.3/db_database_output_tw_tab_query_plan.png)
+
+<a id="left_toolbar"></a>
+
+### Left toolbar
+
+| Icon | Action and shortcut | Description |
+| --- | --- | --- |
+| ![the Copy Original Query Plan icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.copy.svg) | Copy Original Query Plan | Copies the query plan in the database’s native format, for example, JSON or XML. |
+| ![the Raw icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.consoleShowPlan.svg) | Raw |  Opens the raw explain plan in the Raw inner tab.  |
+| ![the Show Diagram icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.fileTypes.diagram.svg) | Show Diagram… | Opens a diagram in a separate editor tab. |
+| ![the Flame Graph icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.sqlGroupByType.svg) | Flame Graph |     Opens one of the following [graphs](https://www.jetbrains.com/help/idea/query-execution-plan.html.md#generate-a-flame-graph-for-explain):        * Total Cost: how long it takes to return all the rows.    * Startup Cost: how long it takes before the first row can be processed.    |
+| ![the Analyze SQL Plan with AI icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.ml.llm.core.icons.aiAssistantColored.svg) | Analyze SQL Plan with AI |  Ask AI Assistant to [explain your query plan](https://www.jetbrains.com/help/ai-assistant/use-ai-with-databases.html#explanation-for-query-plans).  |
+
+<a id="session_client_dropdown"></a>
+
+## Session client dropdown
+
+In the session clients dropdown, you can select a session client, such as a query console or SQL file, to view its output, query results, and query plans. Clients are grouped by data source. Selecting a client in this dropdown does not change the active editor tab.
+
+Select Manage sessions to open session details for the selected client in the Services tool window.
+
+For more information about sessions and session clients, refer to  [Sessions](https://www.jetbrains.com/help/idea/managing-connection-sessions.html.md).
+

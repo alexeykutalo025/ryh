@@ -1,0 +1,199 @@
+# Language Services
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+IntelliJ IDEA relies on TypeScript, Vue, Astro, Svelte, and other framework-specific language services to provide autocompletion, code analysis, and error highlighting.
+
+<a id="ls_memory_handling_modes_configure"></a>
+
+## Configure memory handling
+
+Although IntelliJ IDEA strives at providing slick integration with language services, there may still arise out-of-memory errors induced by a language service rather than by IntelliJ IDEA itself.
+
+<a id="ls_memory_handling_modes_definitions"></a>
+
+### Memory handling modes
+
+When a language service runs out of memory, IntelliJ IDEA first attempts to restart it. After two sequential attempts fail, the language service stops and IntelliJ IDEA indicates the error in the Language Services widget on the status bar and displays a popup with an error message.
+
+To prevent out-of-memory errors or have them solved seamlessly, thus ensuring stable operation of language services, you can configure memory handling in the following two modes:
+
+<a id="ls_memory_handling_modes_auto"></a>
+
+#### Increase memory automatically
+
+In this mode, IntelliJ IDEA automatically adds 1000MB when an out-of-memory error is to occur and restarts the language service in the background.
+
+IntelliJ IDEA continues silently with this approach until the maximum memory limit of 25% RAM is reached, whereupon the language service stops and IntelliJ IDEA displays a popup with an error message.
+
+For information on possible steps to improve the situation, refer to [Troubleshooting](#ls_troubleshooting).
+
+<a id="ls_memory_handling_modes_manual"></a>
+
+#### Set memory limit
+
+In this mode, you manually specify maximum memory a language service can use. Until this limit is reached, IntelliJ IDEA suggests adding 1000MB on each out-of-memory error.
+
+When the specified limit is reached, the language service stops and IntelliJ IDEA displays a popup with an error message.
+
+For information on possible steps to improve the situation, refer to [Troubleshooting](#ls_troubleshooting).
+
+<a id="ls_memory_handling_modes_configure_ts"></a>
+
+### Configure memory handling for TypeScript language service
+
+> **Note:**
+> Memory handling settings for Vue, Svelte, Astro, and other language services are always inherited from the TypeScript language service.
+
+<a id="ls_memory_handling_modes_configure_steps"></a>
+
+Procedure:
+
+1. Open settings by pressing [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") and navigate to `Settings | Languages & Frameworks | TypeScript`.
+
+2. In the Language Services Memory area, choose the memory handling mode:
+
+* In the Language Services Memory area, select Automatically increase memory, if available to have memory increased and language services restarted silently.
+
+* Alternatively, select Set memory limit and specify the maximum memory to use by a language service. If the specified memory size exceeds the available RAM, IntelliJ IDEA suggests an appropriate value in a tooltip. > **Note:** > Make sure your computer has enough available RAM. If you are already at a high allocation, for example, 8GB+, consider [upgrading/downgrading](#ls_upgrade_downgrade) or [limiting your > project scope](#ls_limit_project_scope).
+
+<a id="ls_troubleshooting"></a>
+
+## Troubleshooting
+
+<a id="ls_troubleshooting_out-of-memory"></a>
+
+### Out-of-memory errors
+
+An out-of-memory error occurs when a language service exceeds its allocated memory limit and can no longer handle the workload. This typically happens for the following reasons:
+
+* The project you are currently working with contains a large number of files and dependencies.
+
+* The maximum memory limit specified in the IDE settings is not enough for a language service.
+
+<a id="ls_increase_memory_allocation"></a>
+
+Procedure: Increase memory allocation
+
+1. Open settings by pressing [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") and navigate to `Settings | Languages & Frameworks | TypeScript`.
+
+2. In the Language Services Memory area, select the Set memory limit option.
+
+3. Increase the limit gradually, for example, from 4GB to 6GB and then to 8GB. Monitor the improvements.
+
+<a id="ls_limit_project_scope"></a>
+
+Procedure: Limit your project scope
+
+Large projects with excessive files or dependencies can overload a language service. To reduce the load in large codebases, follow the recommendations from the [performance guide](https://github.com/microsoft/Typescript/wiki/Performance) provided by the TypeScript team, especially the sections [Using
+Project References](https://github.com/microsoft/Typescript/wiki/Performance#using-project-references) and [Configuring tsconfig.json or jsconfig.json](https://github.com/microsoft/Typescript/wiki/Performance#configuring-tsconfigjson-or-jsconfigjson).
+
+> **Note:**
+> The recommended practices are applicable to projects that use the TypeScript language service itself as well as to projects with Vue, Astro, and Svelte frameworks, that also rely on the TypeScript language service.
+
+<a id="ls_upgrade_downgrade"></a>
+
+Procedure: Upgrade or downgrade
+
+* Make sure you are using an up-to-date version of a language service.
+
+IntelliJ IDEA is shipped with bundled versions of language services. However, newer versions of language services often include performance improvements. Therefore, it is recommended that you keep language services up to date.
+
+To install the latest version of a language service,    open your command-line shell or  the embedded Terminal ([ActivateTerminalToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateTerminalToolWindow"))  and type one of the following depending on the language service and the package manager you are using:
+
+TypeScript:
+
+```SHELL
+npm install --save-dev typescript
+```
+
+or
+
+```SHELL
+pnpm add --save-dev typescript
+```
+
+or
+
+```SHELL
+yarn add --dev typescript
+```
+
+Vue:
+
+```SHELL
+npm install --save-dev @vue/language-server
+```
+
+or
+
+```SHELL
+pnpm add --save-dev @vue/language-server
+```
+
+or
+
+```SHELL
+yarn add --dev @vue/language-server
+```
+
+Svelte:
+
+```SHELL
+npm install --save-dev svelte-language-server typescript-svelte-plugin
+```
+
+or
+
+```SHELL
+pnpm add --save-dev svelte-language-server typescript-svelte-plugin
+```
+
+or
+
+```SHELL
+yarn add --dev svelte-language-server typescript-svelte-plugin
+```
+
+Astro:
+
+```SHELL
+npm install --save-dev @astrojs/language-server
+```
+
+or
+
+```SHELL
+pnpm add --save-dev @astrojs/language-server
+```
+
+or
+
+```SHELL
+yarn add --dev @astrojs/language-server
+```
+
+* If an issue appeared after a language service update, consider downgrading to the previous version to confirm whether the problem was introduced by the update.
+
+<a id="ls_troubleshooting_startup_timeout"></a>
+
+### TypeScript service does not start
+
+The TypeScript Language Service does not start without any appropriate notification being displayed. As a result, type inference is unavailable and no completion or import suggestions are shown.
+
+<a id="ls_troubleshooting_startup_timeout_steps"></a>
+
+Procedure: Increase startup timeout
+
+1. Open settings by pressing [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") and navigate to `Settings | Advanced Settings`.
+
+2. In the JavaScript and TypeScript area, increase the value in the TypeScript Service Startup Timeout field.
+
+![TypeScript Service Startup Timeout](https://resources.jetbrains.com/help/img/idea/2026.3/ls_troubleshooting_startup_timeout.png)
+
+<a id="ls_submit_issue"></a>
+
+### Submit an issue in the IntelliJ IDEA issue tracker
+
+If a problem persists, submit an issue in the [IntelliJ IDEA issue tracker](https://youtrack.jetbrains.com/issues/IDEA) and attach your project to it. This will help us reproduce and investigate the issue more efficiently.
+

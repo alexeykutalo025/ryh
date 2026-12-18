@@ -1,0 +1,90 @@
+# Query execution plan
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+The `EXPLAIN` command shows the execution plan of a statement. It means you can see details on the approach that the planner took to execute the statement. For example, how the tables are scanned, what join algorithms are used to bring together the required rows, statement execution costs, and other information.
+
+Execution cost is the planner's guess at how long it takes to run the statement. The measurement is made in relative cost units. The execution cost has two options: start-up and total. The start-up cost shows how long it takes before the first row can be processed, while the total cost shows how long it takes to process all the rows.
+
+IntelliJ IDEA provides the following actions for the `EXPLAIN` command:
+
+* Explain Plan: the statement is only planned.
+
+* Explain Analyse: the statement is actually executed, not only planned. In this case, you can see the run time statistics in milliseconds. This action is available only for databases that support it.
+
+These actions are located in the ![the Explain plan icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.consoleShowPlan.svg) Explain Plan dropdown on the code editor toolbar. You can also invoke them using the  [code editor context menu](https://www.jetbrains.com/help/idea/code-editor-tips-and-ref-db-tools-and-sql.html.md#context_menu). To also have the Explain Plan (Raw) and Explain Analyse (Raw) actions in the dropdown, [add them to the menu](https://www.jetbrains.com/help/idea/customize-actions-menus-and-toolbars.html.md#customize-menus-and-toolbars).
+
+![Explain Plan dropdown on the code editor toolbar](https://resources.jetbrains.com/help/img/idea/2026.3/db_explain_plan_toolbar_dropdown.png)
+
+The result is shown in a mixed tree and table format in a dedicated Query Plan tab of the  Services tool window.  For more information about the tab, refer to  the [Services tool window](https://www.jetbrains.com/help/idea/services-tool-window.html.md#query_plan_tab)  topic.
+
+<a id="copy_query_plan"></a>
+
+Procedure: Copy a query plan
+
+You can copy the query plan in the database’s native format, for example, JSON or XML.
+
+1. Right-click an SQL statement, and select ![the Explain plan icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.consoleShowPlan.svg) `Explain Plan |  Explain Plan`.
+
+Alternatively, click ![the Explain plan icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.consoleShowPlan.svg) Explain Plan on the toolbar and select  Explain Plan
+
+2. In the Query Plan tab, click ![the Copy Original Query Plan icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.copy.svg) Copy Original Query Plan at the top of the left toolbar.
+
+This is supported for PostgreSQL, Amazon Redshift, MySQL, MariaDB, Oracle, Microsoft SQL Server, and Snowflake.
+
+![The Copy Original Query Plan button](https://resources.jetbrains.com/help/img/idea/2026.3/db_explain_plan_copy_plan_button.png)
+
+<a id="visualize_query_plan"></a>
+
+Procedure: Visualize a query plan
+
+1. Right-click an SQL statement, and select ![the Explain plan icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.consoleShowPlan.svg) `Explain Plan |  Explain Plan`.
+
+Alternatively, click ![the Explain plan icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.consoleShowPlan.svg) Explain Plan on the toolbar and select  Explain Plan
+
+2. By default, the tree representation of the query plan is displayed in the Query Plan tab of the Services  tool window.  To visualize the query execution plan, click ![the Show Diagram icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.fileTypes.diagram.svg) Show Diagram…, or press [ShowUmlDiagram shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowUmlDiagram").
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/db_visualize_query_plan.mp4)
+
+The different views available for a query plan are displayed in separate inner tabs. These inner tabs can be accessed at the bottom of the Query Plan tab. They are hidden by default and appear only when more than one tab is open.
+
+<a id="open_raw_plan"></a>
+
+Procedure: Open raw plan
+
+1. Right-click an SQL statement, and select ![the Explain plan icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.consoleShowPlan.svg) `Explain Plan |  Explain Plan`.
+
+Alternatively, click ![the Explain plan icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.consoleShowPlan.svg) Explain Plan on the toolbar and select  Explain Plan
+
+2. By default, the tree representation of the query plan is displayed in the Query Plan tab of the Services  tool window.    Click ![the Raw icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.consoleShowPlan.svg) Raw on the left toolbar of the tab.
+
+3. IntelliJ IDEA displays the raw explain plan in the Raw inner tab. The explain plan tree also remains available in the Operations Tree inner tab.
+
+For Explain Plan (Raw), the button is replaced with Show Tree and opens the Operations Tree inner tab next to the Raw one.
+
+![The Raw button on the left toolbar of the Query Plan tab](https://resources.jetbrains.com/help/img/idea/2026.3/db_explain_plan_inner_tabs.png)
+
+<a id="generate-a-flame-graph-for-explain"></a>
+
+Procedure: Generate a flame graph for EXPLAIN
+
+1. Right-click an SQL statement, and select ![the Explain plan icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.consoleShowPlan.svg) `Explain Plan |  Explain Plan`.
+
+Alternatively, click ![the Explain plan icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.consoleShowPlan.svg) Explain Plan on the toolbar and select  Explain Plan
+
+2. By default, the tree representation of the query plan is displayed in the Query Plan tab of the Services  tool window.   Click ![the Flame Graph icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.sqlGroupByType.svg) Flame Graph and select between the following options:
+
+* Total Cost: how long it takes to return all the rows.
+
+* Startup Cost: how long it takes before the first row can be processed.
+
+IntelliJ IDEA displays the newly opened graph in a separate inner tab, keeping the tree representation in the Operation Tree inner tab.
+
+![Subtabs of the Query Plan tab](https://resources.jetbrains.com/help/img/idea/2026.3/db_explain_plan_view_tabs.png)
+
+## See also
+
+### Reference
+
+[Diagrams](https://www.jetbrains.com/help/idea/creating-diagrams.html.md#reference) [Services tool window](https://www.jetbrains.com/help/idea/services-tool-window.html.md)  [Query Plan tab](https://www.jetbrains.com/help/idea/services-tool-window.html.md#query_plan_tab)
+

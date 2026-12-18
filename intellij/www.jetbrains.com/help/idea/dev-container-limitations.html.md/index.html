@@ -1,0 +1,77 @@
+# Limitations
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+There are several limitations that you need to keep in mind when working with Dev Containers.
+
+<a id="dev_container_win"></a>
+
+## Dev Containers on Windows
+
+Dev Container images based on the Windows OS are not supported.
+
+<a id="limitaitions_in_remote_dev"></a>
+
+## Creating Dev Containers from a VCS project
+
+When you start a [Dev Container from a VCS project](https://www.jetbrains.com/help/idea/start-dev-container-from-welcome-screen.html.md#start_container_from_product), the following steps occur under the hood:
+
+Procedure: Build a Dev Container
+
+1. The helper container for `git clone` is prepared.
+
+2. The repository is cloned into the Docker volume.
+
+3. The `tmp` working directory is created on the remote server.
+
+4. The build context is extracted from the volume to the `tmp` directory.
+
+5. Docker gets the context for the Dev Container building.
+
+6. A temporary working directory is cleaned up afterward.
+
+To avoid errors in the `devcontainer.json` properties, Docker file, and Docker-compose related to a mount process and relative paths, we list all the build steps and include a warning suggesting to check your Dev Container configuration.
+
+Check the following warning example:
+
+```
+WARNING: Mount from /var/folders/0h/f3gs9sz96xdbqnp63t7bs4b80000gn/T/jb_devcontainer_sources_12dc6d53a2ae8fac66e0a54e76f501464151078046496127718/DevCont_templates/.devcontainer
+to /workspaces is referenced to temporary folder used for build. This may lead to unexpected behaviour
+or not working devcontainer. Please check that your devcontainer configuration is expected for
+build from git repository.
+```
+
+<a id="dev_container_run_from_remote"></a>
+
+## Run Container inside the remote IDE
+
+A scenario of creating a Dev Container from the running backend-client connection is not supported.
+
+For example, you connected to your remote project using the SSH connection and you've added a `devcontainer.json`. There is no option to start a Dev Container from the created `devcontainer.json` file.
+
+However, you can use the following procedure as a workaround:
+
+<a id="create_dev_container_on_remote"></a>
+
+Procedure: Create a Dev Container on the remote machine
+
+1. Create a [Docker connection to SSH](https://www.jetbrains.com/help/idea/docker.html.md#docker_remote_prerequisites).
+
+2. Install the Docker CLI locally.
+
+On Windows, you can install it without the Docker desktop; we do not need the Docker daemon, we need only Docker CLI.
+
+3. Commit all changes from the SSH machine to Git.
+
+<a id="additional_limitations_remote_backend"></a>
+
+## XDG_* environment variables on the remote backend
+
+The following environment variables are used by the remote backend IDE and cannot be reassigned in the `devcontainer.json` configuration file:
+
+```JSON
+XDG_CACHE_HOME
+XDG_CONFIG_HOME
+XDG_DATA_HOME
+```
+

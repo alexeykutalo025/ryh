@@ -1,0 +1,356 @@
+# Create Microsoft SQL Server data sources with Kerberos and in different OSs
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+Procedure: Enable the Database Tools and SQL plugin
+
+This functionality relies on the  Database Tools and SQL plugin, which  is bundled and enabled in IntelliJ IDEA   by default. If the relevant features are not available, make sure that you did not disable the plugin.
+
+> **Note:**
+> Database Tools and SQL functionality support is limited in IntelliJ IDEA without the Ultimate subscription.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Plugins`.
+
+2. Find the Database Tools and SQL plugin and click Enable.
+
+<a id="official_information_links"></a>
+
+Procedure: Official documentation and software
+
+* For full information about Microsoft SQL Server, refer to [the official documentation](https://learn.microsoft.com/en-us/sql/sql-server/?view=sql-server-ver15).
+
+* To download Microsoft SQL Server database software, refer to [the official software downloads](https://www.microsoft.com/en-us/sql-server/sql-server-downloads).
+
+This topic gives you examples of how you can create a data source for Microsoft SQL Server from IntelliJ IDEA. It describes the configuration of IntelliJ IDEA on [Windows](#windows), [macOS](#macos-and-linux), and [Linux](#macos-and-linux).
+
+Note that the Use Windows domain authentication checkbox is available only on Windows. To configure Windows domain authentication on macOS and Linux, refer to [Connect by using Windows domain authentication](#connect-by-using-windows-domain-authentication-macos-and-linux).
+
+<a id="required_settings"></a>
+
+### Required settings
+
+Microsoft SQL Server accepts TCP/IP connections on a dedicated port. By default, it is port `1433` and it is closed by the Microsoft Windows Firewall. When connecting via port, make sure that the Firewall does not close the port that you use.
+
+If the [SQL Server Browser](https://docs.microsoft.com/en-us/sql/tools/configuration-manager/sql-server-browser-service?view=sql-server-2017) is turned on, TCP/IP connection can also be established using the Microsoft SQL Server instance name.
+
+<a id="enable_and_configure_the_tcp_ip_connection"></a>
+
+Procedure: Enable and configure the TCP/IP connection
+
+* Follow the [official instructions](https://learn.microsoft.com/en-us/sql/database-engine/configure-windows/configure-a-server-to-listen-on-a-specific-tcp-port?view=sql-server-ver16#assign-a-tcpip-port-number-to-the-sql-server-database-engine) to enable the protocol, check and assign a port number. Verify that other running applications do not use the same port.
+
+Name of the Microsoft SQL Server instance is MSSQLSERVER. By default, the port is `1433`.
+
+> **Note:**
+> If you changed any settings, restart the server. For most situations, the restart resolves connection problems.
+
+<a id="connect_by_using_kerberos"></a>
+
+## Connect by using Kerberos
+
+Before establishing connection to a Microsoft SQL Server database with Kerberos authentication, make sure you have the authentication ticket by running Kerberos commands in the command prompt or in [the terminal](https://www.jetbrains.com/help/idea/terminal-emulator.html.md).
+
+Procedure:
+
+* If there is a ticket cache file on your machine and `useTicketCache` is set to `true`, run `klist` command. Make sure it lists your ticket among the cached ones.
+
+* If ticket cache is not enabled on your machine, do the following: 1. Run `klist` command and make sure it lists your ticket. 2. If your authentication ticket is not on the list, run the `kinit`command with your username to obtain the ticket from server: `kinit sqlsrvkrb`. Instead of `sqlsrvkrb`, use your username. When prompted, enter your password.
+
+For more information about Kerberos tickets, refer to  [the Kerberos website](https://web.mit.edu/kerberos/krb5-devel/doc/user/tkt_mgmt.html).
+
+<a id="create_a_data_source"></a>
+
+Procedure: Create a data source
+
+To connect to a database, create a data source that will store your connection details.
+
+1. Select the data source you want to create. You can do this using one of the following ways:
+
+* In the main menu, go to `File | New | Data Source` and select Microsoft SQL Server.
+
+* In the Database tool window , click ![the New icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) New on the toolbar. Navigate to Data Source and select Microsoft SQL Server.
+
+![Create a new data source](https://resources.jetbrains.com/help/img/idea/2026.3/create_new_data_source.png)
+
+2. Click the Driver link and select the driver for your connection.
+
+3. If the Driver field says Not downloaded , click Download next to it to download drivers that are required to interact with a database. For a direct download link, refer to the [JetBrains JDBC drivers](https://www.jetbrains.com/datagrip/jdbc-drivers/) page.
+
+Location for the downloaded JDBC drivers is the [IntelliJ IDEA configuration directory](https://www.jetbrains.com/help/idea/directories-used-by-the-ide-to-store-settings-caches-plugins-and-logs.html.md#config-directory).
+
+You can also use your drivers for the database instead of the provided ones. For more information about connecting to a database with your driver, refer to [Add a user driver to an existing connection](https://www.jetbrains.com/help/idea/jdbc-drivers.html.md#configure_a_jdbc_driver_for_an_existing_data_source).
+
+4. Specify the database connection details. Alternatively, paste the JDBC URL in the URL field.
+
+* In Host, Instance, and Port fields, specify your connection details.
+
+* From the Authentication list, select Kerberos.
+
+* In the User and Password fields, type your user credentials. To use no password, leave the Password field empty. To delete a once entered password, right-click the Password field and select Set Empty. ![the Set Empty context menu action](https://resources.jetbrains.com/help/img/idea/2026.3/db_connection_password_set_empty.png)
+
+* In the Database field, type the database name to which you want to connect.
+
+5. Ensure that the database connection can be established using the provided details. To do this, click the Test Connection  link at the bottom of the connection details section.
+
+![Test Connection link](https://resources.jetbrains.com/help/img/idea/2026.3/db_test_connection_link.png)
+
+If you encounter any connection issues, refer to the [Cannot connect to a database](https://www.jetbrains.com/help/idea/connectivity-problems.html.md) page.
+
+6. (Optional) By default, only the default database and schema are      introspected and available to work with. If you also want to work with other databases and schemas      , in the Schemas tab, select them for the introspection.
+
+![Schemas tab of the Data Sources and Drivers dialog](https://resources.jetbrains.com/help/img/idea/2026.3/db_connection_schemas_tab.png)
+
+7. Click OK to create the data source.
+
+![Connect by using Kerberos](https://resources.jetbrains.com/help/img/idea/2026.3/db_connect_by_using_kerberos.png)
+
+<a id="windows"></a>
+
+## Windows
+
+<a id="connect-by-using-sql-server-authentication"></a>
+
+Procedure: Connect by using SQL Server authentication
+
+1. In the   Database   tool window  ( `View  | Tool Windows |  Database` ), click the Data Source Properties icon ![The Data Source Properties icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.manageDataSources.svg).
+
+Alternatively, press `Ctrl+Alt+Shift+S` .
+
+2. In the Data Sources and Drivers dialog, click the Add icon (![The Add icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg)) and select Microsoft SQL Server.
+
+3. Click the Driver link and select Microsoft SQL Server (jTds).
+
+4. If the Driver field says Not downloaded , click Download next to it to download drivers that are required to interact with a database. For a direct download link, refer to the [JetBrains JDBC drivers](https://www.jetbrains.com/datagrip/jdbc-drivers/) page.
+
+Location for the downloaded JDBC drivers is the [IntelliJ IDEA configuration directory](https://www.jetbrains.com/help/idea/directories-used-by-the-ide-to-store-settings-caches-plugins-and-logs.html.md#config-directory).
+
+You can also use your drivers for the database instead of the provided ones. For more information about connecting to a database with your driver, refer to [Add a user driver to an existing connection](https://www.jetbrains.com/help/idea/jdbc-drivers.html.md#configure_a_jdbc_driver_for_an_existing_data_source).
+
+5. In Host, Instance, and Port fields, specify your connection details. If the server name (for example, `DESKTOP`) does not work, replace it with the server IP address.
+
+6. From the Authentication list, select User & Password.
+
+7. In User and Password fields, specify your credentials.
+
+8. Ensure that the database connection can be established using the provided details. To do this, click the Test Connection  link at the bottom of the connection details section.
+
+![Test Connection link](https://resources.jetbrains.com/help/img/idea/2026.3/db_test_connection_link.png)
+
+If you encounter any connection issues, refer to the [Cannot connect to a database](https://www.jetbrains.com/help/idea/connectivity-problems.html.md) page.
+
+9. (Optional) By default, only the default database and schema are      introspected and available to work with. If you also want to work with other databases and schemas      , in the Schemas tab, select them for the introspection.
+
+![Schemas tab of the Data Sources and Drivers dialog](https://resources.jetbrains.com/help/img/idea/2026.3/db_connection_schemas_tab.png)
+
+10. Click OK to create the data source.
+
+![Connect by using SQL Server authentication](https://resources.jetbrains.com/help/img/idea/2026.3/db_tutorial_connect_by_using_sql_server_authentication.png)
+
+<a id="connect-by-using-single-sign-on-for-microsoft-sql-server"></a>
+
+Procedure: Connect by using single sign-on for Microsoft SQL Server
+
+If you run IntelliJ IDEA on Windows in the same domain as the Microsoft SQL Server database, you can use the Single-Sign On (SSO).
+
+1. In the   Database   tool window  ( `View  | Tool Windows |  Database` ), click the Data Source Properties icon ![The Data Source Properties icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.manageDataSources.svg).
+
+Alternatively, press `Ctrl+Alt+Shift+S` .
+
+2. In the Data Sources and Drivers dialog, click the Add icon (![The Add icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg)) and select Microsoft SQL Server.
+
+3. Click the Driver link and select Microsoft SQL Server (jTds).
+
+4. If the Driver field says Not downloaded , click Download next to it to download drivers that are required to interact with a database. For a direct download link, refer to the [JetBrains JDBC drivers](https://www.jetbrains.com/datagrip/jdbc-drivers/) page.
+
+Location for the downloaded JDBC drivers is the [IntelliJ IDEA configuration directory](https://www.jetbrains.com/help/idea/directories-used-by-the-ide-to-store-settings-caches-plugins-and-logs.html.md#config-directory).
+
+You can also use your drivers for the database instead of the provided ones. For more information about connecting to a database with your driver, refer to [Add a user driver to an existing connection](https://www.jetbrains.com/help/idea/jdbc-drivers.html.md#configure_a_jdbc_driver_for_an_existing_data_source).
+
+5. In Host, Instance, and Port fields, specify your connection details. If the server name (for example, `DESKTOP`) does not work, replace it with the server IP address.
+
+6. From the Authentication list, select Windows credentials (Windows only option).
+
+7. Ensure that the database connection can be established using the provided details. To do this, click the Test Connection  link at the bottom of the connection details section.
+
+![Test Connection link](https://resources.jetbrains.com/help/img/idea/2026.3/db_test_connection_link.png)
+
+If you encounter any connection issues, refer to the [Cannot connect to a database](https://www.jetbrains.com/help/idea/connectivity-problems.html.md) page.
+
+8. (Optional) By default, only the default database and schema are      introspected and available to work with. If you also want to work with other databases and schemas      , in the Schemas tab, select them for the introspection.
+
+![Schemas tab of the Data Sources and Drivers dialog](https://resources.jetbrains.com/help/img/idea/2026.3/db_connection_schemas_tab.png)
+
+9. Click OK to create the data source.
+
+![Connect by using SQL Server authentication](https://resources.jetbrains.com/help/img/idea/2026.3/db_tutorial_connect_by_using_sso_authentication.png)
+
+<a id="connect-by-using-windows-domain-authentication"></a>
+
+Procedure: Connect by using Windows domain authentication
+
+1. In the   Database   tool window  ( `View  | Tool Windows |  Database` ), click the Data Source Properties icon ![The Data Source Properties icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.manageDataSources.svg).
+
+Alternatively, press `Ctrl+Alt+Shift+S` .
+
+2. In the Data Sources and Drivers dialog, click the Add icon (![The Add icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg)) and select Microsoft SQL Server.
+
+3. Click the Driver link and select Microsoft SQL Server (jTds).
+
+4. If the Driver field says Not downloaded , click Download next to it to download drivers that are required to interact with a database. For a direct download link, refer to the [JetBrains JDBC drivers](https://www.jetbrains.com/datagrip/jdbc-drivers/) page.
+
+Location for the downloaded JDBC drivers is the [IntelliJ IDEA configuration directory](https://www.jetbrains.com/help/idea/directories-used-by-the-ide-to-store-settings-caches-plugins-and-logs.html.md#config-directory).
+
+You can also use your drivers for the database instead of the provided ones. For more information about connecting to a database with your driver, refer to [Add a user driver to an existing connection](https://www.jetbrains.com/help/idea/jdbc-drivers.html.md#configure_a_jdbc_driver_for_an_existing_data_source).
+
+5. In Host, Instance, and Port fields, specify your connection details. If the server name (for example, `DESKTOP`) does not work, replace it with the server IP address.
+
+6. From the Authentication list, select Domain credentials.
+
+7. In the Domain field, specify the domain (for example, `DEVELOPMENT`).
+
+8. In User and Password fields, specify your domain credentials. In the User field, type your domain user without the domain prefix (for example, `John.Smith` instead of `DOMAIN\John.Smith`).
+
+Alternatively, on the General tab, specify the connection string. Consider the following example of a full connection string:
+
+```
+jdbc:jtds:sqlserver://DESKTOP:1433;domain=DEVELOPMENT;instance=MSSQLSERVER;databaseName=guest;
+```
+
+9. Ensure that the database connection can be established using the provided details. To do this, click the Test Connection  link at the bottom of the connection details section.
+
+![Test Connection link](https://resources.jetbrains.com/help/img/idea/2026.3/db_test_connection_link.png)
+
+If you encounter any connection issues, refer to the [Cannot connect to a database](https://www.jetbrains.com/help/idea/connectivity-problems.html.md) page.
+
+10. (Optional) By default, only the default database and schema are      introspected and available to work with. If you also want to work with other databases and schemas      , in the Schemas tab, select them for the introspection.
+
+![Schemas tab of the Data Sources and Drivers dialog](https://resources.jetbrains.com/help/img/idea/2026.3/db_connection_schemas_tab.png)
+
+11. Click OK to create the data source.
+
+![Connect by using SQL Server authentication](https://resources.jetbrains.com/help/img/idea/2026.3/db_tutorial_connect_by_using_windows_domain_authentication.png)
+
+<a id="macos-and-linux"></a>
+
+## macOS and Linux
+
+<a id="connect-by-using-sql-server-authentication-macos-and-linux"></a>
+
+Procedure: Connect by using SQL Server authentication
+
+1. In the   Database   tool window  ( `View  | Tool Windows |  Database` ), click the Data Source Properties icon ![The Data Source Properties icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.manageDataSources.svg).
+
+Alternatively, press `⌘ ;` .
+
+2. In the Data Sources and Drivers dialog, click the Add icon ( ![The Add icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg)) and select Microsoft SQL Server.
+
+3. Click the Driver link and select Microsoft SQL Server (jTds).
+
+4. If the Driver field says Not downloaded , click Download next to it to download drivers that are required to interact with a database. For a direct download link, refer to the [JetBrains JDBC drivers](https://www.jetbrains.com/datagrip/jdbc-drivers/) page.
+
+Location for the downloaded JDBC drivers is the [IntelliJ IDEA configuration directory](https://www.jetbrains.com/help/idea/directories-used-by-the-ide-to-store-settings-caches-plugins-and-logs.html.md#config-directory).
+
+You can also use your drivers for the database instead of the provided ones. For more information about connecting to a database with your driver, refer to [Add a user driver to an existing connection](https://www.jetbrains.com/help/idea/jdbc-drivers.html.md#configure_a_jdbc_driver_for_an_existing_data_source).
+
+5. In Host, Instance, and Port fields, specify your connection details. If the server name (for example, `DESKTOP`) does not work, replace it with the server IP address.
+
+6. From the Authentication list, select User & Password.
+
+7. In User and Password fields, specify your credentials.
+
+8. Ensure that the database connection can be established using the provided details. To do this, click the Test Connection  link at the bottom of the connection details section.
+
+![Test Connection link](https://resources.jetbrains.com/help/img/idea/2026.3/db_test_connection_link.png)
+
+If you encounter any connection issues, refer to the [Cannot connect to a database](https://www.jetbrains.com/help/idea/connectivity-problems.html.md) page.
+
+9. (Optional) By default, only the default database and schema are project and dataset are database is schema is keyspace is namespace is introspected and available to work with. If you also want to work with other databases and schemas projects and datasets databases, schemas, and shared databases databases schemas keyspaces namespaces, in the Schemas tab, select them for the introspection.
+
+![Schemas tab of the Data Sources and Drivers dialog](https://resources.jetbrains.com/help/img/idea/2026.3/db_connection_schemas_tab.png)
+
+10. Click OK to create the data source.
+
+11. Find your new data source in the    Database   tool window   .
+
+* For more information about the Database tool window , see the corresponding [reference topic](https://www.jetbrains.com/help/idea/database-tool-window.html.md). > **Tip:** > To see more databases and schemas projects and datasets databases, schemas, and shared databases databases schemas keyspaces namespaces under your new data source node, click the N of M button and select the ones you need. IntelliJ IDEA will introspect and show them. > > > > ![Select databases and schemas to introspect and display in the Database tool window](https://resources.jetbrains.com/help/img/idea/2026.3/connection_flow_show_databases_and_schemas.png)
+
+* For more information about working with database objects in IntelliJ IDEA, refer to [Database objects](https://www.jetbrains.com/help/idea/database-objects.html.md).
+
+* To write and run queries, open the default [query console](https://www.jetbrains.com/help/idea/query-consoles.html.md) by clicking the data source and pressing [Jump to Source shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditSource").
+
+* To view and edit data of a database object, open [Data editor and viewer](https://www.jetbrains.com/help/idea/data-editor-and-viewer.html.md) by double-clicking the object.
+
+![Connect by using SQL Server authentication](https://resources.jetbrains.com/help/img/idea/2026.3/db_tutorial_macos_linux_connect_by_using_sql_server_authentication.png)
+
+<a id="connect-by-using-windows-domain-authentication-macos-and-linux"></a>
+
+Procedure: Connect by using Windows domain authentication
+
+1. In the   Database   tool window  ( `View  | Tool Windows |  Database` ), click the Data Source Properties icon ![The Data Source Properties icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.manageDataSources.svg).
+
+Alternatively, press `⌘ ;` .
+
+2. In the Data Sources and Drivers dialog, click the Add icon ( ![The Add icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg)) and select Microsoft SQL Server.
+
+3. Click the Driver link and select Microsoft SQL Server (jTds).
+
+4. If the Driver field says Not downloaded , click Download next to it to download drivers that are required to interact with a database. For a direct download link, refer to the [JetBrains JDBC drivers](https://www.jetbrains.com/datagrip/jdbc-drivers/) page.
+
+Location for the downloaded JDBC drivers is the [IntelliJ IDEA configuration directory](https://www.jetbrains.com/help/idea/directories-used-by-the-ide-to-store-settings-caches-plugins-and-logs.html.md#config-directory).
+
+You can also use your drivers for the database instead of the provided ones. For more information about connecting to a database with your driver, refer to [Add a user driver to an existing connection](https://www.jetbrains.com/help/idea/jdbc-drivers.html.md#configure_a_jdbc_driver_for_an_existing_data_source).
+
+5. In Host, Instance, and Port fields, specify your connection details. If the server name (for example, `DESKTOP`) does not work, replace it with the server IP address.
+
+6. From the Authentication list, select Domain credentials.
+
+7. In the Domain field, specify the domain (for example, `DEVELOPMENT`).
+
+8. In User and Password fields, specify your domain credentials. In the User field, type your domain user without the domain prefix (for example, `John.Smith` instead of `DOMAIN\John.Smith`).
+
+Alternatively, on the General tab, specify the connection string. Consider the following example of a full connection string:
+
+```
+jdbc:jtds:sqlserver://DESKTOP:1433;domain=DEVELOPMENT;instance=MSSQLSERVER;databaseName=guest;
+```
+
+9. Ensure that the database connection can be established using the provided details. To do this, click the Test Connection  link at the bottom of the connection details section.
+
+![Test Connection link](https://resources.jetbrains.com/help/img/idea/2026.3/db_test_connection_link.png)
+
+If you encounter any connection issues, refer to the [Cannot connect to a database](https://www.jetbrains.com/help/idea/connectivity-problems.html.md) page.
+
+10. (Optional) By default, only the default database and schema are project and dataset are database is schema is keyspace is namespace is introspected and available to work with. If you also want to work with other databases and schemas projects and datasets databases, schemas, and shared databases databases schemas keyspaces namespaces, in the Schemas tab, select them for the introspection.
+
+![Schemas tab of the Data Sources and Drivers dialog](https://resources.jetbrains.com/help/img/idea/2026.3/db_connection_schemas_tab.png)
+
+11. Click OK to create the data source.
+
+12. Find your new data source in the    Database   tool window   .
+
+* For more information about the Database tool window , see the corresponding [reference topic](https://www.jetbrains.com/help/idea/database-tool-window.html.md). > **Tip:** > To see more databases and schemas projects and datasets databases, schemas, and shared databases databases schemas keyspaces namespaces under your new data source node, click the N of M button and select the ones you need. IntelliJ IDEA will introspect and show them. > > > > ![Select databases and schemas to introspect and display in the Database tool window](https://resources.jetbrains.com/help/img/idea/2026.3/connection_flow_show_databases_and_schemas.png)
+
+* For more information about working with database objects in IntelliJ IDEA, refer to [Database objects](https://www.jetbrains.com/help/idea/database-objects.html.md).
+
+* To write and run queries, open the default [query console](https://www.jetbrains.com/help/idea/query-consoles.html.md) by clicking the data source and pressing [Jump to Source shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditSource").
+
+* To view and edit data of a database object, open [Data editor and viewer](https://www.jetbrains.com/help/idea/data-editor-and-viewer.html.md) by double-clicking the object.
+
+![Connect by using SQL Server authentication](https://resources.jetbrains.com/help/img/idea/2026.3/db_tutorial_macos_linux_connect_by_using_windows_domain_authentication.png)
+
+## See also
+
+### Reference
+
+[Data sources and their elements](https://www.jetbrains.com/help/idea/database-tool-window.html.md#icons-for-data-sources-and-their-elements) [Data Sources and Drivers dialog](https://www.jetbrains.com/help/idea/data-sources-and-drivers-dialog.html.md)
+
+### Tool Windows
+
+[Database tool window](https://www.jetbrains.com/help/idea/database-tool-window.html.md)
+
+## See also
+
+### External Links
+
+[Transition from SSMS to IntelliJ IDEA: 10 tips](https://blog.jetbrains.com/datagrip/2021/08/19/transition-from-ssms-to-datagrip-10-tips/)
+

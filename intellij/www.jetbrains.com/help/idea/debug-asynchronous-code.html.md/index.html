@@ -1,0 +1,234 @@
+# Debug asynchronous code
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> Enable/disable: `Settings | Build, execution, deployment | Debugger | Async stack traces | Instrumenting agent`
+
+Debugging asynchronous code is a challenge because the tasks are often scheduled in one thread and executed in another. Every thread has its own stack trace, making it difficult to figure out what happened before the thread started.
+
+IntelliJ IDEA makes it easier by establishing a connection between frames in different threads. This allows you to look back from a worker thread to the place where the task was scheduled and debug the program as if the execution was all in the same thread.
+
+To try async stack traces, debug the following example:
+
+```JAVA
+import java.util.*;
+import java.util.concurrent.*;
+
+public class AsyncExample {
+
+    static List<Task> tasks = new ArrayList<>();
+    static ExecutorService executor = Executors.newScheduledThreadPool(4);
+
+    public static void main(String[] args) {
+        createTasks();
+        executeTasks();
+    }
+
+    private static void createTasks() {
+        for (int i = 0; i < 20; i++) {
+            tasks.add(new Task(i));
+        }
+    }
+
+    private static void executeTasks() {
+        for (Task task : tasks) {
+            executor.submit(task);
+        }
+    }
+
+    static class Task extends Thread {
+
+        int num;
+
+        public void run() {
+            try {
+                Thread.sleep(new Random().nextInt(2000));
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+            printNum();
+        }
+
+        private void printNum() {
+            // Set a breakpoint at the following line
+            System.out.print(num + " ");
+        }
+
+        public Task(int num) {
+            this.num = num;
+        }
+    }
+}
+```
+
+When we stop at the breakpoint in the `printNum()` method, there are two stacktraces available to us:
+
+* The current thread (worker)
+
+* The main thread (where the task was scheduled)
+
+![Threads tab shows two parts of the stack trace – one for the worker thread and another for the scheduling thread](https://resources.jetbrains.com/help/img/idea/2026.3/async_stacktraces.png)
+
+<a id="async_stack_traces_in_the_console"></a>
+
+## Async stack traces in the console
+
+By default, async stack traces are shown in the console when you debug code or run [JUnit](https://www.jetbrains.com/help/idea/junit.html.md)/[TestNG](https://www.jetbrains.com/help/idea/testng.html.md) unit tests.
+
+![Async stack trace printed in the console for a failed test](https://resources.jetbrains.com/help/img/idea/2026.3/async-stack-trace-in-console.png)
+
+You can disable async stack traces for tests by clearing the Print async stack trace for exceptions checkbox in the corresponding run configuration.
+
+!['Print async stack trace for exceptions' checkbox in run configuration dialog](https://resources.jetbrains.com/help/img/idea/2026.3/async-stack-trace-in-console-remove.png)
+
+For turning async stack traces on or off for debug sessions, use the Instrumenting agent option in the `Settings | Build, execution, deployment | Debugger | Async stack traces`.
+
+Asynchronous stack traces also appear in the console when a breakpoint with the Stack trace [logging option](https://www.jetbrains.com/help/idea/using-breakpoints.html.md#log) enabled is reached.
+
+<a id="async-annotation"></a>
+
+## Async annotations
+
+Async stack traces work out of the box with Swing and Java Concurrency API. To extend them to your own classes and to library classes, mark the relevant methods with special annotations. You can add these annotations to the source code or store them as [external annotations](#async_external_annotations).
+
+> **Note:**
+> To use async annotations, you need to [add the annotations library to your project](https://www.jetbrains.com/help/idea/annotating-source-code.html.md#jetbrains-annotations). If adding a dependency is not an option, you can [create your own annotations](#custom_async_annotations).
+
+Annotations are used to define capture and insertion points:
+
+* A capture point is a method where the stack trace is captured. At capture points, stack traces are stored and assigned a key. Capture points are marked with the `@Async.Schedule` annotation.
+
+* An insertion point is a method where one of the previously stored stack traces is attached to the current stack. Insertion points are marked with the `@Async.Execute` annotation.
+
+* A key is a parameter or object reference that serves as a unique identifier for a captured stack trace. It is required for the matching the parts of an async stack trace.
+
+<a id="define-capture-and-insertion-points"></a>
+
+Procedure: Define capture and insertion points
+
+You can annotate either methods or their parameters:
+
+* If you want the object reference (`this`) to be used as the key, annotate the method itself, for example:
+
+```JAVA
+@Async.Schedule
+private static void schedule(Integer i) {
+    System.out.println("Scheduling " + i);
+    queue.put(i);
+}
+```
+
+* If you want the parameter value to be used as the key, annotate the method parameter, for example:
+
+```JAVA
+private static void schedule(@Async.Schedule Integer i) {
+    System.out.println("Scheduling " + i);
+    queue.put(i);
+}
+```
+
+To test how annotations work, you can use the following example:
+
+```JAVA
+import org.jetbrains.annotations.Async;
+
+import java.util.concurrent.*;
+
+public class AsyncSchedulerExample {
+    private static final BlockingQueue<Integer> queue = new LinkedBlockingQueue<>();
+
+    public static void main(String[] args) throws InterruptedException {
+        new Thread(() -> {
+            try {
+                while (true) {
+                    process(queue.take());
+                }
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+        }).start();
+        schedule(1);
+        schedule(2);
+        schedule(3);
+    }
+
+    private static void schedule(@Async.Schedule Integer i) throws InterruptedException {
+        System.out.println("Scheduling " + i);
+        queue.put(i);
+    }
+
+    private static void process(@Async.Execute Integer i) {
+        // Set a breakpoint at the following line
+        System.out.println("Processing " + i);
+    }
+}
+```
+
+<a id="async_external_annotations"></a>
+
+### Use external annotations
+
+If you cannot change the code that schedules and executes tasks, for example, because it belongs to a library, you can add async annotations as [external annotations](https://www.jetbrains.com/help/idea/annotating-source-code.html.md#external-annotations).
+
+<a id="add-external-async-annotations"></a>
+
+Procedure: Add async annotations to library methods
+
+1. In the [annotations root directory](https://www.jetbrains.com/help/idea/annotating-source-code.html.md#configure-annotations-root) of the library, create `annotations.xml` in the directory that matches the package of the class, for example, `com/example/queue/annotations.xml`.
+
+2. Add the annotations to the file. For example, the following code annotates the first parameter of the `submit()` and `handle()` methods:
+
+```XML
+<root>
+  <item name='com.example.queue.JobQueue void submit(java.lang.Integer) 0'>
+    <annotation name='org.jetbrains.annotations.Async.Schedule'/>
+  </item>
+  <item name='com.example.queue.JobQueue void handle(java.lang.Integer) 0'>
+    <annotation name='org.jetbrains.annotations.Async.Execute'/>
+  </item>
+</root>
+```
+
+To annotate the method itself, omit the parameter index at the end of the `name` value.
+
+3. Restart the debug session to apply the changes.
+
+<a id="custom_async_annotations"></a>
+
+### Define custom annotations
+
+If you do not want to add the [JetBrains annotations dependency](https://www.jetbrains.com/help/idea/annotating-source-code.html.md#jetbrains-annotations) for your project, you can define your own annotations and use them instead of the default ones. Custom annotations also work as [external annotations](#async_external_annotations).
+
+Procedure:
+
+1. Create your own annotations for the capture point and the insertion point. For reference, refer to [Async.java](https://github.com/JetBrains/java-annotations/blob/master/src/jvmMain/java/org/jetbrains/annotations/Async.java) and [Async.kt](https://github.com/JetBrains/java-annotations/blob/master/src/commonMain/kotlin/org/jetbrains/annotations/Async.kt).
+
+2. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Build | Execution | Deployment | Debugger | Async Stack Traces`.
+
+3. Click Configure Annotations.
+
+4. In the Async Annotations Configuration dialog, click ![add](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) to add your custom annotations to Async Schedule annotations and Async Execute annotations.
+
+<a id="async_stack_traces_remote"></a>
+
+## View async stack traces in remote JVMs
+
+If you are debugging a remote process, for example, managed within a [Docker](https://www.jetbrains.com/help/idea/docker.html.md) container, you can still use the JVM Instrumenting Agent to display Async Stack Traces as if it were started from the IDE.
+
+To use the agent remotely, do the following:
+
+* copy <IDEA installation folder>/lib/rt/debugger-agent.jar to any location on the remote machine
+
+* add `-javaagent:<path to debugger-agent.jar>` to the remote JVM options
+
+<a id="async_stack_traces_overhead"></a>
+
+## Async stack traces' overhead
+
+In some cases, async stack traces may introduce visible overhead. This can happen when async stack grows too long, such as with numerous `CompletableFuture` callback or coroutine continuations.
+
+When this occurs, IntelliJ IDEA applies throttling, meaning it only collects async stack traces when their performance is normal. Async stack traces that have not been collected because of throttling are marked with Could not capture in the Frames tab. You can control this behavior in `Settings | Build, Execution, Deployment | Debugger | Async Stack Traces`.
+
+For measuring and managing debugger overhead, refer to [Monitor debugger overhead](https://www.jetbrains.com/help/idea/monitor-debugger-overhead.html.md).
+

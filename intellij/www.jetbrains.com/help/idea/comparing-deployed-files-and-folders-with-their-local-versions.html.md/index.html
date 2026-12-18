@@ -1,0 +1,163 @@
+# Compare deployed files and folders with their local versions
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+The correspondence between files and folders in your IntelliJ IDEA project and their versions on a server is set through [deployment server mappings](https://www.jetbrains.com/help/idea/creating-local-server-configuration.html.md).  For the sake of simplicity, any file or folder in your IntelliJ IDEA project is called local and any file or folder on the server is called remote, even if the server is actually installed on your machine. For more information, refer to [Connect to a web server](https://www.jetbrains.com/help/idea/configuring-synchronization-with-a-remote-host.html.md).
+
+Procedure: Enable the FTP/SFTP/WebDAV Connectivity plugin
+
+This functionality relies on the [FTP/SFTP/WebDAV Connectivity](https://plugins.jetbrains.com/plugin/13125-ftp-sftp-webdav-connectivity)  plugin, which  is bundled and enabled in IntelliJ IDEA   by default. If the relevant features are not available, make sure that you did not disable the plugin.
+
+> **Note:**
+> The FTP/SFTP/WebDAV Connectivity plugin is not available in IntelliJ IDEA without the Ultimate subscription.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Plugins`.
+
+2. Find the FTP/SFTP/WebDAV Connectivity plugin and click Enable.
+
+<a id="accessing_remote_host_tool_window"></a>
+
+Procedure: Access a server
+
+1. Open the [Remote Host tool window](https://www.jetbrains.com/help/idea/remote-host-tool-window.html.md) by choosing `Tools | Deployment | Browse Remote Host`  or `View | Tool Windows | Remote Host`  from the main menu.
+
+2. Select the required deployment server from the list. The tool window shows a tree view of files and folders under the server root. If no relevant server is available in the list, click ![the Browse button](https://resources.jetbrains.com/help/img/idea/2026.3/app.general.ellipsis.svg), and in the Deployment dialog that opens [configure access to the required server](https://www.jetbrains.com/help/idea/configuring-synchronization-with-a-remote-host.html.md).
+
+<a id="compare"></a>
+
+## Comparing files and folders on the server with their local versions
+
+Each remote file or folder is [mapped](https://www.jetbrains.com/help/idea/creating-local-server-configuration.html.md) to one and only one local file or folder. Therefore, for each remote file or folder, IntelliJ IDEA detects its local version, so you can compare them at any time in the Diff Viewer.
+
+> **Note:**
+> The remote files in the Diff Viewer have the `read-only` status. This means that you cannot update them directly in the Diff Viewer. Make all the necessary changes to the local version of the file and upload the updated file to the server.
+
+<a id="compare_remote_file_with_local_version"></a>
+
+Procedure: Compare a remote file with its local version
+
+1. Open the [Remote Host tool window](https://www.jetbrains.com/help/idea/remote-host-tool-window.html.md) (`Tools | Deployment | Browse Remote Host` or `View | Tool Windows | Remote Host`) and select the required deployment server from the list.
+
+2. Select the file, and then select Compare with local version from its context menu.
+
+3. In the [Diff Viewer for Files](https://www.jetbrains.com/help/idea/differences-viewer.html.md) dialog that opens, explore the differences and apply them, if necessary, using the ![Replace from right](https://resources.jetbrains.com/help/img/idea/2026.3/app.diff.arrow.svg) button. For more information, refer to [Viewing
+Differences Between Files](https://www.jetbrains.com/help/idea/comparing-files-and-folders.html.md#twofiles).
+
+<a id="compare_remote_folder_with_local_version"></a>
+
+Procedure: Compare a remote folder with its local version
+
+1. Open the [Remote Host tool window](https://www.jetbrains.com/help/idea/remote-host-tool-window.html.md) (`Tools | Deployment | Browse Remote Host` or `View | Tool Windows | Remote Host`) and select the required deployment server from the list.
+
+2. Select the folder and choose Sync with local from the context menu of the selection.
+
+3. In the [Diff Viewer for Folders](https://www.jetbrains.com/help/idea/differences-viewer-for-folders.html.md) that opens, explore the differences and synchronize the files, where applicable. See [comparing two folders in the Diff Viewer](#compare_folders).
+
+<a id="compare-local"></a>
+
+## Comparing local files and folders with their versions on the server
+
+Because a local file or folder can be mapped to an unlimited number of remote counterparts, IntelliJ IDEA can uniquely identify remote versions of local files or folders only when they are mapped through the [default deployment server](https://www.jetbrains.com/help/idea/creating-in-place-server-configuration.html.md). If no such default deployment server is appointed, you have to choose the relevant configuration manually. Note that [server groups](https://www.jetbrains.com/help/idea/server-groups.html.md) are displayed in the server selection list only for consistency purposes: currently, it is not possible to compare local files with the ones deployed to a server group.
+
+> **Note:**
+> The remote files in the Diff Viewer have the `read-only` status. This means that you cannot update them directly in the Diff Viewer. Make all the necessary changes to the local version of the file and upload the updated file to the server.
+
+<a id="compare_local_file_with_remote_version"></a>
+
+Procedure: Compare a local file with its remote version
+
+1. Select the file in the [Project](https://www.jetbrains.com/help/idea/project-tool-window.html.md) tool window.
+
+2. In the context menu, select `Deployment | Compare with Deployed Version on <default server access configuration>` if a default server is appointed. Otherwise, select `Compare with Deployed To…` and then choose the relevant server from the list.
+
+3. In the [Diff Viewer for Files](https://www.jetbrains.com/help/idea/differences-viewer.html.md) dialog, that opens, explore the differences and apply them, if necessary, using the ![Apply from right icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.diff.arrow.svg) button. For more information, refer to [Viewing Differences Between Files](https://www.jetbrains.com/help/idea/comparing-files-and-folders.html.md#twofiles).
+
+<a id="compare_local_folder_with_remote_version"></a>
+
+Procedure: Compare a local folder with its remote version
+
+1. Select the folder in the [Project](https://www.jetbrains.com/help/idea/project-tool-window.html.md) tool window.
+
+2. From the context menu, select `Deployment | Sync with Deployed to <default deployment server>…`. If no default server is set, select `Deployment | Sync with Deployed To…` and choose the server.
+
+3. In the [Diff Viewer for Folders](https://www.jetbrains.com/help/idea/differences-viewer-for-folders.html.md) that opens, explore the differences and synchronize the files, where applicable. See [comparing two folders in the Diff Viewer](#compare_folders).
+
+<a id="compare_locally_changed_files_with_remote_versions"></a>
+
+Procedure: Compare locally changed files with their remote versions
+
+1. Switch to the  Commit window  ([Commit shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateCommitToolWindow")) to view the locally changed files.
+
+2. Right-click a file, then select Deployment | Compare with Deployed to from the context menu, and choose the target deployment server from the list. If the default server group is appointed, you can also select Compare with Deployed to <default deployment server>.
+
+For more information, refer to [Add files to Git and track changes](https://www.jetbrains.com/help/idea/adding-files-to-version-control.html.md).
+
+<a id="compare_synced_with_VCS_file_with_remote_versions"></a>
+
+Procedure: Compare the files synchronized with a VCS repository with their remote versions
+
+1. Synchronize the contents of your local files with the VCS repository by pressing [Update Project shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Vcs.UpdateProject") or selecting `VCS | <VCS> | Update` from the main menu.
+
+2. Switch to the [Update Info](https://www.jetbrains.com/help/idea/version-control-tool-window-update-info-tab.html.md) tab of the   Version Control tool window  [ActivateVersionControlToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateVersionControlToolWindow") .
+
+3. Right-click a file, then select Deployment | Compare with Deployed to from the context menu, and choose the target deployment server from the list. If the default server is appointed, you can also select Compare with Deployed to <default deployment server>.
+
+<a id="compare_folders"></a>
+
+## Comparing and synchronizing two folders in the Diff Viewer
+
+IntelliJ IDEA provides a dedicated [Diff Viewer for
+Folders](https://www.jetbrains.com/help/idea/differences-viewer-for-folders.html.md) for comparing files in remote folders and their local versions against the file size, content, or timestamp. Besides exploring differences, the tool also provides interface for synchronizing the contents of folders.
+
+* The Item List shows the contents of the local and remote folders. Use the [toolbar buttons](https://www.jetbrains.com/help/idea/differences-viewer-for-folders.html.md#toolbar) to narrow down or widen the set of items to show. For example, show or hide files that are present only locally or remotely, equal files, different files, files [excluded from synchronization](https://www.jetbrains.com/help/idea/excluding-files-and-folders-from-deployment.html.md), and so on.
+
+* The contents of the remote folder are always shown in the right pane, and the contents of its local version are always shown in the left pane.
+
+* The contents of the selected file are shown in the lower pane, with the differences being color-highlighted. The remote files in the Diff Viewer have the `read-only` status. This means that you cannot update them directly in the Diff Viewer. Make all the necessary changes to the local version of the file and upload the updated file to the server.
+
+<a id="compare_folders_steps"></a>
+
+Procedure: Compare two folders
+
+* In the Compare by list, choose whether to compare file contents, sizes, or timestamps.
+
+To limit the displayed files, enter a pattern in Filter and press [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEnter"). Use `*` to match any number of characters.
+
+Select a file to review its local and remote contents in the lower pane.
+
+To switch to another pair of folders to compare, update the fully qualified paths to them. Click ![the Browse button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.open.svg) next to the Paths read-only fields and choose the required folders in the dialog that opens.
+
+![Comparing folders](https://resources.jetbrains.com/help/img/idea/2026.3/compareFolders.png)
+
+<a id="compare_folders_sync_folders_contents"></a>
+
+Procedure: Synchronize the contents of two folders
+
+1. For each pair of items, the icon in the * field specifies the action to apply. Click the icon in the field until the required action is set.
+
+* ![Icon arrow right](https://resources.jetbrains.com/help/img/idea/2026.3/app.vcs.arrow_right.svg) the file will be uploaded, possibly overwriting the remote version.
+
+* ![Icon arrow left](https://resources.jetbrains.com/help/img/idea/2026.3/app.vcs.arrow_left.svg) the file will be downloaded, possibly overwriting the local version.
+
+* ![Icon equal](https://resources.jetbrains.com/help/img/idea/2026.3/app.vcs.equal.svg) the files are treated identical with regard to the selected criterion of comparison. No action will be performed by default.
+
+* ![Icon not equal](https://resources.jetbrains.com/help/img/idea/2026.3/app.vcs.not_equal.svg) the files differ with regard to the selected criterion of comparison. No action will be performed by default. Explore the differences in the Differences Pane of the Diff Viewer and change the intended action by clicking the icon.
+
+* ![Close](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.closeSmall.svg) the file is present only locally or remotely and will be removed.
+
+2. Do one of the following:
+
+* To synchronize the currently selected item, click the Synchronize Selected button ![Synchronize Selected](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.run.resume.png) on the toolbar.
+
+* To synchronize all the items, click the Synchronize All button ![Synchronize All](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.run.rerun.svg) on the toolbar.
+
+## See also
+
+### Procedures
+
+[Deploy files to a server](https://www.jetbrains.com/help/idea/deploying-applications.html.md) [Compare files, folders, and text sources](https://www.jetbrains.com/help/idea/comparing-files-and-folders.html.md)
+
+### Reference
+
+[Diff Viewer for files](https://www.jetbrains.com/help/idea/differences-viewer.html.md) [Diff Viewer for folders](https://www.jetbrains.com/help/idea/differences-viewer-for-folders.html.md) [Remote Host tool window](https://www.jetbrains.com/help/idea/remote-host-tool-window.html.md)
+

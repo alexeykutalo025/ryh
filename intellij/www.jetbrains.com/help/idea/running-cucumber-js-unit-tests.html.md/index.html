@@ -1,0 +1,231 @@
+# Cucumber.js
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> Required plugins:
+>
+>
+>
+> `JavaScript and TypeScript` -    the plugin is bundled with IntelliJ IDEA and enabled by default.
+>
+>
+>
+> `Cucumber.js`, `Gherkin` -    install the plugins on the Settings | Plugins page.     The plugins are available only in IntelliJ IDEA with the Ultimate subscription.
+
+> **Warning:**
+> Cucumber.js versions 6.0.0+ are supported in IntelliJ IDEA 2020.3.1 and later.
+
+[Cucumber.js](https://cucumber.io/docs/installation/javascript/) is a test framework for behavior-driven JavaScript development. Cucumber.js tests are written in the human-readable [Gherkin](https://docs.cucumber.io/gherkin/) language and are stored in  [feature](https://docs.cucumber.io/gherkin/reference/#feature) files that have the `feature` extension. IntelliJ IDEA integrates with Cucumber.js and recognizes features written in Gherkin, so you can run Cucumber.js test right from the IDE.
+
+<a id="prereq"></a>
+
+## Before you start
+
+<a id="prereq_steps"></a>
+
+Procedure:
+
+1. To work with Cucumber.js versions 6.0.0+, make sure you are using IntelliJ IDEA 2020.3.1 or later.
+
+2. Download and install [Node.js](http://nodejs.org/#download).
+
+3. Make sure the  JavaScript and TypeScript plugin is enabled in the settings.   Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Plugins`.  In the search field, type JavaScript and TypeScript. For more information about plugins, refer to [Managing plugins](https://www.jetbrains.com/help/idea/managing-plugins.html.md).
+
+4. Install the Cucumber.js and Gherkin plugins on the Settings | Plugins page, as described in [Installing plugins from
+JetBrains Marketplace](https://www.jetbrains.com/help/idea/managing-plugins.html.md#install_plugin_from_repo).     The plugins are available only in IntelliJ IDEA with the Ultimate subscription.
+
+<a id="ws_cucumber_js_installation"></a>
+
+## Install Cucumber.js
+
+<a id="install_cucumber_js"></a>
+
+Procedure:
+
+* In your command-line shell or in the embedded Terminal ([ActivateTerminalToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateTerminalToolWindow")) , type one of the following commands:
+
+* `npm install cucumber` for local installation in your project.
+
+* `npm install -g cucumber` for global installation.
+
+* `npm install --save-dev cucumber` to install Cucumber.js as a [development dependency](https://docs.npmjs.com/getting-started/using-a-package.json#specifying-packages).
+
+See also [Cucumber.js demo on the Cucumber.js official website](http://cucumber.github.io/cucumber-js/).
+
+<a id="cucumber_generating_definitions"></a>
+
+## Create test definitions
+
+With IntelliJ IDEA, you can write step definitions both in JavaScript and in TypeScript. IntelliJ IDEA detects and highlights the steps where definitions are missing and suggests a quick-fix to generate them.
+
+Procedure:
+
+1. Place the caret at the step without a definition, press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions"), and select Create step definition or Create all step definitions.
+
+![Create Cucumber.js step definitions: quick-fix](https://resources.jetbrains.com/help/img/idea/2026.3/ws_cucumber_generate_step_definition.png)
+
+Alternatively, hover over the step and use the links in the popup.
+
+![Creating Cucumber.js step definitions: invoke actions from the pop-up](https://resources.jetbrains.com/help/img/idea/2026.3/ws_cucumber_generate_step_definition_popup.png)
+
+2. In the dialog that opens, specify the name for the new file and the language to write the definitions in.
+
+![Creating Cucumber.js step definitions: choose language version](https://resources.jetbrains.com/help/img/idea/2026.3/ws_cucumber_generate_step_definition_choose_language_version.png)
+
+If such file already exists, IntelliJ IDEA displays a popup where you have to select a file to add the definition to or choose to create a new file.
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/creating_cucumber_js_step_definitions_select_target_file.mp4)
+
+<a id="test"></a>
+
+## Run tests
+
+Cucumber.js tests are launched only through a run/debug configuration.
+
+<a id="createRunConfigCucumberJS"></a>
+
+Procedure: Create a Cucumber.js run configuration
+
+1. Open the [Run/Debug Configuration](https://www.jetbrains.com/help/idea/run-debug-configurations-dialog.html.md) dialog (`Run | Edit Configurations` in the main menu), click ![the Add button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) in the left-hand pane, and select Cucumber.js from the list.  The [Run/Debug Configuration: Cucumber.js](https://www.jetbrains.com/help/idea/run-debug-configuration-cucumberjs.html.md) dialog opens.
+
+> **Tip:**
+> To create a run/debug configuration for all the tests in a single test file, select `Run <test filename>` from its context menu.
+>
+>
+>
+> To create a run/debug configuration for one scenario, select Create Scenario:<Scenario_name> from its context menu in the editor.
+
+2. In the Feature file or directory field, specify the tests to run.  Type the path to a specific `.feature` file or to a folder, if you want to run a bunch of features.
+
+3. Specify the Node.js runtime to use.
+
+If you choose the Project alias, IntelliJ IDEA will automatically use the project default interpreter from the Node runtime field on the [JavaScript Runtime](https://www.jetbrains.com/help/idea/javascript-runtime.html.md) page . In most cases, IntelliJ IDEA detects the project default runtime and fills in the field itself.
+
+You can also choose another configured local or remote interpreter or click ![the Browse button](https://resources.jetbrains.com/help/img/idea/2026.3/app.general.ellipsis.svg) and configure a new one.
+
+4. In the Cucumber package field,  specify the path to the folder where the cucumber package is stored.
+
+5. Specify the  working directory of the application. By default, the Working directory field shows the project root folder. To change this predefined setting, specify the path to the desired folder.
+
+6. Optionally:
+
+* In the Name Filter field, type the name of a specific scenario to run instead of all the scenarios from the feature file or directory.
+
+* Specify the command-line arguments to be passed to the executable file, such as `-r` `--require LIBRARY|DIR`, `-t` `--tags TAG_EXPRESSION`, or `--coffee`. For more information, refer to native built-in help available through the `cucumber-js --help` command.
+
+* In the Environment variables field, specify the environment variables for your application.
+
+> **Tip:**
+> If you create a run/debug configuration for one scenario (Create Scenario:<Scenario_name>), IntelliJ IDEA fills in the name of the scenario in the Name Filter field automatically.
+
+<a id="ws_cucumber_run_tests_with_run_configuration"></a>
+
+Procedure: Run tests via a run configuration
+
+1. Select the Cucumber.js run/debug configuration from the list of configurations and click ![the Run icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.run.svg) in the list or on the toolbar.
+
+2. Monitor test execution and analyze test results in the Test Runner tab of the Run tool window. For more information, refer to [Explore test results](https://www.jetbrains.com/help/idea/viewing-and-exploring-test-results.html.md).
+
+<a id="cucumber_run_tests_from_test_file"></a>
+
+Procedure: Run tests from a test file
+
+* To run a single test, open the test file in the editor, place the caret at the scenario to run, and then select `Run Scenario: <scenario name>` from the context menu.
+
+* To run all tests from a single test file, open the test file in the editor or select it in the Project tool window and choose `Run <test filename>` from the context menu.
+
+In either case, IntelliJ IDEA creates a run/debug configuration which you can save and use later.
+
+<a id="ws_cucumber_debug_tests"></a>
+
+### Debug tests
+
+<a id="ws_cucumber_debug_set_breakpoints"></a>
+
+Procedure:
+
+* [Set breakpoints](https://www.jetbrains.com/help/idea/using-breakpoints.html.md) where necessary.
+
+<a id="ws_cucumber_debug_tests_with_run_configuration"></a>
+
+Procedure: Debug tests via a run configuration
+
+1. Select the Cucumber.js run/debug configuration from the list of configurations and click ![the Debug icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.debug.svg) in the list or on the toolbar.
+
+2. Monitor test execution and analyze test results in the Test Runner tab of the Run tool window. For more information, refer to [Explore test results](https://www.jetbrains.com/help/idea/viewing-and-exploring-test-results.html.md).
+
+<a id="cucumber_debug_tests_from_single_file"></a>
+
+Procedure: Debug tests from a test file
+
+* To debug a single test, [set the breakpoints](https://www.jetbrains.com/help/idea/using-breakpoints.html.md) where necessary, place the caret at the scenario to debug, and then select `Debug Scenario: <scenario name>` from the context menu.
+
+* To debug all tests from a single test file, open the test file in the editor or select it in the Project tool window and choose `Debug <test filename>` from the context menu.
+
+In either case, IntelliJ IDEA creates a run/debug configuration which you can save and use later.
+
+<a id="ws_cucumber_run_debug_ts_tests"></a>
+
+### Run and debug tests written in TypeScript
+
+<a id="ws_cucumber_run_ts_tests"></a>
+
+Procedure:
+
+1. Create a Cucumber.js run/debug configuration [as described
+above](#createRunConfigCucumberJS).
+
+2. In the Before launch area, click ![the Add button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg), select Compile TypeScript from the list, and then specify the `tsconfig.json` file to use. IntelliJ IDEA will run the TypeScript compiler with this `tsconfig.json` before running Cucumber.js.
+
+![Cucumber.js Run configuration: adding a Compile TypeScript Before launch task](https://resources.jetbrains.com/help/img/idea/2026.3/ws_cucumber_rc_add_acompile_ts_before_launch_task.png)
+
+> **Tip:**
+> Alternatively, set up TypeScript compilation as another build step.
+
+3. To debug tests written in TypeScript, open your `tsconfig.json` and set `"sourceMap": true` to enable source maps.
+
+<a id="nav"></a>
+
+## Navigation
+
+With IntelliJ IDEA, you can jump between a file and the related test file or from a test result in the Test Runner Tab to the test.
+
+Procedure:
+
+* To jump between a test and its subject or vice versa, open the file in the editor and select `Go to | Test` or `Go to | Test Subject` from the context menu, or just press [Go to Test shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoTest").
+
+* To jump from a step in a `.feature` file to the step definition, press and hold `Ctrl`, hover over the step, and click the step when it turns into a link.
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/cucumber_js_navigate_from_a_step_to_its_definition.mp4)
+
+* To jump from a test result to the test definition, click the test name in the Test Runner tab twice, or select `Jump to Source` from the context menu, or just press [Jump to Source shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditSource"). The test file opens in the editor with the caret placed at the test definition.
+
+<a id="ws_cucumber_syntax_highlighting"></a>
+
+## Configure syntax highlighting
+
+You can configure Cucumber.js-aware syntax highlighting according to your preferences and habits.
+
+<a id="ws_configure_syntax_highlighting_procedure"></a>
+
+Procedure:
+
+1. In the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")), go to `Editor | Color Scheme | Cucumber`.
+
+2. Select the color scheme, accept the highlighting settings inherited from the defaults or customize them as described in [Colors and fonts](https://www.jetbrains.com/help/idea/configuring-colors-and-fonts.html.md).
+
+## See also
+
+### Procedures
+
+[Testing JavaScript](https://www.jetbrains.com/help/idea/unit-testing-javascript.html.md)
+
+### Reference
+
+[Run/Debug Configuration: Cucumber.js](https://www.jetbrains.com/help/idea/run-debug-configuration-cucumberjs.html.md)
+
+### External Links
+
+[https://github.com/cucumber/cucumber-js#cucumberjs](https://github.com/cucumber/cucumber-js#cucumberjs)
+

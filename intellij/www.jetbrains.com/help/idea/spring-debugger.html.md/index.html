@@ -1,0 +1,501 @@
+# Spring debugger
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+IntelliJ IDEA helps you handle many Spring-specific issues at design-time. However, some of them might require a runtime investigation. For this case, IntelliJ IDEA's debugger recognizes Spring context and provides you with tools to inspect and interact with Spring applications running in debug mode.
+
+> **Tip:**
+> This topic only describes the features that are specific to the Spring debugger. For more information about the framework-agnostic debugger features, refer to the [Debugger](https://www.jetbrains.com/help/idea/debugging-code.html.md) section.
+
+Procedure: Install the Spring Debugger plugin
+
+This functionality relies on the  Spring Debugger plugin, which   you need to install and enable.
+
+> **Note:**
+> The Spring Debugger plugin is not available in IntelliJ IDEA without the Ultimate subscription.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Plugins`.
+
+2. Find the Spring Debugger plugin, and click Install. Restart the IDE if prompted.
+
+Spring debugger is supported for the following [run configuration](https://www.jetbrains.com/help/idea/run-debug-configuration.html.md) types:
+
+* [Spring Boot](https://www.jetbrains.com/help/idea/run-debug-configuration-spring-boot.html.md)
+
+* [JUnit](https://www.jetbrains.com/help/idea/run-debug-configuration-junit.html.md)
+
+* [TestNG](https://www.jetbrains.com/help/idea/run-debug-configuration-testng.html.md)
+
+* [Maven](https://www.jetbrains.com/help/idea/run-debug-configuration-maven.html.md)
+
+* [Gradle](https://www.jetbrains.com/help/idea/gradle.html.md)
+
+* [Remote JVM Debug](https://www.jetbrains.com/help/idea/attach-to-process.html.md)
+
+<a id="view_actual_property_values"></a>
+
+## Review the current configuration
+
+Properties defined in a `.properties` are often overridden at runtime, either by another `.properties` file or a bean. If the actual value at runtime is different from the one specified in a `.properties` file, the corresponding line gets an [inlay hint](https://www.jetbrains.com/help/idea/inlay-hints.html.md) revealing the actual configuration value.
+
+![The overridden property values are displayed in the application.properties file](https://resources.jetbrains.com/help/img/idea/2026.3/spring-debugger-properties.png)
+
+If a property is defined in multiple contexts, the inlay hint shows multiple definitions.
+
+<a id="navigate_to_property_redefinition"></a>
+
+Procedure: Navigate to the property redefinition
+
+* To see which piece of code overrides the property value, click the inlay hint that shows the actual value. The overriding code opens in the editor.
+
+![The inlay hint shows the actual value of a property](https://resources.jetbrains.com/help/img/idea/2026.3/spring-debugger-property-inlay.png)
+
+<a id="detecting_database_connections"></a>
+
+## Database connections
+
+When you are running your Spring application in debug mode, IntelliJ IDEA displays the current database connections in the Database tool window.
+
+Among other scenarios, this might be useful when you are working with:
+
+* [Testcontainers](https://docs.spring.io/spring-boot/reference/testing/testcontainers.html)
+
+* A [data source](https://www.jetbrains.com/help/idea/managing-data-sources.html.md) that is not yet set up in IntelliJ IDEA
+
+* Numerous databases such as in the case of microservices
+
+* An orchestration tool, such as [Docker Compose](https://www.jetbrains.com/help/idea/docker-compose.html.md)
+
+![The Database tool window shows a database running on a random port](https://resources.jetbrains.com/help/img/idea/2026.3/spring-debugger-database.png)
+
+<a id="databases-steps"></a>
+
+Procedure:
+
+1. Run a Spring application in [debug mode](https://www.jetbrains.com/help/idea/starting-the-debugger-session.html.md).
+
+2. Open the [Database](https://www.jetbrains.com/help/idea/database-tool-window.html.md) tool window.
+
+3. Click the Refresh button.
+
+In the discovered databases, you can view the tables, directly execute SQL queries, explore the schema, and so on, similar to how you would with any other [data source](https://www.jetbrains.com/help/idea/managing-data-sources.html.md).
+
+![The contents of a database table in an editor tab](https://resources.jetbrains.com/help/img/idea/2026.3/spring-debugger-database-1.png)
+
+> **Tip:**
+> For more information on working with databases from IntelliJ IDEA, refer to the [Database Tools and SQL](https://www.jetbrains.com/help/idea/quick-start-with-database-functionality.html.md) section.
+
+<a id="context-in-expressions"></a>
+
+## Spring context in debugger expressions
+
+When evaluating an expression in IntelliJ IDEA's debugger, you have access to all properties and beans, regardless of whether they are present in the current execution context. This lets you execute methods of any bean to retrieve data and test hypotheses.
+
+<a id="quick-evaluate"></a>
+
+### Evaluate an expression from the editor / add a watch
+
+<a id="quick-evaluate-steps"></a>
+
+Procedure:
+
+* Hold `Alt` and click the expression you want to evaluate.
+
+![A popup showing detailed information about a bean](https://resources.jetbrains.com/help/img/idea/2026.3/spring-debugger-evaluate-in-editor.png)
+
+* Alternatively, select the expression then press [Quick Evaluate Expression shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "QuickEvaluateExpression") or select Evaluate Expression from the floating toolbar that appears.
+
+![Floating toolbar with the Evaluate Expression button](https://resources.jetbrains.com/help/img/idea/2026.3/spring-debugger-evaluate-in-editor-2.png)
+
+You can add the expression to watches by clicking ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.debugger.addToWatch.svg) in the toolbar.
+
+> **Tip:**
+> Use [code completion](https://www.jetbrains.com/help/idea/auto-completing-code.html.md) to insert symbols in expressions. This helps you avoid errors and write expressions more quickly.
+>
+>
+>
+> ![A popup shows possible symbols to complete an expression](https://resources.jetbrains.com/help/img/idea/2026.3/spring-debugger-expression-completion.png)
+
+<a id="evaluate-an-arbitrary-expression-add-a-watch"></a>
+
+### Evaluate an arbitrary expression / add a watch
+
+Procedure:
+
+* To evaluate an arbitrary expression, enter it in the Evaluate expression field in the Variables tab and press [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEnter")
+
+![An expression in the Variables tab](https://resources.jetbrains.com/help/img/idea/2026.3/spring-debugger-evaluate.png)
+
+The result is displayed right below. You can also add the expression to watches by clicking ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.debugger.addToWatch.svg) in the right-hand part of the expression field.
+
+![The result of the expression in the Variables tab](https://resources.jetbrains.com/help/img/idea/2026.3/spring-debugger-evaluate-result.png)
+
+To view collections in a separate dialog, click Explore elements near the result row. This view paginates the results and lets you search and filter them.
+
+![The 'Collection Presentation' dialog shows the contents of a large collection](https://resources.jetbrains.com/help/img/idea/2026.3/collection-view.png)
+
+If the result of the expression is a JSON- or XML-formatted string, you can view it as a structured document.  This lets you use editor features like [code folding](https://www.jetbrains.com/guide/java/tips/expand-collapse-code/) and [extend or shrink selection](https://www.jetbrains.com/guide/java/tips/extend-selection/) for working with subtrees and convenient navigation in big objects.
+
+![%alt](https://resources.jetbrains.com/help/img/idea/2026.3/ij-visualize-json.png)
+
+<a id="evaluate-spring-property"></a>
+
+### Evaluate a Spring property
+
+Procedure:
+
+1. In the right-hand part of the expression field, select Spring Properties from the menu.
+
+2. Enter the property that you want to evaluate and press [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEnter"). The property value and details appear under the result node.
+
+![Property value and details in the Variables tab](https://resources.jetbrains.com/help/img/idea/2026.3/evaluate-spring-property.png)
+
+If you want to set up a watch for this property, click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.debugger.addToWatch.svg) in the right-hand part of the expression field.
+
+<a id="breakpoints"></a>
+
+### Expressions in breakpoints
+
+Similar to expressions and watches, you can use expressions in breakpoints. This lets you add temporary logging and suspend the application only when a condition is met.
+
+<a id="set-conditional-breakpoints"></a>
+
+Procedure: Set conditional breakpoints
+
+* Right-click a [breakpoint](https://www.jetbrains.com/help/idea/using-breakpoints.html.md) and enter the condition in the Condition field.
+
+!['Line breakpoint' popup with an expression in the 'Condition' field](https://resources.jetbrains.com/help/img/idea/2026.3/spring-debugger-conditional-breakpoint.png)
+
+The breakpoint suspends the application only when the condition evaluates to `true`.
+
+<a id="set-logging-breakpoints"></a>
+
+Procedure: Set logging breakpoints
+
+* Right-click a [breakpoint](https://www.jetbrains.com/help/idea/using-breakpoints.html.md), click More, and enter the logging expression in the Evaluate and log field.
+
+!['Breakpoints' dialog with an expression in the 'Evaluate and log' field](https://resources.jetbrains.com/help/img/idea/2026.3/spring-logging-breakpoint-properties.png)
+
+The breakpoint logs the expression result to the console in addition to suspending the application. To only log the expression without suspending the application, clear the Suspend checkbox.
+
+!['Line breakpoint' popup with an expression in the 'Evaluate and log' field and cleared 'Suspend' checkbox](https://resources.jetbrains.com/help/img/idea/2026.3/spring-logging-breakpoint-no-suspend.png)
+
+For information on breakpoint types and filters, refer to the [Breakpoints](https://www.jetbrains.com/help/idea/using-breakpoints.html.md) page.
+
+<a id="review_runtime_information_for_a_bean"></a>
+
+## Review runtime information for a bean
+
+You can review the runtime information of a bean directly from the editor.
+
+<a id="review-runtime-information-for-a-bean-steps"></a>
+
+Procedure:
+
+1. Click the gutter icon near the class definition of a loaded bean in the editor (![Spring bean](https://resources.jetbrains.com/help/img/idea/2026.3/spring.icons.expui.springBean.svg)).
+
+![Gutter icon near the class definition of a loaded bean](https://resources.jetbrains.com/help/img/idea/2026.3/bean-icon-in-gutter.png)
+
+2. From the menu that appears, select Show runtime info.
+
+!['Show runtime info' option in the menu that appears on clicking a gutter icon near the class definition of a loaded bean](https://resources.jetbrains.com/help/img/idea/2026.3/spring-show-runtime-info.png)
+
+A popup with the following information appears:
+
+* Injected into – other beans where this bean is currently injected
+
+* Depends on – other beans that are injected into this one; the opposite of Injected into.
+
+![A popup with runtime information for a bean](https://resources.jetbrains.com/help/img/idea/2026.3/spring-runtime-info-for-bean.png)
+
+You can also view runtime information as inlay hints in the editor without needing to suspend the application. For each injected bean, the inlay hint shows which implementation is currently injected, along with additional information like scope, context, and profiles.
+
+![Runtime bean inlay hint](https://resources.jetbrains.com/help/img/idea/2026.3/runtime_bean_inlay_hint.png)
+
+To find out where the injected bean comes from, click the inlay hint and IntelliJ IDEA will navigate you to the bean definition.
+
+<a id="debug_transactions"></a>
+
+## Debug transactions
+
+If the operation you are currently debugging takes place inside a JPA transaction, you can view the session context, including the transaction's isolation level, propagation status, and cache contents, directly in the debugger.
+
+<a id="view_transaction_details"></a>
+
+Procedure: View transaction details
+
+1. Suspend your application at a line that executes within a transaction.
+
+![The app suspended at a line in a method marked as @Transactional](https://resources.jetbrains.com/help/img/idea/2026.3/spring-debugger-transactional.png)
+
+2. Open the Debug tool window and switch to the Variables tab. The transaction details are displayed under the transaction node.
+
+![The transaction details in the Variables tab](https://resources.jetbrains.com/help/img/idea/2026.3/transaction-in-variable.png)
+
+When in a transaction, you can also navigate to the place in the code where it was initiated.
+
+<a id="navigate_to_transaction_source"></a>
+
+Procedure: Navigate to the transaction source
+
+* In the Variables tab, click Navigate to source
+
+!['Navigate to source' button in the Threads & Variables tab](https://resources.jetbrains.com/help/img/idea/2026.3/transaction-navigate-to-source.png)
+
+For JPA entities that are included in the transaction, you can review their current state in the Debug tool window's Variables tab and near the entity mentions in the code:
+
+![Entity state is displayed in the editor near the entity usages](https://resources.jetbrains.com/help/img/idea/2026.3/transaction-entity-state.png)
+
+<a id="loaded_beans"></a>
+
+## Review loaded beans
+
+When running a Spring application in debug mode, the Project tool window indicates the runtime status of each bean from the Spring point of view:
+
+![Bean classes have different icons in the Project tool window](https://resources.jetbrains.com/help/img/idea/2026.3/project-view-beans-status.png)
+
+The icon colors indicate the following statuses:
+
+* green – loaded
+
+* transparent – not loaded
+
+* yellow – mocked
+
+Additionally, a bean can have one of the following icons:
+
+* ![Spring Java bean](https://resources.jetbrains.com/help/img/idea/2026.3/spring.icons.expui.gutter.springJavaBean%4014x14.svg): auto-discoverable beans declared with `@Component` annotations as well as methods annotated with `@Bean`.
+
+* ![](https://resources.jetbrains.com/help/img/idea/2026.3/spring.icons.expui.springBeanFactory.svg): configuration beans (annotated with `@Configuration` or other annotations that implicitly include `@Configuration`).
+
+* ![](https://resources.jetbrains.com/help/img/idea/2026.3/spring.icons.expui.repositoryBean.svg): repository beans (annotated with `@Repository` or extending the `org.springframework.data.repository.Repository` interface).
+
+* ![](https://resources.jetbrains.com/help/img/idea/2026.3/spring.icons.expui.gutter.requestMapping%4014x14.svg): controllers (classes annotated with `@Controller` and `@RestController`).
+
+* ![Spring bean](https://resources.jetbrains.com/help/img/idea/2026.3/spring.icons.expui.implicitBean.svg): implicit beans—that is, service beans added by Spring that are not defined explicitly.
+
+* ![Spring abstract beans](https://resources.jetbrains.com/help/img/idea/2026.3/spring.icons.expui.abstractBean.svg): abstract XML beans (defined with the `abstract="true"` attribute in XML files).
+
+* ![Spring abstract beans](https://resources.jetbrains.com/help/img/idea/2026.3/spring.icons.expui.gutter.infrastructureBean%4014x14.svg): infrastructure beans—that is, beans defined in XML files related to the configuration and general infrastructure support, such as ViewResolver or beans with `context:component-scan`.
+
+* ![Spring prototype beans](https://resources.jetbrains.com/help/img/idea/2026.3/spring.icons.expui.prototypeBean.svg): beans with the prototype scope (defined with the `scope="prototype"` in XML files).
+
+* ![Spring bean](https://resources.jetbrains.com/help/img/idea/2026.3/spring.icons.expui.springBean.svg): other beans defined in XML files.
+
+<a id="debug_secured_endpoints_and_requests"></a>
+
+## Debug secured endpoints and requests
+
+If your Spring MVC application uses Spring Security, IntelliJ IDEA shows how the security of the running application works:
+
+* [Inlay hints](#endpoint_security_inlays) show which roles an endpoint requires and let you unlock it for the current debug session.
+
+* [The security context node](#security_context_node) shows which user and authorities a request runs with.
+
+* [A response header](#security_decisions_header) explains why Spring Security allowed or rejected a request.
+
+<a id="endpoint_security_inlays"></a>
+
+### Check and unlock secured endpoints
+
+If your application configures security with `authorizeHttpRequests`, the request mappings of controller methods and the requests in [HTTP request](https://www.jetbrains.com/help/idea/http-client-in-product-code-editor.html.md) files get an [inlay hint](https://www.jetbrains.com/help/idea/inlay-hints.html.md) that shows how the endpoint is protected. Method security annotations, such as `@PreAuthorize`, do not get inlay hints.
+
+The inlay hint is based on the security rules of the running application and not on the source code. Use it to:
+
+* Check which roles an endpoint requires when a request is rejected.
+
+* Navigate to the security rule that protects the endpoint.
+
+* Check how the code behind the endpoint behaves for a specific username and set of authorities.
+
+* Unlock the endpoint for the current debug session, from the controller code or from an HTTP request file, to reach the code behind it without changing the security configuration.
+
+* Unlock the endpoint once and send requests to it from any client, such as `curl`, Postman, or tests.
+
+Hover over the hint to view the full list of roles:
+
+![Security inlay hint ADMIN+1 next to a @GetMapping annotation with a tooltip that lists the ADMIN and LIBRARIAN roles](https://resources.jetbrains.com/help/img/idea/2026.3/spring_debugger_security_roles.png)
+
+<a id="unlock_endpoint"></a>
+
+Procedure: Unlock an endpoint
+
+1. Click the inlay hint.
+
+2. Select one of the following:
+
+* Unlock <method> <path> – send requests to the endpoint with the roles that it requires.
+
+* Unlock <method> <path> with Custom Credentials – specify a username and a comma-separated list of authorities, for example `ROLE_ADMIN, ROLE_MANAGER`.
+
+![Security inlay menu with the Unlock, Unlock with Custom Credentials, and Navigate to Configuration actions for GET /api/members/active](https://resources.jetbrains.com/help/img/idea/2026.3/spring_debugger_security_unlock_menu.png)
+
+To lock the endpoint again, click the hint and select Lock <endpoint>. To open the security configuration, select Navigate to Configuration.
+
+If you unlock an endpoint from an HTTP request file, only requests with the same path and HTTP method are unlocked. If you unlock it from the controller code, all paths that match the mapping are unlocked, for example, `/api/members/{id}` is unlocked for any `{id}`.
+
+> **Warning:**
+> An unlocked endpoint accepts requests from any client, not only from IntelliJ IDEA, until you lock it or the debug session ends.
+
+<a id="security_context_node"></a>
+
+### View the security context of a request
+
+While a request is being processed, you can check which user and authorities it runs with.
+
+<a id="view_security_context"></a>
+
+Procedure:
+
+1. Suspend your application at a line that runs during the request, for example, in a controller method.
+
+2. Open the Debug tool window and switch to the Threads & Variables tab. The security context node shows the authentication type, the username, and the authorities, for example, `{UsernamePasswordAuthenticationToken} admin [ROLE_ADMIN]`.
+
+Expand the node to view the fields of the `Authentication` object, such as `principal`, `authorities`, and `details`.
+
+![Threads & Variables tab with the expanded security context node showing admin \[ROLE_ADMIN\] and the principal, authorities, and details fields](https://resources.jetbrains.com/help/img/idea/2026.3/spring_security_context.png)
+
+If you [unlocked the endpoint](#unlock_endpoint), the node shows the username and authorities that you specified.
+
+<a id="security_decisions_header"></a>
+
+### Find out why a request was allowed or rejected
+
+During a debug session, IntelliJ IDEA adds the `x-spring-debugger-security-decisions` header to the responses of your application without changing the response body. You can read it in any client, for example, in the output of `curl -i`.
+
+<a id="view_security_decisions_header"></a>
+
+Procedure: View the header in the HTTP Client
+
+1. Run your Spring application in [debug mode](https://www.jetbrains.com/help/idea/starting-the-debugger-session.html.md).
+
+2. In an [HTTP request](https://www.jetbrains.com/help/idea/http-client-in-product-code-editor.html.md) file, click ![The Run button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.run.svg) in the gutter next to the request.
+
+3. In the Services tool window that opens, find the `x-spring-debugger-security-decisions` header in the response.
+
+The header contains the following information:
+
+* `outcome` – `ALLOWED`, `DENIED`, `AUTH_REQUIRED` if the request has no credentials, or `AUTH_FAILED` if the credentials are invalid.
+
+* `chain` – the security filter chain that processed the request.
+
+* `denied-by`, `reason`, and `rule` – the filter, the cause, and the rule that rejected the request.
+
+* `matched-rule` – the authorization rule that matched the request and its position in the configuration.
+
+* `principal` and `granted-authorities` – the user who sent the request.
+
+* `chain-matcher`, `chain-class`, `app`, and `profiles` – the requests that the chain applies to, the class that declares the chain, and the name and active profiles of the application.
+
+* `filters` and `skipped` – the filters that ran and the filters that did not run.
+
+![Services tool window with a 403 response and the full x-spring-debugger-security-decisions header with the outcome, matched rule, and principal](https://resources.jetbrains.com/help/img/idea/2026.3/spring_security_filter_chain_diagnostics.png)
+
+> **Note:**
+> The header shows usernames, roles, and the structure of your security configuration to any client and proxy that receives the response. To stop adding it, press [Find Action… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoAction"), search for Registry, and clear the `spring.debugger.security.filterChainTrace.enabled` key.
+
+<a id="disable_spring_debugger"></a>
+
+## Disable Spring Debugger
+
+You can disable Spring Debugger features for a specific [run/debug configuration](https://www.jetbrains.com/help/idea/run-debug-configuration.html.md).
+
+Procedure:
+
+* In the settings of a run/debug configuration, click Modify Options, then select Disable Spring Debugger.
+
+!['Modify Options' button in run configuration settings](https://resources.jetbrains.com/help/img/idea/2026.3/spring-debugger-modify-options.png)
+
+<a id="debug_remote_spring_applications"></a>
+
+## Debug remote Spring applications
+
+Spring Debugger also supports debugging remote Spring applications running in the following embedded containers:
+
+* Tomcat
+
+* Jetty
+
+* Undertow
+
+> **Note:**
+> In the case of remote debug, Spring debugger does not show the database structure view.
+
+<a id="differences_between_containers"></a>
+
+### Differences between containers
+
+Because of different threading models in the supported containers, Spring Debugger might deliver the context with a delay:
+
+* Tomcat – context available immediately
+
+* Jetty – context available after a slight delay (until the first HTTP request)
+
+* Undertow – context available after a slight delay (until the first HTTP request)
+
+<a id="debug-agent"></a>
+
+Procedure: Run a Spring application with the debug agent
+
+* Launch your Spring application with the VM option that attaches the debug agent.
+
+An example of providing the VM option through `JAVA_TOOL_OPTIONS` in a Docker Compose configuration:
+
+```YAML
+http-server:
+    depends_on:
+        - postgresql
+    image: 'jb/http-server:latest'
+    environment:
+        - SPRING_DATASOURCE_URL=jdbc:postgresql://postgresql:5432/db
+        - SPRING_DATASOURCE_USERNAME=user
+        - SPRING_DATASOURCE_PASSWORD=secret
+        - JAVA_TOOL_OPTIONS=-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005
+    ports:
+        - '8080:8080'
+        - '5005:5005'  # Map debug port 5005 to host port 5005
+```
+
+> **Note:**
+> Make sure the debug port is exposed correctly as shown in the example above.
+
+For more information on the VM option, refer to [Debug agent](https://www.jetbrains.com/help/idea/attach-to-process.html.md#debug-agent)
+
+<a id="create-rc"></a>
+
+Procedure: Create a run/debug configuration
+
+1. Go to `Run | Edit Configurations`. Alternatively, press [Run… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ChooseRunConfiguration"), then `0`.
+
+2. In the [Run/Debug Configuration](https://www.jetbrains.com/help/idea/run-debug-configurations-dialog.html.md) dialog, click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) on the toolbar or press [New… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "NewElement"). Select Remote JVM debug from the list.
+
+3. In Debugger mode, specify whether the debugger should connect to the remote JVM or listen for incoming connections.
+
+> **Note:**
+> Make sure that the selected Debugger mode is consistent with the VM option for the remote JVM. For example, if the remote JVM is listening (acts as a server), the debugger has to attach (act as a client).
+
+If you choose Listen to remote JVM, specify whether you want to automatically restart the debugger after the remote JVM has disconnected. This way, the debugger will always be ready to handle incoming connections.
+
+4. (for Windows) Optionally, specify the desired [transport](https://docs.oracle.com/javase/7/docs/technotes/guides/jpda/conninv.html#Transports). IntelliJ IDEA selects the appropriate transport automatically, so you don't need to configure it unless you have special requirements regarding the communication method.
+
+5. Specify the host and the port of the remote JVM. Both IPv4 and IPv6 are supported. Make sure that the port is specified correctly, is not in use, and not blocked by a firewall.
+
+6. Specify the module to look for the sources. IntelliJ IDEA will first check the selected module, then the other modules, if any. Sources are matched using fully-qualified class names. If there is no match by the fully-qualified name, IntelliJ IDEA tries to find a match by the file name.
+
+7. Optionally, configure logging. For log settings, refer to [Logs](https://www.jetbrains.com/help/idea/setting-log-options.html.md).
+
+8. If you haven't yet configured the debug agent for the debuggee JVM, you can copy the required VM option from the Command line arguments for remote JVM field.
+
+![debug-agent-option.png](https://resources.jetbrains.com/help/img/idea/2026.3/debug-agent-option.png)
+
+<a id="start-rc"></a>
+
+Procedure: Start the run/debug configuration
+
+1. Make sure that the host application is up and running and has been started with the [VM option that adds the debug agent](#debug-agent).
+
+2. [Launch](https://www.jetbrains.com/help/idea/starting-the-debugger-session.html.md) the run/debug configuration [you created
+earlier](#create-rc).
+
+![debug_select_rc.png](https://resources.jetbrains.com/help/img/idea/2026.3/debug_select_rc.png)
+

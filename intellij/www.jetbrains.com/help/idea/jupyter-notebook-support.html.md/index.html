@@ -1,0 +1,216 @@
+# Jupyter notebook support
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **Warning:**
+> The following is only valid when the Python and Jupyter plugins are [installed and enabled](https://www.jetbrains.com/help/idea/managing-plugins.html.md)!
+
+With Jupyter Notebook integration available in IntelliJ IDEA through the [Python](https://plugins.jetbrains.com/plugin/631-python) and [Jupyter](https://plugins.jetbrains.com/plugin/22814-jupyter) plugins, you can edit, execute, and debug notebook source code and examine execution outputs including stream data, images, and other media.
+
+Notebook support in IntelliJ IDEA includes:
+
+* Coding assistance: * Error and syntax [highlighting](https://www.jetbrains.com/help/idea/code-inspection.html.md). * [Code completion](https://www.jetbrains.com/help/idea/auto-completing-code.html.md). * Ability to create [line comments](https://www.jetbrains.com/help/idea/working-with-source-code.html.md) [Comment with Line Comment shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "CommentByLineComment").
+
+* Ability to execute [IPython](http://ipython.org/ipython-doc/stable/overview.html) commands in the [Python console](https://www.jetbrains.com/help/idea/console-python-console.html.md).
+
+* Dedicated [Jupyter Notebook Debugger](https://www.jetbrains.com/help/idea/running-jupyter-notebook-cells.html.md#debug-notebook).
+
+* Shortcuts for basic operations with Jupyter notebooks.
+
+* Ability to recognize `.ipynb` files and mark them with the ![Jupyter icon](https://resources.jetbrains.com/help/img/idea/2026.3/python-jupyter.icons.org.jetbrains.plugins.notebooks.jupyter.expui.jupyterNotebook.svg) icon.
+
+* Jupyter-specific [AI features](https://www.jetbrains.com/help/ai-assistant/ai-in-jupyter-notebooks.html).
+
+<a id="get-started"></a>
+
+## Quick start
+
+To start working with Jupyter notebooks in IntelliJ IDEA:
+
+Procedure:
+
+1. [Create a new Python project](https://www.jetbrains.com/help/idea/creating-empty-python-project.html.md), specify a [Python interpreter](https://www.jetbrains.com/help/idea/configuring-python-sdk.html.md), and install the  jupyter package.
+
+2. Open or [create](https://www.jetbrains.com/help/idea/editing-jupyter-notebook-files.html.md#create-notebook-file) an `.ipynb` file.
+
+3. [Add and edit](https://www.jetbrains.com/help/idea/editing-jupyter-notebook-files.html.md) source cells.
+
+4. [Execute](https://www.jetbrains.com/help/idea/running-jupyter-notebook-cells.html.md#execute-cell) any of the code cells to launch the Jupyter server.
+
+<a id="ui"></a>
+
+## Get familiar with the user interface
+
+<a id="toolbar"></a>
+
+### Jupyter notebook toolbar
+
+The Jupyter notebook toolbar provides quick access to all basic operations with notebooks.
+
+You can customize the toolbar by adding, removing, and rearranging actions:
+
+1. Click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.actions.more.svg)More on the notebook toolbar.
+
+2.  Do one of the following:
+
+* Select Customize Toolbar, then select the action from the list. It will be added to the toolbar.
+
+* Select `Customize Toolbar | Customize Jupyter Toolbar...` to open a dialog where you can add or remove additional actions. For more information, refer to [Menus and toolbars](https://www.jetbrains.com/help/idea/customize-actions-menus-and-toolbars.html.md).
+
+| Item | Description |
+| --- | --- |
+| ![Code Cell Below](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg)   Code Cell Below    | Adds a code cell below the selected cell. |
+| ![Move Cell Up](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.up.svg)   Move Cell Up    | Moves the current cell up. |
+| ![Move Cell Down](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.down.svg)   Move Cell Down    | Moves the current cell down. |
+| ![Run Cell and Select Below](https://resources.jetbrains.com/help/img/idea/2026.3/python-jupyter.icons.com.jetbrains.python.jupyter.expui.runAndSelect.svg)   Run Cell and Select Below    | Executes this cell and selects a cell below. If there is no cell below, IntelliJ IDEA will create it. |
+| ![Run All](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.actions.runAll.svg)   Run All    |  Executes all cells in the notebook.  |
+| ![Restart Kernel](https://resources.jetbrains.com/help/img/idea/2026.3/python-jupyter.icons.com.jetbrains.python.jupyter.expui.restartKernel.svg)   Restart Kernel    |  Click this icon to [restart the currently running                     kernel](https://www.jetbrains.com/help/idea/configuring-jupyter-notebook.html.md#restart-kernel). |
+| ![Clear All Outputs](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.actions.clearCash.svg)   Clear All Outputs    | Clears all outputs in the notebook. |
+|  ![Create Gist](https://resources.jetbrains.com/help/img/idea/2026.3/app.vcs.vendors.github.svg)   Create Gist    | Opens the [Create Gist](https://www.jetbrains.com/help/idea/share-code-with-gists.html.md#create_gist) dialog. |
+| ![Go To Cell](https://resources.jetbrains.com/help/img/idea/2026.3/py_jupyter_go_to.png)  | Click this widget to navigate to the last executed cell. |
+| ![Configure Jupyter Server](https://resources.jetbrains.com/help/img/idea/2026.3/py_jupyter_servers.png)  | Shows the currently used Jupyter server. Click this widget and select `Configure Jupyter Server` to [set up](https://www.jetbrains.com/help/idea/configuring-jupyter-notebook.html.md#setup-managed-server) another local or remote Jupyter server. |
+| ![Open Jupyter Console](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.fileTypes.shell.svg)   Open Jupyter Console    | Opens the Jupyter Console tab of the [Jupyter                   tool window](#jupyter-tool-window). This button is enabled when you have started a Jupyter server for the current notebook. |
+| Additional actions |
+|  ![Cell type](https://resources.jetbrains.com/help/img/idea/2026.3/py_jupyter_cell_type.png)   Cell Type Selector    | Shows the type of the selected cell. Click to choose a different type and convert the cell accordingly. |
+| ![Delete Cell](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.delete.svg)   Delete Cell    | Deletes the current cell. |
+| ![Debug Cell](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.run.debug.svg)   Debug Cell    | Starts debugging for the selected cell. |
+| ![Select Cell Above](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.findAndShowPrevMatches.svg)   Select Cell Above    | Selects the cell above. |
+| ![Select Cell Below](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.findAndShowNextMatches.svg)   Select Cell Below    | Selects the cell below. |
+| ![Open Notebook in Browser](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.codeInsight.inlayGlobe.svg)   Open Notebook in Browser    | Opens the current notebook in a browser. |
+
+> **Note:**
+> To quickly access the [Jupyter General](https://www.jetbrains.com/help/idea/jupyter.html.md) settings page, click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.actions.more.svg) More on the notebook toolbar and select ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.settings.svg) Open Jupyter Settings...
+
+<a id="cells"></a>
+
+### Cells
+
+A cell contains a piece of either a code or Markdown text. When you run a code cell, you can view the cell output, which is the result of code execution:
+
+![Code cell](https://resources.jetbrains.com/help/img/idea/2026.3/py_codecell.png)
+
+Each cell includes its own toolbar, providing quick access to essential actions. By default, it appears when you hover over a cell.
+
+![Cell toolbar](https://resources.jetbrains.com/help/img/idea/2026.3/py_cell_toolbar.png)
+
+You can also make the toolbar always appear for the selected cell. To do that, go to `Settings | Jupyter | Jupyter General` and enable the Show the toolbar for the selected cell option.
+
+For long cells, you can keep the toolbar visible in the upper-right corner of the editor while you scroll. For that, go to `Settings | Jupyter | Jupyter General` and select the Cell toolbar sticky checkbox.
+
+![Cell toolbar settings](https://resources.jetbrains.com/help/img/idea/2026.3/py_cell_toolbar_settings.png)
+
+Cell toolbar consists of the following elements:
+
+* Actions available directly on the toolbar.
+
+* Additional actions in the context menu. To open the context menu, click ![More](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.actions.more.svg) on the cell toolbar.
+
+The actions available on the toolbar and in the context menu vary depending on the type of cell:
+
+Code Cell Toolbar:
+
+| Item | Description |
+| --- | --- |
+| Toolbar actions |
+|  ![AI Edit Cell](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.ml.llm.core.icons.aiAssistantColored.svg)AI Edit Cell  |  Get AI assistance for code suggestions or improvements.  |
+|  ![Debug Cell](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.run.debug.svg) Debug Cell  |  Debug the code in the cell.  |
+|  ![Delete Cell](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.delete.svg) Delete Cell  |  Remove the current cell.  |
+| Context menu options |
+| Run Above Cells | Run the cells above the current one. |
+| Run Cell and Below | Run the current cell and the cells below. |
+| Move Cell Up | Move the current cell up. |
+| Move Cell Down | Move the current cell down. |
+| Merge Cell Above | Merge a current cell with the cell above. |
+| Merge Cell Below | Merge a current cell with the cell below. |
+| Split Cell | Split a cell into two at the caret position. |
+| Duplicate Cell Below | Duplicate the current cell and insert the copy below. |
+| Copy Cell | Copy the cell and add it to the clipboard. |
+| Cut Cell | Remove the cell and add it to the clipboard. |
+| Convert Cell to Markdown | Change the type of the current cell to Markdown. |
+| Convert Cell to SQL | Change the type of the current cell to SQL. |
+| Add Cell Tag | Add a tag to organize or manage the cell. |
+| Clear Output | Clear the output of the cell. |
+
+Markdown cell toolbar:
+
+| Item | Description |
+| --- | --- |
+| Toolbar actions |
+|  ![AI Edit Cell](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.ml.llm.core.icons.aiAssistantColored.svg)AI Edit Cell  |  Get AI assistance for code suggestions or improvements.  |
+|  ![Edit](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.edit.svg) Edit  |  Switch to [edit mode](https://www.jetbrains.com/help/idea/editing-jupyter-notebook-files.html.md#edit-mode).  |
+|  ![Run Section](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.gutter.run.svg) Run Section  |  Execute all cells within a Markdown section.  |
+|  ![Delete Cell](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.delete.svg) Delete Cell  |  Remove the current cell.  |
+| Context menu options |
+| Add Cell Tag | Add a tag to organize or manage the cell. |
+| Duplicate Cell Below | Duplicate the current cell and insert the copy below. |
+| Move Cell Up | Move the current cell up. |
+| Move Cell Down | Moves the current cell one down. |
+| Copy Cell | Copy the cell and add it to the clipboard. |
+| Cut Cell | Remove the cell and add it to the clipboard. |
+
+<a id="customize-cell-toolbar"></a>
+
+Procedure: Customize cell toolbar
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Appearance & Behavior | Menus and Toolbars`.
+
+Alternatively, click ![More](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.moreVertical.svg) on the toolbar and select Customize Cell Toolbar.
+
+2. Add or remove actions under Customize Jupyter Cell Toolbar.
+
+For more information, refer to [Menus and toolbars](https://www.jetbrains.com/help/idea/customize-actions-menus-and-toolbars.html.md).
+
+3. Click OK to apply the changes and close the window, or click Apply  to keep the window open.
+
+<a id="jupyter-tool-window"></a>
+
+### Jupyter tool window
+
+Jupyter tool window appears when you have any of the Jupyter servers [launched](https://www.jetbrains.com/help/idea/configuring-jupyter-notebook.html.md#run-notebook)  . The Server tab of this window shows the current state of the Jupyter server and the link to the notebook in a browser.
+
+![Jupyter server tool window: the Server log tab](https://resources.jetbrains.com/help/img/idea/2026.3/py_jupyter_tool_window.png)
+
+It also provides controls to stop the running server (![Stop the server](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.stop.svg)) and launch the stopped server (![Run the server](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.gutter.run.svg)).
+
+<a id="jupyter-console"></a>
+
+### Jupyter console
+
+You can execute commands in a Jupyter Console:
+
+Procedure:
+
+1. Click ![Open Jupyter Console](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.fileTypes.shell.svg) Open Jupyter Console on the [notebook toolbar](#toolbar). This button is enabled when you have started a Jupyter server for the current notebook. You can open one console for each notebook file.
+
+2. Type a command or a series of commands and press ![Execute Current Statement in One-Line Console](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.gutter.run.svg) on the console toolbar.
+
+The Variables tab provides a detailed report about variable values of the executed cell. The tab automatically opens when you launch the Jupyter console.
+
+![Jupyter tool window: the Variables tab](https://resources.jetbrains.com/help/img/idea/2026.3/py_jupyter_variable_view.png)
+
+<a id="jupyter-variables"></a>
+
+### Jupyter Variables tool window
+
+The Jupyter Variables tool window will appear each time you execute a cell. If you need to hide it permanently, go to `Settings | Jupyter | Jupyter General` and uncheck the Show Variables tool window on execution checkbox.
+
+![Jupyter Variables tool window](https://resources.jetbrains.com/help/img/idea/2026.3/py_jupyter_variables_tool_window.png)
+
+Procedure:
+
+In the Jupyter Variables tool window, you can view variable values and manage the list of variables:
+
+* Click ![Refresh Variables](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.refresh.svg) Refresh Variables to refresh the list of variables without rerunning code cells.
+
+![Refresh Variables](https://resources.jetbrains.com/help/img/idea/2026.3/py_jupyter_variables_tool_window_refresh.png)
+
+* To sort the variables by name or by type, click ![Sort By](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.objectBrowser.sortAlphabetically.svg) Sort By and select the required option from the list
+
+![Sort By](https://resources.jetbrains.com/help/img/idea/2026.3/py_jupyter_variables_tool_window_sort.png)
+
+## See also
+
+### External Links
+
+[Notebook support](http://nbviewer.ipython.org/github/ipython/ipython/blob/2.x/examples/Notebook/Index.ipynb) [Jupyter Hub](https://jupyterhub.readthedocs.io/en/latest/) [Running a notebook server](http://jupyter-notebook.readthedocs.io/en/latest/public_server.html)
+

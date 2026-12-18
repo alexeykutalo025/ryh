@@ -1,0 +1,313 @@
+# Apache Cassandra
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+Procedure: Enable the Database Tools and SQL plugin
+
+This functionality relies on the  Database Tools and SQL plugin, which  is bundled and enabled in IntelliJ IDEA   by default. If the relevant features are not available, make sure that you did not disable the plugin.
+
+> **Note:**
+> Database Tools and SQL functionality support is limited in IntelliJ IDEA without the Ultimate subscription.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Plugins`.
+
+2. Find the Database Tools and SQL plugin and click Enable.
+
+<a id="official_information_links"></a>
+
+Procedure: Official documentation and software
+
+* For full information about Apache Cassandra, refer to [the official documentation](https://cassandra.apache.org/doc/latest/).
+
+* To download Apache Cassandra database software, refer to [the official software downloads](https://cassandra.apache.org/_/download.html).
+
+Supported DBMS versions: 2.1–5.
+
+<a id="before_you_begin"></a>
+
+### Before you begin
+
+This topic presents a general procedure on how you can create a data source for the [connection](https://www.jetbrains.com/help/idea/connecting-to-a-database.html.md) to your Apache Cassandra database in IntelliJ IDEA, and run a test connection. It is assumed that you already have the necessary connection details and the database is up and running .
+
+For example, if you want to run a database on your machine and connect to that database, the corresponding DBMS software must be installed on the machine first.
+
+To learn about your DBMS software, refer to its [official documentation](#official_information_links).
+
+If you want to configure an SSL connection to Apache Cassandra, refer to [Create an Apache Cassandra data source with SSL](https://www.jetbrains.com/help/idea/how-to-connect-to-cassandra-with-ssl.html.md).
+
+These instructions use the default settings. To change them, follow the steps in [Create a data source by configuring all settings](#create_data_source_all_settings).
+
+<a id="create_data_source"></a>
+
+Procedure: Create a data source
+
+1. In the    Database   tool window   ,  click ![the New icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg)  New  on the toolbar. Navigate to  Data Source     and select Apache Cassandra  .
+
+2. If the Driver field says Not downloaded , click Download next to it to download drivers that are required to interact with a database.
+
+3. Specify the database connection details.
+
+1.
+
+In the Host, Port,  User , and Password    fields, type your connection details.
+
+2.   In the Keyspace field, enter the name of the keyspace that you want to connect to.
+
+If you need to use a JDBC URL with certain additional settings, paste it in the URL field. The general URL to use is as follows:
+
+* Format: `jdbc:cassandra://<host_address>:<port_number>/<keyspace_name>`
+
+* Example: `jdbc:cassandra://127.0.0.1:9042/myKeyspace`
+
+4. Ensure that the database connection can be established using the provided details. To do this, click the Test Connection  link at the bottom of the connection details section.
+
+If you encounter any connection issues, refer to the [Cannot connect to a database](https://www.jetbrains.com/help/idea/connectivity-problems.html.md) page.
+
+5. (Optional) By default, only the default     keyspace is  introspected and available to work with. If you also want to work with other      keyspaces , in the Schemas tab, select them for the introspection.
+
+![Schemas tab of the Data Sources and Drivers dialog](https://resources.jetbrains.com/help/img/idea/2026.3/db_connection_schemas_tab.png)
+
+6. Click OK to create the data source.
+
+![Database connection details](https://resources.jetbrains.com/help/img/idea/2026.3/db_connection_details_cassandra_default.png)
+
+Follow these instructions if the default settings do not suit your database, for example, if you need a different driver, connection type, or authentication method . They include all the steps in [Create a data source](#create_data_source) and also explain the settings that those steps leave at their defaults.
+
+<a id="create_data_source_all_settings"></a>
+
+Procedure: Create a data source by configuring all settings
+
+To connect to a database, create a data source that will store your connection details.
+
+1. Select the data source you want to create. You can do this using one of the following ways:
+
+* In the main menu, go to `File | New | Data Source` and select Apache Cassandra.
+
+* In the Database tool window , click ![the New icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) New on the toolbar. Navigate to Data Source and select Apache Cassandra.
+
+![Create a new data source](https://resources.jetbrains.com/help/img/idea/2026.3/create_new_data_source.png)
+
+2. In the General tab of Data Sources and Drivers dialog right pane, specify the driver and connection type.
+
+1.
+
+In the Driver list, leave the default driver option, unless another driver is required for your connection.
+
+2.
+
+From the Connection type list, select the connection type depending on the connection details that you have:
+
+* default: connect by using Host, Port, Keyspace, and URL.
+
+* URL only: connect by using only the URL.
+
+For the URL only [connection type](https://www.jetbrains.com/help/idea/data-sources-and-drivers-dialog.html.md#connection_type), the JDBC URL that you enter is used as is, including the database credentials.
+
+> **Note:**
+> For the URL only connection type, the JDBC URL  is stored in plain text as is, and is also available in [IDE log file](https://www.jetbrains.com/help/idea/troubleshooting-materials.html.md#locate-ide-log) and [data source information](https://www.jetbrains.com/help/idea/managing-data-sources.html.md#share-data-sources-between-different-ide-instances).
+
+For the other connection types, the JDBC URL is broken down into connection details. You can either specify them separately and use the automatically generated URL, or you can enter the URL directly in the corresponding field.
+
+![General tab of the Data Sources and Drivers dialog](https://resources.jetbrains.com/help/img/idea/2026.3/db_connection_general_tab.png)
+
+3. If the Driver field says Not downloaded , click Download next to it to download drivers that are required to interact with a database. For a direct download link, refer to the [JetBrains JDBC drivers](https://www.jetbrains.com/datagrip/jdbc-drivers/) page.
+
+Location for the downloaded JDBC drivers is the [IntelliJ IDEA configuration directory](https://www.jetbrains.com/help/idea/directories-used-by-the-ide-to-store-settings-caches-plugins-and-logs.html.md#config-directory).
+
+You can also use your drivers for the database instead of the provided ones. For more information about connecting to a database with your driver, refer to [Add a user driver to an existing connection](https://www.jetbrains.com/help/idea/jdbc-drivers.html.md#configure_a_jdbc_driver_for_an_existing_data_source).
+
+4. Specify the database connection details. Alternatively, paste the JDBC URL in the URL field.
+
+default:
+
+1.  In the Host field, type your server address.
+
+2.
+
+In the Port field, type the port of Apache Cassandra. The default port is 9042.
+
+> **Note:**
+> Real port numbers might be different on your system. Verify that you use a correct port number with your database administrator, server settings, or hosting provider.
+
+3.
+
+From the Authentication dropdown, select the authentication method that you want to use to authenticate the connection. The following options are available:
+
+* User & Password: by using your login and password.
+
+* No auth: authentication is not required.
+
+4.
+
+In the User and Password fields, type your user credentials.
+
+To use no password, leave the Password field empty.
+
+To delete a once entered password, right-click the Password field and select Set Empty.
+
+![the Set Empty context menu action](https://resources.jetbrains.com/help/img/idea/2026.3/db_connection_password_set_empty.png)
+
+5.   In the Keyspace field, enter the name of the keyspace that you want to connect to.
+
+6.
+
+In the URL field, IntelliJ IDEA generates the JDBC URL automatically using the values of other connection settings.
+
+If you need to use a JDBC URL with certain additional settings, paste it in the URL field. The general URL to use is as follows:
+
+* Format: `jdbc:cassandra://<host_address>:<port_number>/<keyspace_name>`
+
+* Example: `jdbc:cassandra://127.0.0.1:9042/myKeyspace`
+
+![Database connection details](https://resources.jetbrains.com/help/img/idea/2026.3/db_connection_details_cassandra_default.png)
+
+URL only:
+
+1.
+
+From the Authentication dropdown, select the authentication method that you want to use to authenticate the connection. The following options are available:
+
+* User & Password: by using your login and password.
+
+* No auth: authentication is not required.
+
+2.
+
+In the User and Password fields, type your user credentials.
+
+To use no password, leave the Password field empty.
+
+To delete a once entered password, right-click the Password field and select Set Empty.
+
+![the Set Empty context menu action](https://resources.jetbrains.com/help/img/idea/2026.3/db_connection_password_set_empty.png)
+
+3.
+
+In the URL field, IntelliJ IDEA generates the JDBC URL automatically using the values of other connection settings.
+
+If you need to use a JDBC URL with certain additional settings, paste it in the URL field. The general URL to use is as follows:
+
+* Format: `jdbc:cassandra://<host_address>:<port_number>/<keyspace_name>`
+
+* Example: `jdbc:cassandra://127.0.0.1:9042/myKeyspace`
+
+> **Warning:**
+> For  the URL only connection type, the URL field contents are stored in plain text, and are also available in the [IDE log file](https://www.jetbrains.com/help/idea/troubleshooting-materials.html.md#locate-ide-log) and  [data source settings file](https://www.jetbrains.com/help/idea/managing-data-sources.html.md#locate_the_datasources_xml_file).
+>
+>
+>
+> Use the designated fields  to provide your sensitive connection details  instead of putting them into the URL field.
+
+![Database connection details](https://resources.jetbrains.com/help/img/idea/2026.3/db_connection_details_cassandra_urlonly.png)
+
+For the reference information about connection settings and properties  on the General and other tabs of   Data Sources and Drivers  dialog (  [Data Source Properties shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "DatabaseView.PropertiesAction") ) , see [Connection settings and DBMS-specific properties](#reference) .
+
+5. Ensure that the database connection can be established using the provided details. To do this, click the Test Connection  link at the bottom of the connection details section.
+
+![Test Connection link](https://resources.jetbrains.com/help/img/idea/2026.3/db_test_connection_link.png)
+
+If you encounter any connection issues, refer to the [Cannot connect to a database](https://www.jetbrains.com/help/idea/connectivity-problems.html.md) page.
+
+6. (Optional) By default, only the default     keyspace is  introspected and available to work with. If you also want to work with other      keyspaces , in the Schemas tab, select them for the introspection.
+
+![Schemas tab of the Data Sources and Drivers dialog](https://resources.jetbrains.com/help/img/idea/2026.3/db_connection_schemas_tab.png)
+
+7. Click OK to create the data source.
+
+Find your new data source in the    Database   tool window   .
+
+* For more information about the Database tool window , see the corresponding [reference topic](https://www.jetbrains.com/help/idea/database-tool-window.html.md). > **Tip:** > To see more keyspaces under your new data source node, click the N of M button and select the ones you need. IntelliJ IDEA will introspect and show them. > > > > ![Select databases and schemas to introspect and display in the Database tool window](https://resources.jetbrains.com/help/img/idea/2026.3/connection_flow_show_databases_and_schemas.png)
+
+* For more information about working with database objects in IntelliJ IDEA, refer to [Database objects](https://www.jetbrains.com/help/idea/database-objects.html.md).
+
+* To write and run queries, open the default [query console](https://www.jetbrains.com/help/idea/query-consoles.html.md) by clicking the data source and pressing [Jump to Source shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditSource").
+
+* To view and edit data of a database object, open [Data editor and viewer](https://www.jetbrains.com/help/idea/data-editor-and-viewer.html.md) by double-clicking the object.
+
+<a id="reference"></a>
+
+## Connection settings and DBMS-specific properties
+
+<a id="connection_settings"></a>
+
+### Connection settings
+
+For the reference information about  connection settings (for example, Host, Port, and so on) on the General and other tabs of   Data Sources and Drivers  dialog (  [Data Source Properties shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "DatabaseView.PropertiesAction") ) , see  [Data Sources](https://www.jetbrains.com/help/idea/data-sources-and-drivers-dialog.html.md#db).
+
+<a id="dbms_specific_properties"></a>
+
+### DBMS-specific properties
+
+<a id="general_tab"></a>
+
+#### General tab
+
+| Item | Description | Connection type |
+| --- | --- | --- |
+| Keyspace |     In Apache Cassandra, a keyspace is a namespace that defines a replication strategy. For more information, refer to the [Apache Cassandra official documentation](https://cassandra.apache.org/doc/4.1/cassandra/cql/cql_singlefile.html#createKeyspaceStmt).     | default |
+
+<a id="jdbc_url_parameters"></a>
+
+#### JDBC URL parameters
+
+To configure additional driver properties, add the corresponding JDBC URL parameter to the JDBC URL in URL field. Multiple parameters are separated with `&`.
+
+* Format: `jdbc:cassandra://<host_address>:<port_number>/<keyspace_name>?<parameter_01>=<value_01>&<parameter_02>=<value_02>`.
+
+* Example: `jdbc:cassandra://127.0.0.1:9042/myKeyspace?requesttimeout=5000&connecttimeout=10000`.
+
+requesttimeout
+: Specifies how long the driver waits for a request to complete, in milliseconds.
+
+connecttimeout
+: Specifies the timeout for establishing a driver connection, in milliseconds.
+
+localdatacenter
+: Specifies the datacenter that the load-balancing policy treats as local. The value must match the datacenter name reported by the Apache Cassandra topology.
+
+consistency
+: Sets the default consistency level for statements created by the connection. Possible values:
+:
+:
+:
+: * `ANY`
+:
+: * `ONE`
+:
+: * `TWO`
+:
+: * `THREE`
+:
+: * `QUORUM`
+:
+: * `ALL`
+:
+: * `LOCAL_ONE`
+:
+: * `LOCAL_QUORUM`
+:
+: * `EACH_QUORUM`
+:
+: * `SERIAL`
+:
+: * `LOCAL_SERIAL`
+
+tcpnodelay
+: Enables the Nagle's algorithm. Possible values: `true`, `false`. Default: `true`.
+
+keepalive
+: Enables TCP keep-alive probes on driver connections. Possible values: `true`, `false`. Default: `true`.
+
+reconnection
+: Sets the policy used when the driver reconnects to unavailable nodes. For example, `ExponentialReconnectionPolicy((long)<base_delay>,(long)<maximum_delay>)` or `ConstantReconnectionPolicy((long)<delay>)`. `<base_delay>`, `<maximum_delay>`, and `<delay>` values are in seconds.
+
+## See also
+
+### Reference
+
+[Data sources and their elements](https://www.jetbrains.com/help/idea/database-tool-window.html.md#icons-for-data-sources-and-their-elements) [Data Sources and Drivers dialog](https://www.jetbrains.com/help/idea/data-sources-and-drivers-dialog.html.md)
+
+### Tool Windows
+
+[Database tool window](https://www.jetbrains.com/help/idea/database-tool-window.html.md)
+

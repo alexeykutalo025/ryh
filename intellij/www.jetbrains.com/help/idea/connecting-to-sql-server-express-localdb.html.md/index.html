@@ -1,0 +1,209 @@
+# Microsoft SQL Server LocalDB
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+Procedure: Enable the Database Tools and SQL plugin
+
+This functionality relies on the  Database Tools and SQL plugin, which  is bundled and enabled in IntelliJ IDEA   by default. If the relevant features are not available, make sure that you did not disable the plugin.
+
+> **Note:**
+> Database Tools and SQL functionality support is limited in IntelliJ IDEA without the Ultimate subscription.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Plugins`.
+
+2. Find the Database Tools and SQL plugin and click Enable.
+
+<a id="official_information_links"></a>
+
+Procedure: Official documentation
+
+* For full information about Microsoft SQL Server LocalDB, refer to [the official documentation](https://learn.microsoft.com/en-us/sql/database-engine/configure-windows/sql-server-express-localdb).
+
+<a id="before_you_begin"></a>
+
+### Before you begin
+
+This topic presents a general procedure on how you can create a data source for the [connection](https://www.jetbrains.com/help/idea/connecting-to-a-database.html.md) to your Microsoft SQL Server LocalDB database in IntelliJ IDEA, and run a test connection. It is assumed that you already have the necessary connection details and the database is up and running .
+
+To learn about your DBMS software, refer to its [official documentation](#official_information_links).
+
+<a id="connect-to-localdb-database"></a>
+
+Procedure: Connect to a Microsoft SQL Server LocalDB database
+
+To connect to a database, create a data source that will store your connection details.
+
+1. Select the data source you want to create. You can do this using one of the following ways:
+
+* In the main menu, go to `File | New | Data Source` and select Microsoft SQL Server LocalDB.
+
+* In the Database tool window , click ![the New icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) New on the toolbar. Navigate to Data Source and select Microsoft SQL Server LocalDB.
+
+![Create a new data source](https://resources.jetbrains.com/help/img/idea/2026.3/create_new_data_source.png)
+
+2. In the General tab of Data Sources and Drivers dialog right pane, specify the driver and connection type.
+
+1.
+
+In the Driver list, leave the default driver option, unless another driver is required for your connection.
+
+2.
+
+From the Connection type list, select the connection type depending on the connection details that you have:
+
+* default: connect by using Instance, Database, and URL.
+
+* URL only: connect by using only the URL.
+
+For the URL only [connection type](https://www.jetbrains.com/help/idea/data-sources-and-drivers-dialog.html.md#connection_type), the JDBC URL that you enter is used as is, including the database credentials.
+
+> **Note:**
+> For the URL only connection type, the JDBC URL  is stored in plain text as is, and is also available in [IDE log file](https://www.jetbrains.com/help/idea/troubleshooting-materials.html.md#locate-ide-log) and [data source information](https://www.jetbrains.com/help/idea/managing-data-sources.html.md#share-data-sources-between-different-ide-instances).
+
+For the other connection types, the JDBC URL is broken down into connection details. You can either specify them separately and use the automatically generated URL, or you can enter the URL directly in the corresponding field.
+
+![General tab of the Data Sources and Drivers dialog](https://resources.jetbrains.com/help/img/idea/2026.3/db_connection_general_tab.png)
+
+3. If the Driver field says Not downloaded , click Download next to it to download drivers that are required to interact with a database. For a direct download link, refer to the [JetBrains JDBC drivers](https://www.jetbrains.com/datagrip/jdbc-drivers/) page.
+
+Location for the downloaded JDBC drivers is the [IntelliJ IDEA configuration directory](https://www.jetbrains.com/help/idea/directories-used-by-the-ide-to-store-settings-caches-plugins-and-logs.html.md#config-directory).
+
+You can also use your drivers for the database instead of the provided ones. For more information about connecting to a database with your driver, refer to [Add a user driver to an existing connection](https://www.jetbrains.com/help/idea/jdbc-drivers.html.md#configure_a_jdbc_driver_for_an_existing_data_source).
+
+4. Specify the database connection details. Alternatively, paste the JDBC URL in the URL field.
+
+default:
+
+1.
+
+From the Instance list, select the instance to connect to.
+
+2.
+
+From the Authentication dropdown, select the authentication method that you want to use to authenticate the connection. The following options are available:
+
+* User & Password: by using your login and password.
+
+* Windows credentials: use the current Windows user's credentials for authentication.
+
+* Kerberos: use Kerberos for authentication. Requires a Kerberos server and authentication with `kinit`.
+
+* No auth: authentication is not required.
+
+* Domain credentials: use Windows domain authentication for the connection (Domain, User, and Password). For more information about Windows domain authentication, refer to [the Microsoft SQL Server data source tutorial](https://www.jetbrains.com/help/idea/db-tutorial-connecting-to-ms-sql-server.html.md#connect-by-using-windows-domain-authentication).
+
+3.
+
+In the User and Password fields, type your user credentials.
+
+To use no password, leave the Password field empty.
+
+To delete a once entered password, right-click the Password field and select Set Empty.
+
+![the Set Empty context menu action](https://resources.jetbrains.com/help/img/idea/2026.3/db_connection_password_set_empty.png)
+
+4.   In the Database field, type the database name to which you want to connect.
+
+5.
+
+In the URL field, IntelliJ IDEA generates the JDBC URL automatically using the values of other connection settings.
+
+If you need to use a JDBC URL with certain additional settings, paste it in the URL field. The general URL to use is as follows:
+
+* Format: `jdbc:jtds:sqlserver://./<database_name>`
+
+* Example: `jdbc:jtds:sqlserver://./myDatabase`
+
+![Database connection details](https://resources.jetbrains.com/help/img/idea/2026.3/db_connection_details_microsoft_sql_localdb_default.png)
+
+URL only:
+
+1.
+
+From the Authentication dropdown, select the authentication method that you want to use to authenticate the connection. The following options are available:
+
+* User & Password: by using your login and password.
+
+* Windows credentials: use the current Windows user's credentials for authentication.
+
+* Kerberos: use Kerberos for authentication. Requires a Kerberos server and authentication with `kinit`.
+
+* No auth: authentication is not required.
+
+* Domain credentials: use Windows domain authentication for the connection (Domain, User, and Password). For more information about Windows domain authentication, refer to [the Microsoft SQL Server data source tutorial](https://www.jetbrains.com/help/idea/db-tutorial-connecting-to-ms-sql-server.html.md#connect-by-using-windows-domain-authentication).
+
+2.
+
+In the User and Password fields, type your user credentials.
+
+To use no password, leave the Password field empty.
+
+To delete a once entered password, right-click the Password field and select Set Empty.
+
+![the Set Empty context menu action](https://resources.jetbrains.com/help/img/idea/2026.3/db_connection_password_set_empty.png)
+
+3.
+
+In the URL field, IntelliJ IDEA generates the JDBC URL automatically using the values of other connection settings.
+
+If you need to use a JDBC URL with certain additional settings, paste it in the URL field. The general URL to use is as follows:
+
+* Format: `jdbc:jtds:sqlserver://./<database_name>`
+
+* Example: `jdbc:jtds:sqlserver://./myDatabase`
+
+> **Warning:**
+> For  the URL only connection type, the URL field contents are stored in plain text, and are also available in the [IDE log file](https://www.jetbrains.com/help/idea/troubleshooting-materials.html.md#locate-ide-log) and  [data source settings file](https://www.jetbrains.com/help/idea/managing-data-sources.html.md#locate_the_datasources_xml_file).
+>
+>
+>
+> Use the designated fields  to provide your sensitive connection details  instead of putting them into the URL field.
+
+![Database connection details](https://resources.jetbrains.com/help/img/idea/2026.3/db_connection_details_microsoft_sql_localdb_urlonly.png)
+
+For the reference information about connection settings and properties  on the General and other tabs of   Data Sources and Drivers  dialog (  [Data Source Properties shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "DatabaseView.PropertiesAction") ) , see [Connection settings and DBMS-specific properties](#reference) .
+
+5. Ensure that the database connection can be established using the provided details. To do this, click the Test Connection  link at the bottom of the connection details section.
+
+![Test Connection link](https://resources.jetbrains.com/help/img/idea/2026.3/db_test_connection_link.png)
+
+If you encounter any connection issues, refer to the [Cannot connect to a database](https://www.jetbrains.com/help/idea/connectivity-problems.html.md) page.
+
+6. (Optional) By default, only the default database and schema are      introspected and available to work with. If you also want to work with other databases and schemas      , in the Schemas tab, select them for the introspection.
+
+![Schemas tab of the Data Sources and Drivers dialog](https://resources.jetbrains.com/help/img/idea/2026.3/db_connection_schemas_tab.png)
+
+7. Click OK to create the data source.
+
+<a id="reference"></a>
+
+## Connection settings and DBMS-specific properties
+
+<a id="connection_settings"></a>
+
+### Connection settings
+
+For the reference information about  connection settings (for example, Host, Port, and so on) on the General and other tabs of   Data Sources and Drivers  dialog (  [Data Source Properties shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "DatabaseView.PropertiesAction") ) , see  [Data Sources](https://www.jetbrains.com/help/idea/data-sources-and-drivers-dialog.html.md#db).
+
+<a id="dbms_specific_properties"></a>
+
+### DBMS-specific properties
+
+<a id="general_tab"></a>
+
+#### General tab
+
+| Item | Description | Connection type |
+| --- | --- | --- |
+| Instance |     The list of instances available to connect to. For more information about instances, refer to [MS SQL Server official documentation](https://learn.microsoft.com/en-us/sql/database-engine/configure-windows/database-engine-instances-sql-server).     | default |
+
+## See also
+
+### Reference
+
+[Data sources and their elements](https://www.jetbrains.com/help/idea/database-tool-window.html.md#icons-for-data-sources-and-their-elements) [Data Sources and Drivers dialog](https://www.jetbrains.com/help/idea/data-sources-and-drivers-dialog.html.md)
+
+### Tool Windows
+
+[Database tool window](https://www.jetbrains.com/help/idea/database-tool-window.html.md)
+

@@ -1,0 +1,136 @@
+# Testing TypeScript
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+Starting with version 20, Node.js comes shipped with a stable version of the [built-in Node.js test runner](https://nodejs.org/en/blog/announcements/v20-release-announce#stable-test-runner). IntelliJ IDEA supports integration with the built-in test runner, so you can run your tests without installing and configuring any third-party frameworks.
+
+IntelliJ IDEA provides out-of-the-box configuration for the [ts-node](https://typestrong.org/ts-node/) and [tsx](https://tsx.is/) loaders, so you can run and debug your TypeScript tests without previously compiling them into JavaScript. Alternatively, you can install a custom loader and configure it as described in [Create a Node.js Test Runner run/debug
+configuration](#ts_test_custom_loader).
+
+You can run and debug tests right from the editor or launch a run/debug configuration of the type Node.js Test Runner.
+
+<a id="ts_test_node_native_runner_before_you_start"></a>
+
+## Before you start
+
+<a id="ts_test_node_native_runner_before_you_start_steps"></a>
+
+Procedure:
+
+1. Make sure you have Node.js version 20 or later installed on your computer and configured as a [local Node.js runtime](https://www.jetbrains.com/help/idea/developing-node-js-applications.html.md#ws_node_configure_local_node_interpreter).
+
+2. Install a loader.    In your command-line shell or in the embedded Terminal ([ActivateTerminalToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateTerminalToolWindow")) , type:
+
+* `npm install --save-dev ts-node` to install `ts-node`
+
+* `npm install --save-dev tsx` to install `tsx`
+
+<a id="ts_test_node_native_test_runner_run_from_editor"></a>
+
+## Run tests from the editor
+
+<a id="ts_test_node_native_test_runner_run_from_editor_steps"></a>
+
+Procedure:
+
+* To run a test, click ![the Run test icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.gutter.run.svg) in the gutter next to it and then select Run '<test name>' from the list.
+
+![Run tests from the editor with Node.js built-in test runner](https://resources.jetbrains.com/help/img/idea/2026.3/ts_test_node_test_runner_run_test_from_editor.animated.gif)
+
+* To run all test in a suite, click ![the Run All tests icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.actions.runAll.svg) in the gutter next to it and select Run '<suite name>' from the list.
+
+![Run suites from the editor with Node.js built-in test runner](https://resources.jetbrains.com/help/img/idea/2026.3/ts_test_node_test_runner_run_suite_from_editor.animated.gif)
+
+> **Tip:**
+> Note that gutter icons change depending on the state of the tests and suites they launch, see [Performing tests](https://www.jetbrains.com/help/idea/performing-tests.html.md#gutter_icons_test_status) for details.
+
+<a id="ts_test_node_native_test_runner_run_configuration"></a>
+
+## Run tests via a run configuration
+
+Running tests via a run/debug configuration is helpful when you need to run tests from several test files. Another advantage of using a run/debug configuration is the option to configure a custom loader.
+
+![Node.js Test Runner run/debug configuration](https://resources.jetbrains.com/help/img/idea/2026.3/ts_test_node_js_test_runner_run_config.png)
+
+You can create a run/debug configuration yourself or save, edit, and reuse a [temporary
+run/debug
+configuration](https://www.jetbrains.com/help/idea/run-debug-configuration.html.md#temp_config) of the type Node.js Test Runner that IntelliJ IDEA creates when you run a test or a suite from the editor.
+
+<a id="ts_test_node_native_test_runner_run_configuration_create"></a>
+
+Procedure:
+
+1. Go to `Run | Edit Configurations`. Alternatively, select Edit Configurations from the Run widget on the toolbar.
+
+![Open the Edit Configurations dialog](https://resources.jetbrains.com/help/img/idea/2026.3/ws_client_ts_run_config_create.png)
+
+Alternatively, select a previously generated temporary run/debug configuration.
+
+2. In the Edit Configurations dialog that opens,    click the Add button (![the Add button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg)) on the toolbar and select Node.js Test Runner from the list.
+
+The Run/Debug Configurations: Node.js Test Runner dialog opens.
+
+3. Specify the Node.js runtime to use, the working directory, and select the range of tests to run.
+
+4. From the Language list, select TypeScript.
+
+5. From the Loader list, select the loader to use. By default, integration with [tsx](https://tsx.is/) and [ts-node](https://typestrong.org/ts-node/) is provided out-of-the-box.
+
+Alternatively, install and configure a custom loader. For example, install [jiti](https://github.com/unjs/jiti) and type `-r jiti/register` in the Node options field.
+
+![TypeScript tests: configure a custom loader](https://resources.jetbrains.com/help/img/idea/2026.3/ts_test_node_js_test_runner_run_config_custom_loader.png)
+
+6. Click Run.
+
+Alternatively, from the Run widget, select an existing run/debug configuration and click ![the Debug icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.debug.svg) next to it.
+
+<a id="ts_test_node_native_test_runner_test_results"></a>
+
+## Examine test results
+
+Test results are shown in the Run tool window.
+
+![Test results](https://resources.jetbrains.com/help/img/idea/2026.3/ws_ts_test_results.png)
+
+Learn more from [Explore test results](https://www.jetbrains.com/help/idea/viewing-and-exploring-test-results.html.md).
+
+<a id="ts_test_node_native_test_runner_run_rerun"></a>
+
+## Rerun tests
+
+<a id="ts_test_node_native_test_runner_run_rerun_steps"></a>
+
+Procedure:
+
+* To rerun a single test, select it in the Run tool window and select Run '<test name>' from its context menu or press [Rerun Tests shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "RerunTests").
+
+![Rerun a single test from the Run tool window](https://resources.jetbrains.com/help/img/idea/2026.3/ts_testing_node_test_runner_rerun_test_from_run_tool_window.png)
+
+Alternatively, use the gutter icon next to the test to rerun. Click ![the Run Ignored Test icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.gutter.runFailed.svg), ![the Rerun Failed Test icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.gutter.runError.svg) or ![the Rerun Successful Test icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.gutter.runSuccess.svg) to rerun an ignored, failed, or successful test and select Run '<test name>' from the list.
+
+![Rerun a single test from the gutter](https://resources.jetbrains.com/help/img/idea/2026.3/ts_testing_node_test_runner_rerun_test_editor.animated.gif)
+
+* To rerun the whole suite, click the gutter icon next to the suite and select Run '<suite name>' from the list.
+
+![Rerun suite from the gutter](https://resources.jetbrains.com/help/img/idea/2026.3/ts_testing_node_test_runner_rerun_suite_editor.animated.gif)
+
+* To rerun all the tests from the previous session, click ![The Rerun '<suite name>' icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.rerun.svg) on the toolbar of the Run tool window.
+
+![Rerun test suite](https://resources.jetbrains.com/help/img/idea/2026.3/ts_testing_node_test_runner_rerun_suite_toolbar_icon.png)
+
+<a id="ts_test_node_native_test_runner_debug"></a>
+
+## Debug tests
+
+Procedure:
+
+1. Set the [breakpoints](https://www.jetbrains.com/help/idea/using-breakpoints.html.md) as necessary.
+
+2. Start debugging:
+
+* To debug a test, click ![the Run test icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.gutter.run.svg) in the gutter next to the test and then select Debug '<test name>' from the list.
+
+* To debug all tests in a suite, click ![the Run test icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.gutter.run.svg) in the gutter next to the suite and then select Debug '<suite name>' from the list. ![TypeScript testing: debug a suite from the editor](https://resources.jetbrains.com/help/img/idea/2026.3/ts_test_node_test_runner_debug_suite_from_editor.png)
+
+* Alternatively, create a run/debug configuration of the type Node.js Test Runner [as described above](#ts_test_node_native_test_runner_run_configuration_create), select it from the Run widget, and click ![the Debug icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.run.debug.svg) next to it. ![TypeScript testing: debug test via a run/debug configuration](https://resources.jetbrains.com/help/img/idea/2026.3/ts_test_node_test_runner_debug_suite_from_rc.png)
+

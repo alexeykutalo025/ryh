@@ -1,0 +1,175 @@
+# Sass and SCSS in Compass applications
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> Available in IntelliJ IDEA with the Ultimate subscription: [download](https://www.jetbrains.com/idea/download/) to try or [explore the features](https://www.jetbrains.com/products/compare/?product=idea&product=idea-ult).
+>
+>
+>
+>
+>
+> Required plugins:
+>
+>
+>
+> `Compass`, `File Watchers` -    install the plugins on the Settings | Plugins page.     The plugins are available only in IntelliJ IDEA with the Ultimate subscription.
+
+> **Warning:**
+> Since IntelliJ IDEA 2020.1, Compass support in the IDE has been deprecated.
+>
+>
+>
+> However, Compass support is still available through the Compass plugin, which can be installed on the Settings | Plugins page as described in [Installing plugins from JetBrains Marketplace](https://www.jetbrains.com/help/idea/managing-plugins.html.md#install_plugin_from_repo).
+
+With [Compass support](http://compass-style.org/) in IntelliJ IDEA, your Sass or SCSS Style Sheets in Compass applications are compiled into CSS automatically.
+
+<a id="compassPrerequisites"></a>
+
+## Before you start
+
+<a id="compassPrerequisites_steps"></a>
+
+Procedure:
+
+1. [Download and install Ruby](http://www.ruby-lang.org/en/downloads/).
+
+2. Install the Compass and File Watchers plugins on the Settings | Plugins page, as described in [Installing plugins from
+JetBrains Marketplace](https://www.jetbrains.com/help/idea/managing-plugins.html.md#install_plugin_from_repo).     The plugins are available only in IntelliJ IDEA with the Ultimate subscription.
+
+<a id="compass_installation"></a>
+
+## Installing Compass
+
+Procedure:
+
+* In your command-line shell or in the embedded Terminal ([ActivateTerminalToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateTerminalToolWindow")) , type:
+
+`gem install compass`
+
+Compass is installed in the folder where Ruby executable file and the `gem.bat` file are stored.
+
+<a id="compass_create_new_app"></a>
+
+## Creating a new Compass application
+
+If you have no Compass application yet, you can create it or add Compass support to an empty IntelliJ IDEA project. In either case, a `conf.rb` configuration file is generated.
+
+Procedure:
+
+* In your command-line shell or in the embedded Terminal ([ActivateTerminalToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateTerminalToolWindow")) , type:
+
+`compass create <the name of the application to be created>`
+
+* Create an empty IntelliJ IDEA project  ,    open your command-line shell or  the embedded Terminal ([ActivateTerminalToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateTerminalToolWindow"))  , and type:
+
+```SHELL
+cd <application folder>
+compass init
+```
+
+<a id="ws_compass_enable_support"></a>
+
+Procedure: Activate Compass-aware support in your application
+
+1. Open a `.sass` or `.scss` file, click the red bulb next to the `@import 'compass'` statement or press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions"), and then choose Configure Compass from the suggestion list.
+
+> **Tip:**
+> Alternatively,   in the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")), go to Languages & Frameworks | Style Sheets | Compass.
+
+2. Select the Enable Compass support checkbox, and specify the paths to the Compass executable file and to the `conf.rb`  configuration file.
+
+<a id="compass_start_with_existing_compass_app"></a>
+
+## Starting with an existing Compass application
+
+<a id="compass_open_exisitng_app"></a>
+
+Procedure: Open the application sources that are already on your machine
+
+* Click Open on the  IntelliJ IDEA Home screen or select `File | Open`   from the main menu. In the dialog that opens, select the folder where your sources are stored.
+
+<a id="compass_check_out_from_vcs"></a>
+
+Procedure: Check out the application sources from your version control
+
+1. Click Clone Repository on the  IntelliJ IDEA Home screen.
+
+Alternatively, select  `File | New | Get from Version Control` or  `Git | Clone…` or `VCS | Get from Version Control` from the main menu.
+
+Instead of Git in the main menu, you may see any other Version Control System that is associated with your project. For example, Mercurial or Perforce.
+
+2. In the dialog that opens, select your version control system from the list and specify the repository to check out the application sources from. For more information, refer to [Check out a
+project (clone)](https://www.jetbrains.com/help/idea/manage-projects-hosted-on-github.html.md#clone-from-GitHub).
+
+<a id="compass_compiling_sass_scss"></a>
+
+## Compiling Sass and SCSS
+
+To compile your code automatically, you need to install a compiler and configure a [Compass Sass or Compass SCSS File Watcher](#compass_create_file_watcher) which will track changes to your files and run the compiler.
+
+> **Tip:**
+> You can also use the compiler from the command line or [configure it as a third-party tool](https://www.jetbrains.com/help/idea/configuring-third-party-tools.html.md).
+
+When you open a file, IntelliJ IDEA checks whether an applicable File Watcher is available in the current project. If such File Watcher is configured but disabled, IntelliJ IDEA displays a popup that informs you about the configured File Watcher and suggests to enable it.
+
+If an applicable File Watcher is configured and enabled in the current project, IntelliJ IDEA starts the compiler automatically upon the event specified in the [New Watcher dialog](https://www.jetbrains.com/help/idea/new-watcher-dialog.html.md).
+
+* If the Auto-save edited files to trigger the watcher checkbox is selected, the File Watcher is invoked as soon as any changes are made to the source code.
+
+* If the Auto-save edited files to trigger the watcher checkbox is cleared, the File Watcher is started upon save (`File | Save All`, [Save All shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "SaveAll")) or when you move focus from IntelliJ IDEA (upon frame deactivation).
+
+Learn more from [File Watchers](https://www.jetbrains.com/help/idea/using-file-watchers.html.md).
+
+IntelliJ IDEA creates a separate file with the generated output. The file has the name of the source Sass or SCSS file and the extension `.css`. The location of the generated files is defined in the Output paths to refresh field of the [New Watcher dialog](https://www.jetbrains.com/help/idea/new-watcher-dialog.html.md). However, in the Project Tree, they are shown under the source file which is now displayed as a node.
+
+<a id="compass_create_file_watcher"></a>
+
+Procedure: Create a File Watcher
+
+1. In the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")), click File Watchers under Tools. The [File Watchers page](https://www.jetbrains.com/help/idea/settings-tools-file-watchers.html.md) that opens shows the list of already configured File Watchers.
+
+2. Click ![Add button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) or press [New… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "NewElement"). Depending on the tool you are going to use,  choose the compass sass or compass scss predefined template from the  list. The [New Watcher](https://www.jetbrains.com/help/idea/new-watcher-dialog.html.md) dialog opens.
+
+3. In the Program field, specify the path to the executable file:
+
+* `compass.bat` for Windows
+
+* `compass` for Unix and macOS
+
+4. In the Arguments field, type one of the following depending on the operating system used:
+
+Windows:
+
+* `compile $UnixSeparators($ProjectFileDir$)$` to process an entire directory
+
+* `compile $UnixSeparators($FilePath$)$` to process a single file
+
+macOS:
+
+* `compile $ProjectFileDir$` to process an entire directory
+
+* `compile $ProjectFileDir$ $FilePath$` to process a single file
+
+Linux (Ubuntu):
+
+* `compile $ProjectFileDir$` to process an entire directory
+
+* `compile $ProjectFileDir$ $FilePath$` to process a single file
+
+5. Proceed as described in [File Watchers](https://www.jetbrains.com/help/idea/using-file-watchers.html.md).
+
+## See also
+
+### Procedures
+
+[File Watchers](https://www.jetbrains.com/help/idea/using-file-watchers.html.md) [Minifying CSS](https://www.jetbrains.com/help/idea/compressing-css.html.md) [Sass, SCSS, Less, and PostCSS](https://www.jetbrains.com/help/idea/transpiling-sass-less-and-scss-to-css.html.md) [Stylus](https://www.jetbrains.com/help/idea/transpiling-stylus-to-css.html.md)
+
+### Reference
+
+[File Watchers](https://www.jetbrains.com/help/idea/settings-tools-file-watchers.html.md) [New Watcher Dialog](https://www.jetbrains.com/help/idea/new-watcher-dialog.html.md)
+
+### External Links
+
+[http://compass-style.org/](http://compass-style.org/)
+

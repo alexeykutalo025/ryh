@@ -1,0 +1,163 @@
+# Edit DSV files as tables
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+Procedure: Enable the Database Tools and SQL plugin
+
+This functionality relies on the  Database Tools and SQL plugin, which  is bundled and enabled in IntelliJ IDEA   by default. If the relevant features are not available, make sure that you did not disable the plugin.
+
+> **Note:**
+> Database Tools and SQL functionality support is limited in IntelliJ IDEA without the Ultimate subscription.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Plugins`.
+
+2. Find the Database Tools and SQL plugin and click Enable.
+
+In IntelliJ IDEA, you can use a table data representation to edit the contents of DSV files. For such files, a Data tab is available in the lower left corner of the text editor. In the Data tab, you can edit data in the data editor. For full information about data editor, refer to [Data editor and viewer](https://www.jetbrains.com/help/idea/data-editor-and-viewer.html.md).
+
+![Data editor tab in a delimiter-separated values file editor](https://resources.jetbrains.com/help/img/idea/2026.3/data_editor_for_dsv_files_data_intro.png)
+
+The data editor is available if the following conditions are satisfied:
+
+* You are using IntelliJ IDEA Ultimate Edition. The corresponding functionality is not available in the Community Edition.
+
+* The bundled Database Tools and SQL plugin is enabled. For more information, refer to [Plugins](https://www.jetbrains.com/help/idea/managing-plugins.html.md).
+
+* The filename extension is associated with the text file type. For more information, refer to [File type associations](https://www.jetbrains.com/help/idea/creating-and-registering-file-types.html.md).
+
+To switch between text and table views, click the Text and Data tabs in the lower left corner of the editor.
+
+![Switch between Text and Data views](https://resources.jetbrains.com/help/img/idea/2026.3/db_dsv_files_switch_views.animated.gif)
+
+<a id="open_data_editor"></a>
+
+Procedure: View file contents as table
+
+1. In the  Project tool window ,  click the DSV file that you want to view and edit as a table.
+
+2. Right-click inside a delimited text file and then click Edit as Table. Alternatively, you can click the Edit as Table icon in the editor.
+
+3. In the Configure CSV Format for <file_name> dialog that opens, specify format settings and click OK.
+
+The dialog has three predefined formats (CSV, TSV, and Pipe-separated) and lets you create a custom format. For example, you may require comma-separated values with semicolons as row separators.
+
+Once you confirm the format settings, the Data tab will present data in a table format correspondingly. If you want to use different format settings, repeat the previous procedure and open the data editor again.
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/open_dsv_file_as_table.mp4)
+
+> **Tip:**
+> If you want to edit only part of the data, select the necessary fragment inside the file.
+
+For more information about the Configure CSV Format for <file_name> dialog, refer to [the reference](#configure_csv_format_for_file_name_dialog).
+
+<a id="sort_data"></a>
+
+Procedure: Sort data
+
+* Click the column header to toggle between sorting directions: ascending, descending, and initial unsorted state.
+
+The column sorting is not stacked by default. It means that if you click a sorting icon near the column name to sort data by, the sorting based on other columns will be cleared. If you prefer to use the stacked sorting, click the sorting icon while pressing `Alt`.
+
+| State | Description |
+| --- | --- |
+|  ![No sorting](https://resources.jetbrains.com/help/img/idea/2026.3/db_sorting_marker_default.png)  | Indicates that the data is not sorted in this column. The initial state of the sorting marker.  |
+|  ![Ascending order](https://resources.jetbrains.com/help/img/idea/2026.3/db_sorting_marker_ascending.png)  | The data is sorted in the ascending order. |
+|  ![Descending order](https://resources.jetbrains.com/help/img/idea/2026.3/db_sorting_marker_descending.png)  | The data is sorted in the descending order.  |
+|  ![Descending order](https://resources.jetbrains.com/help/img/idea/2026.3/db_sorting_marker_level.png)  |  The number to the right of the marker (1 on the picture) is the sorting level. You can sort by more than one column. In such cases, different columns will have different sorting levels.  |
+
+<a id="hide_columns"></a>
+
+Procedure: Hide columns
+
+* Right-click the column header and then click Hide Column.
+
+To see the list of all columns, right-click any column header and then click Show Column List. Names of hidden columns are shown struck through. To toggle between hidden and shown state of a column, select it in the list and press [Show/Hide Columns shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Console.TableResult.ColumnVisibility").
+
+<a id="move_columns"></a>
+
+Procedure: Move columns
+
+* To move the column in your CSV file, open the Table tab and drag the column.
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/db_move_columns_in_csv_file_using_table_view.mp4)
+
+<a id="coding_assistance"></a>
+
+Procedure: Enable coding assistance
+
+* Right-click the column header or individual cell and then click Set Highlighting Language to select a language and provide coding assistance when modifying the contents.
+
+<a id="transpose_table"></a>
+
+Procedure: Transpose a table
+
+* Click the View as button (![the View as button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.show.svg)) on the toolbar, and select Transpose.
+
+* To make this mode a default for tables and views, open settings by pressing [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") and navigate to `Tools | Database | Data Editor and Viewer`.  From the Automatically transpose tables list, select Always. When this option is enabled, query results are not transposed.
+
+<a id="copy-data"></a>
+
+## Extract data
+
+If you need to use the data from the table elsewhere, IntelliJ IDEA provides several possibilities to copy or save it.
+
+IntelliJ IDEA uses data extractors to export data in various formats to a file or the clipboard. Each time you export or copy data, the copied data format is defined by the selected data extractor.
+
+For more information about data extractors, refer to the [corresponding page](https://www.jetbrains.com/help/idea/data-extractors.html.md).
+
+> **Tip:**
+> If the table data that you need to extract contains commas within the cells, IntelliJ IDEA will honor the contents of such cells.
+>
+>
+>
+> ![Export table data that contains commas within the cells](https://resources.jetbrains.com/help/img/idea/2026.3/db_export_table_data_with_commas_within_cells.png)
+
+Procedure: Export data to file or clipboard
+
+1. To export full data to a file, open a table and click Export Data ![the Export Data icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.download.svg) on the toolbar. Configure export settings and click Export to File.
+
+2. To export full data to the clipboard, open a table and click Export Data ![the Export Data icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.download.svg) on the toolbar. Configure export settings and click Export Table to Clipboard.
+
+Alternatively, right-click a cell and select Export Table to Clipboard. The data will be exported using currently selected data extractor.
+
+In contrast to the Export Table to Clipboard action, the Copy `Ctrl+C` action only copies the selection of rows. To copy all the rows, click a cell, press `Ctrl+A` and then `Ctrl+C`.
+
+<a id="import_data_to_a_database"></a>
+
+Procedure: Import data to a database
+
+1. Click the Import to Database button (![the Import to Database icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.upload.svg)) on the toolbar.
+
+2. Specify the database, target schema (to create a new table with the exported data) or table (to add exported data to an existing table).
+
+3. Configure the data mapping and settings for the target table.  For more information about the Import dialog, refer to  the [Import](https://www.jetbrains.com/help/idea/import-data.html.md#import_dialogs) topic.
+
+![Import data to a database](https://resources.jetbrains.com/help/img/idea/2026.3/import_dsv_file_data_to_a_database.png)
+
+<a id="reference"></a>
+
+## Reference
+
+<a id="configure_csv_format_for_file_name_dialog"></a>
+
+### Configure CSV Format for <file_name> dialog
+
+This dialog opens when you select the Edit as Table command in the editor when viewing a file with delimiter-separated values.
+
+This dialog contains the settings for converting delimiter-separated values (for example, CSV, TSV) into table data.
+
+Preview is limited with 10 records to prevent the rest of the data from loading. When you change settings, the preview changes correspondingly.
+
+| Item | Description |
+| --- | --- |
+|  Formats  |    Select a template that successfully converts the file data into a table. You can change settings of predefined templates or add a new template. To add a template, click Add Format button (![the Add Format icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.add.svg)).        Use the Add Format (![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.add.svg)), Remove Format (![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.remove.svg)), Up (![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.up.svg)) and Down (![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.down.svg)) buttons to create, delete and reorder the formats; Copy Format (![the Copy Format icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.copy.svg)) to create a copy of the selected format.                      |
+|  Value separator  |  Select or type the character that you want to use as a separator for values.  |
+|  Row separator  |  Select or type the character that you want to use as a separator for rows.  |
+|  Null value text  |  Select or type the text that you want to use if a cell contains the `NULL` value.  |
+|  Add row prefix/suffix  | Click the link and type a row prefix and suffix. Prefix and suffix are character sequences which in addition to the row separator indicate the beginning and end of a row.  |
+|  Quotation  |    Each line in the area under Quotation is a quotation pattern. A quotation pattern includes:        * Left: a quotation character that is inserted before a value.    * Right: a quotation character that is inserted after a value.    * Escape: an escape method or character for the cases when the quotation character is part of a value. The <duplicate> value means that if a quotation character occurs within a value, it is doubled. You can specify your own escape character.      If there is more than one pattern, the first pattern is used.       Use the Add (![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.add.svg)), Remove (![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.remove.svg)), Up (![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.up.svg)) and Down (![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.down.svg)) buttons to create, delete and reorder the patterns.     |
+|  Quote values  |    Select when you want to enclose values within quotation characters.       * Never: do not quote values.    * When needed: quote a value if it contains the value or the row separator.    * Always: quote all the values.    |
+|  Trim whitespaces  | Ignore or remove whitespace characters. If this checkbox is cleared, the whitespace characters are treated as parts of the corresponding values.  |
+|  First row is header  |  Treat the first row as a row that contains column names.  |
+|  First column is header  |  Treat the first column as a column that contains row names.  |
+

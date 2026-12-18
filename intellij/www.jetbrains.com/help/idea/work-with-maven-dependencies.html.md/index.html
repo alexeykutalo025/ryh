@@ -1,0 +1,334 @@
+# Maven dependencies
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> Required plugins: Maven and Diagrams to work with diagrams in Maven.
+>
+>
+>
+> All the required plugins are [bundled](https://www.jetbrains.com/help/idea/managing-plugins.html.md) by default.
+
+IntelliJ IDEA lets you manage [Maven](https://www.jetbrains.com/help/idea/maven-support.html.md) dependencies in your project. You can add, import Maven dependencies, view them in the diagram, and also analyze them.
+
+<a id="generate_maven_dependency"></a>
+
+## Add a Maven dependency
+
+IntelliJ IDEA lets you add a Maven dependency to your project. We recommend that you specify the dependency inside your POM. Dependencies that you set up manually inside IntelliJ IDEA [module settings](https://www.jetbrains.com/help/idea/creating-and-managing-modules.html.md) will be discarded on the next Maven project reload.
+
+<a id="generate_dependency_window"></a>
+
+Procedure: Generate dependency
+
+1. Open your POM in the editor.
+
+2. Press [Generate… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Generate") to open the Generate context menu.
+
+3. From the context menu, select Dependency.
+
+The Maven Artifact Search dialog appears.
+
+4. In the Maven Artifact Search dialog, in the search field, start typing the name of your dependency. In the list of results select the one you need and click Add.
+
+![Maven Artifact Search](https://resources.jetbrains.com/help/img/idea/2026.3/maven_artifact_search.png)
+
+IntelliJ IDEA adds the dependency to your `pom.xml`.
+
+![the Maven Tool Window](https://resources.jetbrains.com/help/img/idea/2026.3/mvn_dependencies_tool_window.png)
+
+IntelliJ IDEA also adds the dependency to the Dependencies node in the Maven tool window and to the External Libraries in the Project tool window.
+
+If the added dependency has its own transitive dependencies, IntelliJ IDEA displays them in both tool windows.
+
+![the Maven tool window](https://resources.jetbrains.com/help/img/idea/2026.3/maven_dependency_trans.png)
+
+<a id="add_dependency_in_pom"></a>
+
+Procedure: Use code completion to add a dependency
+
+1. Open your POM in the editor.
+
+2. Start adding a dependency to the `dependencies` section of the POM file.
+
+When you start typing a name of the dependency, IntelliJ IDEA displays a list of relevant search results. Every suggested dependency is marked an icon that indicates from which location it is coming (local or a remote server).
+
+![Dependency completion](https://resources.jetbrains.com/help/img/idea/2026.3/dependency_completion.png)
+
+3. Select the dependency and add the rest of its information using code completion.
+
+4. Click ![the Sync Maven Changes icon](https://resources.jetbrains.com/help/img/idea/2026.3/maven.images.expui.build.mavenLoadChanges.svg) to synchronize your changes in the project.
+
+<a id="annotation_processors"></a>
+
+Procedure: Enable annotation processors
+
+1. Open your POM file.
+
+2. Specify the `annotationProcessors` and `annotationProcessorPaths` options.
+
+For example, check the following code:
+
+```XML
+<build>
+    <plugins>
+        <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-compiler-plugin</artifactId>
+            <version>3.5.1</version>
+            <configuration>
+                <annotationProcessorPaths>
+                   <path>
+                       <groupId>org.sample</groupId>
+                       <artifactId>sample-annotation-processor</artifactId>
+                       <version>1.2.3</version>
+                   </path>
+                </annotationProcessorPaths>
+            </configuration>
+        </plugin>
+    </plugins>
+</build>
+```
+
+For more information, refer to [Maven](https://maven.apache.org/plugins/maven-compiler-plugin/compile-mojo.html).
+
+3. Re-import your project. IntelliJ IDEA creates an annotation processors profile, enables the annotation processing and adds the appropriate path to the [Annotation Processor](https://www.jetbrains.com/help/idea/annotation-processors-support.html.md#annotation_processing) settings located in `Settings | Build, Execution, Deployment | Compiler`.
+
+![Annotation processors settings](https://resources.jetbrains.com/help/img/idea/2026.3/annotationProcessorsMaven.png)
+
+<a id="maven_dependency_multi_module"></a>
+
+## Centralize dependency information
+
+In a multi-module Maven project, the dependency in the parent POM will be inherited by all subprojects. You can use `dependencyManagement` to consolidate and [centralize the management of the
+dependencies' versions](https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html#Dependency_Management).
+
+Procedure:
+
+1. Open your POM in the editor.
+
+2. Press [Generate… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Generate") to open the Generate context menu.
+
+3. From the context menu, select the Managed Dependency option that will show you the list of the dependencies that are defined in the `dependencyManagement` section of your parent POM in a multi-module project. IntelliJ IDEA also shows the list of dependencies from the [BOM files](http://logging.apache.org/log4j/2.x/maven-artifacts.html#Bill_of_Material).
+
+![the Choose Dependency dialog](https://resources.jetbrains.com/help/img/idea/2026.3/bom_file_dependency.png)
+
+4. Select the required dependency and click OK. The dependency is added to the POM. You do not need to specify the version on the dependency it will be taken from the `DependencyManagement`.
+
+![dependency management](https://resources.jetbrains.com/help/img/idea/2026.3/dependency_management.png) However, if you want to overwrite the defined version, you need to include `version` when you add the managed dependency to the POM.
+
+<a id="add_scope_maven_dependency"></a>
+
+## Add a scope for the Maven dependency
+
+You can add a [scope](https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html#Dependency_Scope) for your dependency using POM. In this case IntelliJ IDEA will execute the dependency at the specified phase.
+
+Procedure:
+
+1. In your POM, in the dependency description add `scope` and using the code completion, add the name of the scope.
+
+```XML
+<dependency>
+    <groupId>junit</groupId>
+    <artifactId>junit</artifactId>
+    <version>4.13.2</version>
+    <scope>test</scope>
+</dependency>
+```
+
+2. Import your changes.  The name of the scope is displayed in the Maven tool window. In the Project Structure dialog, on the Modules page you can see that the scope of the dependency is also displayed.
+
+![the Project Structure dialog](https://resources.jetbrains.com/help/img/idea/2026.3/maven_project_structure_scope.png) Note that changing dependency's scope in the Project Structure dialog will not affect the `pom.xml` file.
+
+You can also add a custom `jar` file as a dependency using the Maven scope [system](http://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html#System_Dependencies) when you define your dependency. However, note that this dependency will only be available on your machine, and you can use it only for the local deployment.
+
+<a id="view_transitive_dependency_maven"></a>
+
+## Work with Maven transitive dependencies
+
+You can view [transitive dependencies](https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html#Transitive_Dependencies) that were pulled in with the added or imported Maven dependency. You can check their versions, change them, or exclude those dependencies altogether.
+
+The Maven tool window displays the direct dependency and all its transitive dependencies that were pulled in.
+
+<a id="view_trans_dep"></a>
+
+Procedure: View the transitive dependency
+
+1. In your project's POM, press `Ctrl` and hover over the dependency.
+
+2. Click the dependency to open the dependency's POM.
+
+![the dependency POM](https://resources.jetbrains.com/help/img/idea/2026.3/dependency_pom.animated.gif)
+
+3. In the dependency POM, view the active dependency, its transitive dependencies and their versions.
+
+![the dependency POM with transitive dependencies](https://resources.jetbrains.com/help/img/idea/2026.3/maven_depen_pom.png) You can check the origin from which the dependency was pulled in.
+
+![the dependency POM with origin](https://resources.jetbrains.com/help/img/idea/2026.3/maven_depen_origin.png)
+
+<a id="exclude_trans_dep"></a>
+
+Procedure: Exclude the transitive dependency
+
+You can exclude a transitive dependency if you want.
+
+1. Open the dependency POM and find the transitive dependency you want to exclude. Copy `groupId` and `artifactId`.
+
+2. In your project POM, underneath your active dependency, enter `exclusions` and using code completion paste the copied info of the dependency you want to exclude.
+
+> **Tip:**
+> You can use the Exclude command from the context menu in the [Maven dependency diagram](#maven_dependency_diagram) to quickly exclude the specified dependency from POM and the respective tool windows.
+
+```XML
+<dependencyManagement>
+    <dependencies>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>4.13.2</version>
+            <scope>test</scope>
+            <exclusions>
+                <exclusion>
+                    <groupId>org.hamcrest</groupId>
+                    <artifactId>hamcrest-core</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+    </dependencies>
+</dependencyManagement>
+```
+
+The dependency is also excluded from the Project and Maven tool windows.
+
+<a id="maven_import_dependency"></a>
+
+## Import Maven dependencies
+
+You can import dependencies to your Maven project. When IntelliJ IDEA imports the added dependency, it parses the dependency and updates your project.
+
+Procedure:
+
+* In the `pom.xml` file, add a dependency you need. When you change the `pom.xml`, IntelliJ IDEA displays a notification suggesting to load the changes. Click ![Load the changes](https://resources.jetbrains.com/help/img/idea/2026.3/maven.images.mavenLoadChanges.svg) in the editor to import the dependency and update your project.
+
+* In the [Maven](https://www.jetbrains.com/help/idea/maven-projects-tool-window.html.md) tool window, press ![Reimport All Maven Projects](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.refresh.svg). In this case, you manually trigger the [re-importing process](https://www.jetbrains.com/help/idea/delegate-build-and-run-actions-to-maven.html.md#maven_reimport) of all projects and their dependencies.
+
+<a id="maven_dependency_diagram"></a>
+
+## View Maven dependencies as a diagram
+
+> **Warning:**
+> Make sure that the Diagrams bundled plugin is [enabled](https://www.jetbrains.com/help/idea/managing-plugins.html.md).
+
+IntelliJ IDEA lets you view and work with Maven dependencies in a diagram format.
+
+<a id="pom_see_diagram"></a>
+
+Procedure: Generate a diagram
+
+1. In the Maven tool window, on the toolbar, click ![the Show Dependencies icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.fileTypes.diagram.svg) or select the appropriate option from the context menu.
+
+> **Tip:**
+> In the POM, right-click anywhere in the editor to open the context menu and select `Maven | Show Dependencies`. Alternatively, press [ShowUmlDiagram shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowUmlDiagram") or [ShowUmlDiagramPopup shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowUmlDiagramPopup").
+
+![Show Dependencies](https://resources.jetbrains.com/help/img/idea/2026.3/maven_show_depen_diagram.png)
+
+2. In the diagram window, IntelliJ IDEA displays the sub-project and all its dependencies, including the transitive ones.
+
+![the Maven dependencies diagram](https://resources.jetbrains.com/help/img/idea/2026.3/maven_diagram.png)
+
+You can perform different actions while in the [diagram window](https://www.jetbrains.com/help/idea/diagram-toolbar-and-context-menu.html.md).
+
+<a id="visibility_level"></a>
+
+Procedure: Change the visibility level
+
+You can change the visibility level and, for example, view dependencies that have a specific scope (compile, test, and so on).
+
+1. In the diagram window, select the subproject and click ![the Change Visibility Level icon](https://resources.jetbrains.com/help/img/idea/2026.3/level_visibility_icon.png).
+
+2. From the list, select the dependency scope you want to see. IntelliJ IDEA displays only the specified dependency scope.
+
+![the Specific scope diagram](https://resources.jetbrains.com/help/img/idea/2026.3/maven_specific_scope_diagram.png)
+
+<a id="pom_navigation"></a>
+
+Procedure: Navigate to POM
+
+You can navigate to POM from the diagram window.
+
+* Select the required node and press [Jump to Source shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditSource"), or choose `Jump to Source` on its context menu. The corresponding file opens in the editor.
+
+You can check conflicts and duplicates by clicking ![the Conflicts and Duplicates](https://resources.jetbrains.com/help/img/idea/2026.3/app.diff.applyNotConflicts_dark.svg)
+
+icon in the diagram window.
+
+<a id="conflicts_duplicates"></a>
+
+Procedure: Check conflicts and duplicates
+
+* In the diagram window, click ![the Conflicts and Duplicates](https://resources.jetbrains.com/help/img/idea/2026.3/app.diff.applyNotConflicts_dark.svg) icon.
+
+![Show conflicts and duplicates](https://resources.jetbrains.com/help/img/idea/2026.3/error_and_duplicates.png)
+
+The red arrow points to dependencies that contain duplicates or errors. IntelliJ IDEA also displays dependencies' versions to help you resolve the conflicts. Double-click the dependency to open its POM.
+
+<a id="path_to_root"></a>
+
+Procedure: Show path from the selection to the root
+
+You can select dependencies and see how they are included in the project.
+
+1. In the diagram window, select a dependency for which you want to see a connection to a project. If you want to select several dependencies at once, hold down `Shift` and make the selection.
+
+2. Click ![the Show Path Root Selection](https://resources.jetbrains.com/help/img/idea/2026.3/app.hierarchy.class.svg).
+
+![Show Path Root Selection](https://resources.jetbrains.com/help/img/idea/2026.3/path_root_selection.animated.gif)
+
+<a id="show_neighbors"></a>
+
+Procedure: Show neighbors of the selected node
+
+You can select dependencies and see what other dependencies are connected to the selected nodes. It might be helpful if you have a large diagram and want to focus on a part of it.
+
+1. In the diagram window, select a dependency you need. If you want to select several dependencies at once, hold down `Shift` and make the selection.
+
+2. Click ![the Show Neighbors of Selected Nodes](https://resources.jetbrains.com/help/img/idea/2026.3/app.graph.nodeSelectionMode_dark.svg).
+
+![Show Neighbors of Selected Nodes](https://resources.jetbrains.com/help/img/idea/2026.3/neighbors.animated.gif)
+
+<a id="dependency_analyzer"></a>
+
+## Dependency analyzer
+
+Maven dependency analyzer lets you quickly see and analyze resolved dependencies, the unresolved ones, dependencies with conflicts, and transitive dependencies in your project and subprojects.
+
+Procedure: Analyze dependencies
+
+1. On the toolbar in the Maven tool window, click ![the Analyze Dependencies](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.dependencyAnalyzer.svg).
+
+Alternatively, in the Maven tool window, right-click the necessary dependency and select Analyze Dependencies from the context menu. You can also right-click a module in the Project view and use the same action.
+
+![Resolved dependencies](https://resources.jetbrains.com/help/img/idea/2026.3/resolved_dependencies.png)
+
+2. In the Dependency Analyzer window, you can narrow down your analysis scope, check only the conflicted dependencies, or check usages.
+
+If you want to see the required dependency in the `pom.xml` file, right-click the dependency and select Go to Maven Dependency. If you click Open Maven Config on the specific dependency, IntelliJ IDEA will open the dependency's POM file.
+
+If the duplicate dependency is found, it will be greyed out.
+
+![duplicate dependencies](https://resources.jetbrains.com/help/img/idea/2026.3/duplicates_maven.png)
+
+For more information about available options and icons in the Dependency Analyzer window, refer to the [reference](#dependency_analyzer_tool_window) section.
+
+<a id="dependency_analyzer_tool_window"></a>
+
+### Dependency analyzer tool window reference
+
+| Item | Description |
+| --- | --- |
+| Scope | You can see scopes in which every dependency is used in the project. To narrow down the list of the dependencies based on their [scope](https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html#dependency-scope), select the appropriate option from the list of scopes.   ![Dependency analyzer: dependency scope](https://resources.jetbrains.com/help/img/idea/2026.3/maven_dependency_scope.png)   |
+| Show Conflicts Only | Click ![the Conflicts icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.toolwindows.problemsEmpty.svg) to see only unresolved or conflicted dependencies.   ![Dependencies with conflicts](https://resources.jetbrains.com/help/img/idea/2026.3/maven_conflict_dependencies.png)   |
+| Show GroupId | Click ![Show GroupId](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.show.svg) and select Show GroupId to display [GroupId](https://maven.apache.org/guides/mini/guide-naming-conventions.html) in the list of dependencies. |
+| Show as Tree | Toggle ![Show as Tree](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.showAsTree.svg) to display the list of dependencies in a form of nodes or in the flat list.   The tree view will help you quickly check the transitive dependencies.    |
+| Expand / Collapse | Use ![the Expand All icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.expandAll.svg) / ![the Collapse All icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.collapseAll.svg) expand or collapse the list of dependencies. |
+

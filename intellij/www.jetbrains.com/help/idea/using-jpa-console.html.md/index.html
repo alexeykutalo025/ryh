@@ -1,0 +1,658 @@
+# JPA Console
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+The JPA Console lets you write, validate, and run queries in the following languages:
+
+* [Jakarta Persistence Query Language](https://jakarta.ee/learn/docs/jakartaee-tutorial/current/persist/persistence-querylanguage/persistence-querylanguage.html) (JPQL)
+
+* [Jakarta Data Query Language](https://jakarta.ee/specifications/data/1.0/jakarta-data-1.0.html#_jakarta_data_query_language) (JDQL)
+
+* [Hibernate Query Language](https://docs.hibernate.org/orm/7.1/querylanguage/html_single/#basic-concepts) (HQL)
+
+* [EclipseLink Query Language](https://eclipse.dev/eclipselink/documentation/4.0/jpa/extensions/jpa-extensions.html#java-persistence-query-language-extensions) (EQL)
+
+![JPA Console with a JPQL query retrieving book authors with a specified nationality](https://resources.jetbrains.com/help/img/idea/2026.3/jpa-console.png)
+
+> **Note:**
+> If your project uses the Hibernate [facet](https://www.jetbrains.com/help/idea/adding-support-for-frameworks-and-technologies.html.md), JPA Console is replaced by [Hibernate Console](https://www.jetbrains.com/help/idea/working-with-the-hibernate-console.html.md).
+
+<a id="prerequisites"></a>
+
+## Prerequisites
+
+* The following plugins are enabled: * [Jakarta EE: Persistence (JPA)](https://plugins.jetbrains.com/plugin/20202) (bundled) * Database Tools and SQL (bundled) To check if the plugins are enabled, [open the Plugin settings](jetbrains://tool/settings?name=Plugins&tool=IU).
+
+* Your project uses JDK 8 or later. [Learn how to change your project's JDK](https://www.jetbrains.com/help/idea/sdk.html.md#set-up-jdk).
+
+* Your build file includes at least one of the following dependencies: * Jakarta Persistence [Learn how to add Jakarta Persistence to your project](https://www.jetbrains.com/help/idea/jakarta-persistence-jpa.html.md#add-to-existing-project). * Hibernate [Learn how to add Hibernate to your project](https://www.jetbrains.com/help/idea/hibernate.html.md#add-to-existing-project). * EclipseLink * Spring Data JPA
+
+* Your project files include at least one entity class.
+
+* Your project is compiled. [Learn how to compile your project](https://www.jetbrains.com/help/idea/compiling-applications.html.md#compile_module).
+
+* The Database tool window lists at least one data source. [Learn how to create a data source](https://www.jetbrains.com/help/idea/managing-data-sources.html.md#create_a_data_source).
+
+<a id="open-jpa-console"></a>
+
+## Open the console
+
+Open the JPA Console manually if you want to run JPQL, JDQL, HQL, or EQL queries that are not present in your code or if you want the console to use custom JVM options.
+
+> **Tip:**
+> If you want to run queries that are already present in your code, you can do it [right from the editor](#run-queries-in-the-editor).
+
+<a id="open-default-jpa-console"></a>
+
+Procedure: Open the console with default settings
+
+1. Open the [Persistence](https://www.jetbrains.com/help/idea/persistence-tool-window.html.md) tool window (`View | Tool Windows | Persistence`).
+
+2. Select a persistence unit.
+
+3. In the tool window toolbar, click ![Console icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.database.icons.expui.consoleRun.svg) JPA Console.
+
+![Location of the JPA Console icon in the Persistence tool window](https://resources.jetbrains.com/help/img/idea/2026.3/jpa_console_icon.png)
+
+* Alternatively, press [Open Console shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Console.Open").
+
+The JPA Console opens in a dedicated tool window. You can now [run queries](#run-queries).
+
+![JPA Console tool window](https://resources.jetbrains.com/help/img/idea/2026.3/jpa_console.png)
+
+To learn what the icons in the console represent, refer to [Reference: JPA Console](#jpa-console-reference).
+
+<a id="custom-options"></a>
+
+Procedure: Open the console with custom JVM options
+
+The JPA Console runs in a separate Java process. You can run this process with custom JVM options by creating a [run
+configuration](https://www.jetbrains.com/help/idea/run-debug-configuration.html.md) and then selecting it when you open the console.
+
+1. Open the Run/Debug Configurations dialog:
+
+* In the main toolbar, click the [run widget](https://www.jetbrains.com/help/idea/guided-tour-around-the-user-interface.html.md#toolbar) and select Edit Configurations….
+
+* Alternatively, go to `Run | Edit Configurations…`.
+
+2. On the left side of the dialog, select `![Add New Configuration icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) Add New Configuration | ![Application icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.runConfigurations.application.png) Application`.
+
+3. On the right side of the dialog, select `Modify options | Add VM options`.
+
+4. In the VM options field, specify the options that you want to pass to the JVM when opening the JPA Console.
+
+![VM options field in the Run/Debug Configurations dialog populated with -Xmx512m ](https://resources.jetbrains.com/help/img/idea/2026.3/run_configuration_vm_options.png)
+
+You can also set up other [run
+configuration settings](https://www.jetbrains.com/help/idea/run-debug-configuration-java-application.html.md), but it is not required for the console.
+
+5. Click Apply and then OK.
+
+6. Open the Persistence tool window (`View | Tool Windows | Persistence`).
+
+7. Select a persistence unit.
+
+8. In the tool window toolbar, select `![JPA Console icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.database.icons.expui.consoleRun.svg) JPA Console | ![Application icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.runConfigurations.application.svg) <Your Configuration Name>`.
+
+![Run configuration toolbar](https://resources.jetbrains.com/help/img/idea/2026.3/jpa_console_run_configuration.png)
+
+> **Note:**
+> If the console is already running, your configuration will be available under `![Toolbar JPA Console icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.database.icons.expui.consoleRun.svg) JPA Console | ![Second-level JPA Console icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.java.ultimate.icons.icons.javaee.newui.jpaFacet.svg) JPA Console | ![Application icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.runConfigurations.application.svg) <Your Configuration Name>`.
+
+9. The JPA Console opens in a dedicated tool window with your JVM options applied. You can now [run queries](#run-queries).
+
+To learn what the icons in the console represent, refer to [Reference: JPA Console](#jpa-console-reference).
+
+<a id="run-queries"></a>
+
+## Run queries
+
+You can run queries in the JPA Console from either the console itself or from the editor.
+
+> **Note:**
+> This feature cannot be used for queries that accept entities as parameters.
+
+The JPA Console runs the queries against a data source from the [Database](https://www.jetbrains.com/help/idea/database-tool-window.html.md) tool window. If there is more than one data source, the IDE
+
+looks for a match in the following configurations (in this order): a running [Spring Debugger](https://www.jetbrains.com/help/idea/spring-debugger.html.md) session, an explicit assignment in the Persistence tool window, or a data source URL in [Spring Boot](https://www.jetbrains.com/help/idea/spring-boot.html.md) configuration files.
+
+If IntelliJ IDEA cannot determine which data source to use, you will be prompted to select one.
+
+> **Warning:**
+> When you run a query in the JPA Console, it is immediately executed and committed to the database. You cannot preview the changes or roll them back.  Make sure to use a database where your queries are safe to run.
+
+<a id="run-query-in-console"></a>
+
+Procedure: Run a query from the JPA Console
+
+1. [Open the JPA Console](#open-jpa-console).
+
+2. Type or paste your query.
+
+3. In the console toolbar, click ![Green triangle pointing right](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.run.run.svg) Execute Query.
+
+* Alternatively, press [Execute Current Statement in Multiline Console shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Console.Execute.Multiline").
+
+4. If the query accepts parameters, the [Parameters](#parameters-dialog) dialog opens. Specify their values and click Execute (or press [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEnter")).
+
+The JPA Console executes the query and [displays its results](#jpa-console-reference) in a new tab .
+
+<a id="run-queries-in-the-editor"></a>
+
+Procedure: Run a query from the editor
+
+1. Place the caret at a query in the editor.
+
+2. Right-click the query and select `![Grey bulb icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.ide.expui.codeInsight.intentionBulbGrey.svg) Show Context Actions | ![Console icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.database.icons.expui.consoleRun.svg) Run query in console`.
+
+* Alternatively, press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions") and select ![Console icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.database.icons.expui.consoleRun.svg) Run query in console.
+
+3. If the query accepts parameters, the [Parameters](#parameters-dialog) dialog opens. Specify their values and click Execute (or press [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEnter")).
+
+The JPA Console executes the query and [displays its results](#jpa-console-reference)  .
+
+<a id="run-Jakarta-data-query-methods-from-the-gutter"></a>
+
+Procedure: Run a Jakarta Data query method from the gutter
+
+If your project uses
+
+[Jakarta Data](https://www.jetbrains.com/help/idea/jakarta-data.html.md) repositories,
+
+you can run their query methods right from the editor gutter.
+
+> **Note:**
+> The following method types are supported:
+>
+>
+>
+> * Methods where the query is [derived from the method name](https://jakarta.ee/specifications/data/1.0/jakarta-data-addendum-1.0.html)
+>
+> * Methods annotated with `@Query` that define explicit JPQL or JDQL queries
+>
+> * Methods annotated with `@Find`
+
+1. Open a Jakarta Data repository in the editor.
+
+2. In the gutter, click  ![Console icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.database.icons.expui.consoleRun.svg) Run Query in Console
+
+next to a query method.
+
+3. If the query accepts parameters, the [Parameters](#parameters-dialog) dialog opens. Specify their values and click Execute (or press [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEnter")).
+
+The JPA Console executes the query and [displays its results](#jpa-console-reference)  .
+
+![Running a Jakarta Data repository method in the JPA Console using the gutter icon and filling out the parameter values](https://resources.jetbrains.com/help/img/idea/2026.3/jakarta_data_run_query_in_jpa_console.gif)
+
+<a id="run-Spring-data-query-methods-from-the-gutter"></a>
+
+Procedure: Run a Spring Data query method from the gutter
+
+If your project uses
+
+[Spring Data
+repositories](https://docs.spring.io/spring-data/commons/reference/repositories.html),
+
+you can run their query methods right from the editor gutter.
+
+> **Note:**
+> The following method types are supported:
+>
+>
+>
+> * Methods where the query is [derived from the method name](https://docs.spring.io/spring-data/jpa/reference/repositories/query-methods-details.html#repositories.query-methods.query-creation)
+>
+> * Methods annotated with `@Query` that define explicit JPQL or SQL queries
+>
+> * Methods annotated with `@NativeQuery` that define explicit SQL queries
+>
+> * Methods where the name references a `@NamedQuery` or a `@NamedNativeQuery` declared in the repository's entity class
+
+1. Open a Spring Data repository in the editor.
+
+2. In the gutter, click   ![Console icon](https://resources.jetbrains.com/help/img/idea/2026.3/spring-data.icons.expui.springRepositoryRun.svg) Run a query in a console
+
+next to a query method.
+
+3. If the query accepts parameters, the [Parameters](#parameters-dialog) dialog opens. Specify their values and click Execute (or press [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEnter")).
+
+If the query is written in JPQL or derived from the method name, the JPA Console executes the query and [displays its results](#jpa-console-reference).
+
+![Running a Spring Data repository method in the JPA Console using the gutter icon and filling out the parameter values](https://resources.jetbrains.com/help/img/idea/2026.3/spring_data_jpa_run_query_in_jpa_console.gif)
+
+If the query is written in native SQL, a database-specific [query
+console](https://www.jetbrains.com/help/idea/query-consoles.html.md) executes it, and the Services tool window [displays its results](https://www.jetbrains.com/help/idea/services-tool-window.html.md#db-sessions).
+
+<a id="jpa-console-reference"></a>
+
+## Reference: JPA Console
+
+![JPA Console with frames marking different parts that make up the console](https://resources.jetbrains.com/help/img/idea/2026.3/jpa_console_reference.png)
+
+The JPA Console contains the following tabs and toolbars:
+
+1.  [Session tab](#toolbar)
+
+2.  [Query toolbar](#toolbar)
+
+3.  ![Console icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.fileTypes.shell.svg) [Console
+tab](#console-tab)
+
+4.  ![Database table icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.database.icons.expui.table.svg) [Result tab](#result-tab)
+
+When you run a query with parameters, the console opens the [Parameters](#parameters-dialog) dialog and prompts you to specify or review their values.
+
+<a id="toolbar"></a>
+
+### Session tab and query toolbar
+
+The session tab groups the query toolbar, console tab, and result tabs for a single JPA Console [session](https://www.jetbrains.com/help/idea/managing-connection-sessions.html.md). The tab name is based on the persistence unit.
+
+The query toolbar lets you run queries, configure query execution settings, and control the console session:
+
+![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.run.run.svg)
+: Execute Query ([Execute Current Statement in Multiline Console shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Console.Execute.Multiline"))
+:
+:
+:
+:
+:
+: Run the currently typed query.
+
+![Settings](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.settings.svg)
+: Open Query Execution Settings…
+:
+:
+:
+:
+:
+: Open the [Query Execution](https://www.jetbrains.com/help/idea/query-execution.html.md) page in the Settings dialog.
+
+![Parameters](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.nodes.parameter.svg)
+: View Parameters
+:
+:
+:
+:
+:
+: Open the Parameters pane to view the parameters accepted by the query and set their values.
+
+![History](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.history.svg)
+: Browse Query History ([Browse Query History shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Console.History.Browse"))
+:
+:
+:
+:
+:
+: Open the History dialog to view all the queries that you have run for this persistence unit and, optionally, copy a selected one to the console.
+
+![Restore Layout](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.layout.svg)
+: Restore Default Layout
+:
+:
+:
+:
+:
+: Restore the original console layout.
+
+![Terminate Process](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.stop.svg)
+: Terminate Process ([Stop shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Stop"))
+:
+:
+:
+:
+:
+: Disconnect the console from the database but keep the session tab open.
+
+![Close](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.close.svg)
+: Close ([Close Active Tab shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "CloseActiveTab"))
+:
+:
+:
+:
+:
+: Disconnect the console from the database and close the currently open session tab.
+
+<a id="console-tab"></a>
+
+### Console tab
+
+The console tab lets you write queries, run them, and view the query log for the current console session. This tab uses the same name as the session tab.
+
+The query log records the following information every time you run a query:
+
+* The executed query.
+
+* If the query ran successfully: * SQL statements sent to the database while the query was running, including statements that fetched related data. These are shown only in projects that use [Hibernate](https://www.jetbrains.com/help/idea/hibernate.html.md) as the persistence provider. * The number of retrieved rows or, if the query modified data, of affected rows. * The total time it took to run the query, broken down into time spent executing the query and time spent retrieving the results.
+
+* If the query failed: * Error messages that explain why the query failed. * A link that [compiles the project](https://www.jetbrains.com/help/idea/compiling-applications.html.md#compile_module) and runs the query again. This is shown only for errors that suggest the project build is out of date.
+
+In addition to the query log, this tab includes a toolbar that lets you navigate the log, print it, and format its entries:
+
+![Wrapped text icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.ide.expui.general.softWrap.svg)
+: Soft-Wrap
+:
+:
+:
+:
+:
+: Wrap long lines in the query log.
+
+![Scrolled down text icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.ide.expui.general.scrollDown.svg)
+: Scroll to End
+:
+:
+:
+:
+:
+: Jump to the bottom of the query log.
+
+![Printer icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.ide.expui.general.print.svg)
+: Print…
+:
+:
+:
+:
+:
+: Open the [Print](https://www.jetbrains.com/help/idea/print.html.md) dialog.
+
+![Trash bin icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.ide.expui.general.delete.svg)
+: Clear All
+:
+:
+:
+:
+:
+: Clear the query log.
+
+<a id="result-tab"></a>
+
+### Result tab
+
+The result tab displays the data retrieved by your query. Each query run opens a separate tab, even when you run the same query multiple times.
+
+> **Note:**
+> Queries that modify data, such as `UPDATE` or `DELETE`, do not open a result tab.
+
+In addition to the retrieved data, this tab includes a toolbar that lets you browse, filter, and export that data:
+
+![Table icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.ide.expui.nodes.dataTables.svg)
+: Switch to Table
+:
+:
+:
+:
+:
+: View the result in the form of a database table.
+:
+:
+:
+: Learn more from [Explore values](https://www.jetbrains.com/help/idea/tables-view-data.html.md#explore-values).
+
+![Chart icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.charts.icons.chart.chart.svg)
+: Switch to Chart
+:
+:
+:
+:
+:
+: View the result in the form of a chart.
+:
+:
+:
+: Learn more from [Visualize data](https://www.jetbrains.com/help/idea/tables-view-data.html.md#visualize_data).
+
+![Refresh icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.ide.expui.general.refresh.svg)
+: Reload Page ([Refresh shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Refresh"))
+:
+:
+:
+:
+:
+: Reload the data.
+
+![Clock icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.ide.expui.general.history.svg)
+: Table Result Auto Refresh
+:
+:
+:
+:
+:
+: Select how often the data should auto-refresh.
+
+![Pin icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.ide.expui.general.pin.svg)
+: Pin Tab
+:
+:
+:
+:
+:
+: Pin the currently open result tab.
+
+![Magnifying glass icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.ide.expui.general.search.svg)
+: Find on Current Page
+:
+:
+:
+:
+:
+: Search the data on the currently displayed page for a specific value.
+
+![Filter icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.grid.core.impl.icons.expui.columnFilter.svg)
+: Table Result Local Filter
+:
+:
+:
+:
+:
+: Enable filtering for all columns or clear all filters.
+:
+:
+:
+: Learn more from [Use the local filter](https://www.jetbrains.com/help/idea/tables-filter.html.md#use_the_local_filter).
+
+![Single record icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.grid.core.impl.icons.expui.singleRecordView.svg)
+: Record View
+:
+:
+:
+:
+:
+: Open a side pane to view the data in the selected record.
+:
+:
+:
+: Learn more from [Single record view](https://www.jetbrains.com/help/idea/tables-view-data.html.md#single_record_view).
+
+![Single record icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.grid.core.impl.icons.expui.tableHeatmap.svg)
+: Table Coloring Options
+:
+:
+:
+:
+:
+: Configure color mapping for table cells.
+:
+:
+:
+: Learn more from [Apply a heatmap](https://www.jetbrains.com/help/idea/tables-view-data.html.md#apply_a_heatmap).
+
+![Web icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.ide.expui.nodes.ppWeb.svg)
+: Show Geo Viewer
+:
+:
+:
+:
+:
+: Open an interactive map where you can view geocoordinates from the result.
+:
+:
+:
+: > **Note:**
+: > This icon is only available if the result contains latitude and longitude columns.
+:
+:
+:
+: Learn more from [View geographical data](https://www.jetbrains.com/help/idea/tables-view-data.html.md#view_geographical_data).
+
+![Data extractor](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.ide.expui.general.chevronDown.svg)
+: Data Extractor
+:
+:
+:
+:
+:
+: Select an output format for the data.
+:
+:
+:
+: Learn more from [Data extractors](https://www.jetbrains.com/help/idea/data-extractors.html.md).
+
+![Download icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.ide.expui.general.download.svg)
+: Export Data (table view)
+:
+:
+:
+:
+:
+: Open the [Export Data](https://www.jetbrains.com/help/idea/export-data.html.md#methods-for-exporting-data) dialog.
+:
+:
+:
+:
+:
+: Export to PNG (chart view)
+:
+:
+:
+: Download the chart as a PNG image.
+
+![Upload icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.ide.expui.general.upload.svg)
+: Import
+:
+:
+:
+:
+:
+: Open the [Import](https://www.jetbrains.com/help/idea/import-data.html.md#import_dialogs) dialog.
+
+![Diff icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.ide.expui.vcs.diff.svg)
+: Compare Data
+:
+:
+:
+:
+:
+: Compare this result with a result from a [query console](https://www.jetbrains.com/help/idea/query-consoles.html.md).
+
+![Eye icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.ide.expui.general.show.svg)
+: View as
+:
+:
+:
+:
+:
+: Select a data view mode.
+:
+:
+:
+: Learn more from [Data view modes](https://www.jetbrains.com/help/idea/tables-view-data.html.md#data_view_modes).
+
+![Gear icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.ide.expui.general.settings.svg)
+: Show Options Menu (table view)
+:
+:
+:
+:
+:
+: Open a list with the following options:
+:
+:
+:
+: * Show Value Editor: open the [value editor](https://www.jetbrains.com/help/idea/tables-view-data.html.md#value-editor) to view the data from the selected cell.
+:
+: * Show Aggregate View: open the [aggregate view](https://www.jetbrains.com/help/idea/tables-view-data.html.md#aggregate-view).
+:
+: * Manage Columns…: display a list of all columns in the table.
+:
+: * Paste Format: select how to format text pasted from the clipboard.
+:
+: * Reset View: restore the initial table layout.
+:
+: * View Query: view the query that generated the result.
+:
+: * Copy Query to Console: copy the query to the console.
+:
+: * Copy Query to Clipboard: copy the query to the clipboard.
+:
+: * Open Data Views Settings: open the [Data Editor and Viewer settings](https://www.jetbrains.com/help/idea/settings-tools-database-data-views.html.md).
+:
+: * Open Data Views Appearance Settings: open the [Data Editor and Viewer appearance settings](https://www.jetbrains.com/help/idea/settings-appearance-and-behavior-data-editor-and-viewer.html.md).
+:
+:
+:
+:
+:
+: Show Series Settings (chart view)
+:
+:
+:
+:
+:
+: Open the [Series Settings](https://www.jetbrains.com/help/idea/tables-view-data.html.md#configure_a_chart_chunk) pane to configure the chart display options.
+
+<a id="parameters-dialog"></a>
+
+### Parameters dialog
+
+The Parameters dialog lets you review and specify values for query parameters. Each row in the dialog represents one parameter: its name, the part of the query where it is used, and an input field for its value.
+
+![Parameters dialog with an input field clicked, showing the accepted values of an enum parameter](https://resources.jetbrains.com/help/img/idea/2026.3/jpa_console_parameters_dialog.png)
+
+In addition to entering values, you can use the dialog in the following ways:
+
+* Select a row to highlight the parameter in the console tab.
+
+* Click an empty input field to display the parameter's expected format or accepted values.
+
+* Press [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEnter") to jump to the next empty input field.
+
+After you specify all parameter values, you can run the query by clicking Execute or pressing [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEnter").
+
+> **Tip:**
+> By default, this dialog appears every time you run a query with parameters, even if their values are already set. To show the dialog only when parameter values are missing, go to the [Query Execution](https://www.jetbrains.com/help/idea/query-execution.html.md) settings and clear the Review parameters before execution option.
+>
+>
+>
+>
+>
+> [Open in the IDE](jetbrains://tool/settings?name=Tools--Database--Query+Execution&tool=IU)
+
+<a id="productivity-tips"></a>
+
+## Productivity tips
+
+<a id="retrieve-all-records-for-entity"></a>
+
+Procedure: Retrieve all records from an entity's table
+
+You can quickly retrieve all records from a database table by invoking a dedicated action in its entity class. This executes a `SELECT entity FROM <ClassName> entity` statement in the JPA Console.
+
+1. Open an entity class in the editor.
+
+2. In the gutter, select `![Database icon with a blue table icon in the lower-right corner](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.ide.expui.javaee.persistenceEntity.svg) Show Entity actions | ![Console icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.database.icons.expui.consoleRun.svg) Run Query in JPA Console`.
+
+* Alternatively, place the caret at the class name, press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions"), and select ![Console icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.database.icons.expui.consoleRun.svg) Run Query in JPA Console.
+
+<a id="nav_to_decl"></a>
+
+Procedure: Navigate to an entity class from a query
+
+You can quickly navigate to an entity class declaration or an entity field declaration from any JPQL, JDQL, HQL, or EQL query. This applies to queries in both the JPA Console and in the editor.
+
+* Hold `Ctrl` and click an entity name or field name in the query.
+
+* Place the caret at an entity name or field name in the query and press [Go to Declaration or Usages shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoDeclaration").
+
+* Place the caret at an entity name or field name in the query. From the main menu, select `Navigate | Declaration or Usages`.
+

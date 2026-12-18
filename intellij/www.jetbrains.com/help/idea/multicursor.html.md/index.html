@@ -1,0 +1,171 @@
+# Multiple cursors and selection ranges
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+When typing, copying, or pasting in IntelliJ IDEA editor, you can toggle multiple cursors so that your actions apply in several places simultaneously. Advanced editor actions, such as [code completion](https://www.jetbrains.com/help/idea/auto-completing-code.html.md) and  [live templates](https://www.jetbrains.com/help/idea/using-live-templates.html.md) are supported as well and will apply to each caret.
+
+The number of carets that you can add in a file is limited to 1000. If you want to increase that limit, open the [custom JVM options](https://www.jetbrains.com/help/idea/tuning-the-ide.html.md#configure-jvm-options) `Help | Edit Custom VM Options` and add the following line: `-Deditor.max.caret.count=<NEW_LIMIT>`.
+
+The most recently added caret is considered primary. Highlighting of the current editor line, completion lists, and other visual assistance features will apply to the primary caret. This caret will also remain when you turn off multiple carets.
+
+<a id="add-and-remove-carets"></a>
+
+## Add and remove carets
+
+There are two options of where on the code line the carets can be added:
+
+| To existing characters | Using virtual spaces |
+| --- | --- |
+|  If there is no character, tab, or whitespace at the position where you want to add a new caret, the new caret will be added to the last character position in the target line.  |     This way you can   add new carets anywhere after the last character in any line. As soon as you start typing at a position beyond the end of the line, the necessary number of spaces will be added between the end of the line and the beginning of your input.        You can enable virtual spaces by selecting the Allow placement of caret after end of line checkbox on  the Editor \| General settings page [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") . Alternatively, virtual spaces are also enabled in the [column selection mode](#column_selection).     |
+
+<a id="add-carets-at-selected-locations"></a>
+
+Procedure: Add or remove carets at selected locations using mouse
+
+* [Add or Remove Caret shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorAddOrRemoveCaret") at the target location to add another caret.
+
+![Add multiple carets using mouse](https://resources.jetbrains.com/help/img/idea/2026.3/multi_carets.animated.gif)
+
+* [Add or Remove Caret shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorAddOrRemoveCaret") at one of the multiple carets to remove it. The last caret will not be removed.
+
+<a id="add-carets-above-or-below-the-current-caret"></a>
+
+Procedure: Add carets above or below the current caret using keyboard
+
+* Press `Ctrl` twice, and then without releasing it, press up or down arrow keys.
+
+If [virtual spaces](#column_selection) are enabled, new carets will be added exactly above or below the current caret position. Otherwise, in lines, which are shorter than the current offset, carets will be added at line ends.
+
+![Add multiple carets using keyboard](https://resources.jetbrains.com/help/img/idea/2026.3/add_carets_with_ctrl.animated.gif)
+
+* Enable the [column selection mode](#column_selection) (press [Column Selection Mode shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorToggleColumnMode")) and then press [Up with Selection shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorUpWithSelection")/[Down with Selection shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorDownWithSelection").
+
+* Press [Find Action… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoAction"), type Clone caret, and choose the desired action from the suggestion list.
+
+![Clone caret](https://resources.jetbrains.com/help/img/idea/2026.3/go_multicursor1.png)
+
+> **Note:**
+> By default, these actions are not associated with keyboard shortcuts. You can assign your custom shortcuts to these actions as described in [configuring keyboard shortcuts](https://www.jetbrains.com/help/idea/configuring-keyboard-and-mouse-shortcuts.html.md).
+
+<a id="add-carets-at-each-line-of-the-current-document"></a>
+
+Procedure: Add carets at each line of the current document
+
+* Press [Move Caret to Text Start shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorTextStart") to place the caret at the beginning of the first line, enable the [column selection mode](#column_selection) (press [Column Selection Mode shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorToggleColumnMode")), and then press [Move Caret to Text End with Selection shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorTextEndWithSelection").
+
+<a id="add-carets-to-the-end-of-each-line-in-the-selected-region"></a>
+
+Procedure: Add carets to the end of each line in the selected block
+
+* Select a code block in the editor and then press [Add Carets to Ends of Selected Lines shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorAddCaretPerSelectedLine")or go to `Edit | Add Carets to Ends of Selected Lines` in the main menu.
+
+<a id="remove-multiple-carets"></a>
+
+Procedure: Remove multiple carets
+
+* Press `Esc` to delete all existing carets, except the one that was added last.
+
+* [Add or Remove Caret shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorAddOrRemoveCaret") at one of the multiple carets to remove it. The last caret will not be removed.
+
+<a id="multiselection"></a>
+
+## Select multiple non-contiguous ranges
+
+When you select multiple text ranges (non-contiguous selection), note the following:
+
+* Each selection range is associated with its own caret, so you can start typing to replace all selected ranges with your input, or you can press `Left Arrow` or `Right Arrow` to remove the selection ranges but keep multiple carets at beginnings/ends of the ranges.
+
+* As soon as selection ranges overlap, they are merged into a single selection range with a single caret.
+
+* Selection works independently of the code structure. That is, selection ranges can include any characters, identifiers, words in string literals, comments, or their parts. So you have to be careful when changing the selected ranges as they may include different identifiers or their parts.
+
+<a id="select-multiple-words-or-text-ranges"></a>
+
+Procedure: Select multiple words or text ranges
+
+* While  [Add or Remove Caret shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorAddOrRemoveCaret") will add a new caret, double-clicking words or dragging the mouse over text ranges (keeping the same keys pressed) will add new carets with the corresponding selections.
+
+![IntelliJ IDEA: Select multiple text fragments](https://resources.jetbrains.com/help/img/idea/2026.3/text_ranges.animated.gif)
+
+<a id="multiple_words"></a>
+
+Procedure: Select multiple occurrences of a word or a text range
+
+1. If you want to select words, place the caret at an occurrence of the desired word. Otherwise, select the desired range with the mouse or with keyboard shortcuts.
+
+2. Do one of the following:
+
+* Successively press [Add Selection for Next Occurrence shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "SelectNextOccurrence") to find and select the next occurrence of case-sensitively matching word or text range. ![Select multiple occurrences](https://resources.jetbrains.com/help/img/idea/2026.3/select_occurrence.animated.gif)
+
+* Press [Select All Occurrences shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "SelectAllOccurrences") to select all case-sensitively matching words or text ranges in the document.
+
+3. To remove selection from the last selected occurrence, press [Unselect Occurrence shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "UnselectPreviousOccurrence").
+
+4. After the second or any consecutive selection was added with [Add Selection for Next Occurrence shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "SelectNextOccurrence"), you can skip it and select the next occurrence with [Find Next / Move to Next Occurrence shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "FindNext"). To return the selection to the lastly skipped occurrence, press [Find Previous / Move to Previous Occurrence shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "FindPrevious").
+
+![IntelliJ IDEA. Select multiple occurrences. skip occurrence](https://resources.jetbrains.com/help/img/idea/2026.3/next_occurrence.animated.gif)
+
+<a id="find-and-select-multiple-occurrences-of-a-string"></a>
+
+Procedure: Find and select multiple occurrences of a string
+
+1. Press [Find… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Find") or select `Edit | Find | Find`  from the main menu. The search pane appears at the top of the active editor.
+
+2. Enter the string that you want to find and select. To the right of the search string, you will see the number of occurrences in the current document.
+
+3. Optionally, restrict your search by case ![Match case](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.matchCase.svg) `Alt+C` or to match only whole words ![Words](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.words.svg) `Alt+W`.
+
+4. Press [Select All Occurrences shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "SelectAllOccurrences") or click Select All Occurrences ![Select All Occurrences](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.CheckMulticaret.svg) on the toolbar.
+
+<a id="use-mouse-to-select-rectangular-fragments-of-text-in-normal-selection-mode"></a>
+
+Procedure: Use mouse to select rectangular fragments of text in normal selection mode
+
+1. Make sure that the [column selection mode](#column_selection) is disabled.
+
+2. To select ranges as a single rectangle, do one of the following:
+
+* Place the caret at one corner of the rectangle, and then [Create Rectangular Selection shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorCreateRectangularSelection") at the diagonally opposite corner.
+
+* [Create Rectangular Selection on Mouse Drag shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorCreateRectangularSelectionOnMouseDrag") and drag the mouse to make the selection.
+
+3. To select ranges as multiple rectangular selections, [Add Rectangular Selection on Mouse Drag shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorAddRectangularSelectionOnMouseDrag") and drag the mouse over the desired parts of code.
+
+4. As a result, you will have multiple selection ranges in each affected document line. On lines that are shorter than the rectangle, the selection will only span to the last character.
+
+![IntelliJ IDEA: Selecting multiple rectangular fragments of text with the mouse](https://resources.jetbrains.com/help/img/idea/2026.3/multiselection3.png)
+
+<a id="column_selection"></a>
+
+## Column selection mode
+
+<a id="toggle-between-normal-and-column-selection-modes"></a>
+
+Procedure: Toggle between normal and column selection modes
+
+* Press [Column Selection Mode shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorToggleColumnMode").
+
+* In the main menu, go to `Edit | Column Selection Mode` .
+
+* From the context menu of the editor, choose Column Selection Mode.
+
+In the column selection mode, keyboard navigation and selection shortcuts in the current document work differently to simplify adding multiple carets and making rectangular selections:
+
+* You will be able to place the caret anywhere after the last character in any line. As soon as you start typing at a position beyond the end of the line, the necessary number of spaces will be added between the end of the line and the beginning of your input. > **Tip:** > You can also enable this in the normal selection mode — select Allow placement of caret after end of line on the Editor | General settings page [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") .
+
+* Pressing [Up with Selection shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorUpWithSelection")/ [Down with Selection shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorDownWithSelection") or dragging the mouse up and down will add new carets above/below the current one instead of making a continuous selection. ![Using mouse in the column selection mode](https://resources.jetbrains.com/help/img/idea/2026.3/ij_column_selection.animated.gif)
+
+* The enabled column selection mode only affects the current editor tab. If you close or reopen the tab, it will switch back to the normal mode.
+
+If the column selection mode is enabled for the current document, the Column indicator is displayed on the [status bar](https://www.jetbrains.com/help/idea/guided-tour-around-the-user-interface.html.md#status-bar).
+
+<a id="copy-and-paste-multiple-selection-ranges"></a>
+
+## Copy and paste with multiple carets
+
+When text ranges selected with multiple carets are copied [Copy shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "$Copy") or cut [Cut shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "$Cut"), selections for each caret are placed to the clipboard as separate lines, even if the original selections were on the same line.
+
+If the [column selection mode](#column_selection) was enabled, the selection could also include empty spaces after ends of lines. These will be replaced with whitespaces in the clipboard if you copy the selection.
+
+When you paste any multi-line content from the clipboard, you can add multiple carets for each line in desired places, and then press [Paste shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "$Paste") to paste each line at its own caret.
+

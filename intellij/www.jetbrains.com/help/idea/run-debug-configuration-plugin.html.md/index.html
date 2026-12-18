@@ -1,0 +1,69 @@
+# Run/Debug Configuration: Plugin
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+Use this dialog to create a run/debug configuration to be used for running and debugging the plugin projects.
+
+<a id="configuration"></a>
+
+## Configuration
+
+| Item | Description |
+| --- | --- |
+| VM options |     Specify the options to be passed to the Java virtual machine when launching the application, for example, `-mx`, `-verbose`, and so on.      When specifying JVM options, follow these rules:       * Use spaces to separate individual options.    * If the value of an option includes spaces, enclose either the value or the actual spaces with double quotes.    * If an option includes double quotes as part of the value, escape the double quotes using backslashes.    * You can pass environment variable values to custom Java properties.      ```PLAINTEXT -Xmx1024m -Dspaces="some arg" -Dmy.prop=\"quoted_value\" -Dfoo=${MY_ENV_VAR} ```                          Use code completion in this field: start typing the name of a flag, and the IDE suggests a list of available command line options. This works for `-XX:` and `-X` options and some standard options that are not configured by IntelliJ IDEA automatically, like `-ea`, but not for `-cp` or `–release`.                          The `-classpath` option specified in this field overrides the classpath of the module.    |
+| Program arguments | Type the list of arguments to be passed to the program, same way as if you were entering these parameters in the command line.     Use the same rules as for specifying the [VM options](#vm-options).    |
+| Use classpath of module | Select the module whose classpath should be used to run the application. |
+| Use alternative JRE | Select this checkbox to enable defining another JRE than the JRE used by the current project / module. |
+| Show idea.log | If selected, makes IntelliJ IDEA show content of the `idea.log` file in the console while running the plugin.  |
+
+<a id="common"></a>
+
+## Common settings
+
+When you edit a run configuration (but not a run configuration template), you can specify the following options:
+
+| Item | Description |
+| --- | --- |
+| Name | Specify a name for the run configuration to quickly identify it among others when editing or running. |
+|  Allow multiple instances |    Allow running multiple instances of this run configuration in parallel.                           By default, it is disabled, and when you start this configuration while another instance is still running, IntelliJ IDEA suggests stopping the running instance and starting another one. This is helpful when a run configuration consumes a lot of resources and there is no good reason to run multiple instances.     |
+| Store as project file |     Save the file with the run configuration settings to share it with other team members. The default location is `.idea/runConfigurations`. However, if you do not want to share the `.idea` directory, you can save the configuration to any other directory within the project.                           By default, it is disabled, and IntelliJ IDEA stores run configuration settings in `.idea/workspace.xml`.    |
+
+<a id="before-launch-options"></a>
+
+## Before launch
+
+In this area, you can specify tasks to be performed before starting the selected run/debug configuration. The tasks are performed in the order they appear in the list.
+
+| Item | Shortcut | Description |
+| --- | --- | --- |
+| ![the Add button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) | [New… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "NewElement") |    Click this icon to add one of the following available tasks:        * Launch Web Browser: select this option to have a browser started. In the dialog that opens, select the type of the browser and provide the start URL. Also, specify if you want the browser to be launched with the JavaScript debugger.    * Run External tool: select to run an external application. In the dialog that opens, select one or multiple applications you want to run. If it is not defined in IntelliJ IDEA yet, add its definition. For more information, refer to [External tools](https://www.jetbrains.com/help/idea/configuring-third-party-tools.html.md) and [External tools settings](https://www.jetbrains.com/help/idea/settings-tools-external-tools.html.md).    * Run Another Configuration: select to execute another run/debug configuration and wait until it finishes before starting the current configuration. If you want to run several configurations in parallel, use a [compound run/debug configuration](https://www.jetbrains.com/help/idea/run-debug-multiple.html.md#compound-configs) .    * Build: select to compile the specified module. The [Build Module command](https://www.jetbrains.com/help/idea/compiling-applications.html.md#compile_module) will be executed. If an error occurs during compilation, IntelliJ IDEA won't attempt to start the run/debug configuration.    * Build Project: select to compile the entire project. The [Build Project command](https://www.jetbrains.com/help/idea/compiling-applications.html.md#compile_module) will be executed. If an error occurs during compilation, IntelliJ IDEA won't attempt to start the run/debug configuration.    * Build, no error check: the same as the Build option, but IntelliJ IDEA will try to start the run/debug configuration irrespective of the compilation results.    * Build Artifacts: select this option to build an [artifact](https://www.jetbrains.com/help/idea/working-with-artifacts.html.md) or artifacts. In the dialog that opens, select the artifact or artifacts that should be built.    * Run Remote External Tool: adds a [remote SSH external tool](https://www.jetbrains.com/help/idea/settings-tools-remote-ssh-external-tools.html.md).    * Run Grunt task: select this option to run a Grunt task. In the Grunt task dialog that opens, specify the `Gruntfile.js` where the required task is defined, select the task to execute, and specify the arguments to pass to the Grunt tool. Specify the location of the Node.js runtime, the parameters to pass to it, and the path to the grunt-cli package.    * Run gulp task: select this option to run a Gulp task. In the Gulp task dialog that opens, specify the `Gulpfile.js` where the required task is defined, select the task to execute, and specify the arguments to pass to the Gulp tool. Specify the location of the Node.js runtime, the parameters to pass to it, and the path to the gulp package.    * Run Maven Goal: select this option to [run a Maven goal](https://www.jetbrains.com/help/idea/work-with-maven-goals.html.md). In the dialog that opens, select the goal to be run.    * Run npm script: select this option to execute an npm script. In the NPM Script dialog that opens, specify the npm run/debug configuration settings.    * Compile TypeScript: select to run the built-in TypeScript compiler and thus make sure that all the changes you made to your TypeScript code are reflected in the generated JavaScript files. In the TypeScript Compile Settings dialog that opens, select or clear the Check errors checkbox to configure the behaviour of the compiler in case any errors are detected: * If the Check errors checkbox is selected, the compiler will show all the errors and the run configuration will not start. * If the Check errors checkbox is cleared, the compiler will show all the detected errors but the run configuration still will be launched.    * Disconnect Data Source: select this option if you want to disrupt the connection to a data source before the run/debug configuration is run.     |
+| ![the Remove button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.remove.svg) | [Safe Delete… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "SafeDelete") |  Click this icon to remove the selected task from the list.  |
+|  ![Edit](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.edit.svg)  |  [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEnter")  | Click this icon to edit the selected task. Make the necessary changes in the dialog that opens.  |
+|     ![Method up](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.moveUp.svg)       ![Method down](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.moveDown.svg)     |     [Previous Method shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "MethodUp")       [Next Method shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "MethodDown")     | Click these icons to move the selected task one line up or down in the list. The tasks are performed in the order that they appear in the list.  |
+| Show this page |  | Select this checkbox to show the run/debug configuration settings prior to actually starting the run/debug configuration.  |
+| Activate tool window |  |      By default this checkbox is selected and the [Run](https://www.jetbrains.com/help/idea/run-tool-window.html.md) or the [Debug](https://www.jetbrains.com/help/idea/debug-tool-window.html.md) tool window opens when you start the run/debug configuration.       Otherwise, if the checkbox is cleared, the tool window is hidden. However, when the configuration is running, you can open the corresponding tool window for it yourself by pressing [Run shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateRunToolWindow") or [Debug shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateDebugToolWindow").       |
+| Focus tool window |  |     Select this checkbox to automatically move focus to the [Run](https://www.jetbrains.com/help/idea/run-tool-window.html.md) or the [Debug](https://www.jetbrains.com/help/idea/debug-tool-window.html.md) tool window when you start the run/debug configuration.     |
+
+<a id="logs"></a>
+
+## Logs
+
+The following options are related to logging the execution of this configuration. For more information, refer to [Logs](https://www.jetbrains.com/help/idea/setting-log-options.html.md).
+
+| Item | Description |
+| --- | --- |
+| Specify logs to be shown in the console   |    Specify which log files to display while running the application.                               Click ![the Add button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) to add a new log. In the Edit Log Files Aliases dialog, configure the following:                                 * Alias: The name of the tab where the log will be displayed.    * Log File Location: Specify the path to the log file or an [Ant pattern](https://ant.apache.org/manual/dirtasks.html). If several files of a rolling log match the pattern, IntelliJ IDEA will display the most recent one.    * Show all files coverable by pattern: Show all logs that match the pattern.                              For logs in the table, you can configure the following options:                                * Is Active: Display the specified log file.    * Skip Content: Do not display old log messages from previous runs.    |
+| Save console output to file   | Save the console output to the specified location. Type the path manually or click the browse button and point to the desired location in the dialog that opens. |
+| Show console when a message is printed to stdout   | Activate the console when the application writes to the standard output stream. |
+| Show console when a message is printed to stderr   | Activate the console when the application writes to the standard error stream. |
+
+## See also
+
+### Concepts
+
+[Run/debug configurations](https://www.jetbrains.com/help/idea/run-debug-configuration.html.md)
+
+### Reference
+
+[Debugger settings](https://www.jetbrains.com/help/idea/settings-debugger.html.md)
+

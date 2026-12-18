@@ -1,0 +1,355 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="soft" data-primary-color="#307FFF" data-link-color="#4F86EA">
+<!-- Mirrored from www.jetbrains.com/help/idea/spring-boot-tutorial-h2-database-jar.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 16 Dec 2026 10:11:20 GMT -->
+<head><link rel="canonical" href="spring-boot-tutorial-h2-database-jar.html" data-react-helmet="true"/><meta charset="UTF-8"></meta><meta name="built-on" content="2026-12-07T14:54:37.079004147"><meta name="build-number" content="3089"><link rel="describedby" href="llms.txt/index.html"><link rel="alternate" type="text/markdown" href="spring-boot-tutorial-h2-database-jar.html.md/index.html"><title>Spring Boot REST API tutorial, part 4: Store data in H2 and package a JAR | IntelliJ&nbsp;IDEA Documentation</title><script type="application/json" id="virtual-toc-data">[{"id":"configure-datasource","level":0,"title":"Configure a file-based H2 database","anchor":"#configure-datasource"},{"id":"declare-repository","level":0,"title":"Create a Spring Data JDBC repository","anchor":"#declare-repository"},{"id":"rewrite-service","level":0,"title":"Replace the in-memory map with the repository","anchor":"#rewrite-service"},{"id":"update-controllers","level":0,"title":"Update the controller methods","anchor":"#update-controllers"},{"id":"check-round-trip","level":0,"title":"Check that photos survive a restart","anchor":"#check-round-trip"},{"id":"build-jar","level":0,"title":"Package the application as an executable JAR","anchor":"#build-jar"},{"id":"check-your-code","level":0,"title":"Check your code","anchor":"#check-your-code"},{"id":"summary","level":0,"title":"Summary and next steps","anchor":"#summary"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="../../../resources.jetbrains.com/writerside/apidoc/6.32/app.css" rel="stylesheet"><meta name="description" content="
+        Persist data in a Spring Boot application with a file-based H2 database and Spring Data JDBC:
+        create the schema with schema.sql, add a CrudRepository, then package the application with Maven
+        and run it with java -jar.
+    "><link rel="manifest" href="https://www.jetbrains.com/site.webmanifest"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="../../favicon-32x32.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content="https://resources.jetbrains.com/storage/products/intellij-idea/img/meta/preview.png"><!-- Open Graph --><meta property="og:title" content="Spring Boot REST API tutorial, part 4: Store data in H2 and package a JAR | IntelliJ&nbsp;IDEA"><meta property="og:description" content=""><meta property="og:image" content="https://resources.jetbrains.com/storage/products/intellij-idea/img/meta/preview.png"><meta property="og:site_name" content="IntelliJ&nbsp;IDEA Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="https://www.jetbrains.com/help/idea/spring-boot-tutorial-h2-database-jar.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@IntelliJIDEA"><meta name="twitter:title" content="Spring Boot REST API tutorial, part 4: Store data in H2 and package a JAR | IntelliJ&nbsp;IDEA"><meta name="twitter:description" content=""><meta name="twitter:creator" content="@IntelliJIDEA"><meta name="twitter:image:src" content="https://resources.jetbrains.com/storage/products/intellij-idea/img/meta/preview.png"><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "https://www.jetbrains.com/help/idea/spring-boot-tutorial-h2-database-jar.html#webpage",
+    "url": "https://www.jetbrains.com/help/idea/spring-boot-tutorial-h2-database-jar.html",
+    "name": "Spring Boot REST API tutorial, part 4: Store data in H2 and package a JAR | IntelliJ IDEA",
+    "description": "",
+    "image": "https://resources.jetbrains.com/storage/products/intellij-idea/img/meta/preview.png",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "https://www.jetbrains.com/help/idea/#website",
+    "url": "https://www.jetbrains.com/help/idea/",
+    "name": "IntelliJ IDEA Help"
+}</script><!-- End Schema.org --><script>
+    (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        var f = d.getElementsByTagName(s)[0], j = d.createElement(s), dl = l != 'dataLayer' ? '&amp;l=' + l : '';
+        j.async = true;
+        j.src = '../../../www.googletagmanager.com/gtm5445.html?id=' + i + dl;
+        f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-5P98');
+</script>
+<script src="../../../resources.jetbrains.com/storage/help-app/v6/analytics.js"></script>
+</head><body data-id="Spring-Boot-tutorial-H2-database-JAR" data-main-title="Spring Boot REST API tutorial, part 4: Store data in H2 and package a JAR" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="JVM-frameworks.topic|JVM frameworks///Spring_Support.topic|Spring///Spring-Boot-REST-API-tutorial.topic|Tutorial: Build a Spring Boot REST API"><div style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0"><a href="llms.txt/index.html">llms.txt</a>: machine-readable documentation index. <a href="spring-boot-tutorial-h2-database-jar.html.md/index.html">Markdown version of this page</a> is also available.</div><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>IntelliJ&nbsp;IDEA 2026.3 Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="Spring-Boot-tutorial-H2-database-JAR" id="Spring-Boot-tutorial-H2-database-JAR.topic">Spring Boot REST API tutorial, part 4: Store data in H2 and package a JAR</h1><ul class="list _checkbox" id="suhgez_15"><li class="list__item" id="suhgez_16" checked="true"><p><a href="spring-boot-tutorial-create-project.html" id="suhgez_20">1: Create and run a Spring Boot project</a></p></li><li class="list__item" id="suhgez_17" checked="true"><p><a href="spring-boot-tutorial-rest-endpoints.html" id="suhgez_21">2: Add REST endpoints</a></p></li><li class="list__item" id="suhgez_18" checked="true"><p><a href="spring-boot-tutorial-file-upload-download.html" id="suhgez_22">3: Upload and download files</a></p></li><li class="list__item" id="suhgez_19"><p><span id="suhgez_23">4: Store data in H2 and package a JAR</span></p></li></ul><p id="suhgez_5">Continue from <a href="spring-boot-tutorial-file-upload-download.html" id="suhgez_24">Spring Boot REST API tutorial, part 3: Upload and download files</a>. Replace the in-memory map with an H2 database so photos survive a restart, then package the application and run it outside IntelliJ&nbsp;IDEA.</p><section class="procedure-steps"><h3 id="configure-datasource" data-toc="configure-datasource">Configure a file-based H2 database</h3><p id="suhgez_25">You added H2 and Spring Data JDBC as project dependencies when you created the project. H2 is a database written as a Java library, and it runs inside the application. Spring Data JDBC maps your objects to database rows and supplies the SQL for repository operations.</p><p id="suhgez_26">H2 can keep data in memory, but that would lose the photos on shutdown, as the map does now. Point it at a file instead, then define a table whose columns correspond to the photo fields.</p><ol class="list _decimal"><li class="list__item" id="suhgez_27"><p id="suhgez_31">In <span class="filepath" id="suhgez_35">application.properties</span>, add a file-based data source and enable schema initialization:</p><div class="code-block" data-lang="properties">
+                spring.datasource.url=jdbc:h2:file:~/photos-demo-db
+                spring.sql.init.mode=always
+            </div><p id="suhgez_33"><code class="code" id="suhgez_36">jdbc:h2:file:</code> tells H2 to use a local file, <code class="code" id="suhgez_37">~</code> stands for the home directory, so <code class="code" id="suhgez_38">~/photos-demo-db</code> is the path to the file.</p><p id="suhgez_34"><code class="code" id="suhgez_39">spring.sql.init.mode=always</code> tells Spring Boot to run <span class="filepath" id="suhgez_40">schema.sql</span> at startup.</p></li><li class="list__item" id="suhgez_28"><p id="suhgez_41">Let's restart the application to check whether the file was created. Open your home directory in Finder or Explorer.</p><figure id="suhgez_42"><img alt="Finder home directory with the photos-demo-db.mv.db file that H2 created after switching the data source URL to file-based storage." src="../../../resources.jetbrains.com/help/img/idea/2026.3/sb_data_source_file.png" class="article__bordered-element--rounded" title="Finder home directory with the photos-demo-db.mv.db file that H2 created after switching the data source URL to file-based storage." data-dark-src="https://resources.jetbrains.com/help/img/idea/2026.3/sb_data_source_file_dark.png" width="706" height="346"></figure><p id="suhgez_43">H2 appends <code class="code" id="suhgez_45">.mv.db</code> to the name you gave it, so the file is <span class="filepath" id="suhgez_46">photos-demo-db.mv.db</span>.</p><p id="suhgez_44">That single file is the whole database. You can copy it and open it on another machine with Java installed, but do not forget to stop the application first.</p></li><li class="list__item" id="suhgez_29"><p id="suhgez_47">The database has no tables yet. Spring Boot can create them at startup, and there are several ways to arrange it. This tutorial uses a single SQL file that Spring runs at startup.</p><p id="suhgez_48">In <span class="filepath" id="suhgez_52">src/main/resources</span>, create a new file called <span class="filepath" id="suhgez_53">schema.sql</span>:</p><div class="code-block" data-lang="sql">
+                create table if not exists photos (
+                    id bigint generated by default as identity primary key,
+                    file_name varchar(255),
+                    content_type varchar(255),
+                    data blob
+                );
+            </div><p id="suhgez_50">The columns match the fields on <code class="code" id="suhgez_54">Photo</code>. The database generates the identifier, and <code class="code" id="suhgez_55">blob</code> stores the image bytes.</p><aside class="prompt" data-type="note" data-title="" id="suhgez_51"><p><code class="code" id="suhgez_56">if not exists</code> allows repeated startups, but it does not update an existing table when you edit the schema. For this tutorial, to recreate the table, stop the application and delete <span class="filepath" id="suhgez_57">photos-demo-db.mv.db</span> from your home directory. This removes all stored photos.</p></aside></li><li class="list__item" id="suhgez_30"><p id="suhgez_58">To configure SQL assistance, open <span class="menupath" id="suhgez_61">Settings | Languages &amp; Frameworks | SQL Dialects</span>. Click <img src="https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg" class="inline-icon-" data-dark-src="https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add_dark.svg" id="suhgez_62" title="the Add button" alt="the Add button" width="16" height="16"> <span class="control" id="suhgez_63">Add</span>, select your project directory in the file chooser, and set its SQL dialect to <span class="control" id="suhgez_64">H2</span>.</p><figure id="suhgez_59"><img alt="SQL Dialects settings with H2 assigned to src/main/resources/schema.sql so that IntelliJ&nbsp;IDEA highlights errors in the schema." src="../../../resources.jetbrains.com/help/img/idea/2026.3/sb_sql_dialect.png" class="article__bordered-element" title="SQL Dialects settings with H2 assigned to src/main/resources/schema.sql so that IntelliJ&nbsp;IDEA highlights errors in the schema." data-dark-src="https://resources.jetbrains.com/help/img/idea/2026.3/sb_sql_dialect_dark.png" width="706" height="287"></figure><p id="suhgez_60">With the dialect set, IntelliJ&nbsp;IDEA highlights errors in the statement as you type, including missing semicolons.</p></li></ol></section><section class="procedure-steps"><h3 id="declare-repository" data-toc="declare-repository">Create a Spring Data JDBC repository</h3><p id="suhgez_65">The schema defines where photos are stored. A repository gives your Java code operations for reading and writing them. Spring Data uses the model mapping to translate between a <code class="code" id="suhgez_68">Photo</code> and a row in the table.</p><ol class="list _decimal"><li class="list__item" id="suhgez_66"><p id="suhgez_69">Create a <span class="filepath" id="suhgez_72">repository</span> package next to <span class="filepath" id="suhgez_73">service</span> and add an <span class="emphasis" id="suhgez_74">interface</span> named <code class="code" id="suhgez_75">PhotosRepository</code>:</p><div class="code-block" data-lang="java">
+                public interface PhotosRepository extends CrudRepository&lt;Photo, Integer&gt; {
+                }
+            </div><p id="suhgez_71"><code class="code" id="suhgez_76">CrudRepository</code> supplies methods for saving, finding, and deleting photos. Its type parameters specify the model and identifier types. You do not need to write an implementing class: Spring creates one for this interface and supplies the SQL for those operations.</p></li><li class="list__item" id="suhgez_67"><p id="suhgez_77">In <code class="code" id="suhgez_81">Photo</code>, add the mapping annotations (<code class="code" id="suhgez_82">@Table("PHOTOS")</code> and <code class="code" id="suhgez_83">@Id</code>) and change the identifier (<code class="code" id="suhgez_84">id</code>) field, getter, and setter to <code class="code" id="suhgez_85">Integer</code>. Keep the no-argument constructor and other accessors unchanged:</p><div class="code-block" data-lang="java">
+                @Table("PHOTOS")
+                public class Photo {
+
+                    @Id
+                    private Integer id;
+
+                    private String fileName;
+
+                    private String contentType;
+
+                    @JsonIgnore
+                    private byte[] data;
+
+                    public Integer getId() {
+                        return id;
+                    }
+
+                    public void setId(Integer id) {
+                        this.id = id;
+                    }
+
+                    // no-argument constructor and the other accessors unchanged
+
+                }
+            </div><p id="suhgez_79">Use <code class="code" id="suhgez_86">org.springframework.data.annotation.Id</code> and <code class="code" id="suhgez_87">org.springframework.data.relational.core.mapping.Table</code> for the imports.</p><p id="suhgez_80"><code class="code" id="suhgez_88">@Table("PHOTOS")</code> matches H2's uppercase table name, and <code class="code" id="suhgez_89">@Id</code> identifies the primary key. Other fields map by name: <code class="code" id="suhgez_90">fileName</code> becomes <code class="code" id="suhgez_91">file_name</code>, and <code class="code" id="suhgez_92">contentType</code> becomes <code class="code" id="suhgez_93">content_type</code>.</p></li></ol></section><section class="procedure-steps"><h3 id="rewrite-service" data-toc="rewrite-service">Replace the in-memory map with the repository</h3><p id="suhgez_94">The controllers already ask the service for photos. Now change where the service gets them: each map operation becomes a repository call. When the repository saves a new photo, the database generates its identifier, replacing the UUID previously generated by the service.</p><ol class="list _decimal"><li class="list__item" id="suhgez_95"><p id="suhgez_97">In <code class="code" id="suhgez_100">PhotosService</code>, remove the map field and add a repository field and constructor:</p><div class="code-block" data-lang="java">
+                @Service
+                public class PhotosService {
+
+                    private final PhotosRepository photosRepository;
+
+                    public PhotosService(PhotosRepository photosRepository) {
+                        this.photosRepository = photosRepository;
+                    }
+
+                }
+            </div><p id="suhgez_99">Spring injects the repository implementation, as it injects the service into the controllers.</p></li><li class="list__item" id="suhgez_96"><p id="suhgez_101">Replace the service methods with these repository calls:</p><div class="code-block" data-lang="java">
+                public Iterable&lt;Photo&gt; get() {
+                    return photosRepository.findAll();
+                }
+
+                public Photo get(Integer id) {
+                    return photosRepository.findById(id).orElse(null);
+                }
+
+                public void remove(Integer id) {
+                    photosRepository.deleteById(id);
+                }
+
+                public Photo save(String fileName, String contentType, byte[] data) {
+                    Photo photo = new Photo();
+                    photo.setFileName(fileName);
+                    photo.setContentType(contentType);
+                    photo.setData(data);
+                    return photosRepository.save(photo);
+                }
+            </div><p id="suhgez_103">The repository methods have different return types from the map operations. <code class="code" id="suhgez_106">findAll()</code> returns <code class="code" id="suhgez_107">Iterable</code>, so the service exposes that type too. <code class="code" id="suhgez_108">findById()</code> returns <code class="code" id="suhgez_109">Optional</code>, which can hold a photo or be empty. Calling <code class="code" id="suhgez_110">orElse(null)</code> keeps the existing missing-photo checks in the controllers working.</p><p id="suhgez_104"><code class="code" id="suhgez_111">deleteById()</code> returns nothing, so <code class="code" id="suhgez_112">remove()</code> can no longer return the deleted photo. The next procedure adjusts the controllers to these signature changes.</p><p id="suhgez_105"><code class="code" id="suhgez_113">save()</code> returns the saved photo with its database-generated identifier, so the service no longer assigns a UUID.</p></li></ol></section><section class="procedure-steps"><h3 id="update-controllers" data-toc="update-controllers">Update the controller methods</h3><ol class="list _decimal"><li class="list__item" id="suhgez_114"><p>In <code class="code" id="suhgez_117">PhotosController</code> and <code class="code" id="suhgez_118">DownloadController</code>, change every <code class="code" id="suhgez_119">@PathVariable String id</code> to <code class="code" id="suhgez_120">@PathVariable Integer id</code>.</p></li><li class="list__item" id="suhgez_115"><p id="suhgez_121">In <code class="code" id="suhgez_124">PhotosController</code>, update the list endpoint to return <code class="code" id="suhgez_125">Iterable</code>:</p><div class="code-block" data-lang="java">
+                @GetMapping("/photos")
+                public Iterable&lt;Photo&gt; get() {
+                    return photosService.get();
+                }
+            </div><p id="suhgez_123">The response remains a JSON array.</p></li><li class="list__item" id="suhgez_116"><p id="suhgez_126">Update the delete endpoint to call the service without checking a return value:</p><div class="code-block" data-lang="java">
+                @DeleteMapping("/photos/{id}")
+                public void delete(@PathVariable Integer id) {
+                    photosService.remove(id);
+                }
+            </div><p id="suhgez_128">Deleting a missing photo now returns 200 rather than 404, because the repository delete operation does not report whether the photo existed.</p></li></ol></section><section class="procedure-steps"><h3 id="check-round-trip" data-toc="check-round-trip">Check that photos survive a restart</h3><p id="suhgez_129">Uploading and listing a photo checks the repository calls. Restarting adds the persistence check: the application has to retrieve the photo from the database file after its in-memory state is gone.</p><ol class="list _decimal"><li class="list__item" id="suhgez_130"><p id="suhgez_132">Restart the application and upload an image from <code class="code" id="suhgez_134">http://localhost:8080/upload.html</code>. The response contains a numeric identifier assigned by the database.</p><figure id="suhgez_133"><img alt="Browser alert after uploading ij.png with the JSON response, where the id field shows the identifier 1 assigned by the H2 database." src="../../../resources.jetbrains.com/help/img/idea/2026.3/sb_photo_with_identifier.png" class="article__bordered-element" title="Browser alert after uploading ij.png with the JSON response, where the id field shows the identifier 1 assigned by the H2 database." width="460" height="154"></figure></li><li class="list__item" id="suhgez_131"><p id="suhgez_135">Stop the application, start it again, and open <code class="code" id="suhgez_138">http://localhost:8080/photos</code>. The photo is still listed, because it is now in a file rather than in a map that the new process created empty.</p><figure id="suhgez_136"><img alt="Response from localhost:8080/photos after an application restart, still listing ij.png with id 1 because it is stored in the database file." src="../../../resources.jetbrains.com/help/img/idea/2026.3/sb_photo_listed.png" class="article__bordered-element" title="Response from localhost:8080/photos after an application restart, still listing ij.png with id 1 because it is stored in the database file." width="460" height="121"></figure><p id="suhgez_137">Use its identifier at <code class="code" id="suhgez_139">http://localhost:8080/download/&lt;id&gt;</code> to download the stored image.</p></li></ol></section><section class="procedure-steps"><h3 id="build-jar" data-toc="build-jar">Package the application as an executable JAR</h3><p id="suhgez_140">So far, you have started the application from IntelliJ&nbsp;IDEA. Packaging it produces an executable JAR containing your code, dependencies, and the embedded web server. It runs outside the IDE with a compatible Java runtime, without installing a separate application server.</p><ol class="list _decimal"><li class="list__item" id="suhgez_141"><p id="suhgez_146">Stop the application in IntelliJ&nbsp;IDEA to release port 8080 and the database file. The Maven build runs tests that open the same database, so leaving the application running can cause the build to fail because the database file is locked.</p></li><li class="list__item" id="suhgez_142"><p id="suhgez_147">Open the <a href="maven.html" id="suhgez_150">Maven</a> tool window, expand <span class="menupath" id="suhgez_151">photos-demo | Lifecycle</span>, and double-click <span class="control" id="suhgez_152">package</span>. Wait for the build to succeed.</p><p id="suhgez_148">IntelliJ&nbsp;IDEA runs the build and reports progress in the <a href="run-tool-window.html" id="suhgez_153">Run</a> tool window. Watch for the line confirming the build succeeded — the <code class="code" id="suhgez_154">package</code> phase compiles the code and runs the tests first, so a failing test stops the build here.</p><figure id="suhgez_149"><img alt="Run tool window showing the photos-demo package Maven goal completed, with the BUILD SUCCESS line confirming the JAR was built." src="../../../resources.jetbrains.com/help/img/idea/2026.3/sb_maven_package.png" class="article__bordered-element" title="Run tool window showing the photos-demo package Maven goal completed, with the BUILD SUCCESS line confirming the JAR was built." data-dark-src="https://resources.jetbrains.com/help/img/idea/2026.3/sb_maven_package_dark.png" width="706" height="186"></figure></li><li class="list__item" id="suhgez_143"><p id="suhgez_155">Find <span class="filepath" id="suhgez_158">photos-demo-0.0.1-SNAPSHOT.jar</span> in the <span class="filepath" id="suhgez_159">target</span> directory.</p><figure id="suhgez_156"><img alt="Project tool window showing photos-demo-0.0.1-SNAPSHOT.jar and its .jar.original file in the target directory after running Maven package." src="../../../resources.jetbrains.com/help/img/idea/2026.3/sb_target_jar.png" class="article__bordered-element" title="Project tool window showing photos-demo-0.0.1-SNAPSHOT.jar and its .jar.original file in the target directory after running Maven package." data-dark-src="https://resources.jetbrains.com/help/img/idea/2026.3/sb_target_jar_dark.png" width="460" height="370"></figure><p id="suhgez_157">Use this executable JAR; the <span class="filepath" id="suhgez_160">.jar.original</span> file is the original archive without the bundled dependencies.</p></li><li class="list__item" id="suhgez_144"><p id="suhgez_161">In a terminal, change to the <span class="filepath" id="suhgez_163">target</span> directory and run:</p><div class="code-block" data-lang="bash">
+                java -jar photos-demo-0.0.1-SNAPSHOT.jar
+            </div></li><li class="list__item" id="suhgez_145"><p id="suhgez_164">Open <code class="code" id="suhgez_165">http://localhost:8080/photos</code>. The uploaded photo is still listed because this process uses the same database file in your home directory. Copying the JAR to another machine transfers the application, but not this database.</p></li></ol></section><section class="chapter"><h2 id="check-your-code" data-toc="check-your-code">Check your code</h2><p id="suhgez_166">If your application does not work as expected, compare your files with the code below. <code class="code" id="suhgez_175">PhotosDemoApplication</code> is not listed because it does not change after Spring Initializr generates it.</p><div class="code-collapse" data-lang="java" data-is-expanded="false" data-synopsis="model/Photo.java">
+            package com.jetbrains.photos.demo.model;
+
+            import com.fasterxml.jackson.annotation.JsonIgnore;
+            import org.springframework.data.annotation.Id;
+            import org.springframework.data.relational.core.mapping.Table;
+
+            @Table("PHOTOS")
+            public class Photo {
+
+                @Id
+                private Integer id;
+
+                private String fileName;
+
+                private String contentType;
+
+                @JsonIgnore
+                private byte[] data;
+
+                public Photo() {
+                }
+
+                public Integer getId() {
+                    return id;
+                }
+
+                public void setId(Integer id) {
+                    this.id = id;
+                }
+
+                public String getFileName() {
+                    return fileName;
+                }
+
+                public void setFileName(String fileName) {
+                    this.fileName = fileName;
+                }
+
+                public String getContentType() {
+                    return contentType;
+                }
+
+                public void setContentType(String contentType) {
+                    this.contentType = contentType;
+                }
+
+                public byte[] getData() {
+                    return data;
+                }
+
+                public void setData(byte[] data) {
+                    this.data = data;
+                }
+
+            }
+        </div><div class="code-collapse" data-lang="java" data-is-expanded="false" data-synopsis="repository/PhotosRepository.java">
+            package com.jetbrains.photos.demo.repository;
+
+            import com.jetbrains.photos.demo.model.Photo;
+            import org.springframework.data.repository.CrudRepository;
+
+            public interface PhotosRepository extends CrudRepository&lt;Photo, Integer&gt; {
+            }
+        </div><div class="code-collapse" data-lang="java" data-is-expanded="false" data-synopsis="service/PhotosService.java">
+            package com.jetbrains.photos.demo.service;
+
+            import com.jetbrains.photos.demo.model.Photo;
+            import com.jetbrains.photos.demo.repository.PhotosRepository;
+            import org.springframework.stereotype.Service;
+
+            @Service
+            public class PhotosService {
+
+                private final PhotosRepository photosRepository;
+
+                public PhotosService(PhotosRepository photosRepository) {
+                    this.photosRepository = photosRepository;
+                }
+
+                public Iterable&lt;Photo&gt; get() {
+                    return photosRepository.findAll();
+                }
+
+                public Photo get(Integer id) {
+                    return photosRepository.findById(id).orElse(null);
+                }
+
+                public void remove(Integer id) {
+                    photosRepository.deleteById(id);
+                }
+
+                public Photo save(String fileName, String contentType, byte[] data) {
+                    Photo photo = new Photo();
+                    photo.setFileName(fileName);
+                    photo.setContentType(contentType);
+                    photo.setData(data);
+                    return photosRepository.save(photo);
+                }
+
+            }
+        </div><div class="code-collapse" data-lang="java" data-is-expanded="false" data-synopsis="web/PhotosController.java">
+            package com.jetbrains.photos.demo.web;
+
+            import com.jetbrains.photos.demo.model.Photo;
+            import com.jetbrains.photos.demo.service.PhotosService;
+            import org.springframework.http.HttpStatus;
+            import org.springframework.web.bind.annotation.DeleteMapping;
+            import org.springframework.web.bind.annotation.GetMapping;
+            import org.springframework.web.bind.annotation.PathVariable;
+            import org.springframework.web.bind.annotation.PostMapping;
+            import org.springframework.web.bind.annotation.RequestPart;
+            import org.springframework.web.bind.annotation.RestController;
+            import org.springframework.web.multipart.MultipartFile;
+            import org.springframework.web.server.ResponseStatusException;
+
+            import java.io.IOException;
+
+            @RestController
+            public class PhotosController {
+
+                private final PhotosService photosService;
+
+                public PhotosController(PhotosService photosService) {
+                    this.photosService = photosService;
+                }
+
+                @GetMapping("/")
+                public String hello() {
+                    return "Hello World";
+                }
+
+                @GetMapping("/photos")
+                public Iterable&lt;Photo&gt; get() {
+                    return photosService.get();
+                }
+
+                @GetMapping("/photos/{id}")
+                public Photo get(@PathVariable Integer id) {
+                    Photo photo = photosService.get(id);
+                    if (photo == null) {
+                        throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+                    }
+                    return photo;
+                }
+
+                @DeleteMapping("/photos/{id}")
+                public void delete(@PathVariable Integer id) {
+                    photosService.remove(id);
+                }
+
+                @PostMapping("/photos")
+                public Photo create(@RequestPart("data") MultipartFile file) throws IOException {
+                    return photosService.save(file.getOriginalFilename(), file.getContentType(), file.getBytes());
+                }
+
+            }
+        </div><div class="code-collapse" data-lang="java" data-is-expanded="false" data-synopsis="web/DownloadController.java">
+            package com.jetbrains.photos.demo.web;
+
+            import com.jetbrains.photos.demo.model.Photo;
+            import com.jetbrains.photos.demo.service.PhotosService;
+            import org.springframework.http.ContentDisposition;
+            import org.springframework.http.HttpHeaders;
+            import org.springframework.http.HttpStatus;
+            import org.springframework.http.MediaType;
+            import org.springframework.http.ResponseEntity;
+            import org.springframework.web.bind.annotation.GetMapping;
+            import org.springframework.web.bind.annotation.PathVariable;
+            import org.springframework.web.bind.annotation.RestController;
+            import org.springframework.web.server.ResponseStatusException;
+
+            @RestController
+            public class DownloadController {
+
+                private final PhotosService photosService;
+
+                public DownloadController(PhotosService photosService) {
+                    this.photosService = photosService;
+                }
+
+                @GetMapping("/download/{id}")
+                public ResponseEntity&lt;byte[]&gt; download(@PathVariable Integer id) {
+                    Photo photo = photosService.get(id);
+                    if (photo == null) {
+                        throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+                    }
+
+                    HttpHeaders headers = new HttpHeaders();
+                    headers.setContentType(MediaType.valueOf(photo.getContentType()));
+                    headers.setContentDisposition(
+                            ContentDisposition.builder("attachment")
+                                    .filename(photo.getFileName())
+                                    .build());
+
+                    return new ResponseEntity&lt;&gt;(photo.getData(), headers, HttpStatus.OK);
+                }
+
+            }
+        </div><div class="code-collapse" data-lang="properties" data-is-expanded="false" data-synopsis="resources/application.properties">
+            spring.application.name=photos-demo
+            spring.servlet.multipart.max-file-size=100MB
+            spring.servlet.multipart.max-request-size=100MB
+            spring.datasource.url=jdbc:h2:file:~/photos-demo-db
+            spring.sql.init.mode=always
+        </div><div class="code-collapse" data-lang="sql" data-is-expanded="false" data-synopsis="resources/schema.sql">
+            create table if not exists photos (
+                id bigint generated by default as identity primary key,
+                file_name varchar(255),
+                content_type varchar(255),
+                data blob
+            );
+        </div><div class="code-collapse" data-lang="markup" data-is-expanded="false" data-synopsis="resources/static/upload.html">
+            &lt;!DOCTYPE html&gt;
+            &lt;html lang="en"&gt;
+            &lt;head&gt;
+                &lt;meta charset="UTF-8"&gt;
+                &lt;title&gt;Photo Upload&lt;/title&gt;
+            &lt;/head&gt;
+            &lt;body&gt;
+
+            &lt;h2&gt;Photo Upload&lt;/h2&gt;
+
+            &lt;input id="fileupload" type="file" name="fileupload"/&gt;
+            &lt;button id="upload-button" onclick="uploadFile()"&gt;Upload&lt;/button&gt;
+
+            &lt;script&gt;
+                async function uploadFile() {
+                    let formData = new FormData();
+                    formData.append("data", fileupload.files[0]);
+                    await fetch("http://localhost:8080/photos", {
+                        method: "POST",
+                        body: formData
+                    }).then(result =&gt; result.text())
+                        .then(text =&gt; alert(text));
+                }
+            &lt;/script&gt;
+            &lt;/body&gt;
+            &lt;/html&gt;
+        </div></section><section class="chapter"><h2 id="summary" data-toc="summary">Summary and next steps</h2><p id="suhgez_176">You have built a photo-sharing REST API with Spring Boot. Across the four parts of this tutorial, you:</p><ul class="list _bullet" id="suhgez_177"><li class="list__item" id="suhgez_180"><p><a href="spring-boot-tutorial-create-project.html#create-project" id="suhgez_186">Created</a> and <a href="spring-boot-tutorial-create-project.html#first-run" id="suhgez_187">ran</a> a Spring Boot project in IntelliJ&nbsp;IDEA.</p></li><li class="list__item" id="suhgez_181"><p>Added REST endpoints to <a href="spring-boot-tutorial-rest-endpoints.html#return-all-photos" id="suhgez_188">list</a>, <a href="spring-boot-tutorial-rest-endpoints.html#return-one-photo" id="suhgez_189">retrieve</a>, and <a href="spring-boot-tutorial-rest-endpoints.html#delete-photo" id="suhgez_190">delete</a> photos.</p></li><li class="list__item" id="suhgez_182"><p>Separated photo storage from request handling with a <a href="spring-boot-tutorial-rest-endpoints.html#create-service" id="suhgez_191">shared service and constructor injection</a>.</p></li><li class="list__item" id="suhgez_183"><p>Added <a href="spring-boot-tutorial-file-upload-download.html#receive-file" id="suhgez_192">file uploads</a> and a <a href="spring-boot-tutorial-file-upload-download.html#serve-image" id="suhgez_193">download endpoint</a> that returns images with their original file names.</p></li><li class="list__item" id="suhgez_184"><p><a href="#rewrite-service" id="suhgez_194">Stored photos</a> in H2 with Spring Data JDBC and <a href="#check-round-trip" id="suhgez_195">checked</a> that they survive an application restart.</p></li><li class="list__item" id="suhgez_185"><p><a href="#build-jar" id="suhgez_196">Built</a> an executable JAR with Maven and ran the application outside the IDE.</p></li></ul><p id="suhgez_178">To continue working on the project, learn how to write and run tests in the <a href="tdd-with-intellij-idea.html" id="suhgez_197">test-driven development tutorial</a> and track your changes with the <a href="working-with-git-tutorial.html" id="suhgez_198">Git basics tutorial</a>.</p><p id="suhgez_179">For more information about configuring and extending Spring Boot applications, refer to the <a href="https://docs.spring.io/spring-boot/index.html" id="suhgez_199" data-external="true" rel="noopener noreferrer" target="_blank">Spring Boot documentation</a>.</p></section><div class="last-modified">15 October 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="spring-boot-tutorial-file-upload-download.html" class="navigation-links__prev">Spring Boot REST API tutorial, part 3: Upload and download files</a><a href="spring-projects.html" class="navigation-links__next">Add Spring support to existing project</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="../../../resources.jetbrains.com/writerside/apidoc/6.32/app.js"></script></body>
+<!-- Mirrored from www.jetbrains.com/help/idea/spring-boot-tutorial-h2-database-jar.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 16 Dec 2026 10:11:25 GMT -->
+</html>

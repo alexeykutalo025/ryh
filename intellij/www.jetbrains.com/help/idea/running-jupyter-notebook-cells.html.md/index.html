@@ -1,0 +1,204 @@
+# Run and debug Jupyter notebook code cells
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **Warning:**
+> The following is only valid when the Python and Jupyter plugins are [installed and enabled](https://www.jetbrains.com/help/idea/managing-plugins.html.md)!
+
+You can execute the code of notebook cells in many ways using the icons on the notebook toolbar, commands in the code cell context menu and in the Structure tool window, and the Run  icon in the gutter.
+
+> **Note:**
+> When you work with local notebooks, you don’t need to launch any Jupyter server in advance: execute any cell, and the server will be launched.
+
+<a id="run-code-cells"></a>
+
+## Run code cells
+
+<a id="execute-cell"></a>
+
+Procedure: Run code cells using shortcuts and toolbar options
+
+* Use the following smart shortcuts to quickly run the code cells:
+
+* `Ctrl+Enter`: Runs the current cell.
+
+* `Shift+Enter`: Runs the current cell and selects the cell below it.
+
+> **Note:**
+> When executing one cell at a time, mind code dependencies. If a cell relies on some code in another cell, that cell should be executed first.
+
+When the execution is done, the cell remains in the edit mode so that you can modify it, if needed, and keep experimenting.
+
+Press `Ctrl+Home` to move the caret to the start or `Ctrl+End` to move the caret to the end of the current cell while in edit mode.
+
+* To execute all code cells in your notebook, click ![Run all](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.actions.runAll.svg) on the [notebook toolbar](https://www.jetbrains.com/help/idea/jupyter-notebook-support.html.md#toolbar) .
+
+* Press `Ctrl+Home` to focus on the fist cell or `Ctrl+End` to focus on the last cell of your notebook while in command mode.
+
+Procedure: Duration of cell execution
+
+* You can find the information about the duration of a cell execution in the lower left corner of the cell.
+
+Hover over this area to view the date and time when the cell execution was completed.
+
+![The information about the last cell execution](https://resources.jetbrains.com/help/img/idea/2026.3/last_cell_execution_info.png)
+
+In case of any errors, expand the Traceback node to view the complete error message.
+
+![Error traceback](https://resources.jetbrains.com/help/img/idea/2026.3/py_ds_error_traceback.png)
+
+When you [stop the server](https://www.jetbrains.com/help/idea/configuring-jupyter-notebook.html.md#stop-server) and [change the server or kernel](https://www.jetbrains.com/help/idea/configuring-jupyter-notebook.html.md#setup-configured-server), you have to execute all cells with dependencies again because execution results are valid for the current server session only.
+
+<a id="kernel-memory-widget"></a>
+
+## Monitor kernel memory usage
+
+IntelliJ IDEA shows the memory consumption of the active Jupyter kernel. The widget updates in real time while the kernel is running, so you can avoid unexpected computation failures caused by low memory.
+
+To show or hide the widget, click the button in the upper-left corner of the [Jupyter
+Variables](#variables) tool window.
+
+![Jupyter Memory Widget](https://resources.jetbrains.com/help/img/idea/2026.3/py_jupyter_memory_widget.png)
+
+<a id="view-variables"></a>
+
+## View variables
+
+<a id="console"></a>
+
+Procedure: Jupyter Console
+
+This functionality is enabled by default for both local and remote kernels. To disable it for remote kernels, go to `Settings | Tools | Jupyter | Jupyter General` and uncheck the Upload support libs to remote Jupyter checkbox.
+
+When you execute your notebook, you can preview variables in the Variables tab of the [Jupyter console](https://www.jetbrains.com/help/idea/jupyter-notebook-support.html.md#jupyter-console).
+
+![Jupyter console: the Variables tab](https://resources.jetbrains.com/help/img/idea/2026.3/py_jupyter_variable_view.png)
+
+By default, variables are loaded asynchronously. To change the loading policy, click ![Manage the loading policy](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.settings.svg) in the Variables tab, select Variables Loading Policy, and select one of the available modes:
+
+* Synchronously: variables are loaded all together.
+
+* Asynchronously: variables are loaded separately.
+
+* On demand: variables are loaded on user's request.
+
+You can click View as Array, View as DataFrame, View as Image, or View as Series to display the data in the corresponding tool window. For more information, refer to [Work with outputs](https://www.jetbrains.com/help/idea/working-with-cell-outputs.html.md).
+
+<a id="variables"></a>
+
+Procedure: Jupyter Variables tool window
+
+The Jupyter Variabes tool window will appear each time you execute a cell. If you need to hide it permanently, go to `Settings | Tools | Jupyter | Jupyter General` and uncheck the Show Variables tool window on execution checkbox.
+
+![Jupyter Variables tool window](https://resources.jetbrains.com/help/img/idea/2026.3/py_jupyter_variables_tool_window.png)
+
+<a id="data-vision"></a>
+
+Procedure: Data Vision
+
+To preview variables right in the editor, go to `Settings | Tools | Jupyter | Jupyter General` and make sure that the Show inline values checkbox is enabled.
+
+1. Run the notebook cell. The values of variables are shown next to their usages:
+
+In entire notebook:
+
+![Inline variables in the source editor](https://resources.jetbrains.com/help/img/idea/2026.3/py_ds_jupyter_inline_variables.png)
+
+In current line:
+
+![Inline variables in the source editor](https://resources.jetbrains.com/help/img/idea/2026.3/py_ds_jupyter_inline_variables_line.png)
+
+2. Click the variable to view detailed information in a popup.
+
+![Preview variables in a popup in the editor](https://resources.jetbrains.com/help/img/idea/2026.3/py_preview_variable.png)
+
+<a id="preview-reference-documentation"></a>
+
+## Preview reference documentation
+
+With IntelliJ IDEA you can always quickly preview reference documentation for a particular variable, type, or argument.
+
+<a id="introspection"></a>
+
+Procedure:
+
+1. To view reference information for any element of a particular code cell, place the caret within the target code cell and type `? <type/variable/argument>`. (in this example, you will preview documentation for `plt.scatter`). Note that a code element should be accessible within the code cell.
+
+2. [Execute the cell](#execute-cell). The Introspection tab opens in the  Jupyter  tool window.
+
+![Previewing reference documentation for plt.scatter](https://resources.jetbrains.com/help/img/idea/2026.3/py_ds_jupyter_introspection.png)
+
+3. Preview reference documentation in the Introspection tab.
+
+> **Note:**
+> The Introspection tab shows documentation for the latest requested code element. Even though you proceed with executing other code cells, restart the server, or delete the line with your request, this information will be shown.
+
+<a id="debug-code-in-jupyter-notebooks"></a>
+
+## Debug code in Jupyter notebooks
+
+IntelliJ IDEA provides the Jupyter Notebook Debugger for both local and remote Jupyter server kernels.
+
+> **Warning:**
+> Debugging is not supported for Google Colab servers .
+
+<a id="debug-notebook"></a>
+
+Procedure:
+
+PyCharm supports debugging Jupyter notebooks with debugpy and pydevd . By default, PyCharm uses debugpy.
+
+To change the debugger implementation, use the Debugger mode selector in the upper-right corner of the Debug tool window.
+
+> **Tip:**
+> The selected debugger mode also determines the Jupyter runtime used for the debugging session. In debugpy mode, all notebook debugging features use debugpy. In pydevd mode, they use pydevd.
+
+![Debugpy dropdown](https://resources.jetbrains.com/help/img/idea/2026.3/py_debugpy_dropdown.png)
+
+> **Note:**
+> For remote Jupyter sessions, IntelliJ IDEA always uses pydevd and the Debugger mode selector is hidden.
+
+1. Set the [breakpoints](https://www.jetbrains.com/help/idea/using-breakpoints.html.md) in the selected cell and click ![Debug Cell](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.run.debug.svg) `Debug Cell` in the cell toolbar. Alternatively, you can right-click the cell and select `Debug Cell` from the context menu.
+
+The Debug tool window opens.
+
+![Jupyter Notebook Debugger tool window](https://resources.jetbrains.com/help/img/idea/2026.3/py_jupyter_debug_start.png)
+
+2. Use the [stepping toolbar](#stepping-toolbar) buttons to choose on which line you want to stop next.
+
+Debugging is performed within a single code cell. However, if your code cell calls a function from any cell that has been already debugged, you can step into it. The related breakpoints will also work. Note that the cell with the function must be debugged, not just executed.
+
+> **Warning:**
+> The debugger may skip a cell if you change its source code or execute it not under the debugger. Also, you can see a warning message when trying to modify the cell code during the debugging session.
+
+Similarly, you can step into a function called from a Python file that is located in the same project.
+
+3. Proceed with the debugging steps to complete the execution of the cell.
+
+![Debugging is complete](https://resources.jetbrains.com/help/img/idea/2026.3/py_jupyter_debug_finish.png)
+
+<a id="stepping-toolbar"></a>
+
+## Stepping actions
+
+| Item | Tooltip and Shortcut | Description |
+| --- | --- | --- |
+|  Action available on the Debugger toolbar.  |
+|  ![Step over](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.stepOver.svg)  |    Step Over      [Step Over shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "StepOver")     | Click this button to execute the program until the next line in the current method or file, skipping the methods referenced at the current execution point (if any). If the current line is the last one in the method, execution steps to the line are executed right after this method.  |
+|  ![Step into](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.stepInto.svg)  |    Step Into      [Step Into shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "StepInto")     |     Click this button to have the debugger step into the method called at the current execution point.     |
+|  ![Step out](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.stepOut.svg)  |    Step Out      [Step Out shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "StepOut")     | Click this button to have the debugger step out of the current method, to the line executed right after it.  |
+|  Additional stepping actions available by clicking ![More stepping actions](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.moreVertical.svg) on the Debugger toolbar.  |
+|  ![Force Step Over](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.forceStepOver.svg)  |     Force Step Over       [Force Step Over shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ForceStepOver")     |  Steps over the current line of code and takes you to the next line even if the highlighted line has method calls in it. If there are breakpoints in the called methods, they are ignored.  |
+|  ![Force step into](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.forceStepInto.svg)  |    Force Step Into   [Force Step Into shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ForceStepInto")  | Click this button to have the debugger step into the method called in the current execution point even if this method is to be skipped.  |
+|  ![Smart Step Into](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.smartStepInto.svg)  |    Smart Step Into   [Smart Step Into shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "SmartStepInto")  |  Smart step into is helpful when there are several method calls on a line, and you want to be specific about which method to enter. This feature allows you to select the method call you are interested in.  |
+|  ![Run to cursor](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.runToCursor.svg)  |    Run to Cursor      [Run to Cursor shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "RunToCursor")     |     Click this button to resume program execution and pause until the execution point reaches the line at the current caret location in the editor. No breakpoint is required. Actually, there is a temporary breakpoint set for the current line at the caret, which is removed once program execution is paused. Thus, if the caret is positioned at the line which has already been executed, the program will be just resumed for further execution because there is no way to roll back to previous breakpoints. This action is especially useful when you have stepped deep into the method sequence and need to step out of several methods at once.       If there are breakpoints set for the lines that should be executed before bringing you to the specified line, the debugger will pause at the first encountered breakpoint.      > **Tip:** > Use this action when you need a kind of temporary breakpoint at a specific line, where program execution should not be interrupted.    |
+|  ![Force Run to Cursor](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.forceRunToCursor.svg)  |    Force Run to Cursor     [Force Run to Cursor shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ForceRunToCursor")    |  Continues the execution until the position of the caret is reached. All breakpoints on the way are ignored.  |
+|  ![Show Execution Point](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.showCurrentFrame.svg)  |    Show Execution Point   [Show Execution Point shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowExecutionPoint")  | Click this button to highlight the current execution point in the editor and show the corresponding stack frame in the Frames pane.  |
+|  ![Evaluate expression](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.evaluateExpression.svg)  |    Evaluate Expression   [Evaluate Expression… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EvaluateExpression")  |  Click this button to [evaluate expressions](https://www.jetbrains.com/help/idea/examining-suspended-program.html.md#evaluating-expressions).  |
+
+## See also
+
+### External Links
+
+[Jupyter Notebook](http://nbviewer.ipython.org/github/ipython/ipython/blob/2.x/examples/Notebook/Index.ipynb)
+

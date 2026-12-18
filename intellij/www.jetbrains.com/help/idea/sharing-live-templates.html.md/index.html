@@ -1,0 +1,89 @@
+# Share live templates
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+IntelliJ IDEA stores definitions of custom live template groups and templates added to predefined template groups in automatically generated XML configuration files.
+
+* For a custom group, the file contains definitions of all the templates the group includes.
+
+* For a modified predefined group, the file contains definitions of the added (or modified) live templates only.
+
+Live template group configuration files are stored in the `templates` directory of the [IDE configuration directory](https://www.jetbrains.com/help/idea/directories-used-by-the-ide-to-store-settings-caches-plugins-and-logs.html.md#config-directory). By copying the relevant files in the `templates` directory, you can share live templates among team members and multiple IntelliJ IDEA installations. Moreover, you can share live templates across all IDEs based on the IntelliJ platform.
+
+> **Note:**
+> If your settings are synchronized through the [Settings Sync](https://www.jetbrains.com/help/idea/sharing-your-ide-settings.html.md#IDE_settings_sync) plugin, modified templates are stored under `settingsSync/templates` in the [IDE configuration directory](https://www.jetbrains.com/help/idea/directories-used-by-the-ide-to-store-settings-caches-plugins-and-logs.html.md#config-directory).
+>
+>
+>
+>
+>
+> Do not copy the live template configuration files into the project directory.
+
+<a id="share-live-template-using-settings-sync"></a>
+
+Procedure: Share live templates using Backup and Sync
+
+If you want to synchronize live templates across your IDEs (rather than sharing them with your teammates), you can use [Backup and Sync](https://www.jetbrains.com/help/idea/sharing-your-ide-settings.html.md#IDE_settings_sync). Backup and Sync uses the JetBrains server to synchronize IDE settings across the IDEs where you sign in using your JetBrains account.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open Settings, go to `Backup and Sync`.
+
+2. If Backup and Sync is not yet enabled, click  Enable backup and sync .
+
+3. To share live templates, make sure the  Code settings  checkbox is selected under  Configure what to sync . Select this checkbox on other IDEs where you want your code settings (including live templates) to be shared.
+
+<a id="the-quick-way-copy-and-paste"></a>
+
+Procedure: The quick way: copy and paste
+
+If you want to share one or a couple of templates and do not need to synchronize them regularly, you can simply copy and paste them from one IDE to another. The XML representation of the template (including its name, description, and variables) will be put into the clipboard.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Editor | Live Templates`.
+
+2. Expand a template group, select one or more templates, and press [Copy shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorCopy") (or right-click the template and select Copy).
+
+3. In the target IDE, press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open the IDE settings, navigate to a live template group, and press [Paste shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorPaste").
+
+<a id="export-and-import-live-templates-manually"></a>
+
+## Export and import live templates manually
+
+IntelliJ IDEA also lets you export and import all live templates, which may be more convenient than copying individual templates manually.
+
+<a id="export"></a>
+
+Procedure: Export live templates manually
+
+1. Choose `File | Manage IDE Settings | Export Settings` from the menu.
+
+2. In the Export Settings dialog, make sure that the Live templates (schemes) checkbox is selected and specify the path and name of the archive, where the exported settings will be saved.
+
+Note that the Live templates checkbox appears in the Export Settings  dialog if you have at least one custom live template in your project.
+
+3. Click OK to generate the file based on the exported settings. You can share this file with your team members, or import it on another IntelliJ IDEA installation.
+
+<a id="import"></a>
+
+Procedure: Import live templates
+
+1. Select `File | Manage IDE Settings | Import Settings` from the menu.
+
+2. Specify the path to the archive with the exported live templates.
+
+3. In the Select Components to Import dialog, select the Live templates checkbox and click OK.
+
+After restarting IntelliJ IDEA, you will see the imported live templates on  the Editor | Live templates settings page [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") .
+
+<a id="example"></a>
+
+## Example of sharing templates between different IDEs
+
+If you import custom templates (updates) from a group that is predefined in the source IDE but is not predefined in the target IDE, such group will be created but will contain only the custom templates (no default predefined templates). The following example illustrates what happens when adding a custom template to a predefined group in WebStorm and then reusing it in PhpStorm.
+
+In WebStorm, the Handlebars template group is predefined and contains one template `itar`. If you add the `t (tag pair)` template to it, this update will be saved:
+
+![Live templates in WebStorm IDE](https://resources.jetbrains.com/help/img/idea/2026.3/ij_sharing_templates_source_ide.png)
+
+In PhpStorm, there is no Handlebars predefined template group. So when you export live templates from WebStorm and then import them into PhpStorm, the Handlebars group is created, but only contains the `t (tag pair)` template, which was added to the group in WebStorm before export:
+
+![Live templates in PhpStorm IDE](https://resources.jetbrains.com/help/img/idea/2026.3/ij_sharing_templates_target_ide.png)
+

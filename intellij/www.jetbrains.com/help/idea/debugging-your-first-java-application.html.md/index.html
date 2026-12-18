@@ -1,0 +1,244 @@
+# Tutorial: Debug your first Java application
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+You have [created and run](https://www.jetbrains.com/help/idea/creating-and-running-your-first-java-application.html.md) your Java application. Let's imagine you have discovered that it functions not the way you expected. For example, it returns a wrong value or crashes with an exception. Seems like you have errors in your code, and it’s time to debug it.
+
+In this tutorial, you will learn how to use the IntelliJ IDEA debugger to find and fix logic errors in a Java application.
+
+You will get acquainted with the essential debugging workflow: from setting breakpoints and running a debug session to stepping through the code and analyzing the program state. Along the way, you will become familiar with the Debug tool window, and how to use variable inspection and inline debugging to validate program logic.
+
+For this tutorial, you only need basic knowledge of Java. The tutorial uses [Java 25](https://openjdk.org/projects/jdk/25/) syntax.
+
+<a id="what-is-debugging"></a>
+
+## What Is Debugging?
+
+Broadly, debugging is the process of detecting and correcting errors in a program.
+
+There are different types of errors that you are going to deal with. Some of them are easy to catch, like syntax errors, because they are taken care of by the compiler. Another easy case is when an error can be quickly identified by looking at the stack trace, which helps you figure out the cause.
+
+However, there are errors that can be tricky and take a long time to find and fix it. For example, a subtle logic error that occurs early in the program, may not manifest itself until much later, making it a real challenge to sort things out.
+
+This is where the debugger comes in handy. It is a tool that lets you find bugs efficiently by providing insight into the internal operations of a program. This is possible by pausing the execution at a specified point, analyzing the program state, and, if necessary, advancing the execution step-by-step. While debugging, you are in full control of the things. This tutorial covers a basic debugging scenario to get you started.
+
+<a id="examining-code"></a>
+
+## Examine the code
+
+Let's try a simple debugging case.
+
+<a id="create-new-project"></a>
+
+Procedure: Create a new project
+
+1. Launch IntelliJ IDEA.
+
+On the IntelliJ IDEA Home screen, click `New | Project`. If you already have a project open, select `File | New Project` from the main menu.
+
+2. From the New Project list, select  Java . Give the project a name (for example, `AverageFinder`).
+
+3. Select Maven as the Build system.
+
+4. From the   JDK   list, select the latest available Oracle OpenJDK version.
+
+If the JDK is installed on your computer, but not defined in the IDE, select Add JDK and specify the path to the JDK home directory.
+
+If you do not have the necessary JDK on your computer, select  Download JDK .
+
+5. Select the Add sample code option. Click Create.
+
+![Creating a new project](https://resources.jetbrains.com/help/img/idea/2026.3/debug-first-app-creating-new-project-java.png)
+
+After that, the IDE will create and load the new project for you.
+
+<a id="write-code"></a>
+
+Procedure: Write the code
+
+1. When the project is created, in the Project tool window ([ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow")), locate the `src | main | java | org.example | Main.java` file and open it in the editor.
+
+2. Replace the existing code with the following code sample:
+
+```JAVA
+void main(String[] args) {
+    IO.println("Average finder v0.1");
+    double avg = findAverage(args);
+    IO.println("The average is " + avg);
+}
+
+private static double findAverage(String[] input) {
+    double result = 0;
+    for (String s : input) {
+        result += Integer.parseInt(s);
+    }
+    return result;
+}
+```
+
+3. Run the application ([Run shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Run")).
+
+Now you have a program that is supposed to calculate the average of all values passed as command-line arguments.
+
+The program compiles and runs without issues; however, the result is not what one would expect. For instance, when you [pass
+1 2 3 as the input](#setting-arguments), the result is `6.0` instead of `2.0`.
+
+First of all, you need to think about where the error might be coming from. You can assume the problem is not in the print statements. Most likely, unexpected results are coming from `findAverage` method. In order to find the cause, let's examine its behavior in the runtime.
+
+<a id="setting-breakpoints"></a>
+
+## Set breakpoints
+
+To investigate the bug, you need to pause the program when it reaches the piece of code that is producing a wrong result. This is done by setting breakpoints. Breakpoints indicate the lines of code where the program will be suspended for you to examine its state.
+
+Procedure:
+
+* Click the gutter at the line where the `findAverage` method is called.
+
+![A breakpoint is set at the line that calls the findAverage method](https://resources.jetbrains.com/help/img/idea/2026.3/debug-first-app-set-breakpoint-java.png)
+
+Now you can see a red dot in the [gutter](https://www.jetbrains.com/help/idea/editor-gutter.html.md) next to the line of code. This is a breakpoint. When the program reaches this line, the IntelliJ IDEA debugger suspends its execution, so that you can examine what is happening and check whether the program is working correctly at this point.
+
+<a id="running-program"></a>
+
+## Run the program in debug mode
+
+Now let’s start the program in debug mode.
+
+Since you need to pass arguments when running and debugging the program, let's include them to the run/debug configuration.
+
+<a id="setting-arguments"></a>
+
+Procedure:
+
+1. Click the ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.gutter.run.svg) Run  icon in the gutter, then select Modify Run Configuration.
+
+![Run button in the gutter](https://resources.jetbrains.com/help/img/idea/2026.3/debug-first-app-modify-config-java.png)
+
+2. Enter  `1 2 3` in the Program arguments field. Apply changes and close the dialog.
+
+![Arguments are entered in the Program arguments field](https://resources.jetbrains.com/help/img/idea/2026.3/debug_tutorial_adding_arguments_java.png)
+
+3. Click the ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.gutter.run.svg) Run button near the `main` method. From the menu, select Debug.
+
+![After you click a Run button in the gutter, a menu with run/debug options appears](https://resources.jetbrains.com/help/img/idea/2026.3/debug_tutorial_debug_java.png)
+
+The debugger session starts, executing the program with the given arguments.
+
+<a id="analyzing-state"></a>
+
+## Analyze the program state
+
+After the debugger session has started, the program runs normally until a breakpoint is hit. When this happens, IntelliJ IDEA pauses the program, highlights the line at which the program is suspended, and shows the [Debug tool
+window](https://www.jetbrains.com/help/idea/debug-tool-window.html.md).
+
+![Debug tool window appears. The line with the breakpoint is highlighted](https://resources.jetbrains.com/help/img/idea/2026.3/debug_tutorial_tool_overview_java.png)
+
+The highlighted line has not been executed yet. The program now waits for further instructions from you. The suspended state lets you examine variables, which hold the state of the program.
+
+As the `findAverage` method has not been called yet, all its local variables like `result` are not yet in scope, however, you can examine the contents of the `args` array (`args` is in scope of the `main` method). The contents of variables are displayed inline where `args` is used:
+
+![Inline debugging shows variable values right at the line where the respective variables are used](https://resources.jetbrains.com/help/img/idea/2026.3/debug_tutorial_analyzing_java.png)
+
+You can also get information about all variables that are currently in scope on the Threads & Variables tab on the Debug tool window.
+
+![Variable values are shown in the Variables panel](https://resources.jetbrains.com/help/img/idea/2026.3/debug_tutorial_analyzing_threads_and_variables_panel_java.png)
+
+<a id="stepping"></a>
+
+## Step through the program
+
+Now that you are comfortable with the Debug tool window, it's time to step into the `findAverage` method and find out what is happening inside it.
+
+Procedure:
+
+1. To step into a method, click the ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.run.stepInto.svg) Step Into button on the Debug tool window's toolbar or press [Step Into shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "StepInto").
+
+![Step into button located in the top part of the Debug tool window](https://resources.jetbrains.com/help/img/idea/2026.3/debug_tutorial_step_into_java.png)
+
+The highlighting in the editor moves to another line because you advanced the execution point one step further.
+
+2. Let's keep stepping and see how the local variable `result` is declared and how it is changed with each iteration of the loop. Click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.run.stepInto.svg) Step Into until you see that the variable `s` has the value `"3"` .
+
+![Inline debugging helps us get information about the variable values](https://resources.jetbrains.com/help/img/idea/2026.3/debug_tutorial_step_into_2_java.png)
+
+> **Tip:**
+> If you accidentally step too far and want to return debugging process to the start of a program, you can always rerun the debugging session using the ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.run.restartDebug.svg) Rerun button on the Debug tool window's toolbar. For more information and possibilities of stepping process, refer to [Step through the program](https://www.jetbrains.com/help/idea/stepping-through-the-program.html.md).
+
+Right now the variable `s` contains the value `"3"` . It is going to be converted to Integer and be added to `result`, which currently has the value of `3.0`. No errors so far. The sum is calculated correctly.
+
+3. Two more steps take you to the `return` statement, and you see where the omission was. You are returning `result`, which has the value of `6.0` , without dividing it by the number of inputs. This was the cause of incorrect program output.
+
+![The value of result is returned as is, without dividing it by the number of arguments](https://resources.jetbrains.com/help/img/idea/2026.3/debug_tutorial_step_into_3_java.png)
+
+> **Tip:**
+> When you have finished with stepping and want to continue the program execution normally, press [Resume Program shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Resume") or select `Run | Debugging Actions | Resume Program` from the main menu.
+
+4. Let's correct the error. Replace the `return result;`   line with the code that contains the correct calculation formula:
+
+```JAVA
+return result / input.length;
+```
+
+<a id="stopping-debugger"></a>
+
+## Stop the debugger session and rerun the program
+
+To check that the program works fine, let's stop the debugger session and rerun the program.
+
+Procedure:
+
+1. In the Debug tool window toolbar, click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.run.stop.svg) Stop or press [Stop shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Stop").
+
+![Debugger session is stopped using the Stop button located in the left-hand part of the Debug tool window](https://resources.jetbrains.com/help/img/idea/2026.3/debug_tutorial_stopping_debugger_java.png)
+
+2. Click the ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.gutter.run.svg) Run button near the `main` method. From the menu, select Run.
+
+![After you click a Run button in the gutter, a menu with run/debug options appears](https://resources.jetbrains.com/help/img/idea/2026.3/debug_tutorial_run_2_java.png)
+
+3. Verify that the program works correctly now.
+
+![The program outputs 2.0 now](https://resources.jetbrains.com/help/img/idea/2026.3/debug_tutorial_verify_java.png)
+
+<a id="summary"></a>
+
+## Summary
+
+In this tutorial, you have learned how to:
+
+* Set breakpoints to examine the code
+
+* Run the program in debug mode
+
+* Analyze the program state using the debugger
+
+* Step through the program code to find the reason of errors
+
+<a id="next-steps"></a>
+
+## Next steps
+
+Learn how to complete other tasks in IntelliJ IDEA from these tutorials:
+
+* [Tutorial: Run a Java application](https://www.jetbrains.com/help/idea/run-java-applications.html.md)
+
+* [Tutorial: Get started with JUnit](https://www.jetbrains.com/help/idea/junit.html.md)
+
+* [Tutorial: Getting started with Git in IntelliJ IDEA](https://www.jetbrains.com/help/idea/working-with-git-tutorial.html.md)
+
+For a full list of available tutorials, refer to [IntelliJ IDEA tutorials](https://www.jetbrains.com/help/idea/instance-tutorials.html.md).
+
+## See also
+
+### Procedures
+
+[Debug code](https://www.jetbrains.com/help/idea/debugging-code.html.md)  [Evaluating Expressions](https://www.jetbrains.com/help/idea/examining-suspended-program.html.md#evaluating-expressions) [Breakpoints](https://www.jetbrains.com/help/idea/using-breakpoints.html.md)
+
+### Reference
+
+[Debugger settings](https://www.jetbrains.com/help/idea/settings-debugger.html.md)
+
+### External Links
+
+[Video tutorials](https://www.jetbrains.com/idea/documentation/video-tutorials.jsp)
+

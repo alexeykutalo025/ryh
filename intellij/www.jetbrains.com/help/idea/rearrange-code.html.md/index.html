@@ -1,0 +1,209 @@
+# Rearrange code
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+<a id="configure-rules"></a>
+
+## Configure arrangement rules
+
+You can rearrange your code according to the arrangement rules set in the [Code Style](https://www.jetbrains.com/help/idea/settings-code-style.html.md)  page of the Settings dialog.  You can also create groups (aliases) of rules and refer to them when you create a matching rule.
+
+<a id="configure-grouping-rules"></a>
+
+Procedure: Configure grouping rules
+
+Grouping rules let you keep related class methods together.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and select Editor | Code Style | Java.
+
+2. On the Arrangement tab, choose the grouping options in the Grouping rules area.
+
+![Grouping rules example](https://resources.jetbrains.com/help/img/idea/2026.3/ij_grouping_rules.png)
+
+For the Keep dependent methods together option, you can select depth-first order or breadth-first order.  The former will arrange the methods according to the nesting hierarchy; the latter will group together the sibling methods from the same nesting level.
+
+<a id="create-matching-rules"></a>
+
+Procedure: Create matching rules
+
+Matching rules let you define the order of elements as a list of rules, where every rule has a set of matching conditions, such as modifier or type.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and select Editor | Code Style | Java.
+
+2. On the Arrangement tab, click ![the Add button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) and provide the rule parameters in the Matching rules area.
+
+* Use the Type and Modifier filters to choose the code constructs and their visibility modifiers that should be regulated by the rule. Note that double-clicking a filter negates the condition.
+
+* Use the Name field to specify entry names the rule should affect. This filter matches only entry names, such as property names, method names, class names, and so on. The filter supports regular expressions and uses the [standard syntax](https://docs.oracle.com/javase/7/docs/api/java/util/regex/Pattern.html). The match is performed against the entire name.
+
+* To sort code entries alphabetically, select the appropriate Matching rules entry and set the Order field to order by name. ![Matching rules example](https://resources.jetbrains.com/help/img/idea/2026.3/matching_rules_example.png)
+
+You can also [create groups (aliases) of rules](#create-rule-aliases) and refer to them when creating a new matching rule.
+
+<a id="create-rule-aliases"></a>
+
+Procedure: Create rule aliases
+
+With aliases, you can group several arrangement rules into a single entity and refer to it when you are adding a new matching rule.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and select Editor | Code Style | Java.
+
+2. On the Arrangement tab, click ![Configure matching rules aliases](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.settings.svg).
+
+3. In the Rules Alias Definitions dialog that opens, add a group name and its rules.
+
+* ![the Add button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg): adds a new alias.
+
+* ![the Remove button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.remove.svg): removes an existing alias from the list.
+
+* ![the Duplicate button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.copy.svg): copies a specified rule sequence to the created alias.
+
+4. In the Rules alias definitions area, define the rule sequence for the created alias.
+
+![Rules Alias Definitions](https://resources.jetbrains.com/help/img/idea/2026.3/alias_dialog.png)
+
+The created alias can now be referred to when [adding a matching rule](#create-matching-rules).
+
+![Matching Rules alias example](https://resources.jetbrains.com/help/img/idea/2026.3/matching_rules.png)
+
+<a id="create-section-rules"></a>
+
+Procedure: Create section rules
+
+Section rules let you move methods or variables into the sections that you have defined.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and select Editor | Code Style | Java.
+
+2. On the Arrangement tab, click ![the Add Section Rule button](https://resources.jetbrains.com/help/img/idea/2026.3/app.codeStyle.AddNewSectionRule.svg) and provide the rule parameters in the Matching rules area.
+
+After the arrangement, methods in the class will be rearranged as specified in the created section rule and will be surrounded by comments.
+
+> **Tip:**
+> You can exclude specific files and folders from the arrangement. For more information, refer to [Exclude files from reformatting](https://www.jetbrains.com/help/idea/reformat-and-rearrange-code.html.md#exclude_file_from_reformat).
+
+<a id="rearrange_code"></a>
+
+## Rearrange code
+
+<a id="rearrange-code-in-editor"></a>
+
+Procedure: Rearrange code in the editor
+
+* In the editor, select the code entries you want to rearrange and go to `Code | Rearrange Code` in the main menu.
+
+<a id="rearrange-many-files"></a>
+
+Procedure: Rearrange code in multiple files
+
+* In the Project tool window ([ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow")), select the files in which you want to rearrange code and go to `Code | Rearrange Code` in the main menu.
+
+<a id="rearrange-on-save"></a>
+
+Procedure: Automatically rearrange code on save
+
+You can configure the IDE to rearrange code elements in modified files automatically when your changes are [saved](https://www.jetbrains.com/help/idea/saving-and-reverting-changes.html.md).
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Tools | Actions on Save`.
+
+2. Enable the Rearrange code option.
+
+Additionally, you can click Configure arrangement rules… to specify the rules for reordering code elements for the selected language.
+
+<a id="example-create-section-rules"></a>
+
+## Example: Group test methods into sections
+
+Section rules let you organize methods and fields into sections based on their properties, such as visibility modifiers or names. You can define comments that mark the beginning and end of each section.
+
+Suppose you have a Java test class with methods that test different operations, such as creating, updating, and deleting users:
+
+```JAVA
+public class UserServiceTest {
+
+    @Test
+    public void testDeleteUser() {}
+
+    @Test
+    public void testCreateUser() {}
+
+    @Test
+    public void testUpdateUser() {}
+
+    @Test
+    public void testDeleteInactiveUser() {}
+
+    @Test
+    public void testCreateAdminUser() {}
+}
+```
+
+You can configure arrangement rules to group these methods into separate sections based on their names.
+
+Procedure:
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Editor | Code Style | Java`.
+
+2. Switch to the Arrangement tab.
+
+3. In Grouping rules, clear Keep dependent methods together if it is selected.
+
+4. In Matching rules, click Add section rule.
+
+5. Configure the section for tests that create users:
+
+* Set the section start comment to `// Create user tests`.
+
+* Set the section end comment to `// End create user tests`.
+
+6. Add a matching rule for methods that test user creation between the section start and section end rules: click Add Rule and set Type to method and Name to `testCreate.*`.
+
+7. Repeat steps 4–6 for the update and delete user tests:
+
+* For update user tests, set the section start comment to `// Update user tests`, the section end comment to `// End update user tests`, and add a matching rule with Type set to method and Name set to `testUpdate.*`.
+
+* For delete user tests, set the section start comment to `// Delete user tests`, the section end comment to `// End delete user tests`, and add a matching rule with Type set to method and Name set to `testDelete.*`.
+
+![Grouping test methods into sections](https://resources.jetbrains.com/help/img/idea/2026.3/rearrange_code_example.png)
+
+8. Apply the changes and close the dialog.
+
+9. Select the code in the editor and go to `Code | Rearrange Code` in the main menu.
+
+IntelliJ IDEA rearranges the test methods according to the configured rules and places them into the corresponding sections:
+
+```JAVA
+public class UserServiceTest {
+
+    // Create user tests
+    @Test
+    public void testCreateUser() {}
+
+    @Test
+    public void testCreateAdminUser() {}
+    // End create user tests
+
+    // Update user tests
+    @Test
+    public void testUpdateUser() {}
+    // End update user tests
+
+    // Delete user tests
+    @Test
+    public void testDeleteUser() {}
+
+    @Test
+    public void testDeleteInactiveUser() {}
+}
+
+```
+
+## See also
+
+### Procedures
+
+[EditorConfig](https://www.jetbrains.com/help/idea/editorconfig.html.md) [Code style schemes](https://www.jetbrains.com/help/idea/configuring-code-style.html.md) [Reformat code](https://www.jetbrains.com/help/idea/reformat-and-rearrange-code.html.md)
+
+### Reference
+
+[Settings | Code Style](https://www.jetbrains.com/help/idea/settings-code-style.html.md) [Settings | Code Style | Java](https://www.jetbrains.com/help/idea/code-style-java.html.md)
+

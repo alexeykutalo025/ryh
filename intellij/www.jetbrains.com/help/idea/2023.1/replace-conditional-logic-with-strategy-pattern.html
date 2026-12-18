@@ -1,0 +1,237 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat"><html lang="en-US" data-preset="contrast" data-primary-color="#307FFF">
+<!-- Mirrored from www.jetbrains.com/help/idea/2023.1/replace-conditional-logic-with-strategy-pattern.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 16 Dec 2026 15:24:53 GMT -->
+<head><meta name="robots" content="noindex"><meta charset="UTF-8">  <meta name="built-on" content="2023-07-25T08:22:10.129125981"/><meta name="build-number" content="9771"/>       <script> (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0], j=d.createElement(s),dl=l!='dataLayer'?'&amp;l='+l:'';j.async=true;j.src= '../../../../www.googletagmanager.com/gtm5445.html?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-5P98'); </script><script src="../../../../resources.jetbrains.com/storage/help-app/v6/analytics.js"></script>  <title>Replace Conditional Logic with Strategy Pattern | IntelliJ IDEA Documentation</title><script id="virtual-toc-data" type="application/json">[{"id":"d8f7c909","level":0,"title":"Analyzing the sample application","anchor":"#d8f7c909"},{"id":"3768699d","level":0,"title":"Creating and running test","anchor":"#3768699d"},{"id":"1ee029ec","level":0,"title":"Extracting methods","anchor":"#1ee029ec"},{"id":"3293a5e9","level":0,"title":"Using Extract Delegate refactoring","anchor":"#3293a5e9"},{"id":"62bb0b99","level":0,"title":"Fine tuning","anchor":"#62bb0b99"},{"id":"890e6bde","level":0,"title":"Implementing the abstract class","anchor":"#890e6bde"},{"id":"1a9158a9","level":0,"title":"Happy end","anchor":"#1a9158a9"}]</script><script id="topic-shortcuts" type="application/json">{"ExtractMethod-ij":{"windows":{"keystrokes":[{"keys":["mod-Control","mod-Alt","char-M"]}],"platform":"PC"},"macos":{"keystrokes":[{"keys":["mod-Command","mod-Alt","char-M"]}],"platform":"MAC"},"intellij_idea_classic_macos":{"keystrokes":[{"keys":["mod-Command","mod-Alt","char-M"]}],"platform":"MAC"},"macos_system_shortcuts":{"platform":"PC"},"xwin":{"keystrokes":[{"keys":["mod-Control","mod-Alt","char-M"]}],"platform":"PC"},"gnome":{"keystrokes":[{"keys":["mod-Control","mod-Alt","char-M"]}],"platform":"PC"},"kde":{"keystrokes":[{"keys":["mod-Control","mod-Alt","char-M"]}],"platform":"PC"},"emacs":{"keystrokes":[{"keys":["mod-Control","mod-Alt","char-M"]}],"platform":"PC"},"sublime_text":{"keystrokes":[{"keys":["mod-Control","mod-Alt","char-M"]}],"platform":"PC"},"sublime_text_macos":{"keystrokes":[{"keys":["mod-Command","mod-Alt","char-M"]}],"platform":"MAC"},"netbeans":{"keystrokes":[{"keys":["mod-Alt","mod-Shift","char-M"]}],"platform":"PC"},"visual_studio":{"keystrokes":[{"keys":["mod-Control","char-R"]},{"keys":["char-M"]}],"platform":"PC"},"visual_studio_macos":{"keystrokes":[{"keys":["mod-Command","char-R"]},{"keys":["char-M"]}],"platform":"MAC"},"eclipse":{"keystrokes":[{"keys":["mod-Alt","mod-Shift","char-M"]}],"platform":"PC"},"eclipse_macos":{"keystrokes":[{"keys":["mod-Command","mod-Alt","char-M"]}],"platform":"MAC"}},"ShowIntentionActions-ij":{"windows":{"keystrokes":[{"keys":["mod-Alt","key-Enter"]}],"platform":"PC"},"macos":{"keystrokes":[{"keys":["mod-Alt","key-Enter"]}],"platform":"MAC"},"intellij_idea_classic_macos":{"keystrokes":[{"keys":["mod-Alt","key-Enter"]}],"platform":"MAC"},"macos_system_shortcuts":{"platform":"PC"},"xwin":{"keystrokes":[{"keys":["mod-Alt","key-Enter"]}],"platform":"PC"},"gnome":{"keystrokes":[{"keys":["mod-Alt","key-Enter"]}],"platform":"PC"},"kde":{"keystrokes":[{"keys":["mod-Alt","key-Enter"]}],"platform":"PC"},"emacs":{"keystrokes":[{"keys":["mod-Alt","key-Enter"]}],"platform":"PC"},"sublime_text":{"keystrokes":[{"keys":["mod-Alt","key-Enter"]}],"platform":"PC"},"sublime_text_macos":{"keystrokes":[{"keys":["mod-Alt","key-Enter"]}],"platform":"MAC"},"netbeans":{"keystrokes":[{"keys":["mod-Alt","key-Enter"]}],"platform":"PC"},"visual_studio":{"keystrokes":[{"keys":["mod-Alt","key-Enter"]}],"platform":"PC"},"visual_studio_macos":{"keystrokes":[{"keys":["mod-Alt","key-Enter"]}],"platform":"MAC"},"eclipse":{"keystrokes":[{"keys":["mod-Control","char-1"]}],"platform":"PC"},"eclipse_macos":{"keystrokes":[{"keys":["mod-Command","char-1"]}],"platform":"MAC"}},"RunClass-ij":{"windows":{"keystrokes":[{"keys":["mod-Control","mod-Shift","key-F10"]}],"platform":"PC"},"macos":{"keystrokes":[{"keys":["mod-Control","mod-Shift","char-R"]}],"platform":"MAC"},"intellij_idea_classic_macos":{"keystrokes":[{"keys":["mod-Control","mod-Shift","key-F10"]}],"platform":"MAC"},"macos_system_shortcuts":{"platform":"PC"},"xwin":{"keystrokes":[{"keys":["mod-Control","mod-Shift","key-F10"]}],"platform":"PC"},"gnome":{"keystrokes":[{"keys":["mod-Control","mod-Shift","key-F10"]}],"platform":"PC"},"kde":{"keystrokes":[{"keys":["mod-Control","mod-Shift","key-F10"]}],"platform":"PC"},"emacs":{"keystrokes":[{"keys":["mod-Control","mod-Shift","key-F10"]}],"platform":"PC"},"sublime_text":{"keystrokes":[{"keys":["mod-Control","mod-Shift","key-F10"]}],"platform":"PC"},"netbeans":{"keystrokes":[{"keys":["mod-Alt","mod-Shift","key-F6"]}],"platform":"PC"},"visual_studio":{"keystrokes":[{"keys":["mod-Control","mod-Alt","key-F5"]}],"platform":"PC"},"visual_studio_macos":{"keystrokes":[{"keys":["mod-Control","mod-Alt","key-F5"]}],"platform":"MAC"},"eclipse":{"keystrokes":[{"keys":["mod-Control","mod-Shift","key-F10"]}],"platform":"PC"},"eclipse_macos":{"keystrokes":[{"keys":["mod-Control","mod-Shift","char-R"]}],"platform":"MAC"},"sublime_text_macos":{"platform":"PC"}},"RenameElement-ij":{"windows":{"keystrokes":[{"keys":["mod-Shift","key-F6"]}],"platform":"PC"},"macos":{"keystrokes":[{"keys":["mod-Shift","key-F6"]}],"platform":"MAC"},"intellij_idea_classic_macos":{"keystrokes":[{"keys":["mod-Shift","key-F6"]}],"platform":"MAC"},"macos_system_shortcuts":{"platform":"PC"},"xwin":{"keystrokes":[{"keys":["mod-Shift","key-F6"]}],"platform":"PC"},"gnome":{"keystrokes":[{"keys":["mod-Shift","key-F6"]}],"platform":"PC"},"kde":{"keystrokes":[{"keys":["mod-Shift","key-F6"]}],"platform":"PC"},"emacs":{"keystrokes":[{"keys":["mod-Shift","key-F6"]}],"platform":"PC"},"sublime_text":{"keystrokes":[{"keys":["mod-Shift","key-F6"]}],"platform":"PC"},"sublime_text_macos":{"keystrokes":[{"keys":["mod-Shift","key-F6"]}],"platform":"MAC"},"netbeans":{"keystrokes":[{"keys":["mod-Control","char-R"]}],"platform":"PC"},"visual_studio":{"keystrokes":[{"keys":["mod-Control","char-R"]},{"keys":["char-R"]}],"platform":"PC"},"visual_studio_macos":{"keystrokes":[{"keys":["mod-Command","char-R"]},{"keys":["char-R"]}],"platform":"MAC"},"eclipse":{"keystrokes":[{"keys":["mod-Alt","mod-Shift","char-R"]}],"platform":"PC"},"eclipse_macos":{"keystrokes":[{"keys":["mod-Shift","key-F6"]}],"platform":"MAC"}}}</script>   <link href="../../../../resources.jetbrains.com/storage/help-app/v6/app.css" rel="stylesheet"/>   <link rel="icon" href="https://resources.jetbrains.com/storage/products/jetbrains/img/icons/favicon.ico" sizes="any"/><!-- 32×32 --><link rel="icon" href="https://resources.jetbrains.com/storage/products/jetbrains/img/icons/icon.svg" type="image/svg+xml"/><link rel="apple-touch-icon" href="../../../../resources.jetbrains.com/storage/products/jetbrains/img/icons/apple-touch-icon.png"/><!-- 180×180 --><link rel="manifest" href="https://www.jetbrains.com/site.webmanifest"/><meta name="apple-mobile-web-app-title" content="JetBrains"/><meta name="application-name" content="JetBrains"/><meta name="msapplication-TileColor" content="#000000"/><meta name="theme-color" content="#000000"/>  <meta name="image" content="https://resources.jetbrains.com/storage/products/intellij-idea/img/meta/preview.png"/><!-- Open Graph --><meta property="og:title" content="Replace Conditional Logic with Strategy Pattern | IntelliJ IDEA"/><meta property="og:description" content=""/><meta property="og:image" content="https://resources.jetbrains.com/storage/products/intellij-idea/img/meta/preview.png"/><meta property="og:site_name" content="IntelliJ IDEA Help"/><meta property="og:type" content="website"/><meta property="og:locale" content="en_US"/><meta property="og:url" content="https://www.jetbrains.com/help/idea/2023.1/replace-conditional-logic-with-strategy-pattern.html"/><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:site" content="@IntelliJIDEA"/><meta name="twitter:title" content="Replace Conditional Logic with Strategy Pattern | IntelliJ IDEA"/><meta name="twitter:description" content=""/><meta name="twitter:creator" content="@IntelliJIDEA"/><meta name="twitter:image:src" content="https://resources.jetbrains.com/storage/products/intellij-idea/img/meta/preview.png"/><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json"> { "@context": "http://schema.org", "@type": "WebPage", "@id": "https://www.jetbrains.com/help/idea/2023.1/replace-conditional-logic-with-strategy-pattern.html#webpage", "url": "https://www.jetbrains.com/help/idea/2023.1/replace-conditional-logic-with-strategy-pattern.html", "name": "Replace Conditional Logic with Strategy Pattern | IntelliJ IDEA", "description": "", "image": "https://resources.jetbrains.com/storage/products/intellij-idea/img/meta/preview.png", "inLanguage":"en-US" }</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json"> { "@type": "WebSite", "@id": "https://www.jetbrains.com/help/idea/#website", "url": "https://www.jetbrains.com/help/idea/", "name": "IntelliJ IDEA Help" }</script><!-- End Schema.org --></head>      <body data-id="Replace_Conditional_Logic_with_Strategy_Pattern" data-main-title="Replace Conditional Logic with Strategy Pattern"  data-template="article"  data-breadcrumbs="Working_with_source_code.xml|Write and edit source code///Refactoring_Source_Code.xml|Code refactoring///Extract/Introduce refactorings" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}"  >  <div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>IntelliJ IDEA 2023.1 Help</h3><div class="shortcuts-switcher"><label for="switch-shortcuts">Keymap:</label><select class="select _shortcuts" height="1" id="switch-shortcuts">    <option data-group="primary" value="windows" selected>Windows</option>   <option data-group="primary" value="gnome" selected>GNOME</option>   <option data-group="primary" value="kde" selected>KDE</option>   <option data-group="primary" value="xwin" selected>XWin</option>   <option data-group="primary" value="eclipse" selected>Eclipse</option>   <option data-group="primary" value="emacs" selected>Emacs</option>   <option data-group="primary" value="netbeans" selected>NetBeans</option>   <option data-group="primary" value="sublime_text" selected>Sublime Text</option>   <option data-group="primary" value="visual_studio" selected>Visual Studio</option>    <option data-group="secondary" value="macos" selected>macOS</option>   <option data-group="secondary" value="eclipse_macos" selected>Eclipse (macOS)</option>   <option data-group="secondary" value="intellij_idea_classic_macos" selected>IntelliJ IDEA Classic (macOS)</option>   <option data-group="primary" value="macos_system_shortcuts" selected>macOS System Shortcuts</option>   <option data-group="secondary" value="sublime_text_macos" selected>Sublime Text (macOS)</option>   <option data-group="secondary" value="visual_studio_macos" selected>Visual Studio (macOS)</option>  </select></div><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="Replace_Conditional_Logic_with_Strategy_Pattern"   id="Replace_Conditional_Logic_with_Strategy_Pattern.xml">Replace Conditional Logic with Strategy Pattern</h1> <div class="micro-format" data-content="{}"></div> <p id="1ed6017d" >When you have a method with lots of conditional logic (that is, if statements), you're asking for trouble. Conditional logic is notoriously difficult to manage, and may cause you to create an entire state machine inside a single method.</p><section class="chapter"  ><h2 id="d8f7c909" data-toc="d8f7c909"   >Analyzing the sample application</h2><p id="d2a754bd" >Here's a short example. Let's say, there is a method that calculates insurance costs based on a person's income:</p><div class="code-block" data-lang="java"      data-anchors="[7615d9c3]"     >package ifs;
+
+public class IfElseDemo {
+
+    public double calculateInsurance(double income) {
+        if (income &lt;= 10000) {
+            return income*0.365;
+        } else if (income &lt;= 30000) {
+            return (income-10000)*0.2+35600;
+        } else if (income &lt;= 60000) {
+            return (income-30000)*0.1+76500;
+        } else {
+            return (income-60000)*0.02+105600;
+        }
+
+    }
+}
+</div><p id="74b7d90d" >Let's analyze this example. Here we see the four &quot;income bands widths&quot;, separated into four calculation strategies. In general, they conform to the following formula:</p><div class="code-block" data-lang="java"      data-anchors="[9f8ee30a]"     >(income - adjustment) * weight + constant</div><p id="1ac1ac3d" >Our goal is to provide separate classes to calculate each strategy, and transform the original class to make it more transparent.</p></section><section class="chapter"  ><h2 id="3768699d" data-toc="3768699d"   >Creating and running test</h2><p id="7bf841e7" >First of all, let's make sure that the class works. To do that, create a test class, using the <a href="http://junit.org/" id="c596212c"   data-external="true" rel="noopener noreferrer" >JUnit4</a> testing framework.</p><p id="ff5b0e4c" >Place the caret at the class name, and then press <kbd data-key="ShowIntentionActions-ij" id="384da529" >Alt+Enter</kbd> (or click <img class="inline-icon-" id="731eb844" src="https://resources.jetbrains.com/help/img/idea/2023.1/app.actions.intentionBulb.svg" data-dark-src="https://resources.jetbrains.com/help/img/idea/2023.1/app.actions.intentionBulb_dark.svg" alt="App actions intention bulb"  width="16px" height="16px"/>). From the list of suggested intention actions, choose <span class="control " id="64df5ed6"  >Create Test</span>:</p><figure  class=" " id="a43dbb3a"><img alt="Ifelse tutorial create test" title="Ifelse tutorial create test" src="../../../../resources.jetbrains.com/help/img/idea/2023.1/ifelse_tutorial_create_test.png"  class=" " width="365" height="230"/></figure><p id="279783f2" >In the <span class="control " id="2b5d2529"  >Create Test</span> dialog, choose JUnit4 from the <span class="control " id="ee3f40da"  >Testing library</span> drop-down list, click <span class="control " id="347deb4f"  >Fix</span>, if you do not have JUnit library, and then click <span class="control " id="bc3ce82c"  >OK</span>:</p><figure  class=" " id="96adff0e"><img alt="Ifelse tutorial create test dialog" title="Ifelse tutorial create test dialog" src="../../../../resources.jetbrains.com/help/img/idea/2023.1/ifelse_tutorial_create_test_dialog.png"  class=" " width="444" height="547"/></figure><p id="49aa3538" >The stub test class is created. However, you have to provide some meaningful code, using the provided quick fix <img class="inline-icon-" id="279b7626" src="https://resources.jetbrains.com/help/img/idea/2023.1/app.actions.quickfixBulb.svg" data-dark-src="https://resources.jetbrains.com/help/img/idea/2023.1/app.actions.quickfixBulb_dark.svg" alt="App actions quickfix bulb"  width="16px" height="16px"/> to create import statement:</p><div class="code-block" data-lang="java"      data-anchors="[22b71749]"     >import org.junit.Test;
+
+import static org.junit.Assert.*;
+
+
+public class IfElseDemoTest {
+    @Test
+    public void low() {
+    assertEquals(1825, insuranceFor(5000), 0.01);
+    }
+
+    @Test
+    public void medium() {
+    assertEquals(38600, insuranceFor(25000), 0.01);
+    }
+
+    @Test
+    public void high() {
+    assertEquals(78500, insuranceFor(50000), 0.01);
+    }
+
+    @Test
+    public void veryHigh() {
+    assertEquals(106400, insuranceFor(100_000), 0.01);
+    }
+
+    private double insuranceFor(double income) {
+    return new IfElseDemo().calculateInsurance(income);
+    }
+}
+</div><p id="22da7268" >Now let's run this test by clicking the run button <img class="inline-icon-" id="5eeb6b53" src="https://resources.jetbrains.com/help/img/idea/2023.1/app.toolwindows.toolWindowRun.svg" data-dark-src="https://resources.jetbrains.com/help/img/idea/2023.1/app.toolwindows.toolWindowRun_dark.svg" alt="App toolwindows tool window run"  width="16px" height="16px"/> in the left gutter, or by pressing <kbd data-key="RunClass-ij" id="ad74af0e" >Control+Shift+F10</kbd>:</p><figure  class=" " id="3a29c786"><img alt="Ifelse tutorial run test" title="Ifelse tutorial run test" src="../../../../resources.jetbrains.com/help/img/idea/2023.1/ifelse_tutorial_run_test.png"  class=" " width="302" height="124"/></figure><p id="509c151a" >All 4 tests pass:</p><figure  class=" " id="bdff3cbc"><img alt="Ifelse tutorial run test pass" title="Ifelse tutorial run test pass" src="../../../../resources.jetbrains.com/help/img/idea/2023.1/ifelse_tutorial_run_test_pass.png"  class=" " width="618" height="178"/></figure></section><section class="chapter"  ><h2 id="1ee029ec" data-toc="1ee029ec"   >Extracting methods</h2><p id="b13828e" >Next, bring forward the original class, place the caret at the expression</p><div class="code-block" data-lang="java"      data-anchors="[2b5a23c8]"     >(income-60000)*0.02+105600</div><p id="690860ec" >and invoke <a href="extract-method-dialog.html" id="81fdd8fe"   >Extract Method Dialog</a> dialog <kbd data-key="ExtractMethod-ij" id="4312b498" >Control+Alt+M</kbd>:</p><figure  class=" " id="83e8ad0a"><img alt="Ifelse tutorial extract method1" title="Ifelse tutorial extract method1" src="../../../../resources.jetbrains.com/help/img/idea/2023.1/ifelse_tutorial_extract_method1.png"  class=" " width="461" height="421"/></figure><p id="86f6301e" >You get the following code:</p><div class="code-block" data-lang="java"      data-anchors="[4adfc7c0]"     >package ifs;
+
+
+class IfElseDemo {
+
+   public double calculateInsurance(double income) {
+       if (income &lt;= 10000) {
+           return income*0.365;
+       } else if (income &lt;= 30000) {
+           return (income-10000)*0.2+35600;
+       } else if (income &lt;= 60000) {
+           return (income-30000)*0.1+76500;
+       } else {
+           return calculateInsuranceVeryHigh(income);
+   }
+}
+       public double calculateInsuranceVeryHigh(double income) {
+           return (income-60000)*0.02+105600;
+       }
+}</div><p id="b5a887f6" >Next, use the same Extract Method refactoring for 60000, 0.02 and 105600 fragments, and create the methods <code class="code "   >getAdjustment</code>, <code class="code "   >getWeight</code> and <code class="code "   >getConstant</code>:</p><div class="code-block" data-lang="java"      data-anchors="[f04b2c59]"     >package ifs;
+
+
+class IfElseDemo {
+
+    public double calculateInsurance(double income) {
+        if (income &lt;= 10000) {
+            return income*0.365;
+        } else if (income &lt;= 30000) {
+            return (income-10000)*0.2+35600;
+        } else if (income &lt;= 60000) {
+            return (income-30000)*0.1+76500;
+        } else {
+            return calculateInsuranceVeryHigh(income);
+    }
+    public double calculateInsuranceVeryHigh(double income) {
+        return (income- getAdjustment())* getWeight() + getConstant();
+    }
+    public int getConstant() {
+        return 105600;
+    }
+
+    public double getWeight() {
+        return 0.02;
+    }
+    public int getAdjustment() {
+        return 60000;
+    }
+}</div></section><section class="chapter"  ><h2 id="3293a5e9" data-toc="3293a5e9"   >Using Extract Delegate refactoring</h2><p id="58d8c8ef" >Next, select all the methods created in the previous chapter, and invoke the <a href="extract-into-class-refactorings.html#extract_delegate" id="20420db3"   >Extract Delegate</a> refactoring:</p><figure  class=" " id="569d0ec"><a class="lightbox" href="../../../../resources.jetbrains.com/help/img/idea/2023.1/ifelse_tutorial_extract_delegate_thumbnail.zoomed.png" ><img alt="Ifelse tutorial extract delegate thumbnail" title="Ifelse tutorial extract delegate thumbnail" src="../../../../resources.jetbrains.com/help/img/idea/2023.1/ifelse_tutorial_extract_delegate_thumbnail.png"  class=" " width="111" height="66"/></a></figure><p id="acc16cbc" >The newly created class has the name <code class="code "   >InsuranceStrategyVeryHigh</code>.</p><p id="a5c0bbc8" >Then delete all the selected methods from the class <code class="code "   >IfElseDemo</code>. Thus you get the following two classes:</p><div class="code-block" data-lang="java"      data-anchors="[9f97eb56]"     >package ifs;
+
+
+class IfElseDemo {
+
+    private final InsuranceStrategyVeryHigh insuranceStrategyVeryHigh = new InsuranceStrategyVeryHigh();
+
+    public double calculateInsurance(double income) {
+
+
+        if (income &lt;= 10000) {
+            return income*0.365;
+        } else if (income &lt;= 30000) {
+            return (income-10000)*0.2+35600;
+        } else if (income &lt;= 60000) {
+            return (income-30000)*0.1+76500;
+        } else {
+            return insuranceStrategyVeryHigh.calculateInsuranceVeryHigh(income);
+    }
+
+}</div><p id="5142e411" >and</p><div class="code-block" data-lang="java"      data-anchors="[c9711fc9]"     >package ifs;
+
+public class InsuranceStrategyVeryHigh {
+   public InsuranceStrategyVeryHigh() {
+   }
+
+   public double calculateInsuranceVeryHigh(double income) {
+       return (income - getAdjustment()) * getWeight() + getConstant();
+   }
+
+   public int getConstant() {
+       return 105600;
+   }
+
+   public double getWeight() {
+       return 0.02;
+   }
+
+   public int getAdjustment() {
+       return 60000;
+   }
+}</div></section><section class="chapter"  ><h2 id="62bb0b99" data-toc="62bb0b99"   >Fine tuning</h2><p id="657e1c59" >This code requires some modifications. First, let's change the class <code class="code "   >IfElseDemo</code>:</p><ul class="list _bullet" id="accd8b5e"    ><li class="list__item" id="1101d89a" ><p>Rename <kbd data-key="RenameElement-ij" id="e939b535" >Shift+F6</kbd> the field <code class="code "   >insuranceStrategyVeryHigh</code> to <code class="code "   >strategy</code></p></li><li class="list__item" id="663116fc" ><p>Make this field not final.</p></li><li class="list__item" id="463d864b" ><p>Using the intention action, split it into declaration and initialization: </p><figure  class=" " id="48458348"><img alt="Ifelse tutorial split" title="Ifelse tutorial split" src="../../../../resources.jetbrains.com/help/img/idea/2023.1/ifelse_tutorial_split.png"  class=" " width="635" height="411"/></figure></li><li class="list__item" id="9beb5310" ><p>Move the initialization down to the corresponding <code class="code "   >if-else</code> branch.</p></li></ul><p id="beaecec9" >Get the following code:</p><div class="code-block" data-lang="java"      data-anchors="[d531b42e]"     >package ifs;
+
+class IfElseDemo {
+
+    private InsuranceStrategyVeryHigh strategy;
+
+    public double calculateInsurance(double income) {
+
+
+        if (income &lt;= 10000) {
+            return income*0.365;
+        } else if (income &lt;= 30000) {
+            return (income-10000)*0.2+35600;
+        } else if (income &lt;= 60000) {
+            return (income-30000)*0.1+76500;
+        } else {
+            strategy = new InsuranceStrategyVeryHigh();
+            return strategy.calculateInsuranceVeryHigh(income);
+        }
+
+    }
+
+}</div><p id="8aa08dae" >Next, let's modify the class <code class="code "   >InsuranceStrategyVeryHigh</code> - invoke the <a href="extract-superclass.html" id="762e454e"   >Extract superclass</a>  refactoring for it.</p><figure  class=" " id="967f5d3b"><img alt="Ifelse tutorial extract superclass" title="Ifelse tutorial extract superclass" src="../../../../resources.jetbrains.com/help/img/idea/2023.1/ifelse_tutorial_extract_superclass.png"  class=" " width="565" height="590"/></figure><p id="a6e65496" >Mind the settings in the <a href="extract-superclass-dialog.html" id="151b286"   >Extract Superclass</a> dialog:</p><ul class="list _bullet" id="9e99c68"    ><li class="list__item" id="7db41396" ><p>The name of the superclass to be generated is <code class="code "   >InsuranceStrategy</code>.</p></li><li class="list__item" id="478c2d4b" ><p>All the methods of the class <code class="code "   >InsuranceStrategyVeryHigh</code> are checked - it means that they will be included in the superclass.</p></li><li class="list__item" id="cd4dda74" ><p>The method <code class="code "   >calculateInsuranceStrategyVeryHigh</code> remains non-abstract; all the other methods are made abstract by selecting the <span class="control " id="3e92aa3d"  >Make Abstract</span> checkboxes.</p></li></ul><p id="b4ffd243" >Agree to replace the usage of <code class="code "   >InsuranceStrategyVeryHigh</code> class (in <code class="code "   >IfElseDemo</code> class) with the superclass, and get the following <code class="code "   >InsuranceStrategy</code> class:</p><div class="code-block" data-lang="java"      data-anchors="[e4248ac8]"     >package ifs;
+
+public abstract class InsuranceStrategy {
+    public double calculateInsuranceVeryHigh(double income) {
+        return (income - getAdjustment()) * getWeight() + getConstant();
+    }
+
+    public abstract int getConstant();
+
+    public abstract double getWeight();
+
+    public abstract int getAdjustment();
+}</div></section><section class="chapter"  ><h2 id="890e6bde" data-toc="890e6bde"   >Implementing the abstract class</h2><p id="fbb6fd18" >Next, for this abstract class, use <span class="control " id="7ca1bbee"  >Implement Abstract Class</span> intention to create implementations for all strategies:</p><figure  class=" " id="293a1fbe"><img alt="Ifelse tutorial implement abstract" title="Ifelse tutorial implement abstract" src="../../../../resources.jetbrains.com/help/img/idea/2023.1/ifelse_tutorial_implement_abstract.png"  class=" " width="572" height="256"/></figure><p id="1ac0791d" >Name the new implementation classes <code class="code "   >InsuranceStrategyLow</code>, <code class="code "   >InsuranceStrategyMedium</code> and <code class="code "   >InsuranceStrategyHigh</code>.</p><p id="4ebf44c0" >For all new implementations provide correct <code class="code "   >return</code> statements for the methods <code class="code "   >getAdjustment()</code>, <code class="code "   >getWeight()</code> and <code class="code "   >getConstant()</code>.</p><p id="c468d9fb" >Thus all implementation classes should look similar to the class <code class="code "   >InsuranceStrategyVeryHigh</code>, but with strategy-specific adjustment, weight and constant. For example:</p><div class="code-block" data-lang="java"      data-anchors="[23d23a16]"     >package ifs;
+
+public class InsuranceStrategyMedium extends InsuranceStrategy {
+    @Override
+    public int getConstant() {
+        return 35600;
+    }
+
+    @Override
+    public double getWeight() {
+        return 0.2;
+    }
+
+    @Override
+    public int getAdjustment() {
+        return 10000;
+    }
+}</div><p id="cd099aae" >Note that in all newly created implementation classes the class names are grey - they are not used so far.</p><p id="d1974021" >Next, bring forward the class <code class="code "   >IfElseDemo</code>, and modify all the branch bodies so that they initialize the <code class="code "   >strategy</code> field, like in the last branch:</p><div class="code-block" data-lang="java"      data-anchors="[d3c92d1a]"     >package ifs;
+
+class IfElseDemo {
+
+    private InsuranceStrategy strategy;
+
+    public double calculateInsurance(double income) {
+
+
+        if (income &lt;= 10000) {
+            strategy = new InsuranceStrategyLow();
+            return strategy.calculateInsuranceVeryHigh(income);
+        } else if (income &lt;= 30000) {
+            strategy = new InsuranceStrategyMedium();
+            return strategy.calculateInsuranceVeryHigh(income);
+        } else if (income &lt;= 60000) {
+            strategy = new InsuranceStrategyHigh();
+            return strategy.calculateInsuranceVeryHigh(income);
+        } else {
+            strategy = new InsuranceStrategyVeryHigh();
+            return strategy.calculateInsuranceVeryHigh(income);
+        }
+
+    }
+
+}</div><p id="9b994763" >Finally, rename the method <code class="code "   >calculateInsuranceVeryHigh</code>: bring forward the class <code class="code "   >InsuranceStrategy</code>, place the caret at the method name and press <kbd data-key="RenameElement-ij" id="66b1a0f0" >Shift+F6</kbd>. The new name should be <code class="code "   >calculate</code>.</p></section><section class="chapter"  ><h2 id="1a9158a9" data-toc="1a9158a9"   >Happy end</h2><p id="9f28624d" >And finally enjoy the code:</p><div class="code-block" data-lang="java"      data-anchors="[a4b978ab]"     >package ifs;
+
+class IfElseDemo {
+
+    private InsuranceStrategy strategy;
+
+    public double calculateInsurance(double income) {
+        if (income &lt;= 10000) {
+            strategy = new InsuranceStrategyLow();
+            return strategy.calculate(income);
+        } else if (income &lt;= 30000) {
+            strategy = new InsuranceStrategyMedium();
+            return strategy.calculate(income);
+        } else if (income &lt;= 60000) {
+            strategy = new InsuranceStrategyHigh();
+            return strategy.calculate(income);
+        } else {
+            strategy = new InsuranceStrategyVeryHigh();
+            return strategy.calculate(income);
+        }
+    }
+}</div><p id="4535575" >Next, let's run the test class again. All tests should pass – we have refactored the code, but it still produces the same results.</p></section><div class="last-modified"> Last modified: 21 September 2022</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom">   <a class="navigation-links__prev" href="extract-trait-in-scala.html">Extract trait in Scala</a>   <a class="navigation-links__next" href="find-and-replace-code-duplicates.html">Find and replace code duplicates</a>   </div></article>  </div></section></main></div>  <script src="../../../../resources.jetbrains.com/storage/help-app/v6/app.js"></script>  </body>
+<!-- Mirrored from www.jetbrains.com/help/idea/2023.1/replace-conditional-logic-with-strategy-pattern.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 16 Dec 2026 15:24:56 GMT -->
+</html>

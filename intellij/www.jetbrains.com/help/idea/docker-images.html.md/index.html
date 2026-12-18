@@ -1,0 +1,155 @@
+# Docker images
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+Docker images are executable packages for running containers. Docker uses [registries](https://docs.docker.com/registry/) to distribute images. By default, IntelliJ IDEA uses [Docker Hub](https://hub.docker.com/), which is a public registry with all the most common images, such as various Linux flavors, database management systems, web servers, and runtime environments.  There are other public and private Docker registries, and you can also deploy your own registry server. For more information, refer to [Configure a Docker registry](#configure-registry).
+
+Procedure: Enable the Docker plugin
+
+This functionality relies on the [Docker](https://plugins.jetbrains.com/plugin/7724-docker)  plugin, which  is bundled and enabled in IntelliJ IDEA   by default. If the relevant features are not available, make sure that you did not disable the plugin.
+
+> **Note:**
+> The Docker plugin is available by default only in IntelliJ IDEA  with the Ultimate subscription. For IntelliJ IDEA, you need to install the Docker plugin as described in [Plugins](https://www.jetbrains.com/help/idea/managing-plugins.html.md).
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Plugins`.
+
+2. Find the Docker plugin and click Enable.
+
+To manage Docker images in IntelliJ IDEA, open the Services tool window ( `View | Tool Windows | Services` or [ActivateServicesToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateServicesToolWindow") ), expand the configured Docker connection node ![Docker node](https://resources.jetbrains.com/help/img/idea/2026.3/clouds-docker-impl.icons.Docker.svg), and then expand the Images node. For more information, refer to [Images](https://www.jetbrains.com/help/idea/services-tool-window.html.md#docker-images).
+
+![Service tool window - Docker - Images](https://resources.jetbrains.com/help/img/idea/2026.3/services_tool_window_docker_images.png)
+
+Depending on your development needs, you can use Docker for the following:
+
+* [Pull pre-built images from a Docker registry](#pull-image) For example, you can pull an image that runs a PostgreSQL server container to test how your application will interact with your production environment.
+
+* [Build images locally from a Dockerfile](#build-image) For example, you can build an image that runs a container with a specific version of the Java Runtime Environment (JRE) that your application requires.
+
+* [Push your images to a Docker registry](#push-image) For example, if you want to demonstrate to someone how your application runs in some specific version of the JRE instead of setting up the proper environment, they can run a container from your image.
+
+<a id="configure-registry"></a>
+
+Procedure: Configure a Docker registry
+
+> **Note:**
+> You don't need to configure a registry if you're going to use only public images hosted on [Docker Hub](https://hub.docker.com/).
+
+1. In the Services tool window, click ![the Add Service button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) and select Docker Registry….
+
+![Services tool window - Add Docker Registry](https://resources.jetbrains.com/help/img/idea/2026.3/services_tool_window_add_docker_registry.png)
+
+2. In the New Docker Registry dialog, select the type of registry and how to connect to the registry. When you specify the credentials, IntelliJ IDEA will automatically check the connection to the registry. The Connection successful message should appear at the bottom of the dialog.
+
+For more information, see [Docker Registry settings](https://www.jetbrains.com/help/idea/settings-docker-registry.html.md).
+
+![Add new Docker Registry](https://resources.jetbrains.com/help/img/idea/2026.3/add_new_docker_registry_dialog.png)
+
+You can see the configured Docker registries in the Services tool window.
+
+![Docker registries in Services](https://resources.jetbrains.com/help/img/idea/2026.3/docker_registries_services.png)
+
+Alternatively, you can manage the list of configured Docker registries in [Docker Registry settings](https://www.jetbrains.com/help/idea/settings-docker-registry.html.md).
+
+<a id="pull-image"></a>
+
+Procedure: Pull a public image from Docker Hub
+
+1. In the Services tool window ( `View | Tool Windows | Services` or [ActivateServicesToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateServicesToolWindow") ), select the Images node.
+
+2. Under Images Console, type the name of the image to pull.
+
+Use [completion](https://www.jetbrains.com/help/idea/auto-completing-code.html.md) to select from the available suggestions of [official images](https://docs.docker.com/docker-hub/official_images/). Press [Basic shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "CodeCompletion") again to see relevant images from all users.
+
+![The Images Console](https://resources.jetbrains.com/help/img/idea/2026.3/docker-images-console-pull.png)
+
+3. Press [Execute Current Statement in Multiline Console shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Console.Execute.Multiline") to run [docker pull](https://docs.docker.com/engine/reference/commandline/pull/).
+
+Specify the image as in the [Docker CLI](https://docs.docker.com/engine/reference/commandline/pull/), for example: `ubuntu:20.04`.
+
+> **Tip:**
+> You can use a context action to pull a Docker image that is referenced in your Java or Kotlin code, in a Dockerfile, or Docker Compose file. With the caret at the image name, press    [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions")  and select Pull Docker image.
+
+<a id="pull_image_from_registry"></a>
+
+Procedure: Pull an image from a Docker registry
+
+If you want to work with private images on Docker Hub or in some other Docker registry, [configure a Docker registry connection](#configure-registry).
+
+* In the Services tool window ( `View | Tool Windows | Services` or [ActivateServicesToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateServicesToolWindow") ), expand the node with the necessary Docker registry, right-click the image that you need, and select Pull Image….
+
+![Pull image from a configured registry](https://resources.jetbrains.com/help/img/idea/2026.3/docker_registry_pull_image.png)
+
+<a id="build-image"></a>
+
+Procedure: Build an image from a Dockerfile
+
+When you are editing a [Dockerfile](https://docs.docker.com/engine/reference/builder/) or a [Containerfile](https://docs.podman.io/en/latest/markdown/podman-build.1.html), IntelliJ IDEA provides [completion](https://www.jetbrains.com/help/idea/auto-completing-code.html.md) for images from the [configured registries](#configure-registry).
+
+1. Open the Dockerfile or Containerfile from which you want to build the image.
+
+2. Click ![Run on Docker](https://resources.jetbrains.com/help/img/idea/2026.3/app.runConfigurations.testState.run_run.svg) in the gutter and select to build the image.
+
+![The Build Image on Docker popup](https://resources.jetbrains.com/help/img/idea/2026.3/56_DockerfileBuild.png)
+
+IntelliJ IDEA creates a [Dockerfile run configuration](https://www.jetbrains.com/help/idea/dockerfile-run-configuration.html.md) that runs the [docker build](https://docs.docker.com/engine/reference/commandline/build/) command.
+
+<a id="push-image"></a>
+
+Procedure: Push an image to a Docker registry
+
+You can push an image to a [configured Docker registry](#configure-registry).
+
+1. In the Services tool window, select the image that you want to upload and click ![The Push Image button](https://resources.jetbrains.com/help/img/idea/2026.3/clouds-docker-impl.icons.PushImage.svg) on the toolbar or in the Dashboard or select Push Image… from the context menu.
+
+2. Select the [Docker registry](#configure-registry) and specify the repository and tag (name and version of the image, for example, `my-app:v2`).
+
+![The Push Image dialog](https://resources.jetbrains.com/help/img/idea/2026.3/58_DockerPushDialog.png)
+
+3. Click OK to run the [docker push](https://docs.docker.com/engine/reference/commandline/push/) command.
+
+<a id="copy-image"></a>
+
+Procedure: Copy image to another Docker daemon
+
+If you have several Docker daemon connections, you can copy an image from one Docker daemon to another.
+
+1. In the Services tool window, select the image that you want to copy and click ![The Copy Docker Image button](https://resources.jetbrains.com/help/img/idea/2026.3/app.vcs.push.svg) or select Copy Docker Image from the context menu.
+
+2. In the Copy Docker Image dialog, select the Docker daemon to which you want to copy the image and click Copy.
+
+This first runs the [docker save](https://docs.docker.com/engine/reference/commandline/save/) command to save the image from the current Docker daemon as a file, and then the [docker load](https://docs.docker.com/engine/reference/commandline/load/) command to load the image from the file on the target Docker daemon.
+
+<a id="manage_images_in_services"></a>
+
+## Manage Docker images in the Services tool window
+
+IntelliJ IDEA lists all images that you pull or build locally in the Services tool window under the  Images  node of the corresponding Docker daemon connection. For more information, refer to [Images](https://www.jetbrains.com/help/idea/services-tool-window.html.md#docker-images).
+
+Select an image to view its name, ID, size, tags, date of last changes, and containers that are using this image. You can create a new container from the selected image, push the image to a configured Docker registry, or view the layers used by the image. Click ![the More button](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.more.svg) to see more actions: copy the image ID to the clipboard, run the [docker image inspect](https://docs.docker.com/engine/reference/commandline/image_inspect/) command, or show [labels](https://docs.docker.com/config/labels-custom-metadata/) applied to the image.
+
+![Docker image properties](https://resources.jetbrains.com/help/img/idea/2026.3/55_DockerFindImage.png)
+
+Images with no tags `<none>:<none>` can be one of the following:
+
+* Intermediate images that serve as layers for other images and don't take up any space.
+
+* Dangling images that remain when you rebuild an image based on a newer version of another image. You should regularly prune dangling images to preserve disk space.
+
+To hide untagged images from the list, click ![The Filter menu](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.filter.svg) on the Docker toolbar and remove the checkmark from  Untagged Images .
+
+To delete one or several images, select them in the list and click ![The Delete Image button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.remove.svg).
+
+<a id="explore_images"></a>
+
+Procedure: Explore Docker images
+
+1. In the Services tool window, under Images, select the image you're interested in.
+
+2. In the Dashboard tab, click Show Layers.
+
+3. The Layers tab shows all layers that make up this image with details about each layer. Click Analyze image for more information to gather detailed information including changes to the image's file system.
+
+You can double-click or right-click any file in an image's layer to open a copy of it in the editor if IntelliJ IDEA supports this file type, or download a copy of the file to your local file system if IntelliJ IDEA doesn't support this file type.
+
+![Open a file from a Docker layer](https://resources.jetbrains.com/help/img/idea/2026.3/docker_explore_image_layers_open_file.png)
+

@@ -1,0 +1,203 @@
+# Reformat code
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+IntelliJ IDEA lets you reformat your code according to the requirements you have specified in your current [code style scheme](https://www.jetbrains.com/help/idea/configuring-code-style.html.md#configure-code-style-schemes) or the  [.editorconfig](https://www.jetbrains.com/help/idea/editorconfig.html.md) file. If anything is not defined in `.editorconfig`, it is taken from the project settings.
+
+You can reformat a part of code, the whole file, a group of files, a directory, and a module. You can also exclude part of code or some files from the reformatting.
+
+<a id="reformat_code"></a>
+
+Procedure: Reformat a code fragment
+
+1. In the editor, select a code fragment you want to reformat.
+
+> **Note:**
+> If you do not select a code fragment, IntelliJ IDEA will reformat the whole file.
+
+Before reformatting, you can take a look at the code style settings that are applied to the selected code: press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions") and click Adjust code style settings.
+
+2. In the main menu, go to `Code | Reformat Code` or press [Reformat Code shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ReformatCode").
+
+Alternatively, on the [toolbar](https://www.jetbrains.com/help/idea/working-with-source-code.html.md#floating_toolbar) that appears, click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.actions.reformatCode.svg) Reformat Code.
+
+<a id="reformat_file"></a>
+
+Procedure: Reformat a file
+
+1. Either open your file in the editor and press [Reformat File… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowReformatFileDialog") or in the  Project tool window , right-click the file and select `Reformat Code`.
+
+> **Note:**
+> Keep pressing `Shift` and select additional files for a group reformatting.
+
+2. In the Reformat File dialog that opens, if you need, select the following reformatting options:
+
+* Optimize imports: select this option if you want to remove unused imports, add missing ones, or organize import statements. For more information, refer to the [Optimize imports](https://www.jetbrains.com/help/idea/creating-and-optimizing-imports.html.md#optimize-imports) section.
+
+* Rearrange entries: select this option if you need to rearrange your code based on the [arrangement rules](https://www.jetbrains.com/help/idea/rearrange-code.html.md) specified in the code style settings.
+
+* Code cleanup: select this option to run the code cleanup inspections.
+
+* Do not keep line breaks: reformat line breaks according to the code style settings. This option is available only when `Keep when reformatting | Line breaks` is enabled for the current language in `Settings | Editor | Code Style | <language> | Wrapping and Braces`. If you select Do not keep line breaks, the IDE temporarily overrides that setting and removes existing line breaks according to the current code style. You can also use the [Reformat again to remove custom line breaks](https://www.jetbrains.com/help/idea/settings-smart-keys.html.md#remove-custom-line-breaks) option in `Settings | Editor | Smart Keys`.
+
+3. Click Run.
+
+![Reformat file dialog](https://resources.jetbrains.com/help/img/idea/2026.3/reformat-file-dialog.png)
+
+If you want to see the exact changes made to your code during the reformatting, use the [Local History](https://www.jetbrains.com/help/idea/local-history.html.md) feature.
+
+<a id="reformat_module_directory"></a>
+
+Procedure: Reformat a module or a directory
+
+1. In the Project tool window, right-click a module or a directory and select Reformat Code or press [Reformat Code shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ReformatCode").
+
+2. In the dialog that opens, specify the [reformatting options](#reformat_options).
+
+3. Optionally, you can apply filters:
+
+* You can select a [scope](https://www.jetbrains.com/help/idea/configuring-scopes-and-file-colors.html.md) of files to process.
+
+* Alternatively, you can narrow down the reformatting to the specific file types by enabling the File mask(s) checkbox. The File mask(s) option helps you narrow down the files to process. Specify one or more file name patterns using wildcards to match the files you want to include. Separate multiple file masks with commas. Learn more from [Search in the specific file types](https://www.jetbrains.com/help/idea/finding-and-replacing-text-in-project.html.md#exclude_type).
+
+![Module or directory reformat dialog](https://resources.jetbrains.com/help/img/idea/2026.3/module_directory_reformat.png)
+
+<a id="tabs_and_indents"></a>
+
+Procedure: Reformat line indents
+
+You can reformat line indents based on the specified settings.
+
+1. While in the editor, select the necessary code fragment and press [Auto-Indent Lines shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "AutoIndentLines").
+
+2. If you need to adjust indentation settings,   in the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")), go to `Editor | Code Style`. Select the language for which you want to change indentation.
+
+3. On the Tabs and Indents tab, specify the appropriate indents options and click OK.
+
+> **Note:**
+> [Automatic indent detection](https://www.jetbrains.com/help/idea/indentation.html.md#detect-indentation) can override the indents that you configure on the Tabs and Indents tab. In this case, IntelliJ IDEA displays a notification.
+
+<a id="reformat-on-save"></a>
+
+Procedure: Automatically reformat code on save
+
+You can configure the IDE to reformat code in modified files automatically when your changes are [saved](https://www.jetbrains.com/help/idea/saving-and-reverting-changes.html.md).
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Tools | Actions on Save`.
+
+2. Enable the Reformat code option.
+
+3. Additionally, you can configure the way the IDE will reformat your code:
+
+* Click Configure scope… to specify the patterns of filenames and directories that you want to [exclude from reformatting](#exclude_file_from_reformat).
+
+* From the All file types list, select the types of files in which you want to reformat code.
+
+* Select Whole file or Changed lines if your project is under version control. If you select Changed lines, reformatting will apply only to the lines of code that have been changed locally, but not yet checked in to the repository.
+
+<a id="reformat_code_on_commit"></a>
+
+Procedure: Reformat code on commit
+
+You can reformat your code automatically when you commit your changes to the repository if your project is under [version control](https://www.jetbrains.com/help/idea/version-control-integration.html.md). In this case, only the added or modified code will be reformatted.
+
+> **Note:**
+> This feature is only available for [Git](https://www.jetbrains.com/help/idea/using-git-integration.html.md) and [Mercurial](https://www.jetbrains.com/help/idea/using-mercurial-integration.html.md).
+
+1. Press [Commit shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateCommitToolWindow") to open the Commit tool window and click Show Commit Options ![the Settings button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.settings.svg).
+
+2. Under the Commit Checks menu, enable the Reformat code option.
+
+After you have enabled the option, the added or modified code will be reformatted every time you make a commit.
+
+![Reformatting code on commit](https://resources.jetbrains.com/help/img/idea/2026.3/reformat_on_commit.png)
+
+<a id="reformat_code_from_cli"></a>
+
+Procedure: Reformat code from the command line
+
+IntelliJ IDEA can apply your code style formatting to the specified files from the command line.
+
+1. Make sure you have a command-line launcher for your OS.
+
+2. Run the `format` command.
+
+Learn more from [Format files from the command line](https://www.jetbrains.com/help/idea/command-line-formatter.html.md).
+
+<a id="exclude_file_from_reformat"></a>
+
+Procedure: Exclude files from reformatting
+
+You can exclude a group of files and directories from reformatting, [code arrangement](https://www.jetbrains.com/help/idea/rearrange-code.html.md), and [import optimization](https://www.jetbrains.com/help/idea/creating-and-optimizing-imports.html.md#optimize-imports) .
+
+1. In the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")), go to `Editor | Code Style`.
+
+2. Switch to the Formatter tab and in the Do not format field, enter the files and directories that you want to exclude using a [glob pattern](https://en.wikipedia.org/wiki/Glob_(programming)).
+
+You can specify several glob patterns separated with a semicolon `;`. If you click ![the Expand icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.inline.expand.svg), the field will expand, and each pattern will be shown on a separate line.
+
+> **Tip:**
+> Enter the asterisk `*` wildcard to disable reformatting altogether.
+
+3. Apply the changes and close the dialog.
+
+![Specifying a glob pattern for excluding files from reformatting](https://resources.jetbrains.com/help/img/idea/2026.3/reformat-glob-pattern.png)
+
+<a id="exclude_part_of_code"></a>
+
+Procedure: Exclude code fragments from reformatting in the editor
+
+1. In the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")), go to `Editor | Code Style`.
+
+2. Switch to the Formatter tab and enable the Turn formatter on/off with markers in code comments option.
+
+3. In the editor, at the beginning of a region that you want to exclude, create a line comment [Comment with Line Comment shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "CommentByLineComment") and type `@formatter:off`. At the end of the region, create another line comment and type `@formatter :on`.
+
+The code between the markers won't be reformatted.
+
+![Formatting markers](https://resources.jetbrains.com/help/img/idea/2026.3/ij_formatting_markers_example.png)
+
+<a id="formatting-markers-usage-example"></a>
+
+## Example of using formatting markers
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/code-formatting-markers.mp4)
+
+<a id="keep_existing_formatting"></a>
+
+Procedure: Keep the existing formatting
+
+You can select formatting rules which will be ignored when you reformat the code. For example, you can adjust the IDE to keep simple methods and functions in one line, whereas normally they are expanded into multiple lines after code reformatting.
+
+1. In the main menu, go to `Settings | Editor | Code Style`, select your programming language, and open the Wrapping and Braces tab.
+
+2. In the Keep when reformatting section, select the types of existing formatting that you want the IDE to preserve during reformatting. Clear the checkboxes for the formatting that you want the IDE to apply according to the current code style.
+
+3. [Reformat your code](#reformat_code) ([Reformat Code shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ReformatCode")).
+
+IntelliJ IDEA will reformat your code in accordance with the current style settings, keeping existing formatting for the rules which you've selected.
+
+<a id="formatter-in-settings"></a>
+
+## Formatter settings
+
+To access the settings,   in the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")), go to `Editor | Code Style`, and switch to the Formatter tab.
+
+| Item | Description |
+| --- | --- |
+| Do not format |     In the Do not format field, specify a [glob pattern](https://en.wikipedia.org/wiki/Glob_(programming)) with the names of files and directories that you want to exclude from reformatting, code                             arrangement, and [import optimization](https://www.jetbrains.com/help/idea/creating-and-optimizing-imports.html.md#optimize-imports) , for example: `*.{html,htm}`.     You can specify several glob patterns separated with a semicolon `;`.      Use the asterisk `*` wildcard to disable reformatting altogether.     |
+| Turn formatter on/off with markers in code comments |      * If this option is enabled, fragments of code between line comments with the formatting markers will be reformatted according to these markers: code fragments with on-markers will be reformatted, and the fragments with off-markers will remain intact after you reformat your code. See [Example of using formatting markers](#formatting-markers-usage-example). After you select this checkbox, the fields below become available, and you can specify the character strings to be treated as formatting markers.    * If this option is disabled, the formatting markers will be ignored and the code between the line comments with markers will be reformatted.    |
+| Off: |  In this field, specify the character string that will indicate the beginning of a code fragment which you want to exclude from reformatting. Type a character string with the `@` symbol in preposition or leave the predefined value `@formatter:off`.  |
+| On: |    In this field, specify the character string that will indicate the end of a code fragment which you want to exclude from reformatting. Type a character string with the `@` symbol in preposition or leave the predefined value `@formatter:on`.    |
+| Enable regular expressions in formatter markers |     Select this checkbox to use regular expressions instead of specifying the formatting markers explicitly. IntelliJ IDEA matches formatter on/off markers using the regular expression specified instead of the exact string.      For example, using regular expressions allows you to have several markers for enabling the formatter and for disabling it. In that case, you can use the following regular expressions: `@formatter:(off\|disable\|no)` and `@formatter:(on\|enable\|yes)`.     See [Example of using formatting markers](#formatting-markers-usage-example) for a demo.     ![Example of using different formatter markers](https://resources.jetbrains.com/help/img/idea/2026.3/different_formatter_markers.png)                      |
+
+## See also
+
+### Procedures
+
+[EditorConfig](https://www.jetbrains.com/help/idea/editorconfig.html.md) [Code style schemes](https://www.jetbrains.com/help/idea/configuring-code-style.html.md)
+
+### Reference
+
+[Settings | Code Style](https://www.jetbrains.com/help/idea/settings-code-style.html.md) [Settings | Code Style | Java](https://www.jetbrains.com/help/idea/code-style-java.html.md)
+

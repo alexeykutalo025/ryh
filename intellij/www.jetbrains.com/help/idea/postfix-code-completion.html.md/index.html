@@ -1,0 +1,127 @@
+# Postfix completion
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+With postfix templates, you can transform an already-typed expression to a different one based on a postfix after the dot, the type of the expression, and its context. IntelliJ IDEA includes a set of predefined postfix completion templates that you can use for other programming languages as well. You can copy, enable, and disable these templates.
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/ij_postfix_template_demo.mp4)
+
+<a id="enable-postfix-completion"></a>
+
+Procedure: Enable and configure postfix completion
+
+* In the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")), open `Editor | General | Postfix Completion` and select the Enable postfix completion checkbox.
+
+* Enable or disable postfix templates for the selected language.
+
+* Set the [Tab shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorTab"), `Space`, or [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEnter")  key to expand postfix templates.
+
+<a id="transform-statement-with-postfix"></a>
+
+Procedure: Transform a statement with a postfix
+
+1. Type an expression and then type a postfix after a dot. For example, type `.if`.
+
+2. Press [Tab shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorTab").
+
+Java:
+
+Before:
+
+```JAVA
+public class Foo {
+    void m(boolean b) {
+        b.if
+    }
+}
+```
+
+After:
+
+```JAVA
+public class Foo {
+    void m(boolean b) {
+        if (b) {
+
+        }
+    }
+}
+```
+
+Kotlin:
+
+Before:
+
+```KOTLIN
+fun foo(x: Boolean) {
+    x.if
+}
+```
+
+After:
+
+```KOTLIN
+fun foo(x: Boolean) {
+    if (x) {
+    }
+}
+```
+
+The initial expression gets wrapped with an `if` statement.
+
+Postfix completion options are shown as part of the basic completion suggestion list. To see a full list of postfix completions applicable in the current context, press [Insert Live Template… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "InsertLiveTemplate").
+
+<a id="edit-postfix-name"></a>
+
+Procedure: Edit a postfix template name
+
+You can edit the predefined postfix templates, for example, to replace a long key with a shorter one, or to expand the list of applicable expression types.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Editor | General | Postfix Completion`.
+
+2. Double-click a template name in the tree or click the ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.edit.svg) icon above the list of templates and edit it as required.
+
+<a id="custom-postfix-templates"></a>
+
+Procedure: Create custom postfix templates
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Editor | General | Postfix Completion`.
+
+2. Click the Add button (![the Add button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg)) on the toolbar.
+
+3. In the popup menu that opens, select the language that you need to create a postfix template for.
+
+4. In the Create New Template dialog that opens, specify Key, a combination of symbols after the dot that will invoke the template.
+
+5. Select which expression types the new template will be applicable to, and type the target expression in the following format: `$EXPR$ <target_expression>`, for example,  `$EXPR$ =!null`  .
+
+6. To have IntelliJ IDEA automatically transform the topmost applicable expression when the template is invoked, select the Apply to the topmost expression checkbox.
+
+Otherwise, if the checkbox is cleared, IntelliJ IDEA will prompt you to choose the expression when you invoke the template.
+
+7. Enable  Use static import if possible: select this checkbox to have IntelliJ IDEA add static import statements instead of inserting `MyUtils.methodName()`.
+
+<a id="share-templates"></a>
+
+Procedure: Share postfix templates
+
+You can share postfix templates in the following ways:
+
+* Use the Backup and Sync plugin to [synchronize templates and their settings](https://www.jetbrains.com/help/idea/sharing-your-ide-settings.html.md#IDE_settings_sync) between IDEs.
+
+* [Manually export postfix](https://www.jetbrains.com/help/idea/sharing-your-ide-settings.html.md#import-export-settings) templates from one IDE and import them into another IDE.
+
+<a id="postfix-vs-live"></a>
+
+## Postfix vs. live templates
+
+Postfix code completion is similar to [live templates](https://www.jetbrains.com/help/idea/using-live-templates.html.md) which allow you to create custom constructs to be used anywhere inside your code.
+
+The difference is that live templates insert predefined code snippets, while postfix completion wraps or modifies existing expressions.
+
+## See also
+
+### Settings
+
+[Postfix code completion settings](https://www.jetbrains.com/help/idea/settings-postfix-completion.html.md)
+

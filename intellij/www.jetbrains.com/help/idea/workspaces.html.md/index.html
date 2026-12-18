@@ -1,0 +1,203 @@
+# Workspace
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+IntelliJ IDEA lets you work with multiple projects simultaneously and view and manage them within a single frame (workspace). A workspace represents the development environment that contains all required projects, code, and libraries in one place.
+
+You can also create multiple workspaces and switch between them in IntelliJ IDEA.
+
+Working in a workspace can improve team collaboration, enhance productivity, and help efficiently allocate resources.
+
+For example, it's especially useful when working with multiple Git repositories, microservices, or a monorepo.
+
+Procedure: Install the Multi-Project Workspace plugin
+
+This functionality relies on the [Multi-Project Workspace](https://plugins.jetbrains.com/plugin/24765-multi-project-workspace)  plugin, which   you need to install and enable.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Plugins`.
+
+2. Find the Multi-Project Workspace plugin, and click Install. Restart the IDE if prompted.
+
+<a id="create_workspace"></a>
+
+## Creating a workspace
+
+You can create an empty workspace or create one with projects either from the IntelliJ IDEA Home screen or from within the IDE.
+
+<a id="add_new_workspace"></a>
+
+Procedure: Create a new workspace from the Home screen
+
+1. Launch IntelliJ IDEA.
+
+On the IntelliJ IDEA Home screen, click `New | Project`. If you already have a project open, select `File | New Project` from the main menu.
+
+2. Name the new workspace and change its location if necessary.
+
+3. Select the Create Git repository to place the new workspace under version control.  Since the workspace is a file that contains only references to your projects, this action creates a Git repository only for the workspace.
+
+You will be able to do it later at any time.
+
+> **Note:**
+> The `.gitignore` file is generated in any case.
+
+4. Click Create to create an empty workspace, or under the Workspace Projects section, click ![the Add icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) or the Add Projects link to add projects from your local file system to the workspace and then click Create.
+
+![Workspace projects](https://resources.jetbrains.com/help/img/idea/2026.3/workspace_projects.png)
+
+IntelliJ IDEA opens the created workspace with the attached projects.
+
+<a id="workspace_structure"></a>
+
+## Workspace structure
+
+When you open the created workspace in the IDE, you can view its structure in the Project tool window. This tool window lists all the included projects. Note that a workspace does not change the original project's configuration or its location.
+
+IntelliJ IDEA detects build tools used in the projects, marks them with appropriate icons, and displays the additional tool windows (such as Maven and Gradle).
+
+![Project tool window](https://resources.jetbrains.com/help/img/idea/2026.3/workspace_structure.png)
+
+The Project tool window also contains the generated workspace files including the `jb-workspace.xml` file. This file stores paths to the workspace projects and preserves the project path even if you remove a project from your local file system. However, you can manually edit the `jb-workspace.xml` file to add or remove the projects.
+
+<a id="jb_workspace"></a>
+
+Procedure: Access the jb-workspace.xml file
+
+1. In the Project tool window, select Workspace Files | .idea. locate  file and open it in the editor.
+
+2. In the list that opens, select the `jb-workspace.xml` file to open it in the editor.
+
+You can add newly created, already existing, or cloned  projects to the opened workspace.
+
+<a id="add_to_workspace"></a>
+
+Procedure: Add a project from the workspace context menu
+
+1. Open your workspace in the IDE.
+
+2. In the Project tool window, right-click the workspace and select Add Projects to Workspace.
+
+3. From your local file system, select a project you want to add and click Open.
+
+The project is added to the workspace. If you need to remove it, right-click the project and select Remove project-name from Workspace.
+
+IntelliJ IDEA supports Maven and Gradle build tools within the projects inside the workspace. Such projects are marked with the appropriate Maven or Gradle icons in the project tree, and the related tool windows will be available.
+
+<a id="open_several_projects"></a>
+
+Procedure: Add a project to the opened workspace from the main menu
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `System Settings`.
+
+2. From the options on the right, under the Project section, select Ask option and click OK.
+
+3. From the main menu, select `File | Open` to add a project from your local file system or `File | New | Project from Version Control` to add a project from the outside repository.
+
+4. Follow the suggested steps.
+
+5. In the notification dialog that opens, click Add to Workspace.
+
+![Notification](https://resources.jetbrains.com/help/img/idea/2026.3/workspace_notification.png)
+
+As a result, the project is added to the opened workspace.
+
+<a id="work_inside_workspace"></a>
+
+## Managing projects inside workspace
+
+You can manage the projects within the workspace, including the following notable actions:
+
+* Check out only a subset of the projects defined in a workspace.
+
+* Unload projects (or in case of Gradle or Maven unlink projects) from the workspace if you don't need to work with them at the moment.
+
+* When working with different Git projects, view and manage Git repositories to which those projects belong.
+
+* Commit workspace configuration files to a Git repository to enable sharing and versioning.
+
+* Since the created workspace is located in its own repository, you can share a link to your workspace if you want others to access the projects it defines.
+
+<a id="check_out"></a>
+
+Procedure: Check out subset of projects
+
+If you want to work with only specific projects from the repository you are cloning, you can check out only the projects you need.
+
+1. From the main menu, select `File | New | Get from Version Control`.
+
+2. In the Clone Repository dialog, add the repository information and click Clone.
+
+3. In the Checkout Projects dialog, select projects you want to open in the workspace and click OK.
+
+![Checkout Projects](https://resources.jetbrains.com/help/img/idea/2026.3/checkout_projects.png)
+
+IntelliJ IDEA loads only the selected projects keeping others inactive. If you decide to add an inactive project, right-click it and from the context menu select Checkout 'project-name'.
+
+<a id="unload_project"></a>
+
+Procedure: Unload a project
+
+You can load or unload projects in the workspace. For example, you created or opened a workspace with several projects and then decided to work just with some of them, you can unload projects you don't need.
+
+1. In the Project tool window, right-click a project you want to unload.
+
+2. From the context menu, select Unload 'project-name'.
+
+The project becomes inactive. Using the Load 'project-name' option will return the project's active state.
+
+If a project inside the workspace uses Gradle or Maven build tool, you can unlink a project from your workspace.
+
+Gradle:
+
+<a id="unlink_project_gradle"></a>
+
+Procedure: Unlink a Gradle project
+
+1. Click ![the Gradle icon](https://resources.jetbrains.com/help/img/idea/2026.3/gradle.icons.expui.gradle.svg) on the right sidebar to open the Gradle tool window.
+
+2. Right-click a project you need and from the context menu, select Unlink Gradle Project.
+
+IntelliJ IDEA removes the project from the Gradle tool window, stops its synchronization and deactivates it in the workspace.
+
+If you need to link the project again, right-click it in the Project tool window and select Load 'project-name'.
+
+Maven:
+
+<a id="unlink_project_maven"></a>
+
+Procedure: Unlink a Maven project
+
+1. Click the Maven icon on the right sidebar to open the Maven tool window.
+
+2. Right-click a project you need and from the context menu, select Unlink Maven Projects.
+
+IntelliJ IDEA removes the project from the Maven tool window, stops its synchronization and deactivates it in the workspace.
+
+If you need to link the project again, right-click it in the Project tool window and select Load 'project-name'.
+
+<a id="check_branches"></a>
+
+Procedure: View Git repositories
+
+1. In the IDE, click Git repository in the menu bar. The context menu lists all repositories.
+
+![Git branches](https://resources.jetbrains.com/help/img/idea/2026.3/workspace_branches.png)
+
+2. If you open the Git window, you notice that all projects are grouped by their own repositories for better management and readability.
+
+Double-click the repository to view commits only for the selected project and its branch.
+
+![the Git tool window](https://resources.jetbrains.com/help/img/idea/2026.3/git_toolwindow_workspaces.png)
+
+You can build just one project inside the workspace or all of them.
+
+<a id="build_project"></a>
+
+Procedure: Build projects
+
+1. In the Project tool window, select a project you want to build.
+
+2. From the main menu, select `Build | Build Project 'project-name'`.
+
+If you want to build the whole workspace, select Build All Projects.
+

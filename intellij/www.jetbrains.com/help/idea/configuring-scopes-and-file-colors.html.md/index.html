@@ -1,0 +1,200 @@
+# Scopes and file colors
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+A scope ![the Scope icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.ide.localScope.svg) is a named set of files, packages, and folders in a project.
+
+Scopes help you [visually distinguish](#associate-file-color-with-a-scope) project items in different IDE views and limit the range of certain operations.
+
+Scopes let you logically organize files. For example, you can put test sources into a test scope and keep production code in a production scope. This makes it easier to work with large projects.  Running inspections only on tests is faster than running them across the entire codebase.
+
+IntelliJ IDEA comes with a set of [predefined scopes](#predefined-scopes-list), but you can also create your own. A custom scope can contain any set of files, for example, only the parts of the project you are responsible for.
+
+In IntelliJ IDEA, scopes are used in [various features](#scopes-use-cases): code inspections, some refactorings, search, in copyright settings, in various features for code analysis, and so on.
+
+In IntelliJ IDEA, there are two types of scopes: local and shared.
+
+* Local scopes are stored in the [IDE configuration directory](https://www.jetbrains.com/help/idea/directories-used-by-the-ide-to-store-settings-caches-plugins-and-logs.html.md#config-directory), that is why they are not shared through VCS and are not available to other members of your team.
+
+* Shared scopes are added to a VCS so that people who work on a project can use the same scopes. These scopes are stored together with the project in the `scopes` folder under `.idea`. Each scope is saved as a file with the `.xml` extension (for example: `MyProject/.idea/scopes/shared-scope.xml`).
+
+Using shared scopes makes sense if your project is under [version control](https://www.jetbrains.com/help/idea/version-control-integration.html.md). If you don't use a VCS, local scopes will be enough to cover your needs.
+
+> **Tip:**
+> This page describes how to configure scopes and file colors for a single project. If you want to configure these settings for the current project and for all newly created projects (globally), go to `File | New Projects Setup | Settings for New Projects` in the main menu.
+
+<a id="creating-a-new-custom-scope"></a>
+
+## Define a new scope
+
+In IntelliJ IDEA, there's a set of [predefined scopes](#predefined-scopes-list), but you can also define your own scopes.
+
+Procedure:
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Appearance & Behavior | Scopes`.
+
+2. Click the Add Scope button (![the Add Scope button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.add.svg)) and select what kind of scope you want to define: [local](#local-sc) or [shared](#shared-sc).
+
+You can change the state of the selected scope (local or shared) later using the Share through VCS checkbox.
+
+![Creating a new scope: selecting between a shared and a local scope](https://resources.jetbrains.com/help/img/idea/2026.3/scopes-local-shared.png)
+
+3. In the dialog that opens, name the new scope and click OK.
+
+4. Add files to the new scope. Select the necessary items in the project tree and click one of the options located on the right from the tree:
+
+* Include: include the selected items. If you are including a folder, this action adds only the files located inside this folder. All nested subfolders and their contents will not be included.
+
+* Include Recursively: include the selected folder together with the nested subfolders and their contents.
+
+* Exclude: exclude the selected items from the scope. If you are excluding a folder, this action removes only the files located inside this folder. All nested subfolders and their contents will remain in the scope.
+
+* Exclude Recursively: exclude the selected folder together with the nested subfolders and their contents.
+
+![A new scope with added files and folders](https://resources.jetbrains.com/help/img/idea/2026.3/scope-created.png)
+
+As you add files to the scope, IntelliJ IDEA creates an expression and displays it in the Pattern field.
+
+Instead of using the buttons, you can also type a pattern in the Pattern field manually using the [scope language syntax](https://www.jetbrains.com/help/idea/scope-language-syntax-reference.html.md)  reference.
+
+5. Apply the changes and close the dialog.
+
+Files and folders displayed for the selected scope are shown in different colors to help you understand what is included and what is not:
+
+* ![the green color sample](https://resources.jetbrains.com/help/img/idea/2026.3/green_square.png) Files and folders included in the scope.
+
+* ![the dark blue color sample](https://resources.jetbrains.com/help/img/idea/2026.3/blue_square.png) Folders that contain both excluded and included files and folders.
+
+* ![the black color sample](https://resources.jetbrains.com/help/img/idea/2026.3/black_square.png) Files and folders that are excluded from the selected scope.
+
+After you create a custom scope, you can find it in the  Project tool window  and in [all dialogs](#features) that allow you to limit the number of files to which you want to apply an action.
+
+![The new scope shown in the Project tool window](https://resources.jetbrains.com/help/img/idea/2026.3/scope-project-tw.png)
+
+<a id="predefined-scopes-list"></a>
+
+## Predefined scopes
+
+IntelliJ IDEA provides a set of predefined scopes. The IDE adds files to these scopes automatically based on the information about them. Note that these scopes cannot be modified.
+
+<a id="list-predefined-scopes"></a>
+
+### List of predefined scopes
+
+* Project Files: includes all files within the project content roots. For more information, refer to [Content roots](https://www.jetbrains.com/help/idea/content-roots.html.md). Libraries and SDKs are not included in this scope.
+
+* Problems: includes files within the project content roots with syntax errors.
+
+* All Changed Files: includes all the recently changed files.
+
+* Scratches and Consoles: includes all files from the Scratches and Consoles directory located in the Project tool window .
+
+* Recently Viewed Files and Recently Changed Files: includes the last 50 files that you have opened or modified in the editor. To change the number of recent files, press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and select Advanced settings , search for the Maximum number of recent files field, and specify the preferred number.
+
+* Project and Libraries: includes all files within the project content roots and also all module dependencies (libraries and SDKs).
+
+* Project Files Tracked by Git: includes all files within the project content roots that are under version control in Git.
+
+* Project Files Excluding Git-Ignored: includes all files within the project content roots, both under version control in Git and unversioned, excluding the files specified in `.gitignore`.
+
+* Project Production Files: includes all files within the project content roots except test sources roots. In the Project tool window ([ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow")) , this scope corresponds to the Production view.
+
+* Project Test Files: includes files from test sources roots. In the Project tool window ([ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow")) , this scope corresponds to the Tests view.
+
+* Non-Project Files: this scope is available only as a view in the Project tool window. It includes libraries and SDKs.
+
+* Open Files: includes the files that are currently open in the editor.
+
+* Current File: corresponds to the file that is currently active in the editor.
+
+* Selected Files: includes the selected files that are selected in a tool window (for example, in the Project tool window ([ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow")) ).
+
+* Class Hierarchy: includes classes that are interconnected with the selected class. After you select this scope, you will be prompted to pick the base class of the hierarchy.
+
+* Local Changes (These scopes appear if [VCS integration is enabled](https://www.jetbrains.com/help/idea/enabling-version-control.html.md)) * All Changed Files: includes the modified files with changes that are not yet added to VCS from all changelists. * Default Changelist: includes the modified files with changes that are not yet added to VCS from the Default changelist. * 'Changelist name': includes the modified files with changes that are not yet added to VCS from a specific custom changelist.
+
+<a id="associate-file-color-with-a-scope"></a>
+
+## Associate scopes with colors
+
+Files that belong to different scopes can be highlighted in different colors in search results, in editor tabs, and in the   Project tool window  ([ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow")) .
+
+![Scope highlighting in the editor tabs and search results](https://resources.jetbrains.com/help/img/idea/2026.3/ij_scope_highlighting.png)
+
+To each scope, you can assign its own color. For example, you can assign a color to the Open Files scope and configure the IDE to show this color in the  Project tool window . In this case, the files that you are currently working with in the editor will be colored in the project tree. This makes project navigation faster and simpler. Note that file colors work only in association with scopes.
+
+Similarly to scopes, color associations can be local and shared.
+
+* Local colors are only visible to you and are not shared through VCS.
+
+* Shared colors are placed under version control so that people who work on a project can use the same color associations. They are stored in the project folder under `.idea` in the `fileColors.xml` file (for example: `MyProject/.idea/fileColors.xml`).
+
+<a id="new-color"></a>
+
+Procedure: Create a new color association
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Appearance & Behavior | File Colors`.
+
+2. Make sure that the Enable file colors checkbox is selected, and then choose where you want to use the colors: select Use in editor tabs or Use in project view.
+
+If you select the Use in project view checkbox, you will see colors in the   Project tool window  ([ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow"))  and in search results (for example, in the Find in Files dialog [Find in Files… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "FindInPath")).
+
+3. Click the Add button (![the Add icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.add.svg)) and select the scope for which you want to configure a color.
+
+You can select one of the pre-defined scopes or use a [custom scope](#creating-a-new-custom-scope).
+
+4. Click the arrow ![the right arrow icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.chevronRight.svg) next to the necessary scope and select a color from the list that opens.
+
+To configure your own color, click Custom.
+
+![Selecting a color for a custom scope](https://resources.jetbrains.com/help/img/idea/2026.3/file-colors-pick-color.png)
+
+5. To edit a color, click the cell that corresponds to the necessary scope in the Color column and select a new color from the list.
+
+6. To [share](#shared-clrs) a color through a VCS, select the checkbox on the corresponding line in the Share through VCS column. If the checkbox is cleared, the color will be used [locally](#local-clrs).
+
+![Picking another color for a custom scope](https://resources.jetbrains.com/help/img/idea/2026.3/change-scope-color.png)
+
+7. Apply the changes and close the dialog.
+
+If a file is included in several scopes, the order of the scopes becomes important: IntelliJ IDEA processes the scopes from the top to the bottom starting from local scopes. It means that the IDE will apply the color of the last scope in the list to such a file.
+
+You can change the order of the scopes if you want IntelliJ IDEA to process color associations in a different order.
+
+<a id="arrange-the-order-of-scopes"></a>
+
+Procedure: Change the order of scopes
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Appearance & Behavior | Scopes`.
+
+2. Select the scope that you want to move and click the Move Up (![the Move Up button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.moveUp.svg)) or Move Down (![the Move Down button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.moveDown.svg)) button. Alternatively, press [Move up shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Arrangement.Rule.Match.Condition.Move.Up") or [Move down shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Arrangement.Rule.Match.Condition.Move.Down").
+
+3. Apply the changes and close the dialog.
+
+<a id="scopes-use-cases"></a>
+
+## Scopes use cases
+
+The following examples show how you can use scopes in your daily work:
+
+* Inspect only a specific group of files. With scopes, you can inspect specific parts of your code base. For example, you can inspect production code separately from your test code. Moreover, you can apply a different set of inspections to recently modified files to make sure new changes go through a stricter check. Learn more from [Run inspections](https://www.jetbrains.com/help/idea/running-inspections.html.md). ![The Specify Inspection Scope dialog](https://resources.jetbrains.com/help/img/idea/2026.3/inspection_scope.png)
+
+* Limit search and replace results. You can use scopes with the Find in Files and Replace in Files features to reduce the number of irrelevant results and speed up refactoring. Learn more from [Search and replace a target within a project](https://www.jetbrains.com/help/idea/finding-and-replacing-text-in-project.html.md). ![Search in class hierarchy](https://resources.jetbrains.com/help/img/idea/2026.3/class_hierarchy.png)
+
+* Use scopes for navigation. In the Project tool window , scopes can also simplify navigation. You can select the scope you need to create a simplified tree only with the items you currently need. Learn more from [Project tool window](https://www.jetbrains.com/help/idea/project-tool-window.html.md). ![Scopes in Project tool window](https://resources.jetbrains.com/help/img/idea/2026.3/ij_project_tw_group_tabs_enabled.png)
+
+* Reformat only certain files. With scopes, you can reformat specific files instead of reformatting only your current file or the entire codebase. For example, you can reformat recently modified files to comply with code style requirements after making changes to the code. Learn more from [Reformat code](https://www.jetbrains.com/help/idea/reformat-and-rearrange-code.html.md). ![Module or directory reformat dialog](https://resources.jetbrains.com/help/img/idea/2026.3/module_directory_reformat.png)
+
+* Configure different copyright notices for different sets of files. This can be useful in several situations, for example, when files in a project have different copyright owners or come from third-party or open-source projects, and you want to keep the original copyright. Learn more from [Copyright](https://www.jetbrains.com/help/idea/copyright.html.md). ![Associating a profile with a scope](https://resources.jetbrains.com/help/img/idea/2026.3/copyright_dialog.png)
+
+## See also
+
+### Procedures
+
+[Code
+inspections](https://www.jetbrains.com/help/idea/running-inspections.html.md#run-inspections-manually) [Code refactoring](https://www.jetbrains.com/help/idea/refactoring-source-code.html.md) [Search everywhere](https://www.jetbrains.com/help/idea/searching-everywhere.html.md) [Copyright](https://www.jetbrains.com/help/idea/copyright.html.md) [Dependencies analysis](https://www.jetbrains.com/help/idea/dependencies-analysis.html.md)
+
+### Reference
+
+[Scopes dialog in Settings](https://www.jetbrains.com/help/idea/settings-scopes.html.md) [File Colors dialog in Settings](https://www.jetbrains.com/help/idea/settings-file-colors.html.md)
+

@@ -1,0 +1,554 @@
+# Javadocs
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+Javadoc is a JDK tool that lets you generate an API reference for your project. It relies on documentation comments, which are placed right before the declarations they describe, are intended to be shared outside the code, and support advanced formatting options. Javadocs are considered the industry standard for documenting Java code.
+
+![Example of a traditional Javadoc comment](https://resources.jetbrains.com/help/img/idea/2026.3/javadoc_comment_example.png)
+
+IntelliJ IDEA provides the following support for Javadoc:
+
+* Actions for [generating Javadoc comment stubs](#write-javadocs)
+
+* [Inspections](https://www.jetbrains.com/help/idea/code-inspection.html.md) and quick fixes for problems in Javadoc comments
+
+* [Rendering of Javadoc comments](#toggle-rendered-view) in the editor
+
+* Dialog for [generating an API reference](#generate-javadoc) from Javadoc comments in the project
+
+* [Rendering of library Javadocs](#use-library-javadocs) in the IDE
+
+Documentation comments are also available in [JavaScript](https://www.jetbrains.com/help/idea/creating-jsdoc-comments.html.md), [Python](https://www.jetbrains.com/help/pycharm/creating-documentation-comments.html), [Ruby](https://www.jetbrains.com/help/ruby/documenting-source-code.html), [PHP](https://www.jetbrains.com/help/phpstorm/phpdoc-comments.html), and [Kotlin](https://kotlinlang.org/docs/reference/coding-conventions.html#documentation-comments).
+
+<a id="write-javadocs"></a>
+
+## Write Javadoc comments
+
+To help you document your code more quickly, IntelliJ IDEA lets you generate Javadoc comment stubs for your declarations. This is especially useful for methods, where the IDE automatically inserts the required Javadoc tags based on the method structure: `@param` for each parameter, `@return` if the method returns a value, and `@throws` for each exception the method can throw.
+
+> **Note:**
+> In Kotlin, `@param` and other tags are not generated because the [recommended style](https://kotlinlang.org/docs/reference/coding-conventions.html#documentation-comments) requires incorporating the description of parameters and return values directly into the documentation comment.
+>
+>
+>
+> For more information about documenting Kotlin code, refer to the [Kotlin documentation](https://kotlinlang.org/docs/reference/kotlin-doc.html).
+
+IntelliJ IDEA supports generating Javadoc comments in two styles, traditional and Markdown, which use different formatting syntax. For more information, refer to [Formatting in Javadoc comments](#javadoc-formatting).
+
+<a id="auto-comment"></a>
+
+Procedure: Add a Javadoc comment using automatic completion
+
+* To insert a traditional documentation comment, type `/**` before a declaration and press [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEnter").
+
+![Automatically adding a Javadoc comment in the editor](https://resources.jetbrains.com/help/img/idea/2026.3/fix-doc-comment.gif)
+
+* To insert a Markdown documentation comment, type `///` before a declaration and press [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEnter").
+
+![Automatically adding a markdown Javadoc comment in the editor](https://resources.jetbrains.com/help/img/idea/2026.3/javadoc-markdown-completion.gif)
+
+> **Tip:**
+> If you want to disable the automatic completion of Javadoc comments, open Settings ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")), go to `Editor | General | Smart Keys`, and clear the Insert documentation comment stub checkbox.
+
+<a id="javadoc-context-action"></a>
+
+Procedure: Add a Javadoc comment using a context action
+
+> **Note:**
+> In projects that use Java 23 or later, this action inserts Markdown documentation comments by default. If you want to use traditional comments instead, open Settings ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")), go to `Editor | Code Style | Java | Code Generation | Comment Code`, and clear the Prefer documentation line comments option.
+
+1. Place the caret at a declaration name.
+
+2. Press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions") and select Add Javadoc.
+
+![Adding a Javadoc using the 'Add Javadoc' context action](https://resources.jetbrains.com/help/img/idea/2026.3/javadoc-with-altenter.png)
+
+<a id="javadoc-command-completion"></a>
+
+Procedure: Add a Javadoc comment using command completion
+
+> **Note:**
+> In projects that use Java 23 or later, this action inserts Markdown documentation comments by default. If you want to use traditional comments instead, open Settings ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")), go to `Editor | Code Style | Java | Code Generation | Comment Code`, and clear the Prefer documentation line comments option.
+
+1. Place the caret at the end of a declaration name.
+
+2. Type `..` and select Add Javadoc.
+
+![Adding a Javadoc using the 'Add Javadoc' context action](https://resources.jetbrains.com/help/img/idea/2026.3/javadoc-with-commandcompletion.png)
+
+> **Tip:**
+> If you have an active [JetBrains AI](https://www.jetbrains.com/help/idea/ai-assistant-in-jetbrains-ides.html.md) license, you can also invoke an AI-powered action called Write Documentation that fills out the Javadoc comment for you.
+
+<a id="javadoc-formatting"></a>
+
+### Formatting in Javadoc comments
+
+Since Java 23, Javadoc supports two comment styles: traditional and Markdown. Both styles support formatting with HTML tags and Javadoc-specific block and inline tags. Markdown documentation comments also support formatting with Markdown syntax, which you can use instead of the most common HTML tags and some inline Javadoc tags.
+
+To learn more about the structure, syntax, and supported tags in Javadoc comments, refer to [JavaDoc Documentation Comment Specification for the Standard Doclet](https://docs.oracle.com/en/java/javase/27/docs/specs/javadoc/doc-comment-spec.html) (oracle.com).
+
+The following table lists markup elements commonly used in Javadoc comments and provides examples in both the traditional and the Markdown comment style.
+
+| Element | Javadoc comment example |
+| --- | --- |
+| Heading |    Traditional syntax:  ```JAVADOC /**  * <h1>First-level heading</h1>  * <h2>Second-level heading</h2>  */ ```   Markdown syntax:  ```JAVADOC /// # First-level heading /// ## Second-level heading ```     |
+| Paragraph break |    Traditional syntax:  ```JAVADOC /**  * This is the first paragraph.  * <p>  * This is the second paragraph.  */ ```   Markdown syntax:  ```JAVADOC /// This is the first paragraph. /// /// This is the second paragraph. ```     |
+| Line break |    Traditional syntax:  ```JAVADOC /**  * Accepted formats:<br>  * yyyy-MM-dd<br>  * dd.MM.yyyy  */ ```   Markdown syntax:  ```JAVADOC /// Accepted formats:\ /// yyyy-MM-dd\ /// dd.MM.yyyy ```     |
+| Emphasis |    Traditional syntax:  ```JAVADOC /**  * <b>Note:</b> The returned price is <i>not</i> rounded.  */ ```   Markdown syntax:  ```JAVADOC /// **Note:** The returned price is _not_ rounded. ```     |
+| Special character |    Traditional syntax:  ```JAVADOC /**  * Removes all {@literal <script>} tags from the input.  * The input length must be {@literal >} 0 and {@literal <=} 10,000 characters.  */ ```   Markdown syntax:  ```JAVADOC /// Removes all \<script> tags from the input. /// The input length must be > 0 and <= 10,000 characters. ```     |
+| Image |    Traditional syntax:  ```JAVADOC /**  * <img src="doc-files/IntelliJ_IDEA_icon.svg" alt="IntelliJ IDEA logo">  */ ```   Markdown syntax:  ```JAVADOC /// ![IntelliJ IDEA logo](doc-files/IntelliJ_IDEA_icon.svg) ```     |
+| Link to another code element |    Traditional syntax:  ```JAVADOC /**  * Returns the final price of the {@link ShoppingItem}.  * The discount is applied by {@link PriceCalculator#applyDiscount(double, double)}.  */ ```   Markdown syntax:  ```JAVADOC /// Returns the final price of the [ShoppingItem]. /// The discount is applied by [PriceCalculator#applyDiscount(double, double)]. ```     |
+| External link |    Traditional syntax:  ```JAVADOC /**  * Learn more from <a href="https://www.jetbrains.com/help/idea/getting-started.html">official IntelliJ IDEA documentation</a>.  */ ```   Markdown syntax:  ```JAVADOC /// Learn more from [official IntelliJ IDEA documentation](https://www.jetbrains.com/help/idea/getting-started.html). ```     |
+| List |    Traditional syntax:  ```JAVADOC /**  * <ul>  *     <li>First element of an unordered list</li>  *     <li>Second element of an unordered list</li>  * </ul>  *  * <ol>  *     <li>First element of an ordered list</li>  *     <li>Second element of an ordered list</li>  * </ol>  */ ```   Markdown syntax:  ```JAVADOC /// - First element of an unordered list /// - Second element of an unordered list /// /// 1. First element of an ordered list /// 2. Second element of an ordered list ```     |
+| Table |    Traditional syntax:  ```JAVADOC /**  * <table>  *   <tr><th>Name</th><th>Role</th></tr>  *   <tr><td>John</td><td>Admin</td></tr>  *   <tr><td>Jane</td><td>User</td></tr>  * </table>  */ ```   Markdown syntax:  ```JAVADOC /// \| Name \| Role  \| /// \|------\|-------\| /// \| John \| Admin \| /// \| Jane \| User  \| ```                          |
+| Inline code |    Traditional syntax:  ```JAVADOC /**  * Returns a {@code List<String>} with all usernames.  */ ```   Markdown syntax:  ```JAVADOC /// Returns a `List<String>` with all usernames. ```     |
+| Code block |    Traditional syntax:  ```JAVADOC /**  * <pre>{@code  * List<String> names = new ArrayList<>();  * names.add("John");  * names.add("Jane");  * }</pre>  */ ```   Markdown syntax:  ```JAVADOC /// ```java /// List<String> names = new ArrayList<>(); /// names.add("John"); /// names.add("Jane"); /// ``` ```     |
+| Block tags |    Traditional syntax:  ```JAVADOC /**  * Calculates prices for items in a shopping list.  *  * @see ShoppingList  * @since 1.0  */ public class PriceCalculator {      /**      * Applies a discount to the given price.      *      * @param originalPrice the original price      * @param discountPercent the discount percentage      * @return the discounted price      * @throws IllegalArgumentException if the discount percentage is less than 0 or greater than 100      */     public double applyDiscount(double originalPrice, double discountPercent) { ... } } ```   Markdown syntax:  ```JAVADOC /// Calculates prices for items in a shopping list. /// /// @see ShoppingList /// @since 1.0 public class PriceCalculator {      /// Applies a discount to the given price.     ///     /// @param originalPrice the original price     /// @param discountPercent the discount percentage     /// @return the discounted price     /// @throws IllegalArgumentException if the discount percentage is less than 0 or greater than 100     public double applyDiscount(double originalPrice, double discountPercent) { ... } } ```     |
+
+<a id="convert-javadoc-comments"></a>
+
+## Convert traditional Javadoc comments to Markdown
+
+If your project uses Java 23 or later, IntelliJ IDEA lets you quickly convert traditional Javadoc comments in your code to the Markdown comment style with a dedicated quick-fix.
+
+<a id="convert-single-javadoc"></a>
+
+Procedure: Convert a single Javadoc comment
+
+1. Place the caret at a traditional Javadoc comment.
+
+2. Press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions") and select Convert to Markdown documentation comment.
+
+<a id="convert-all-javadocs-in-file"></a>
+
+Procedure: Convert all Javadoc comments in a file
+
+1. Place the caret at a traditional Javadoc comment.
+
+2. Press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions") and hover over the Convert to Markdown documentation comment quick-fix.
+
+3. On the right side of the quick-fix, click ![Three vertical dots icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.ide.expui.general.moreVertical.svg) More Actions and select Fix all 'Javadoc comment can be Markdown documentation comment' problems in file.
+
+<a id="convert-all-javadocs-in-scope"></a>
+
+Procedure: Convert all Javadoc comments in a project, module, or directory
+
+You can convert multiple traditional Javadoc comments at once to their Markdown equivalents by running a dedicated inspection on a selected [scope](https://www.jetbrains.com/help/idea/configuring-scopes-and-file-colors.html.md) and batch-applying the quick-fix.
+
+1. Open the Project tool window ([ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow")).
+
+2. Right-click the project, a module, or a directory, and select `Analyze | Run Inspection by Name…`.
+
+* Alternatively, select the project, module, or directory, and press [Run Inspection by Name… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "RunInspection").
+
+3. In the Enter inspection name popup, type `javadoc markdown` and press [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEnter").
+
+4. In the dialog that opens, select the scope where you want to convert Javadoc comments. You can additionally configure the following options:
+
+* Include test sources: if you want to convert Javadoc comments in [test sources](https://www.jetbrains.com/help/idea/testing.html.md#add-test-root), select this option.
+
+* Inspect injected code: if you want to convert Javadoc comments in injected Java code (for example, string literals or code blocks in README files), select this option.
+
+* File mask(s): use this option to narrow the scope to files whose names match one or more specific patterns. Learn more from [Search in the specific file types](https://www.jetbrains.com/help/idea/finding-and-replacing-text-in-project.html.md#exclude_type).
+
+Learn more from [Specify Inspection Scope dialog](https://www.jetbrains.com/help/idea/running-inspections.html.md#Specify-inspection-scope).
+
+5. Click OK.
+
+The IDE lists matching Javadoc comments in the Problems tool window.
+
+![Matching Javadoc comments are listed in the Problems tool window](https://resources.jetbrains.com/help/img/idea/2026.3/javadoc_global_inspection_results.png)
+
+6. Right-click the Inspection Results node and select Convert to Markdown documentation comment.
+
+<a id="toggle-rendered-view"></a>
+
+## Render Javadocs in the editor
+
+IntelliJ IDEA allows you to render Javadoc comments in the editor. Rendered comments are easier to read, they let you click links to go to referenced web pages, and they do not overload your code with extra tags.
+
+To render a Javadoc comment, click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.gutter.javadocRead.svg) Toggle Rendered View in the gutter (or press [Toggle Rendered View shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ToggleRenderedDocPresentation")). To edit the comment, click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.gutter.javadocEdit.svg) Toggle Rendered View.
+
+Regular view:
+
+![Traditional Javadoc comment in edit mode](https://resources.jetbrains.com/help/img/idea/2026.3/doc-comments-simple.png)
+
+![Markdown Javadoc comment in edit mode](https://resources.jetbrains.com/help/img/idea/2026.3/doc-comments-markdown.png)
+
+Rendered view:
+
+![Javadoc comment in rendered mode](https://resources.jetbrains.com/help/img/idea/2026.3/doc-comment-rendered.png)
+
+<a id="render-javadocs"></a>
+
+Procedure: Render Javadoc comments by default
+
+You can configure the IDE to always render Javadoc comments in the editor.
+
+* In the gutter, right-click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.gutter.javadocRead.svg) Toggle Rendered View (or ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.gutter.javadocEdit.svg) Toggle Rendered View) and select Render All Doc Comments.
+
+* Alternatively, open Settings ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")), go to `Editor | General | Appearance`, and select Render documentation comments.
+
+To edit a rendered Javadoc comment, click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.gutter.javadocEdit.svg) Toggle Rendered View in the gutter.
+
+<a id="javadocs-change-font-size"></a>
+
+Procedure: Change the font size of rendered Javadoc comments
+
+1. Right-click a rendered Javadoc comment and select Adjust Appearance.
+
+2. In the popup that appears, adjust the Font size slider.
+
+Note that rendered comments use the same font size as the [Quick
+Documentation](https://www.jetbrains.com/help/idea/viewing-reference-information.html.md#inline-quick-documentation) popup.
+
+<a id="generate-javadoc"></a>
+
+## Generate a Javadoc reference
+
+IntelliJ IDEA provides a utility that lets you generate a Javadoc reference for your project.
+
+Procedure:
+
+1. In the main menu, go to `Tools | Generate Javadoc`.
+
+2. In the dialog that opens, select a scope: a set of files or directories for which you want to generate the reference.
+
+3. In the Output directory, specify the folder where the generated documentation will be placed.
+
+> **Note:**
+> The Output directory is a mandatory field: you cannot generate a Javadoc file if it is empty.
+
+4. From the Visibility level list, select the visibility level of members that will be included in the generated documentation:
+
+* Public: include only public classes and members. The level corresponds to the `-public` Javadoc parameter.
+
+* Protected: include only public and protected classes and members. The level corresponds to the `-protected` Javadoc parameter.
+
+* Package: include all classes and members except the private ones. The level corresponds to the `-package` Javadoc parameter.
+
+* Private: include all classes and members. The level corresponds to the `-private` Javadoc parameter.
+
+5. You can specify a locale (for example `en_US.UTF-8`), command line arguments, and the maximum heap size. For descriptions of all controls, refer to [the reference](#generate-javadoc-dialog-controls).
+
+6. Click Generate to generate the reference.
+
+<a id="generate-javadoc-dialog-controls"></a>
+
+### Reference: Generate JavaDoc dialog
+
+The controls of the  Generate JavaDoc dialog correspond to the options and tags of the [Javadoc utility](https://docs.oracle.com/en/java/javase/27/docs/specs/man/javadoc.html).
+
+| Item | Description |
+| --- | --- |
+| JavaDoc Scope | Use this area to specify the subset of files, folders, and packages for which Javadoc should be generated.     This [scope](https://www.jetbrains.com/help/idea/configuring-scopes-and-file-colors.html.md) can be the whole project, recently modified files, current file, custom scope, and so on.   |
+| Include test sources | Include documentation comments for test to the generated Javadoc. |
+| Include JDK and library sources in -sourcepath | If this checkbox is selected, then paths to the JDK and library sources will be passed to the Javadoc utility. For more information, refer to the [Javadoc documentation](https://docs.oracle.com/javase/8/docs/technotes/tools/windows/javadoc.html#CHDEHCDG).  |
+|  Link to JDK documentation (use -link option) |     If this checkbox is selected, the references to the classes and packages from JDK will turn into links, which corresponds to using the [-link](https://docs.oracle.com/javase/8/docs/technotes/tools/windows/javadoc.html#CHDEDJFI) option of the Javadoc utility.      This checkbox is only enabled when a link to the online documentation is specified in the Documentation Paths tab of the SDK settings.      For more information, refer to the [Javadoc](https://docs.oracle.com/javase/8/docs/technotes/tools/windows/javadoc.html) documentation.    |
+|  Output directory |     Specify the fully qualified path to the directory where the generated documentation will be stored. Type the path manually or click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.general.ellipsis.svg) Browse and select the location in the dialog. The specified value is passed to the `-d` parameter of the Javadoc utility. If the specified directory does not exist in your system, you will be prompted to create it.      > **Note:** > Note that unless the output directory is specified, the OK button is disabled.    |
+|  Visibility level |     Specify the visibility level of members that you want to include in the generated documentation:        * Public: include only public classes and members. The level corresponds to the `-public` Javadoc parameter.    * Protected: include only public and protected classes and members. The level corresponds to the `-protected` Javadoc parameter.    * Package: include all classes and members except the private ones. The level corresponds to the `-package` Javadoc parameter.    * Private: include all classes and members. The level corresponds to the `-private` Javadoc parameter.     |
+|  Generate hierarchy tree | Generate the class hierarchy. If this checkbox is cleared, the `-notree` parameter is passed to Javadoc.  |
+|  Generate navigator bar | Generate the navigator bar. If this checkbox is cleared, the `-nonavbar` parameter is passed to Javadoc. |
+|  Generate index | Generate the documentation index. If this checkbox is cleared, the `-noindex` parameter is passed to Javadoc. |
+|  Separate index per letter |  Generate a separate index file for each letter. If this checkbox is cleared, the `-splitindex` parameter is passed to Javadoc.     The checkbox is available only if the Generate index checkbox is selected.    |
+| @use | Document the use of the class and the package. When selected, the checkbox corresponds to the `-use` Javadoc parameter.  |
+| @author | Include the `@author` paragraphs. When selected, the checkbox corresponds to the `-author` Javadoc parameter.  |
+| @version | Include the `@version` paragraphs. When selected, the checkbox corresponds to the `-version` Javadoc parameter.  |
+| @deprecated | Include the `@deprecated` information. When the checkbox is cleared, the `-nodeprecated` parameter is passed to Javadoc.  |
+| Deprecated list |    Generate the deprecated list. When the checkbox is cleared, the `-nodeprecatedlist` parameter is passed to Javadoc.     The checkbox is available only if the @deprecated checkbox is selected.    |
+| Locale | Type the required locale. |
+|  Command line arguments | Type additional arguments to be passed to a Javadoc. Use the command line syntax. |
+|  Maximum heap size | Type the maximum heap size in Mb to be used by Java VM for running Javadoc. |
+|  Open generated documentation in browser | Automatically open the generated Javadoc in a browser. |
+
+<a id="custom-tags-javadocs"></a>
+
+## Use custom tags in Javadocs
+
+In addition to the predefined tags, you can also use custom tags in your Javadoc comments. Later on, when you generate a Javadoc reference, you can choose to [include the custom tags in the generated documentation](#include-custom-tags-in-api).
+
+<a id="recognize-custom-tags"></a>
+
+Procedure: Recognize custom tags
+
+When you use a custom tag for the first time, the Javadoc declaration problems inspection highlights it in the editor as a wrong tag. To avoid that, add the tag to the list of recognized tags.
+
+* Place the caret at your custom tag, press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions"), and select Add '@tagname' to custom tags.
+
+![Recognize custom tags using context action](https://resources.jetbrains.com/help/img/idea/2026.3/recognize-custom-javadoc-tags-editor.png)
+
+* Alternatively, open Settings ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")) and go to `Editor | Inspections`. Locate the Javadoc declaration problems inspection in the list and add your tag to the Additional Javadoc tags list.
+
+![Recognize custom tags in settings](https://resources.jetbrains.com/help/img/idea/2026.3/recognize-custom-javadoc-tags-settings.png)
+
+<a id="include-custom-tags-in-api"></a>
+
+Procedure: Include custom tags in a Javadoc reference
+
+To include your custom tags in an HTML Javadoc reference, add them as command-line arguments.
+
+1. Go to `Tools | Generate Javadoc` and in the Command line arguments field, specify `-tag  tagname:Xaoptcmf:"taghead"`.
+
+Example: `-tag location:a:"Development Location:"`
+
+`Xaoptcmf` determines where in the source code the tag is allowed to be placed. You can use `a` to allow the tag in all places. Learn more about block tags in Javadocs from the [Javadoc documentation](https://docs.oracle.com/javase/8/docs/technotes/tools/windows/javadoc.html#tag).
+
+2. Configure other options as described in [Generate a Javadoc reference](#generate-javadoc) and generate the reference guide.
+
+The information from the tag is displayed on the corresponding pages.
+
+![Javadoc reference with custom tags](https://resources.jetbrains.com/help/img/idea/2026.3/custom-tag-generated.png)
+
+<a id="customize-javadoc-code-style"></a>
+
+## Customize the Javadoc code style
+
+The Javadoc code style defines how IntelliJ IDEA formats Javadoc comments in the editor.
+
+Procedure:
+
+1. Open Settings ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")) and go to `Editor | Code Style | Java`.
+
+2. Locate the JavaDoc tab.
+
+![Code style settings for Javadocs](https://resources.jetbrains.com/help/img/idea/2026.3/code_style_javadoc.png)
+
+3. Configure the [code style settings](#javadoc-code-style-settings) as necessary. Use the right part of the dialog to preview the changes.
+
+> **Tip:**
+> After you edit the code style, you can [reformat your code](https://www.jetbrains.com/help/idea/reformat-and-rearrange-code.html.md) to apply the changes to existing Javadoc comments.
+
+<a id="javadoc-code-style-settings"></a>
+
+### Reference: Javadoc code style settings
+
+| Item | Description |
+| --- | --- |
+| Alignment | Define the way Javadoc comments should be aligned.       * Align parameter descriptions: align parameter descriptions against the longest parameter name. Otherwise, the description is separated from the corresponding parameter name by a single space.    * Align thrown exception descriptions: align thrown exception descriptions against the longest exception name. Otherwise, the description is separated from the exception name by a single space.    |
+| Blank lines | Define where blank lines should be inserted in Javadoc comments.       * After description: automatically insert a blank line after the description section of a Javadoc comment.    * After parameter descriptions: automatically insert a blank line after the group of `@param` tags.    * After return tag:automatically insert a blank line after the `@return` tag.    |
+| Invalid tags | In this area, define whether invalid tags should be preserved or not.       * Keep invalid tags: preserve the `@invalidTag`.    * Keep empty @param tags: preserve the `@param` tags without the description.    * Keep empty @return tags: preserve the `@return` tags without the description.    * Keep empty @throws tags: preserve the `@throws` tags without the description.    |
+| Other | In this area, specify additional formatting options for Javadoc comments.       * Enable leading asterisks: start each line of a Javadoc comment with an asterisk.    * Use @throws rather than @exception: use the `@throws` tag.    * Wrap at right margin: wrap the text that exceeds the right margin to the next line.    * Generate "<p>" on empty lines: automatically insert the `</p>` tag on an empty line.    * Keep empty lines: select this checkbox to have manually added empty lines preserved.    * Do not wrap one line comments: keep short comments on one line with the opening and closing tags.    * Preserve line feeds: if this checkbox is not selected (by default), line feeds are not preserved on reformatting. This is convenient when comments should be formatted within the boundaries of a paragraph, to occupy minimum space. If this checkbox is selected, line feeds will be preserved.    * Parameter descriptions on new line: place the description of a Javadoc parameter (if any) to a new line. It uses the indent based on the continuation indent value.    * Indent continuation lines: indent subsequent lines in multiline comments.    |
+
+<a id="use-library-javadocs"></a>
+
+## Use Javadocs with libraries
+
+Apart from Javadoc comments in your code, IntelliJ IDEA can also render Javadocs for libraries used in your project. You can view external Javadocs for any symbol or method signature right from the editor as long as the Javadocs are [added to the
+library](#add-library-javadocs) in the project settings.
+
+<a id="view-library-javadocs-procedure"></a>
+
+Procedure: View library Javadocs in IntelliJ IDEA
+
+Invoke the [Quick Documentation](https://www.jetbrains.com/help/idea/viewing-reference-information.html.md#inline-quick-documentation) popup in one of the following ways:
+
+* Hover over the necessary symbol in the editor.
+
+* Place the caret at the symbol and press [Quick Documentation shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "QuickJavaDoc") ( `View | Quick Documentation`).
+
+* Place the caret at the end of the symbol, type `..`, and select Quick Documentation.
+
+To open the documentation in a dedicated tool window, press [Quick Documentation shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "QuickJavaDoc") one more time.
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/quick-doc-popup.mp4)
+
+> **Tip:**
+> You can configure the Quick Documentation feature so that it skips the popup and opens the tool window right away. For more information, refer to [Quick
+> Documentation in the tool window](https://www.jetbrains.com/help/idea/viewing-reference-information.html.md#quick-docs-tool-window).
+
+If a library in your project is normally provided with Javadocs, but they are not available in IntelliJ IDEA, you can download the Javadocs (using built-in download options) or add them manually.
+
+<a id="download-javadocs"></a>
+
+### Download library Javadocs
+
+The quickest way to add Javadocs to a library is to download them. The available download options depend on which build tool your project is using.
+
+Maven:
+
+<a id="download-javadocs-maven-procedure"></a>
+
+Procedure:
+
+1. Open the Maven tool window.
+
+2. Depending on which libraries you want to download Javadocs for, do one of the following:
+
+* All libraries in all linked Maven projects: in the toolbar, select `![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.download.svg) Download Sources and/or Documentation | ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.download.svg) Download Documentation`. ![Download Documentation option in the Maven tool window's toolbar](https://resources.jetbrains.com/help/img/idea/2026.3/maven_download_documentation.png)
+
+* All libraries in a specific Maven project: right-click the project's Dependencies node and select ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.download.svg) Download Documentation. ![Download Documentation option in the Maven tool window](https://resources.jetbrains.com/help/img/idea/2026.3/maven_download_documentation_one_project.png)
+
+* Specific libraries: select a dependency (or hold `Ctrl` while selecting multiple), right-click it, and select ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.download.svg) Download Documentation.
+
+> **Tip:**
+> You can configure Maven to automatically download library documentation by editing the [Importing settings](https://www.jetbrains.com/help/idea/maven-importing.html.md).
+
+Gradle:
+
+> **Note:**
+> This option downloads missing Javadocs for all libraries in your Gradle project and repeats this automatically on every subsequent project sync. In a multi-project setup, you can configure this at the root project level or at the subproject level.
+>
+>
+>
+> If you only need Javadocs for specific libraries, download them outside the IDE and [add their JAR files
+> manually](#add-external-javadocs-manually).
+
+<a id="download-javadocs-gradle-procedure"></a>
+
+Procedure:
+
+1. Open your build file (`build.gradle` or `build.gradle.kts`).
+
+2. Add the [IDEA plugin](https://docs.gradle.org/current/userguide/idea_plugin.html) and configure it to automatically download missing Javadocs:
+
+build.gradle:
+
+```GROOVY
+plugins {
+    id 'idea'
+}
+
+idea {
+    module {
+        downloadJavadoc = true
+    }
+}
+```
+
+build.gradle.kts:
+
+```KOTLIN
+plugins {
+    idea
+}
+
+idea {
+    module {
+        isDownloadJavadoc = true
+    }
+}
+```
+
+3. Press `Ctrl+Shift+O` to sync the project.
+
+IntelliJ build tool:
+
+<a id="download-javadocs-intellij-procedure"></a>
+
+Procedure:
+
+1. Open the Project Structure dialog ([Project Structure… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowProjectStructureSettings")) and select Libraries.
+
+2. Select the necessary library and click Edit in the right section of the dialog.
+
+3. In the dialog that opens, select Download Javadocs and click OK.
+
+![Location of the Download Javadocs checkbox](https://resources.jetbrains.com/help/img/idea/2026.3/project_structure_download_Javadocs.png)
+
+4. Apply the changes and close the dialog.
+
+<a id="add-external-javadocs-manually"></a>
+
+### Add library Javadocs manually
+
+You can add a library's Javadocs manually by either specifying their URL or importing a JAR file that includes them.
+
+<a id="specify-javadoc-url"></a>
+
+Procedure: Specify a Javadocs URL
+
+1. Open the Project Structure dialog ([Project Structure… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowProjectStructureSettings")) and go to Libraries.
+
+2. Select a library from the list and click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.toolbarDecorator.addLink.svg) Specify Documentation URL in the right section of the dialog.
+
+3. In the dialog that opens, enter the root URL of a Javadocs site and click OK .
+
+![Specifying the library documentation path in the Project Structure dialog](https://resources.jetbrains.com/help/img/idea/2026.3/external-lib-docs-url.png)
+
+4. Apply the changes and close the dialog.
+
+<a id="specify-javadoc-file"></a>
+
+Procedure: Add a JAR file with Javadocs
+
+1. Open the Project Structure dialog ([Project Structure… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowProjectStructureSettings")) and go to Libraries.
+
+2. Select a library from the list and click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) Add in the right section of the dialog.
+
+![Adding library documentation with a file in the Project Structure dialog](https://resources.jetbrains.com/help/img/idea/2026.3/add-library-docs.png)
+
+3. In the dialog that opens, select the JAR file that includes the documentation and click Open.
+
+4. Apply the changes and close the dialog.
+
+<a id="troubleshoot"></a>
+
+## Troubleshoot Javadoc issues
+
+<a id="fix-javadoc"></a>
+
+### Javadoc inspection problems
+
+If a method signature has been changed, IntelliJ IDEA highlights the tag that does not match the method signature and suggests a quick-fix.
+
+<a id="quick-fix-javadocs"></a>
+
+Procedure: Fix using context actions
+
+* Place the caret at the tag, press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions"), and select an action. You can change the tag or delete it.
+
+![Fix a Javadoc using context actions](https://resources.jetbrains.com/help/img/idea/2026.3/quick-fix-javadoc.png)
+
+<a id="fix-doc-comments"></a>
+
+Procedure: Fix using the Fix doc comment action
+
+1. Place the caret at the tag and press [Find Action… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoAction").
+
+2. Type `fix doc comment` and press [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEnter").
+
+> **Tip:**
+> You can also use the Fix Doc Comment action to add a missing documentation stub with its corresponding tags: place the caret within the declaration of a class, method, or function, and invoke the action.
+
+<a id="javadoc-generation-errors"></a>
+
+### Javadoc generation errors
+
+If IntelliJ IDEA encounters any errors while [generating a Javadoc
+reference](#generate-javadoc), it displays the error details in the Run tool window ([Run shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateRunToolWindow")).
+
+<a id="fix-locale-error"></a>
+
+Procedure: Fix malformed locale name caused by UTF-8 encoding
+
+If you encounter `javadoc: error – Malformed locale name: en_US.UTF-8`, try moving the UTF-8 encoding to the command line arguments:
+
+1. In the main menu, go to `Tools | Generate Javadoc`.
+
+2. Clear the Locale field.
+
+3. In the Command line arguments field, type `-encoding utf8 -docencoding utf8 -charset utf8`.
+
+* `-encoding`: encoding used in your source files.
+
+* `-docencoding`: encoding that should be used in the output HTML files.
+
+* `-charset`: charset that Javadoc should insert into the HTML head section of every output file.
+
+4. Generate the Javadoc reference again.
+
+## See also
+
+### Procedures
+
+[JSDoc comments](https://www.jetbrains.com/help/idea/creating-jsdoc-comments.html.md) [PHPDoc comments](https://www.jetbrains.com/help/phpstorm/phpdoc-comments.html) [Documenting Source Code in RubyMine](https://www.jetbrains.com/help/ruby/documenting-source-code.html)
+
+### JetBrains Blog Posts
+
+[Markdown in Java Docs? Shut Up and Take My Comments!](https://blog.jetbrains.com/idea/2025/04/markdown-in-java-docs-shut-up-and-take-my-comments/)
+
+### External Links
+
+[JavaDoc
+Documentation Comment Specification for the Standard Doclet](https://docs.oracle.com/en/java/javase/27/docs/specs/javadoc/doc-comment-spec.html) [How to Write Doc Comments for the Javadoc Tool](https://www.oracle.com/technical-resources/articles/java/javadoc-tool.html)
+

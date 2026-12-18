@@ -1,0 +1,40 @@
+# Language Injection Settings: SQL Injection
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> `File | Settings | Language Injection - SQL Injection` for Windows and Linux
+>
+>
+>
+> `IntelliJ IDEA | Settings | Language Injection - SQL Injection` for macOS
+>
+>
+>
+> [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") ![the Settings icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.settings.svg)
+
+This dialog opens after you click ![the Add button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg)   in the [Language Injection](https://www.jetbrains.com/help/idea/language-injections-settings.html.md) page, and choose SQL Injection from the context menu, or select an entry and click ![the Edit button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.edit.svg).
+
+| Item | Description |
+| --- | --- |
+| Name | The name of the injection. |
+| Language |    The language to be injected.       * ID: select the ID or the name of the language to be injected.    * Prefix: specify a sequence of characters to be added before the corresponding string value.    * Suffix: specify a sequence of characters to be added after the corresponding string value.     The prefix and suffix are optional.    |
+|  Places Patterns  |      In this field,  type the rules that define the context where you want IntelliJ IDEA recognize literals as injections.       > **Note:** > The rules are built from Program Structure Interface Patterns and are actually chained calls of methods of an internal IntelliJ IDEA language. The [Program Structure Interface](https://www.jetbrains.com/help/idea/psi-viewer.html.md) shows the structure of a file as IntelliJ IDEA treats it.      SQL element patterns:      Use SQL element patterns to identify SQL elements where a language injection applies. You can combine patterns to restrict matches by SQL dialect, function name, argument position, and number of function arguments.        * Base pattern: ``` sqlElement().forDialects(<DIALECT>).functionArgument(<INDEX>, <FUNCTION-PATTERN>) ``` `sqlElement()` starts a pattern for an SQL element. `forDialects(<DIALECT>)` restricts the match to the specified SQL dialect. `functionArgument(<INDEX>, <FUNCTION-PATTERN>)` further restricts the match to an element used as the function argument at the specified zero-based index. The function call must match `<FUNCTION-PATTERN>`.    * `<FUNCTION-PATTERN>`: ``` sqlFunctionCall().name(<NAME>).params(<PARAMS-PATTERN>) ``` `sqlFunctionCall()` starts a pattern for a function call. `name(<NAME>)` restricts the match to functions with the specified name. `params(<PARAMS-PATTERN>)` applies an additional condition to the function arguments.    * `<PARAMS-PATTERN>`: ``` sqlExpressions().count(<MIN>, <MAX>) ``` `sqlExpressions()` starts a pattern for a list of SQL expressions. `count(<MIN>, <MAX>)` restricts the match to lists containing from `<MIN>` to `<MAX>` expressions.     Combined example:     [Oracle] RegExp in `REGEXP_LIKE`     Built-in rule name: `Oracle RegExp`.      ``` sqlElement()     .forDialects("Oracle")     .functionArgument(         1,         sqlFunctionCall()             .name("regexp_like")             .params(sqlExpressions().count(2, 3))     ) ```      This pattern matches an SQL element in the Oracle dialect when the element is the argument at index `1` of a `regexp_like` function call that has two or three arguments.       The second argument of `REGEXP_LIKE` is the regular expression pattern, so IntelliJ IDEA treats the matching string literal `'^[a-z]+$'` as a RegExp fragment:       ```SQL SELECT 'Match' FROM dual WHERE REGEXP_LIKE('hello', '^[a-z]+$'); ```     ![\[Oracle\] RegExp in REGEXP_LIKE](https://resources.jetbrains.com/help/img/idea/2026.3/db_sql_injection_example_oracle_regexp.png)   More examples:       * [Oracle] XPath in `XMLQUERY` Built-in rule name: `Oracle XPath`. ``` sqlElement().forDialects("Oracle").functionArgument(0, sqlFunctionCall().name("xmlquery","xmlexists")) ``` This pattern matches the argument at index `0` of Oracle `XMLQUERY` and `XMLEXISTS` function calls. IntelliJ IDEA treats the matching string literal `'/catalog/book'` as an XPath fragment: ```SQL SELECT XMLQUERY( '/catalog/book' PASSING XMLTYPE('<catalog><book>SQL</book></catalog>') RETURNING CONTENT ) FROM dual; ``` ![\[Oracle\] XPath in XMLQUERY](https://resources.jetbrains.com/help/img/idea/2026.3/db_sql_injection_example_oracle_xpath.png)    * [Microsoft SQL Server] JSON in `OPENJSON` Built-in rule name: `SQL Server JSON`. ``` sqlElement().forDialects("TSQL").functionArgument(0,sqlFunctionCall().name("openjson").params(sqlExpressions().count(1, 2))) ``` This pattern matches the argument at index `0` of T-SQL `OPENJSON` calls with one or two arguments. IntelliJ IDEA treats the matching string literal `'{"name":"Alice","age":30}'` as a JSON fragment: ```SQL SELECT * FROM OPENJSON('{"name":"Alice","age":30}'); ``` ![\[Microsoft SQL Server\] JSON in OPENJSON](https://resources.jetbrains.com/help/img/idea/2026.3/db_sql_injection_example_ms_sql_server_json.png)       Multiple patterns       You can define multiple place patterns for a single injection rule. The injection activates if any of the patterns match (they are combined with OR logic). Add each pattern on a separate line.      > **Warning:** > If you are editing a predefined injection rule, the patterns are already specified. They ensure productivity and ease of use. We recommend that you rely on these configurations rather than create new ones.     |
+| Advanced |     In this area, optionally  specify additional settings to narrow the context where the injection rule is applicable and thus to enable more fine-grained control over the injection process.         * Value pattern type a regular expression that determines the context to inject the language into. By using the first capturing group of the patterns as the target for injection, you can configure the procedure to have the language injected only into values that match a certain pattern or into multiple parts that match the pattern.    * Single file - If the option is off, the fragments that match the value pattern are treated separately, as different "files" - for example from the fragment editor's viewpoint. If the option is on, the corresponding fragments are all merged together to form a single unit, or "file". Given the value pattern `xxx (.+) yyy (.+) zzz` and the fragment `xxx select * yyy from family zzz`, `select *` and `from family` are treated as two independent fragments (or "files") if the option is off. If the option is on, `select * from family` is treated as a single unit or "file".    |
+
+<a id="how-it-works"></a>
+
+## How it works
+
+* [Language and reference injections](https://www.jetbrains.com/help/idea/using-language-injections.html.md)
+
+## See also
+
+### Concepts
+
+[Language and reference injections](https://www.jetbrains.com/help/idea/using-language-injections.html.md)
+
+### Reference
+
+[Language Injections](https://www.jetbrains.com/help/idea/language-injections-settings.html.md)
+

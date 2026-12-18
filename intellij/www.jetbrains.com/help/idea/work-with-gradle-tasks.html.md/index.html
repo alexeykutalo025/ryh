@@ -1,0 +1,253 @@
+# Gradle tasks
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+A Gradle task is a small piece of work that is performed in the Gradle build cycle. For more information on the task concept, see the [Gradle
+documentation](https://docs.gradle.org/current/userguide/tutorial_using_tasks.html#sec:projects_and_tasks).
+
+IntelliJ IDEA lets you run, debug and manage [Gradle](https://www.jetbrains.com/help/idea/gradle.html.md) tasks in your project.
+
+<a id="gradle_tasks"></a>
+
+## Run Gradle tasks
+
+You can use several ways to run Gradle tasks such as run them from the Run Anything window, with a [run configuration](https://www.jetbrains.com/help/idea/run-debug-gradle.html.md), from a context menu, and even run several tasks with one run configuration.
+
+> **Tip:**
+> You can also run Gradle command line options through the [Run Anything](#run_anything_gradle) window.
+
+<a id="gradle_tool_bar"></a>
+
+Procedure: Run a Gradle task in the Run Anything window
+
+1. In the Gradle tool window, on the toolbar, click ![Execute Gradle task](https://resources.jetbrains.com/help/img/idea/2026.3/gradle.icons.gradle.svg). Alternatively, press `Ctrl` twice to open the Run Anything window.
+
+2. In the Run Anything window, start typing a name of the task you want to execute. To execute several tasks, enter task names using space to separate each new task. Alternatively, scroll down to the Gradle tasks section and select the task you need. Press [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEnter").
+
+![Enter a task name](https://resources.jetbrains.com/help/img/idea/2026.3/gradle_task_entered.png)
+
+If you have [linked projects](https://www.jetbrains.com/help/idea/gradle.html.md#link_gradle_project) and want to run a task for the specified project then in the Run Anything window, in the top-right corner, from the Project list, select the name of the project and in the search field enter the name of your task.
+
+> **Note:**
+> If you have options such as `offline mode` configured for the project, IntelliJ IDEA will automatically include the configuration into the running scope.
+
+3. IntelliJ IDEA runs the specified task and displays the result in the Run tool window.
+
+![Run tool window: Gradle task](https://resources.jetbrains.com/help/img/idea/2026.3/gradle_task_run_result.png) IntelliJ IDEA also saves the task in the Run Anything window under the Recent section as well as under the Run Configurations node in the Gradle tool window.
+
+![Run Anything: Recent](https://resources.jetbrains.com/help/img/idea/2026.3/gradle_run_anything_recent.png)
+
+<a id="gradle_run_config"></a>
+
+Procedure: Run a Gradle task via Run Configurations
+
+You can add some additional parameters to your task, configure it as a [run configuration](https://www.jetbrains.com/help/idea/run-debug-gradle.html.md), save it and use that run configuration in your project whenever you need.
+
+1. Open the Gradle tool window.
+
+2. Right-click the task for which you want to create the Run configuration.
+
+3. From the context menu select Modify Run Configuration.
+
+![Create the task run configuration](https://resources.jetbrains.com/help/img/idea/2026.3/gradle_run_config_create.png)
+
+4. In Create Run Configuration: 'task name', you can use the [default settings](https://www.jetbrains.com/help/idea/run-debug-gradle.html.md#run_default) or configure the [additional options](https://www.jetbrains.com/help/idea/run-debug-gradle.html.md#add_advanced) and click OK.
+
+![Run Configuration for a Gradle task](https://resources.jetbrains.com/help/img/idea/2026.3/run_debug_gradle_task.png) IntelliJ IDEA displays the task under the Run Configurations node.
+
+![Gradle tool window: Run Configurations](https://resources.jetbrains.com/help/img/idea/2026.3/gradle_run_config_task_display.png)
+
+5. Double-click the task to run it or right-click the task and from the context menu select Run.
+
+![Run Configurations: the context menu](https://resources.jetbrains.com/help/img/idea/2026.3/gradle_config_task_run.png)
+
+<a id="gradle_context_menu"></a>
+
+Procedure: Run a Gradle task from the context menu
+
+1. Open the Gradle tool window.
+
+2. Right-click a task that you want to run.
+
+3. From the context menu select Run 'task name'.
+
+![Gradle tool window: the context menu](https://resources.jetbrains.com/help/img/idea/2026.3/gradle_task_run_from_menu.png)
+
+<a id="gradle_run_several_tasks"></a>
+
+Procedure: Run several Gradle tasks simultaneously
+
+You can create a [run configuration](https://www.jetbrains.com/help/idea/run-debug-configuration.html.md) for several tasks.
+
+1. Select `Run | Edit Configurations` [Run… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ChooseRunConfiguration").
+
+The [Run/Debug Configurations](https://www.jetbrains.com/help/idea/run-debug-configurations-dialog.html.md) dialog opens.
+
+2. In the Run/Debug Configurations dialog, click ![Add icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) and select Gradle to add a new configuration.
+
+![Add new Gradle run/debug configuration](https://resources.jetbrains.com/help/img/idea/2026.3/gradle_run_debug_config_add.png)
+
+3. On the right side of the Run/Debug Configurations dialog, in the Name field, enter the name of your configuration. Also, you can specify where you want to run your configuration. Use the Run on drop-down list to specify the run target option.
+
+Use the Run section to specify settings for the run configuration.
+
+As an example, check the following settings:
+
+* Tasks and Arguments - specify tasks and [arguments](https://docs.gradle.org/current/userguide/gradle_command_line.html) you want to execute with this configuration. You can run more than one task. Click ![the Options icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.general.inlineVariables.svg) inside the field to open the Tasks and Arguments dialog to select the needed options. For example, specify `clean` and `build`, and add the argument `--debug`.
+
+* Gradle project - click ![Choose one of registered Gradle projects](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.open.svg) and select the registered Gradle project.
+
+* If you want to add VM options, click the Modify options link and in the dialog that opens, under Java section, select Add VM options. The VM options field is added to the run configuration, and you can specify the needed parameters. For example, specify `-Xmx3g`.
+
+![Gradle Run/Debug configuration](https://resources.jetbrains.com/help/img/idea/2026.3/gradle_run_debug_config_settings.png) For more information about run configurations, refer to [Run/debug configurations](https://www.jetbrains.com/help/idea/run-debug-configuration.html.md).
+
+4. Click OK.
+
+The created configuration is added to the Run Configurations node in the Gradle Projects tool window.
+
+5. Double-click the configuration to run the task or right-click the configuration and select Run.
+
+![Gradle tool window: run configuration](https://resources.jetbrains.com/help/img/idea/2026.3/gradle_run_configuration.png)
+
+<a id="debug_gradle"></a>
+
+## Debug Gradle tasks and scripts 
+
+You can debug Gradle tasks and scripts the same way you [debug](https://www.jetbrains.com/help/idea/debugging-code.html.md) your regular applications.
+
+IntelliJ IDEA opens one tab per debugging session for Gradle scripts and for your regular tests. The Debug tool window contains Frames and Variables, as well as the Console output.
+
+![Debug tool window](https://resources.jetbrains.com/help/img/idea/2026.3/debugger_gradle.png)
+
+You can perform stepping actions and stop on breakpoints that you set in `build.gradle.kts` and in the regular test classes under a single tab in the debugging session.
+
+![Stepping through the breakpoints](https://resources.jetbrains.com/help/img/idea/2026.3/stepping_gradle.animated.gif)
+
+<a id="control_debug"></a>
+
+Procedure: Configure Gradle debugging process
+
+1. Create a [run/debug configuration](https://www.jetbrains.com/help/idea/run-debug-configuration.html.md). If you have the existing run/debug configuration, select it from the main menu, and click Edit Configurations.
+
+2. On the Run/Debug Configurations page, click the Gradle Debug tab.
+
+3. Use the following options to configure the Gradle debugging process:
+
+* Debug Gradle scripts: this option is disabled when you execute your test using left gutter in the editor or the context menu. This is done to speed up your debugging process.
+
+* Debug forked Gradle tasks in separate debug tabs: when this option is selected any new debugging process is run under the different tab in the Debug tool window. By default, this option is disabled and the debugging process is performed under the same tab.
+
+* Debug all tasks on the execution graph: when you select this option, every task in the execution graph will be debugged. For example, all the dependent tasks of the task you are trying to debug will be debugged as well.
+
+<a id="debug_script"></a>
+
+Procedure: Debug a Gradle script task
+
+1. Open your `build.gradle.kts` in the editor.
+
+2. Set your breakpoints and in the gutter right-click the Run ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.execute.svg) icon. From the context menu, select Debug <name>.
+
+![Debug build script](https://resources.jetbrains.com/help/img/idea/2026.3/gradle_debug_build_script.png)
+
+> **Note:**
+> If you started the debugging session for the regular tests first, then open the existing [run/debug configuration](#control_debug), select Enable Gradle script debugging  option, save the changes and restart the debugging process.
+
+3. IntelliJ IDEA starts the debugging session, and you can check the results in the Debug tool window.
+
+![Debug tool window](https://resources.jetbrains.com/help/img/idea/2026.3/gradle_debug_tool_win.png)
+
+<a id="gradle_debug_task"></a>
+
+Procedure: Debug a Gradle task
+
+Use the Gradle tool window to debug Gradle tasks that implement the `org.gradle.process.JavaForkOptions` interface, for example, [test](http://gradle.org/docs/current/dsl/org.gradle.api.tasks.testing.Test.html) or [run](http://gradle.org/docs/current/dsl/org.gradle.api.tasks.JavaExec.html).
+
+1. In the Gradle tool window, click the project, open the Tasks node, and right-click a task you want to debug.
+
+2. From the context menu, select Debug.
+
+The debugging process is started and the task is added to the list of the recent tasks located under the Run Configurations node.
+
+<a id="gradle_task_shortcut"></a>
+
+## Assign a shortcut to a Gradle task
+
+IntelliJ IDEA lets you assign shortcuts to Gradle tasks and execute those tasks with a single key. You can also assign a shortcut to the Gradle run/debug configuration that can contain more than one task.
+
+<a id="associate"></a>
+
+Procedure:
+
+1. In the Gradle tool window, right-click the necessary task.
+
+2. From the context menu, choose `Assign Shortcut`.
+
+![Gradle tool window: Assign Shortcut](https://resources.jetbrains.com/help/img/idea/2026.3/gradle_assign_shorcut.png) The [Keymap](https://www.jetbrains.com/help/idea/settings-keymap.html.md) dialog opens.
+
+3. In the Keymap dialog, under the Gradle node navigate to your task.
+
+4. Right-click the task and from the list that opens, select a type of the shortcut you want to assign.
+
+![Add a shortcut](https://resources.jetbrains.com/help/img/idea/2026.3/gradle_add_shorcut_options.png)
+
+5. In the dialog that opens, depending on the shortcut's type, configure your shortcut and click OK.
+
+In our case let's add a keyboard shortcut.
+
+![Keyboard shortcut dialog](https://resources.jetbrains.com/help/img/idea/2026.3/gradle_keyboard_shortcut.png)
+
+You can see that the shortcut is displayed against your task in the Gradle tool window.
+
+![Gradle tool window: displayed shortcut](https://resources.jetbrains.com/help/img/idea/2026.3/gradle_shortcut_displayed.png)
+
+While in the Keymap dialog, you can add a new task to which you want to assign a shortcut.
+
+Procedure:
+
+1. In the Keymap dialog, under the Gradle node, click Choose a task to assign a shortcut.
+
+![Keymap dialog: Choose a task to assign a shortcut](https://resources.jetbrains.com/help/img/idea/2026.3/gradle_choose_task_while_in_keymap_dialog.png)
+
+2. In the dialog that opens, select a task you need and click OK.
+
+![Choose Gradle task dialog](https://resources.jetbrains.com/help/img/idea/2026.3/gradle_select_task_keymap.png) The task is added to the list under the Gradle node. Now you can [configure the shortcut](#configure_shortcut).
+
+> **Tip:**
+> You can create a [quick list](https://www.jetbrains.com/help/idea/customize-actions-menus-and-toolbars.html.md#configure_quick_lists) of favorite Gradle tasks and refer to that list by the associated shortcut.
+
+<a id="config_triggers_gradle"></a>
+
+## Configure running triggers for Gradle tasks
+
+IntelliJ IDEA lets you run Gradle tasks before your project's execution or set other conditions using the task activation configuration.
+
+Procedure:
+
+1. In the Gradle tool window, right-click a Gradle project.
+
+2. From the context menu, select Tasks Activation.
+
+3. In the Tasks Activation dialog, click ![Add icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg).
+
+4. On the Choose activation phase menu, choose when to run your task, for example, Before Build, After Sync, and so on.
+
+5. On the Choose task menu, select the actual task.
+
+The task and activation phase will be added to the list in the Task Activation dialog. You can also see the activation phase name against the selected task in the Gradle tool window.
+
+Alternatively, you can select the activation phase name from the context menu when you right-click the task you want to execute in the Gradle tool window.
+
+You can also create a run/debug configuration that would depend on a Gradle task.
+
+Procedure:
+
+1. In the main menu, go to `Run | Edit Configurations` to open the run/debug configuration for your project.
+
+2. In the Run/Debug Configurations dialog, in the Before Launch section, click the ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) icon.
+
+3. In the list that opens, select Run Gradle task.
+
+4. In the Select Gradle Task dialog, specify the project and the task that you want to execute before launching the project. You can specify a Gradle linked project or any other Gradle project. Note that if your Gradle project is not linked then IntelliJ IDEA will use the default configurations (for example, a bundled Gradle version) to run the task.
+
+5. Click OK.
+

@@ -1,0 +1,200 @@
+# Hibernate
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+[Hibernate ORM](https://hibernate.org/orm/) is an object-relational mapping (ORM) framework that implements the [Jakarta Persistence (JPA)](https://www.jetbrains.com/help/idea/jakarta-persistence-jpa.html.md) and [Jakarta Data](https://www.jetbrains.com/help/idea/jakarta-data.html.md) specifications. It acts at runtime: when your application loads or saves an entity, runs a query, or calls a repository method, Hibernate translates the operation into SQL statements and executes them against the database.
+
+IntelliJ IDEA lets you perform the following tasks related to Hibernate:
+
+* [Write queries in Hibernate Query Language (HQL)](#work-with-hql) with syntax highlighting, completion, and validation based on your entity mappings.
+
+* [Run HQL queries](#run-hql-queries) against a database and analyze their results.
+
+* [Inspect database queries](#hibernate-debugger) that your application runs through Hibernate.
+
+* Detect and resolve Hibernate-specific problems in entity mappings and Hibernate XML configuration files with dedicated [code inspections](https://www.jetbrains.com/help/idea/code-inspection.html.md) and quick-fixes.
+
+* Use Hibernate custom types and comments when you [reverse engineer](https://www.jetbrains.com/help/idea/reverse-engineering.html.md) entities from a database.
+
+Hibernate is the default JPA implementation used by [Spring Boot](https://www.jetbrains.com/help/idea/spring-boot.html.md), [Quarkus](https://www.jetbrains.com/help/idea/quarkus.html.md), and [WildFly](https://www.wildfly.org/), which makes it a common choice for web applications and services that store data in a relational database.
+
+<a id="prerequisites"></a>
+
+## Prerequisites
+
+* The following plugins are installed and enabled: * [Jakarta EE: Persistence (JPA)](https://plugins.jetbrains.com/plugin/20202) (bundled) * [Hibernate](https://plugins.jetbrains.com/plugin/20214) (bundled) * Database Tools and SQL (bundled): if you want to [run HQL queries in the JPA Console](#run-hql-queries) * [Hibernate Debugger](https://plugins.jetbrains.com/plugin/34028): if you want to [inspect database queries](#hibernate-debugger) To check if the plugins are enabled, open Settings ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")) and go to Plugins. [Open in the IDE](jetbrains://tool/settings?name=Plugins&tool=IU)
+
+* Your build file (`pom.xml` or `build.gradle`) includes Hibernate, commonly in one of the following ways: * ![Spring framework logo](https://resources.jetbrains.com/help/img/idea/2026.3/spring.icons.expui.spring.svg) Spring Boot starter: `spring-boot-starter-data-jpa` [Learn how to add starters to your Spring Boot project.](https://www.jetbrains.com/help/idea/spring-boot.html.md#add-starter) * Direct dependency: `hibernate-core` [Learn how to add Hibernate to your project.](#add-hibernate-to-project)
+
+<a id="add-hibernate-to-project"></a>
+
+### Add Hibernate to your project
+
+If you are creating a new project, you can add the Hibernate dependency to it [through the New Project
+wizard](#create-new-project). Otherwise, you need to [add it to your project's build file](#add-to-existing-project).
+
+<a id="create-new-project"></a>
+
+Procedure: Create a new Jakarta EE project with Hibernate
+
+1. Open the New Project wizard:
+
+* If you are on the Home screen, select `![Plus sign](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.icons.expui.general.add.svg) New | ![Folder icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.icons.expui.nodes.folder.svg) Project…`.
+
+* If you have another project open, go to `File | New | Project`.
+
+2. From the Generators list on the left, select ![Jakarta EE logo](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.java.ultimate.icons.icons.javaee.newui.jakartaEE.svg) Jakarta EE.
+
+![First step of the Jakarta EE project wizard](https://resources.jetbrains.com/help/img/idea/2026.3/jakarta_new_project_step_1_web.png)
+
+3. Set up the
+
+[Jakarta EE project settings](https://www.jetbrains.com/help/idea/new-project-wizard.html.md#java-ee).
+
+When you are ready, click Next.
+
+4. From the Version drop-down list, select
+
+the Jakarta EE version you want to use.
+
+5. From the Dependencies list, select the Persistence (JPA) specification and Hibernate as the implementation.
+
+![New Jakarta EE project with JPA and Hibernate](https://resources.jetbrains.com/help/img/idea/2026.3/java_enterprise_new_project_step_2_hibernate.png)
+
+6. Click Create.
+
+For more information about creating Jakarta EE projects, such as how to set up an application server, refer to [Tutorial: Your first Jakarta EE application](https://www.jetbrains.com/help/idea/creating-and-running-your-first-jakarta-ee-application.html.md).
+
+<a id="add-to-existing-project"></a>
+
+Procedure: Add Hibernate to an existing project
+
+1. Open the build file in the editor (`pom.xml` or `build.gradle` depending on the [build tool](https://www.jetbrains.com/help/idea/build-tools.html.md) used in your project).
+
+2. Add the Hibernate library, and make sure its version matches the rest of your project:
+
+Maven:
+
+```XML
+<dependency>
+    <groupId>org.hibernate.orm</groupId>
+    <artifactId>hibernate-core</artifactId>
+    <version>7.4.5.Final</version>
+</dependency>
+```
+
+Gradle (Groovy):
+
+```GROOVY
+implementation 'org.hibernate.orm:hibernate-core:7.4.5.Final'
+```
+
+Gradle (Kotlin):
+
+```KOTLIN
+implementation("org.hibernate.orm:hibernate-core:7.4.5.Final")
+```
+
+> **Note:**
+> Hibernate may require additional dependencies. Refer to the [official documentation](https://docs.hibernate.org/orm/7.4/repositories/html_single/#configuration-integration) for guidance.
+
+3. Press `Ctrl+Shift+O` to import the changes.
+
+For more information about working with build tools, refer to [Maven](https://www.jetbrains.com/help/idea/maven-support.html.md) or [Gradle](https://www.jetbrains.com/help/idea/gradle.html.md).
+
+<a id="work-with-hql"></a>
+
+## Work with Hibernate Query Language
+
+[Hibernate Query
+Language](https://docs.hibernate.org/orm/7.4/querylanguage/html_single/#basic-concepts) (HQL) lets you write database queries using the names of your entity classes and their attributes instead of table and column names. HQL includes all of [Jakarta Persistence Query Language](https://jakarta.ee/learn/docs/jakartaee-tutorial/current/persist/persistence-querylanguage/persistence-querylanguage.html) (JPQL), so every JPQL query is also a valid HQL query.
+
+IntelliJ IDEA recognizes HQL queries in your code and checks them against your entity classes. As you type, it suggests entity names, attribute names, and built-in HQL functions, highlights the query syntax, and reports errors such as unresolved names or type mismatches.
+
+<a id="edit-HQL-query"></a>
+
+Procedure: Edit HQL in a dedicated editor
+
+Opening HQL in a dedicated editor helps you focus on your query without the surrounding code. This can be useful if your query is complex or spans multiple lines.
+
+1. Place the caret at the HQL query.
+
+2. Press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions") (or click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.codeInsight.intentionBulb.svg) Show Context Actions) and select Edit Hibernate QL Fragment.
+
+IntelliJ IDEA opens the query in a fragment editor.
+
+<a id="run-hql-queries"></a>
+
+### Run HQL queries in the JPA Console
+
+The [JPA Console](https://www.jetbrains.com/help/idea/using-jpa-console.html.md) lets you test your HQL queries without having to start your application.
+
+![JPA Console with a query retrieving book authors with a specified nationality](https://resources.jetbrains.com/help/img/idea/2026.3/jpa-console.png)
+
+> **Warning:**
+> When you run a query in the JPA Console, it is immediately executed and committed to the database. You cannot preview the changes or roll them back.  Make sure to use a database where your queries are safe to run.
+
+To learn how to set up and use the console, refer to [JPA Console](https://www.jetbrains.com/help/idea/using-jpa-console.html.md).
+
+<a id="run-query-in-console"></a>
+
+Procedure: Run a query from the JPA Console
+
+1. [Open the JPA Console](https://www.jetbrains.com/help/idea/using-jpa-console.html.md#open-jpa-console).
+
+2. Type or paste your query.
+
+3. In the console toolbar, click ![Green triangle pointing right](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.run.run.svg) Execute Query.
+
+* Alternatively, press [Execute Current Statement in Multiline Console shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Console.Execute.Multiline").
+
+4. If the query accepts parameters, the [Parameters](https://www.jetbrains.com/help/idea/using-jpa-console.html.md#parameters-dialog) dialog opens. Specify their values and click Execute (or press [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEnter")).
+
+The JPA Console executes the query and [displays its results](https://www.jetbrains.com/help/idea/using-jpa-console.html.md#jpa-console-reference) in a new tab .
+
+<a id="run-queries-in-the-editor"></a>
+
+Procedure: Run a query from the editor
+
+1. Place the caret at a query in the editor.
+
+2. Right-click the query and select `![Grey bulb icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.ide.expui.codeInsight.intentionBulbGrey.svg) Show Context Actions | ![Console icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.database.icons.expui.consoleRun.svg) Run query in console`.
+
+* Alternatively, press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions") and select ![Console icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.database.icons.expui.consoleRun.svg) Run query in console.
+
+3. If the query accepts parameters, the [Parameters](https://www.jetbrains.com/help/idea/using-jpa-console.html.md#parameters-dialog) dialog opens. Specify their values and click Execute (or press [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEnter")).
+
+The JPA Console executes the query and [displays its results](https://www.jetbrains.com/help/idea/using-jpa-console.html.md#jpa-console-reference)  .
+
+<a id="hibernate-debugger"></a>
+
+## Inspect and debug Hibernate queries
+
+You can inspect the database queries that your application runs through Hibernate with [Hibernate Debugger](https://www.jetbrains.com/help/idea/hibernate-debugger.html.md), an IntelliJ IDEA plugin.
+
+![Hibernate Debugger log entry in a running Spring debugger session](https://resources.jetbrains.com/help/img/idea/2026.3/hibernate_debugger_spring.png)
+
+The plugin lets you perform the following tasks:
+
+* Check what HQL statements a particular operation triggers and what SQL Hibernate sends to the database as a result.
+
+* Find slow queries and potential N+1 problems.
+
+* Locate the code that triggered a particular query.
+
+* Rerun captured HQL and SQL in the IDE.
+
+* Explore the databases your application connects to.
+
+To learn how to set up and use the plugin, refer to [Hibernate Debugger](https://www.jetbrains.com/help/idea/hibernate-debugger.html.md).
+
+## See also
+
+### Related
+
+[Hibernate Debugger](https://www.jetbrains.com/help/idea/hibernate-debugger.html.md) [JPA Console](https://www.jetbrains.com/help/idea/using-jpa-console.html.md)
+
+### External Links
+
+[Hibernate ORM](https://hibernate.org/orm/) [HQL Guide](https://docs.hibernate.org/orm/7.4/querylanguage/html_single/)
+

@@ -1,0 +1,103 @@
+# Configure compiler settings
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+You can configure how you want a compiler to process the code you work on. For example, you can increase the speed of the compilation process, configure the automatic build, process annotations during the compilation time, and so on. IntelliJ IDEA offers you extensive compilation options to tune the compilation process in general and configure settings for specific compilers.
+
+<a id="configure_compiler_settings"></a>
+
+Procedure: Access compilation settings
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Build, Execution, Deployment| Compiler`.
+
+2. On the [Compiler page](https://www.jetbrains.com/help/idea/compiler.html.md), configure settings that are related to any compilation and build process. For example, you can set the [automatic compilation](https://www.jetbrains.com/help/idea/compiling-applications.html.md#auto-build) for your project.
+
+You can exclude certain paths from compilation or re-include some files or classes that were excluded by you earlier. By excluding certain files or folders you can speed up the compilation process.
+
+Procedure: Exclude files or folders from compilation
+
+1. In the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")) , go to `Build, Execution, Deployment| Compiler | Excludes`.
+
+2. On the [Excludes page](https://www.jetbrains.com/help/idea/compiler-excludes.html.md), specify the files and folders that shouldn't be included in compilation. Use ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) to add items to the list.
+
+For example, you can exclude a file that contains errors and fails to compile, but is not important for the project compilation. You can also skip files that you don't want to include in the output directory.
+
+However, if an excluded path is a dependency of the source code being compiled, this path will be included in compilation and processed by the compiler as required.
+
+You can configure custom [annotation processors](https://www.jetbrains.com/help/idea/annotation-processors-support.html.md) and enable them during the compilation time.
+
+You can configure what plugin extensions to call during the compilation process to validate your code.
+
+<a id="validators"></a>
+
+Procedure: Configure compilation validators
+
+1. In the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")) , go to `Build, Execution, Deployment| Compiler | Validation`.
+
+2. On the Validation page, select the Validate on build option.
+
+The available Validators are extension points that plugins can register and run as inspections during compilation. The available validators are based on the enabled plugins, so if a validator is missing, check if the appropriate plugin is [enabled](https://www.jetbrains.com/help/idea/managing-plugins.html.md).
+
+![the Validation settings](https://resources.jetbrains.com/help/img/idea/2026.3/validators.png)
+
+You can also exclude some files from validation by adding their paths to the Exclude from validation section.
+
+<a id="add_javac"></a>
+
+Procedure: Add Javac options
+
+1. In the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")) , go to `Build, Execution, Deployment| Compiler | Java Compiler`.
+
+2. On the Java Compiler page, under the Javac Options, in the Additional command line parameters field, add the required `Javac` options.
+
+Check the following example that would enable additional lint warnings:
+
+```BASH
+-Xlint:unchecked -g
+```
+
+For more information on `javac` options, refer to [Java documentation](https://docs.oracle.com/en/java/javase/21/docs/specs/man/javac.html).
+
+> **Note:**
+> For information on other available options in these settings, refer to [Java Compiler](https://www.jetbrains.com/help/idea/java-compiler.html.md).
+
+3. Click OK to save the changes.
+
+<a id="supported_compilers"></a>
+
+## Supported compilers
+
+Depending on the language you use in your project, you can configure settings for the following compilers:
+
+javac
+: The [Java compiler](https://www.jetbrains.com/help/idea/java-compiler.html.md) is taken from the Java SDK currently assigned to the project.
+
+Eclipse
+: IntelliJ IDEA comes bundled with the [Eclipse](https://www.jetbrains.com/help/idea/java-compiler.html.md#javac_eclipse) compiler.
+
+Groovy and Groovy-Eclipse
+: IntelliJ IDEA supports the [groovyc](https://www.jetbrains.com/help/idea/groovy-compiler.html.md) for compiling the Groovy part of code in a project. However, you can use the [Groovy-Eclipse](https://www.jetbrains.com/help/idea/java-compiler.html.md#groovy_eclipse) compiler if you want to use one process for compiling mixed-language projects.
+
+Kotlin
+: [Kotlin](https://www.jetbrains.com/help/idea/compiler-kotlin-compiler.html.md) includes compilers for the supported targets: JVM, JavaScript, and native binaries for [supported
+: platforms](https://kotlinlang.org/docs/reference/native-overview.html#target-platforms).
+
+Scala
+: The Scala compiler is available if the Scala plugin is installed and enabled. You can configure the Scala compiler settings for pure Scala projects as well as for mixed (Scala-Java) projects. You can also configure options for the Scala compiler server.
+
+RMI Compiler
+: The [Java RMI compiler](https://docs.oracle.com/javase/tutorial/rmi/) generates stub and skeleton class files (JRMP protocol) and stub and tie class files (IIOP protocol) for your remote objects.
+
+Gradle-Android Compiler
+: The Gradle-Android compiler lets you compile Gradle-based Android projects.
+
+## See also
+
+### Concepts
+
+[Compile and build applications with IntelliJ IDEA](https://www.jetbrains.com/help/idea/compiling-applications.html.md)
+
+### Reference
+
+[Compiler](https://www.jetbrains.com/help/idea/compiler.html.md)
+

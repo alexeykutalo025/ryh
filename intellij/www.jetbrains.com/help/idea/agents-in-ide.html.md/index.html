@@ -1,0 +1,192 @@
+# Agents in IntelliJ IDEA
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+Procedure: Enable the Air plugin
+
+This functionality relies on the [Air](https://plugins.jetbrains.com/plugin/33314-air)  plugin, which  is bundled and enabled in IntelliJ IDEA   by default. If the relevant features are not available, make sure that you did not disable the plugin.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Plugins`.
+
+2. Find the Air plugin and click Enable.
+
+<a id="ide-intelligence-for-agents"></a>
+
+## IDE intelligence for coding agents
+
+IntelliJ IDEA integrates the coding agents of your choice directly into your project workspace, allowing them to query and act based on IntelliJ IDEA's  [parsed, indexed, and inferred model of your codebase](https://www.jetbrains.com/help/idea/project-analysis.html.md), knowledge about the project context, and framework-aware resolution.
+
+IntelliJ IDEA's [inspections](https://www.jetbrains.com/help/idea/customizing-profiles.html.md) and integrated static analysis tools provide agents with deterministic checks to validate their changes, saving the tokens and context that model-based review would spend.
+
+> **Tip: IntelliJ IDEA MCP server**
+> IntelliJ IDEA's code intelligence, framework support, and static analysis features are exposed to coding agents through [IntelliJ IDEA MCP server](https://www.jetbrains.com/help/idea/mcp-server.html.md).
+
+For review and validation of an agent's changes, IntelliJ IDEA provides fine-grained diff and rollback tools, while [Local History](https://www.jetbrains.com/help/idea/local-history.html.md) lets you compare and restore intermediate states even when the agent creates no VCS commit.
+
+<a id="agents-workspace"></a>
+
+## Agent workspace in IntelliJ IDEA
+
+The Agent workspace is IntelliJ IDEA's agent-centric development environment. It provides the workspace for managing multiple agents and agent sessions in parallel across repos and tasks. You can run agents locally, in the cloud, or isolated in a temporary worktree.
+
+![Agent workspace in IntelliJ IDEA](https://resources.jetbrains.com/help/img/idea/2026.3/ij_agent_workspace.png)
+
+You can work with both agent sessions and project files  in the editor tabs simultaneously, without having to switch between the editor and agent workspace views.
+
+<a id="open-manage-agent-sessions"></a>
+
+## Open and manage Agent Sessions
+
+To start a new agent session:
+
+Agent widget:
+
+<a id="start-widget-procedure"></a>
+
+Procedure:
+
+* Click the agent widget in the main toolbar to start an empty session with the currently selected agent or preset.
+
+![Main toolbar with the agent widget icon and dropdown arrow highlighted for starting a new agent session.](https://resources.jetbrains.com/help/img/idea/2026.3/air_use_widget_to_start_session.png)
+
+To use another agent or preset, click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.chevronDown.svg) next to the widget and select it from the list.
+
+![Agent widget menu in the main toolbar listing the agents and presets available for a new session, and the Manage Agents item.](https://resources.jetbrains.com/help/img/idea/2026.3/air_widget_overview.png)
+
+Agent Sessions tool window:
+
+<a id="start-tool-window-procedure"></a>
+
+Procedure:
+
+1. Open the Agent Sessions tool window. If it is not visible, select `View | Tool Windows | Agent Sessions`.
+
+2. Click New Session to start a new session with the currently selected agent or preset.
+
+![Agent Sessions tool window showing the New Session control at the top and a list of existing sessions below it.](https://resources.jetbrains.com/help/img/idea/2026.3/air_start_session_in_tool_window.png)
+
+To use another agent or preset, click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.chevronDown.svg) next to the button and select it from the list.
+
+![Agent Sessions tool window with the list next to New Session expanded, showing the available presets with the current one selected.](https://resources.jetbrains.com/help/img/idea/2026.3/air_agent_session_tool_window_overview.png)
+
+Global prompt:
+
+<a id="start-global-prompt-procedure"></a>
+
+Procedure:
+
+1. Press `Ctrl` twice to open the global prompt. You can invoke it from anywhere in the IDE.
+
+![Global prompt with the preset list, quick action suggestions, attached code context, and a text field for the request.](https://resources.jetbrains.com/help/img/idea/2026.3/air_global_prompt_overview.png)
+
+2. To use another agent or preset, click the currently selected one and select the required one from the list.
+
+![Global prompt with the preset list open, listing the available presets and the Add Agents and Manage Presets actions.](https://resources.jetbrains.com/help/img/idea/2026.3/air_start_session_from_global_prompt.png)
+
+3. Type your request in the text field and press `Enter`.
+
+Learn more:
+
+* [Continue an existing session](https://www.jetbrains.com/help/air/air-in-ides-start-a-session.html#continue-session)
+
+* [Start a session in a new worktree](https://www.jetbrains.com/help/air/air-in-ides-start-a-session.html#temporary-worktrees)
+
+* [Run an agent in the cloud](https://www.jetbrains.com/help/air/air-in-ides-start-a-session.html#cloud-runs)
+
+<a id="available-features"></a>
+
+## Features for working with agents
+
+<a id="run-agents"></a>
+
+### Multi-agent setups
+
+IntelliJ IDEA works with the agents, provider accounts, and subscriptions you already have, along with providing a curated registry of agents you can browse, install, and set up from your IDE.
+
+[Agent presets](https://www.jetbrains.com/help/air/air-in-ides-presets.html) are reusable configurations defining which agent, operation mode, model and reasoning effort are used for the current agent session, allowing you to easily switch between agents or agent setups for different types of tasks.
+
+Locally installed agents
+: If you already have coding agents installed on your machine, IntelliJ IDEA detects them   the same way it detects your configured JDKs and other development tools  .
+:
+:
+:
+: An agent that is already present in your environment, such as Claude Code or Codex, becomes available in the IDE with the configuration it already uses.
+
+Registry of available agents
+: A curated catalog of ACP-compatible agents you can browse from IntelliJ IDEA. The IDE reads the registry from a JetBrains-hosted online JSON file by default, and your organization can provide its own registry.
+:
+:
+:
+: Because [Agent Client Protocol
+: (ACP)](https://agentclientprotocol.com/get-started/introduction) is a standard interface, compatible agents can work with IntelliJ IDEA without a dedicated integration.
+
+Learn more:
+
+* [Browse, install, and update agents](https://www.jetbrains.com/help/air/air-in-ides-manage-agents.html)
+
+* [Authorization options](https://www.jetbrains.com/help/air/air-in-ides-authorization.html)
+
+<a id="manage-setup-context-costs"></a>
+
+### Context and cost management in agent sessions
+
+For each agent session, you can attach context such as files and folders, commits, context from the screen, or specific agent skills.
+
+![Context picker listing Project Files and Folders, Upload from Computer, Context from Screen, Commits, and Skills, plus a list of recent files.](https://resources.jetbrains.com/help/img/idea/2026.3/air_attach_context.png)
+
+After you send the first prompt, a context indicator also appears in the text field. Hovering over it shows how much of the model's context window is used in the current session. Prompts, attached context, and agent responses contribute to this usage, and the indicator updates as the session continues.
+
+![Agent Session View with the context indicator tooltip open, showing the percentage of context used and the used, available, and capacity token counts.](https://resources.jetbrains.com/help/img/idea/2026.3/air_agent_session_view_context_indicator.png)
+
+Learn more:
+
+* [Agent Session View overview](https://www.jetbrains.com/help/air/air-in-ides-interact-with-the-agent.html#agent-session-view)
+
+* [Configure agent settings](https://www.jetbrains.com/help/air/air-in-ides-interact-with-the-agent.html#agent-settings)
+
+* [Add a prompt to a queue](https://www.jetbrains.com/help/air/air-in-ides-interact-with-the-agent.html#prompt-queueing)
+
+<a id="review-validate-agents"></a>
+
+### Diff review and output validation tools
+
+When you review the changes, you can ask the agent questions about them or request improvements by adding notes to the code snippets that you want explained or reworked.
+
+![Code Review tab with a saved note card on line 28 and a note draft on line 32 that shows the Add sorting by due date session with the In code review label.](https://resources.jetbrains.com/help/img/idea/2026.3/air_code_review_add_note.png)
+
+Learn more:
+
+* [Review changes with code notes](https://www.jetbrains.com/help/air/air-in-ides-review-changes.html#code-review)
+
+* [Generate a commit message](https://www.jetbrains.com/help/air/air-in-ides-review-changes.html#generate-commit-message)
+
+* [Resolve merge conflicts with an agent](https://www.jetbrains.com/help/air/air-in-ides-review-changes.html#merge-conflict-resolution)
+
+<a id="compare-air-ai-assistant"></a>
+
+## Compare Air with AI Assistant
+
+JetBrains also ships [AI Assistant](https://www.jetbrains.com/help/ai-assistant/about-ai-assistant.html) – a collection of AI-powered features that includes coding agents, AI Chat, in-editor code completion, and code insights. JetBrains Air is a separate plugin and does not replace or disable AI Assistant.
+
+JetBrains Air and AI Assistant cover different parts of AI-powered development:
+
+|  | ![](https://resources.jetbrains.com/help/img/idea/2026.3/air.svg) JetBrains Air | ![](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.ml.llm.core.icons.aiAssistantColored.svg)  AI Assistant |
+| --- | --- | --- |
+| Primary focus |  Provides an agentic workspace for running external or self-hosted coding agents and reusing their existing configurations, provider accounts, and subscriptions.  |  Provides JetBrains AI features, including AI Chat, in-editor code completion, next edit suggestions, code insights, and coding agents.  |
+| Agents |  Detects coding agents already installed on your machine and makes them available in the IDE. You can also install ACP agents from the registry.  |  Includes a set of bundled agents and lets you install additional ACP-compatible agents when needed.  |
+| AI access |  Depending on the agent and your setup, uses JetBrains AI, a provider configured in JetBrains Air, or an existing agent authorization. JetBrains Air does not provide AI models of its own and does not require a JetBrains AI subscription.  |  Connects to JetBrains AI models through a JetBrains AI subscription. Other supported activation options include your own API keys and provider accounts.  |
+| Workspace |  Treats agents and their sessions as units of work. Sessions can use a structured chat or an agent's terminal interface and include presets, session diffs, parallel runs, and dedicated management views.  |  Integrates AI Chat, agents, and inline assistance into the editor and existing IDE tool windows as companion features.  |
+
+<a id="learn-more"></a>
+
+## Learn more
+
+[JetBrains Air](https://www.jetbrains.com/help/air/air-in-ides-overview.html)
+: The detailed guide to the [JetBrains Air](https://plugins.jetbrains.com/plugin/33314-air-alpha) features in JetBrains IDEs.
+
+[MCP server](https://www.jetbrains.com/help/idea/mcp-server.html.md)
+: The full list of IntelliJ IDEA tools available for coding agents via MCP server.
+
+[AI Assistant](https://www.jetbrains.com/help/idea/ai-assistant-in-jetbrains-ides.html.md)
+: IntelliJ IDEA's plugin providing JetBrains AI features, including AI Chat, in-editor code completion, next edit suggestions, code insights, and coding agents.
+

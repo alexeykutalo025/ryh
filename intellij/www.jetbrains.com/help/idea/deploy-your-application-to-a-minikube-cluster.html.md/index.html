@@ -1,0 +1,315 @@
+# Tutorial: deploy your application to a minikube cluster
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+In this tutorial, you will learn how to start a local Kubernetes cluster with [minikube](https://minikube.sigs.k8s.io/docs/) directly from IntelliJ IDEA and deploy a sample application to it. As part of this process, you will build the application, create a Docker image, and deploy it to minikube.
+
+Running Kubernetes locally is especially useful for prototyping, testing deployments, and learning Kubernetes workflows. Using the Docker and Kubernetes support available in IntelliJ IDEA, you will be able to start the cluster, deploy resources, and inspect your application without leaving the IDE.
+
+<a id="Before-you-start"></a>
+
+## Before you start
+
+Before you start, make sure that you have the following installed and configured:
+
+* [Java JDK 17](https://www.jetbrains.com/help/idea/sdk.html.md#jdk)
+
+* [Docker Desktop](https://docs.docker.com/get-started/introduction/get-docker-desktop/) running
+
+* [minikube](https://minikube.sigs.k8s.io/docs/start/?arch=%2Fmacos%2Farm64%2Fstable%2Fbinary+download)
+
+<a id="enable-required-plugins"></a>
+
+### Enable required plugins
+
+The functionality used in this tutorial relies on the following plugins:
+
+* [Kubernetes](https://plugins.jetbrains.com/plugin/10485-kubernetes)
+
+* [Gradle](https://plugins.jetbrains.com/plugin/13112-gradle)
+
+* [Gradle for Java](https://plugins.jetbrains.com/plugin/27367-gradle-for-java)
+
+* [Spring](https://plugins.jetbrains.com/plugin/20221-spring)
+
+The plugins are bundled and enabled in IntelliJ IDEA by default. If the relevant features are not available, make sure that you did not disable any of the plugins.
+
+<a id="enable-plugins"></a>
+
+Procedure:
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Plugins`.
+
+2. Find the required plugins and toggle them on.
+
+<a id="clone-the-sample-project"></a>
+
+## Clone the sample project
+
+To get started, clone the `Spring PetClinic` application from GitHub or open this project in IntelliJ IDEA if you already have it on your machine.
+
+<a id="clone_sample_project"></a>
+
+Procedure:
+
+The source code of the application is hosted on GitHub at    [https://github.com/spring-projects/spring-petclinic](https://github.com/spring-projects/spring-petclinic).
+
+1. In the main menu, go to `File | New | Project from Version Control…`.
+
+2. Specify the URL of the repository and click Clone.
+
+3. In the Open or Import Project dialog, select Gradle project to use Gradle as the main build system for the project.
+
+4. If necessary, agree to open the cloned project in a new window.
+
+<a id="Build-the-application"></a>
+
+## Build the application
+
+Before deploying the application to Kubernetes, you need to build it and package into a container image. In this tutorial, we will use a Gradle task to compile the application source code, run tests, and produce an executable JAR file. This JAR file will later be used when creating a Docker image.
+
+<a id="build-application"></a>
+
+Procedure:
+
+1. Open the Gradle tool window.
+
+2. Expand the project node (`spring-petclinic`), then the Tasks node, and double-click the build task to run it.
+
+![The Gradle tool window](https://resources.jetbrains.com/help/img/idea/2026.3/ij-petclinic-gradle-build.png)
+
+Wait for IntelliJ IDEA to finish the task. As a result, the IDE creates the `build` directory with artifacts in the project root.
+
+![Gradle successfully finished the build task](https://resources.jetbrains.com/help/img/idea/2026.3/ij-petclinic-build-successful.png)
+
+<a id="Containerize-the-application"></a>
+
+## Containerize the application
+
+In this step, you will package the built application into a Docker image. Kubernetes will run this image later as a container in a pod.
+
+<a id="Create-a-Dockerfile"></a>
+
+Procedure: Create a Dockerfile
+
+1. In the Project tool window [ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow"), right-click the project root, point to New, and click File.
+
+2. In the New File… dialog, type `Dockerfile` and press [Execute Current Statement in Console shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Console.Execute").
+
+If prompted, agree to add the file to Git.
+
+3. Paste the following code to the new Dockerfile:
+
+```DOCKERFILE
+FROM eclipse-temurin:17-jre
+WORKDIR /app
+COPY build/libs/*.jar app.jar
+EXPOSE 8080
+ENTRYPOINT ["java", "-jar", "app.jar"]
+```
+
+The created Dockerfile contains instructions for building a Docker image based on the `eclipse-temurin:17-jre` image, which provides a lightweight Java 17 runtime environment.
+
+When you build the image, Docker copies the executable JAR file produced by the Gradle build from the `build/libs` directory of the project into the `/app` directory inside the container.
+
+When you start a container from the image, Docker runs the `java -jar app.jar` command, which starts the Spring Petclinic application.
+
+<a id="build-docker-image"></a>
+
+Procedure: Build the Docker image
+
+> **Note:**
+> Before proceeding, make sure that [Docker Desktop](https://docs.docker.com/get-started/introduction/get-docker-desktop/) is running on your machine.
+
+1. In the gutter inside the Dockerfile, click ![The Run on Docker icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.runAll.svg) and select New Run Configuration.
+
+![Create a new Dockerfile run/debug configuration from the editor](https://resources.jetbrains.com/help/img/idea/2026.3/ij-new-dockerfile-configuration.png)
+
+2. In the Edit Run Configuration dialog, specify `petclinic-app` in the Image tag field and `petclinic` in the Container name field. Then, click Run.
+
+IntelliJ IDEA creates a [Dockerfile run configuration](https://www.jetbrains.com/help/idea/dockerfile-run-configuration.html.md), which builds an image from the Dockerfile and then runs a container based on that image.   To follow the whole process, open the Log tab in the Services tool window.
+
+![Push the log tab in the Services tool window](https://resources.jetbrains.com/help/img/idea/2026.3/ij-petclinic-docker-log.png)
+
+<a id="connect-to-minikube"></a>
+
+## Connect to minikube
+
+Now that you have a Docker image with your application, you need to start a local Kubernetes cluster to deploy it to. We will use minikube to run a local, single-node Kubernetes cluster directly from IntelliJ IDEA.
+
+<a id="start-minikube-with-docker"></a>
+
+Procedure: Start minikube with the Docker driver
+
+1. Open the Terminal tool window: go to `View | Tool Windows | Terminal` or press [ActivateTerminalToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateTerminalToolWindow").
+
+2. Run the following command to start a local Kubernetes cluster and instruct minikube to use Docker as the virtualization driver:
+
+```BASH
+minikube start --driver=docker
+```
+
+3. Verify that your cluster is up and running by using the command:
+
+```BASH
+minikube status
+```
+
+Using the Docker driver runs the minikube cluster inside Docker containers, providing a lightweight environment well suited for local development.
+
+<a id="add-cluster"></a>
+
+Procedure: Add the minikube cluster to IntelliJ IDEA
+
+1. Open the [Services](https://www.jetbrains.com/help/idea/services-tool-window.html.md) tool window: go to `View | Tool Windows | Services` or press [ActivateServicesToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateServicesToolWindow").
+
+2. Select the Kubernetes node, click the Add Cluster button, and then select From Default Directory from the context menu.
+
+![Adding a new cluster from the Kubernetes welcome screen in the Services tool window](https://resources.jetbrains.com/help/img/idea/2026.3/k8s-welcome-screen-add-cluster.png)
+
+3. In the Add Clusters dialog, select minikube and click Add Clusters.
+
+The added cluster will become available in the Services tool window.
+
+4. In the Services tool window, right-click the minikube cluster and select Connect Cluster.
+
+![Connect to the minikube cluster](https://resources.jetbrains.com/help/img/idea/2026.3/ij-connect-cluster.png)
+
+At this point, IntelliJ IDEA is connected to the running minikube cluster and can display its Kubernetes resources. You can explore namespaces, nodes, and other cluster objects directly from the Services tool window.
+
+<a id="Deploy-the-application"></a>
+
+## Deploy the application
+
+Earlier in the tutorial, you already [built the application image
+locally](#build-docker-image). However, the minikube cluster cannot automatically access images from your local Docker daemon. You need to load the image into minikube to make it available.
+
+<a id="load-docker-image-intp-minikube"></a>
+
+Procedure: Load the Docker image into minikube
+
+1. Open the Terminal tool window: go to `View | Tool Windows | Terminal` or press [ActivateTerminalToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateTerminalToolWindow").
+
+2. Run the following command to build the container image in minikube:
+
+```BASH
+minikube image load petclinic-app
+```
+
+3. Validate that the `petclinic-app` image is available in your cluster by running:
+
+```BASH
+minikube image ls | grep petclinic-app
+```
+
+You should see `docker.io/library/petclinic-app:latest` in the output.
+
+Now that the image is available in minikube, the next step is to describe how Kubernetes will run it. Let us create two Kubernetes manifests:
+
+* Deployment, which helps you run your container in a pod
+
+* Service, which exposes your app so that you can access it from your machine
+
+Procedure: Create a Deployment manifest
+
+1. In the   Project tool window  ([ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow")) , right-click the project name and select `New | Kubernetes Resource`.
+
+2. In the New Kubernetes Resource dialog, select the Deployment file type, specify `petclinic-deployment`   as the manifest name, and press [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEnter").
+
+![Create a new Deployment](https://resources.jetbrains.com/help/img/idea/2026.3/ij-petclinic-new-deployment.png)
+
+If prompted, agree to add the file to Git.
+
+3. Replace the content of the resulting `petclinic-deployment.yaml`  file with the following code:
+
+```YAML
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+    name: petclinic
+spec:
+    replicas: 1
+    selector:
+        matchLabels:
+            app: petclinic
+    template:
+        metadata:
+            labels:
+                app: petclinic
+        spec:
+            containers:
+                - name: petclinic
+                  image: petclinic-app:latest
+                  imagePullPolicy: IfNotPresent
+                  ports:
+                      - containerPort: 8080
+
+```
+
+4. On the [floating toolbar](https://www.jetbrains.com/help/idea/kubernetes.html.md#floating-toolbar), select the current cluster and namespace, then click ![Apply icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.actions.deploy.svg) Apply to deliver the changes to the local cluster.
+
+![The Apply button on the floating toolbar](https://resources.jetbrains.com/help/img/idea/2026.3/ij-apply-manifest.png)
+
+Procedure: Create a Service manifest
+
+1. In the   Project tool window  ([ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow")) , right-click the project name and select `New | Kubernetes Resource`.
+
+2. In the New Kubernetes Resource dialog, select the Service file type, specify `petclinic-service`   as the manifest name, and press [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEnter").
+
+If prompted, agree to add the file to Git.
+
+3. Replace the content of the resulting `petclinic-service.yaml`  file with the following code:
+
+```YAML
+apiVersion: v1
+kind: Service
+metadata:
+    name: petclinic
+spec:
+    type: NodePort
+    selector:
+        app: petclinic
+    ports:
+        - port: 8080
+          targetPort: 8080
+```
+
+4. On the [floating toolbar](https://www.jetbrains.com/help/idea/kubernetes.html.md#floating-toolbar), select the current cluster and namespace, then click ![Apply icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.actions.deploy.svg) Apply to deliver the changes to the local cluster.
+
+<a id="access-application"></a>
+
+Procedure: Access the application
+
+1. Open the `petclinic-deployment.yaml` file in the editor.
+
+2. Click the Forward Ports inlay hint next to the `- containerPort: 8080` property.
+
+![The port forwarding inlay hint](https://resources.jetbrains.com/help/img/idea/2026.3/port-forwarding-inlay-hint.png)
+
+> **Tip:**
+> After IntelliJ IDEA starts a new port-forwarding session, the Forward Ports inlay hint changes to Open in Browser.
+
+3. In the Forward Ports dialog, leave the default values and click Forward.
+
+4. In the `petclinic-deployment.yaml` file, click the Open in Browser inlay hint.
+
+![Start of a new port-forwarding session in the Services tool window](https://resources.jetbrains.com/help/img/idea/2026.3/ij-new-port-forwarding-session.png)
+
+IntelliJ IDEA redirects you to your default browser, where you can check the Spring Petclinic application deployed in your local minikube cluster.
+
+You have learned how to deploy a Spring application to a local Kubernetes cluster using minikube and IntelliJ IDEA. This approach enables quick local testing and experimentation with Kubernetes without requiring a remote cluster.
+
+<a id="next-steps"></a>
+
+## Next steps
+
+Learn how to work with Kubernetes from these topics:
+
+* [View logs](https://www.jetbrains.com/help/idea/kubernetes.html.md#view-logs)
+
+* [Manage your cluster](https://www.jetbrains.com/help/idea/kubernetes.html.md#manage_cluster)
+
+* [Debug in Kubernetes](https://www.jetbrains.com/help/idea/debugging-in-kubernetes.html.md)
+
+For a full list of available tutorials, refer to [IntelliJ IDEA tutorials](https://www.jetbrains.com/help/idea/instance-tutorials.html.md).
+

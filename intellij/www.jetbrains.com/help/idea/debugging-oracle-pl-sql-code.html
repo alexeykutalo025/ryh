@@ -1,0 +1,179 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="soft" data-primary-color="#307FFF" data-link-color="#4F86EA">
+<!-- Mirrored from www.jetbrains.com/help/idea/debugging-oracle-pl-sql-code.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 16 Dec 2026 10:16:43 GMT -->
+<head><link rel="canonical" href="debugging-oracle-pl-sql-code.html" data-react-helmet="true"/><meta charset="UTF-8"></meta><meta name="built-on" content="2026-12-07T14:54:53.983210818"><meta name="build-number" content="3089"><link rel="describedby" href="llms.txt/index.html"><link rel="alternate" type="text/markdown" href="debugging-oracle-pl-sql-code.html.md/index.html"><title>Debug Oracle PL/SQL code | IntelliJ&nbsp;IDEA Documentation</title><script type="application/json" id="virtual-toc-data">[{"id":"step-1-create-a-pl-sql-object","level":0,"title":"Step 1. Create a PL/SQL object","anchor":"#step-1-create-a-pl-sql-object"},{"id":"step-2-compile-a-pl-sql-object-with-the-debug-option","level":0,"title":"Step 2. Compile a PL/SQL object with the debug option","anchor":"#step-2-compile-a-pl-sql-object-with-the-debug-option"},{"id":"step-3-debug-pl-sql-program-objects-through-anonymous-blocks","level":0,"title":"Step 3. Debug PL/SQL program units","anchor":"#step-3-debug-pl-sql-program-objects-through-anonymous-blocks"},{"id":"stepping-modes","level":0,"title":"Stepping modes","anchor":"#stepping-modes"}]</script><script type="application/json" id="topic-shortcuts">{"Console.Execute.Multiline":{"Windows":{"keystrokes":[{"keys":["mod-Control","key-Enter"]}],"platform":"PC"},"GNOME":{"keystrokes":[{"keys":["mod-Control","key-Enter"]}],"platform":"PC"},"KDE":{"keystrokes":[{"keys":["mod-Control","key-Enter"]}],"platform":"PC"},"XWin":{"keystrokes":[{"keys":["mod-Control","key-Enter"]}],"platform":"PC"},"Emacs":{"keystrokes":[{"keys":["mod-Control","key-Enter"]}],"platform":"PC"},"NetBeans":{"keystrokes":[{"keys":["mod-Control","key-Enter"]}],"platform":"PC"},"Eclipse":{"keystrokes":[{"keys":["mod-Control","key-Enter"]}],"platform":"PC"},"Sublime Text":{"keystrokes":[{"keys":["mod-Control","key-Enter"]}],"platform":"PC"},"Visual Studio":{"keystrokes":[{"keys":["mod-Control","key-Enter"]}],"platform":"PC"},"macOS":{"keystrokes":[{"keys":["mod-Command","key-Enter"]}],"platform":"MAC"},"macOS System Shortcuts":{"keystrokes":[{"keys":["mod-Command","key-Enter"]}],"platform":"MAC"},"IntelliJ IDEA Classic (macOS)":{"keystrokes":[{"keys":["mod-Command","key-Enter"]}],"platform":"MAC"},"Eclipse (macOS)":{"keystrokes":[{"keys":["mod-Command","key-Enter"]}],"platform":"MAC"},"Sublime Text (macOS)":{"keystrokes":[{"keys":["mod-Command","key-Enter"]}],"platform":"MAC"},"Visual Studio (macOS)":{"keystrokes":[{"keys":["mod-Command","key-Enter"]}],"platform":"MAC"}},"Console.Open":{"Windows":{"keystrokes":[{"keys":["mod-Control","mod-Shift","key-F10"]}],"platform":"PC"},"GNOME":{"keystrokes":[{"keys":["mod-Control","mod-Shift","key-F10"]}],"platform":"PC"},"KDE":{"keystrokes":[{"keys":["mod-Control","mod-Shift","key-F10"]}],"platform":"PC"},"XWin":{"keystrokes":[{"keys":["mod-Control","mod-Shift","key-F10"]}],"platform":"PC"},"Emacs":{"keystrokes":[{"keys":["mod-Control","mod-Shift","key-F10"]}],"platform":"PC"},"NetBeans":{"keystrokes":[{"keys":["mod-Control","mod-Shift","key-F10"]}],"platform":"PC"},"Eclipse":{"keystrokes":[{"keys":["mod-Control","mod-Shift","key-F10"]}],"platform":"PC"},"Sublime Text":{"keystrokes":[{"keys":["mod-Control","mod-Shift","key-F10"]}],"platform":"PC"},"Visual Studio":{"platform":"PC"},"macOS":{"keystrokes":[{"keys":["mod-Command","mod-Shift","key-F10"]}],"platform":"MAC"},"macOS System Shortcuts":{"keystrokes":[{"keys":["mod-Command","mod-Shift","key-F10"]}],"platform":"MAC"},"IntelliJ IDEA Classic (macOS)":{"keystrokes":[{"keys":["mod-Command","mod-Shift","key-F10"]}],"platform":"MAC"},"Eclipse (macOS)":{"keystrokes":[{"keys":["mod-Command","mod-Shift","key-F10"]}],"platform":"MAC"},"Sublime Text (macOS)":{"keystrokes":[{"keys":["mod-Command","mod-Shift","key-F10"]}],"platform":"MAC"},"Visual Studio (macOS)":{"keystrokes":[{"keys":["mod-Command","mod-Shift","key-F10"]}],"platform":"MAC"}},"ShowSettings":{"Windows":{"keystrokes":[{"keys":["mod-Control","mod-Alt","char-S"]}],"platform":"PC"},"GNOME":{"keystrokes":[{"keys":["mod-Control","mod-Alt","char-S"]}],"platform":"PC"},"KDE":{"keystrokes":[{"keys":["mod-Control","mod-Alt","char-S"]}],"platform":"PC"},"XWin":{"keystrokes":[{"keys":["mod-Control","mod-Alt","char-S"]}],"platform":"PC"},"Emacs":{"keystrokes":[{"keys":["mod-Control","mod-Alt","char-S"]}],"platform":"PC"},"NetBeans":{"keystrokes":[{"keys":["mod-Control","mod-Alt","char-S"]}],"platform":"PC"},"Eclipse":{"keystrokes":[{"keys":["mod-Control","mod-Alt","char-S"]}],"platform":"PC"},"Sublime Text":{"keystrokes":[{"keys":["mod-Control","mod-Alt","char-S"]}],"platform":"PC"},"Visual Studio":{"keystrokes":[{"keys":["mod-Control","mod-Alt","char-S"]}],"platform":"PC"},"macOS":{"keystrokes":[{"keys":["mod-Command","char-,"]}],"platform":"MAC"},"macOS System Shortcuts":{"keystrokes":[{"keys":["mod-Command","char-,"]}],"platform":"MAC"},"IntelliJ IDEA Classic (macOS)":{"keystrokes":[{"keys":["mod-Command","char-,"]}],"platform":"MAC"},"Eclipse (macOS)":{"keystrokes":[{"keys":["mod-Command","char-,"]}],"platform":"MAC"},"Sublime Text (macOS)":{"keystrokes":[{"keys":["mod-Command","char-,"]}],"platform":"MAC"},"Visual Studio (macOS)":{"keystrokes":[{"keys":["mod-Command","char-,"]}],"platform":"MAC"}}}</script><link href="../../../resources.jetbrains.com/writerside/apidoc/6.32/app.css" rel="stylesheet"><link rel="manifest" href="https://www.jetbrains.com/site.webmanifest"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="../../favicon-32x32.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content="https://resources.jetbrains.com/storage/products/intellij-idea/img/meta/preview.png"><!-- Open Graph --><meta property="og:title" content="Debug Oracle PL/SQL code | IntelliJ&nbsp;IDEA"><meta property="og:description" content=""><meta property="og:image" content="https://resources.jetbrains.com/storage/products/intellij-idea/img/meta/preview.png"><meta property="og:site_name" content="IntelliJ&nbsp;IDEA Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="https://www.jetbrains.com/help/idea/debugging-oracle-pl-sql-code.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@IntelliJIDEA"><meta name="twitter:title" content="Debug Oracle PL/SQL code | IntelliJ&nbsp;IDEA"><meta name="twitter:description" content=""><meta name="twitter:creator" content="@IntelliJIDEA"><meta name="twitter:image:src" content="https://resources.jetbrains.com/storage/products/intellij-idea/img/meta/preview.png"><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "https://www.jetbrains.com/help/idea/debugging-oracle-pl-sql-code.html#webpage",
+    "url": "https://www.jetbrains.com/help/idea/debugging-oracle-pl-sql-code.html",
+    "name": "Debug Oracle PL/SQL code | IntelliJ IDEA",
+    "description": "",
+    "image": "https://resources.jetbrains.com/storage/products/intellij-idea/img/meta/preview.png",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "https://www.jetbrains.com/help/idea/#website",
+    "url": "https://www.jetbrains.com/help/idea/",
+    "name": "IntelliJ IDEA Help"
+}</script><!-- End Schema.org --><script>
+    (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        var f = d.getElementsByTagName(s)[0], j = d.createElement(s), dl = l != 'dataLayer' ? '&amp;l=' + l : '';
+        j.async = true;
+        j.src = '../../../www.googletagmanager.com/gtm5445.html?id=' + i + dl;
+        f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-5P98');
+</script>
+<script src="../../../resources.jetbrains.com/storage/help-app/v6/analytics.js"></script>
+</head><body data-id="Debugging_Oracle_PL_SQL_code" data-main-title="Debug Oracle PL/SQL code" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="Relational_Databases.topic|Database Tools and SQL///Run_queries_and_files.topic|Run queries and files"><div style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0"><a href="llms.txt/index.html">llms.txt</a>: machine-readable documentation index. <a href="debugging-oracle-pl-sql-code.html.md/index.html">Markdown version of this page</a> is also available.</div><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>IntelliJ&nbsp;IDEA 2026.3 Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="Debugging_Oracle_PL_SQL_code" data-label-id="ultimate" id="Debugging_Oracle_PL_SQL_code.topic">Debug Oracle PL/SQL code</h1><section class="procedure-steps"><h3 id="-nqj06k_10" data-toc="-nqj06k_10">Enable the Database Tools and SQL plugin</h3><p id="-nqj06k_29">This functionality relies on the  Database Tools and SQL plugin, which  is bundled and enabled in IntelliJ&nbsp;IDEA by default. If the relevant features are not available, make sure that you did not disable the plugin. </p><aside class="prompt" data-type="note" data-title="" id="-nqj06k_25"><p id="-nqj06k_41">Database Tools and SQL functionality support is limited in IntelliJ&nbsp;IDEA without the Ultimate subscription.</p></aside><ol class="list _decimal"><li class="list__item" id="-nqj06k_33"><p>Press <kbd id="-nqj06k_45" data-key="ShowSettings">Ctrl+Alt+S</kbd> to open settings and then select <span class="menupath" id="-nqj06k_46">Plugins</span>.</p></li><li class="list__item" id="-nqj06k_27"><p>Find the <span class="emphasis" id="-nqj06k_47">Database Tools and SQL</span> plugin and click <span class="control" id="-nqj06k_48">Enable</span>.</p></li></ol></section><p id="-nqj06k_12">The debugger is based on the Oracle Probe that uses API of the DBMS_DEBUG package and should work on Oracle servers 9.0 and later.</p><p id="-nqj06k_13">In Oracle, you can debug the following program units (PL/SQL programs): anonymous blocks, packages, procedures, functions, and triggers.</p><section class="chapter"><h2 id="step-1-create-a-pl-sql-object" data-toc="step-1-create-a-pl-sql-object">Step 1. Create a PL/SQL object</h2><section class="procedure-steps" id="-nqj06k_49"><ol class="list _decimal"><li class="list__item" id="-nqj06k_50"><p id="-nqj06k_56">Right-click the Oracle data source and select <span class="menupath" id="-nqj06k_58">New | Query Console</span>.</p><p id="-nqj06k_57">Alternatively, select one of the existing query consoles from <span class="control" id="-nqj06k_59">Query Consoles</span> list (<kbd id="-nqj06k_60" data-key="Console.Open">Ctrl+Shift+F10</kbd>).</p></li><li class="list__item" id="-nqj06k_51"><p>Type or paste your code in the query console.</p></li><li class="list__item" id="-nqj06k_52"><p id="-nqj06k_61">Click the <span class="control" id="-nqj06k_63">Execute</span> button <img src="https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.execute.svg" class="inline-icon-" data-dark-src="https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.execute_dark.svg" id="-nqj06k_64" title="the Execute button" alt="the Execute button" width="16" height="16"> or press <kbd id="-nqj06k_65" data-key="Console.Execute.Multiline">Ctrl+Enter</kbd> to run the procedure code.</p><p id="-nqj06k_62">As a result, you see a created object in the <span class="control" id="-nqj06k_73">Database</span> tool window (<span class="menupath" id="-nqj06k_75"> View | Tool Windows | <span class="control" id="-nqj06k_80">Database</span></span>).</p></li></ol><figure id="-nqj06k_53"><img alt="Create a PL/SQL object" src="../../../resources.jetbrains.com/help/img/idea/2026.3/pl_sql_debugging_create_procedure.png" class="article__bordered-element" title="Create a PL/SQL object" data-dark-src="https://resources.jetbrains.com/help/img/idea/2026.3/pl_sql_debugging_create_procedure_dark.png" width="706" height="464"></figure><p id="-nqj06k_54">A code snippet of the procedure:</p><div class="code-collapse" data-lang="sql" data-is-expanded="false" data-synopsis="CREATE PROCEDURE simpleprocedure (inval NUMBER)">
+                    CREATE PROCEDURE simpleprocedure (inval NUMBER)
+                    IS
+                        tmpvar   NUMBER;
+                        tmpvar2   NUMBER;
+                        total     NUMBER;
+                    BEGIN
+                        tmpvar := 0;
+                        tmpvar2 := 0;
+                        total := 0;
+                        FOR lcv IN 1 .. inval
+                        LOOP
+                        total := 2 * total + 1 - tmpvar2;
+                        tmpvar2 := tmpvar;
+                        tmpvar := total;
+                        END LOOP;
+                        DBMS_OUTPUT.put_line ('TOTAL IS: ' || total);
+                    END simpleprocedure;
+                    /
+                </div></section></section><section class="chapter"><h2 id="step-2-compile-a-pl-sql-object-with-the-debug-option" data-toc="step-2-compile-a-pl-sql-object-with-the-debug-option">Step 2. Compile a PL/SQL object with the debug option</h2><section class="procedure-steps" id="-nqj06k_81"><p id="-nqj06k_82">To enable debugging for a PL/SQL code, you need to compile it with the <code class="code" id="-nqj06k_86">DEBUG</code> option. The process of compilation converts PL/SQL code to Pro*C, which is then compiled to Oracle shared libraries. The compilation helps the Oracle interpreter to process your code faster.</p><ol class="list _decimal"><li class="list__item" id="-nqj06k_83"><p>Right-click the PL/SQL object that you want to debug and select <span class="menupath" id="-nqj06k_87">SQL Scripts | Recompile</span>.</p></li><li class="list__item" id="-nqj06k_84"><p>In the <span class="control" id="-nqj06k_88">Recompile</span> dialog, select <span class="control" id="-nqj06k_89">With DEBUG option</span>.</p></li><li class="list__item" id="-nqj06k_85"><p id="-nqj06k_90">Click <span class="control" id="-nqj06k_92">OK</span>.</p><figure id="-nqj06k_91"><img alt="Compile code for debugging" src="../../../resources.jetbrains.com/help/img/idea/2026.3/pl_sql_debugging_compile_for_debug.png" class="article__bordered-element" title="Compile code for debugging" data-dark-src="https://resources.jetbrains.com/help/img/idea/2026.3/pl_sql_debugging_compile_for_debug_dark.png" width="706" height="862"></figure></li></ol></section></section><section class="chapter"><h2 id="step-3-debug-pl-sql-program-objects-through-anonymous-blocks" data-toc="step-3-debug-pl-sql-program-objects-through-anonymous-blocks">Step 3. Debug PL/SQL program units</h2><section class="procedure-steps"><h3 id="debug-pl-sql-program-objects-through-anonymous-blocks" data-toc="debug-pl-sql-program-objects-through-anonymous-blocks">Debug PL/SQL procedures and functions through anonymous blocks</h3><p id="-nqj06k_96">PL/SQL program units organize the code into blocks. A block without a name is an anonymous block. The anonymous block is not stored in the Oracle database. In the debugging process, you use the anonymous block to pass values for parameters.</p><p id="-nqj06k_97">To debug procedures, packages, and functions, write an anonymous block that calls the necessary routine.</p><ol class="list _decimal"><li class="list__item" id="-nqj06k_98"><p>In the <span class="control" id="-nqj06k_116">Database</span> tool window,  double-click the PL/SQL object that you <a href="#step-1-create-a-pl-sql-object" id="-nqj06k_107">created</a> and <a href="#step-2-compile-a-pl-sql-object-with-the-debug-option" id="-nqj06k_108">compiled</a> for debugging.</p></li><li class="list__item" id="-nqj06k_99"><p>Click the <span class="control" id="-nqj06k_117">Run Procedure</span> button <img src="https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.procedureRun.svg" class="inline-icon-" id="-nqj06k_118" title="the Run Procedure button" alt="the Run Procedure button" width="16" height="16">. If the session is not selected, select a session from the list. For more information about managing sessions, refer to <a href="managing-connection-sessions.html" id="-nqj06k_119">Sessions</a>.</p></li><li class="list__item" id="-nqj06k_100"><p>From the <span class="control" id="-nqj06k_120">Execute Routine</span> dialog, copy and paste the anonymous block to the query console.</p></li><li class="list__item" id="-nqj06k_101"><p>Place breakpoints in the anonymous block and in the PL/SQL program object that is referenced in this anonymous block.</p></li><li class="list__item" id="-nqj06k_102"><p>(Optional) Modify parameter values.</p></li><li class="list__item" id="-nqj06k_103"><p id="-nqj06k_121">Click <span class="control" id="-nqj06k_123">Debug</span>.</p><div class="video-player" id="-nqj06k_122"><object class="article__bordered-element" width="1490" height="1176" data-theme="light" data="https://resources.jetbrains.com/help/img/idea/2026.3/pl_sql_debugging_run_debug_in_anonymous_block.mp4" data-dark="https://resources.jetbrains.com/help/img/idea/2026.3/pl_sql_debugging_run_debug_in_anonymous_block_dark.mp4"><param name="cover" value="../../../resources.jetbrains.com/help/img/idea/2026.3/pl_sql_debugging_run_debug_in_anonymous_block.png"><param name="cover-dark" value="../../../resources.jetbrains.com/help/img/idea/2026.3/pl_sql_debugging_run_debug_in_anonymous_block_dark.png"></object></div></li></ol><p id="-nqj06k_104">A code snippet of the procedure:</p><div class="code-collapse" data-lang="sql" data-is-expanded="false" data-synopsis="CREATE PROCEDURE simpleprocedure (inval NUMBER)">
+                    CREATE PROCEDURE simpleprocedure (inval NUMBER)
+                    IS
+                    tmpvar   NUMBER;
+                    tmpvar2   NUMBER;
+                    total     NUMBER;
+                    BEGIN
+                    tmpvar := 0;
+                    tmpvar2 := 0;
+                    total := 0;
+                    FOR lcv IN 1 .. inval
+                    LOOP
+                    total := 2 * total + 1 - tmpvar2;
+                    tmpvar2 := tmpvar;
+                    tmpvar := total;
+                    END LOOP;
+                    DBMS_OUTPUT.put_line ('TOTAL IS: ' || total);
+                    END simpleprocedure;
+                    /
+                </div></section><section class="procedure-steps"><h3 id="debug-pl-sql-packages-through-anonymous-blocks" data-toc="debug-pl-sql-packages-through-anonymous-blocks">Debug PL/SQL packages through anonymous blocks</h3><p id="-nqj06k_124">A package is a schema object that groups logically related PL/SQL types, items, and subprograms.</p><p id="-nqj06k_125">Just like with procedures and functions, to debug a package, write the anonymous block that calls the necessary routine.</p><ol class="list _decimal"><li class="list__item" id="-nqj06k_126"><p>In the <span class="control" id="-nqj06k_145">Database</span> tool window,  double-click the package that you <a href="#step-1-create-a-pl-sql-object" id="-nqj06k_136">created</a> and <a href="#step-2-compile-a-pl-sql-object-with-the-debug-option" id="-nqj06k_137">compiled</a> for debugging.</p></li><li class="list__item" id="-nqj06k_127"><p>Place breakpoints in the package.</p></li><li class="list__item" id="-nqj06k_128"><p id="-nqj06k_146">Right-click the Oracle data source and select <span class="menupath" id="-nqj06k_148">New | Query Console</span>.</p><p id="-nqj06k_147">Alternatively, select one of the existing query consoles from <span class="control" id="-nqj06k_149">Query Consoles</span> list (<kbd id="-nqj06k_150" data-key="Console.Open">Ctrl+Shift+F10</kbd>).</p></li><li class="list__item" id="-nqj06k_129"><p>In the Oracle query console, write an anonymous block that triggers the procedure.</p></li><li class="list__item" id="-nqj06k_130"><p id="-nqj06k_151">Click <span class="control" id="-nqj06k_153">Debug</span>.</p><div class="video-player" id="-nqj06k_152"><object class="article__bordered-element" width="1490" height="1176" data-theme="light" data="https://resources.jetbrains.com/help/img/idea/2026.3/pl_sql_debugging_run_debug_packages.mp4" data-dark="https://resources.jetbrains.com/help/img/idea/2026.3/pl_sql_debugging_run_debug_packages_dark.mp4"><param name="cover" value="../../../resources.jetbrains.com/help/img/idea/2026.3/pl_sql_debugging_run_debug_packages.png"><param name="cover-dark" value="../../../resources.jetbrains.com/help/img/idea/2026.3/pl_sql_debugging_run_debug_packages_dark.png"></object></div></li></ol><p id="-nqj06k_131">A code snippet of the package:</p><div class="code-collapse" data-lang="sql" data-is-expanded="false" data-synopsis="CREATE PACKAGE PKG_DBGD AS">
+                    CREATE PACKAGE PKG_DBGD AS
+                        FUNCTION tst_1(I IN INTEGER) RETURN INTEGER;
+                        FUNCTION tst_2(I IN INTEGER) RETURN INTEGER;
+                    END PKG_DBGD;
+                    /
+
+                    CREATE PACKAGE BODY PKG_DBGD AS
+                        FUNCTION tst_1(I IN INTEGER) RETURN INTEGER IS
+                        BEGIN
+                            IF I BETWEEN 5 AND 10 THEN
+                                RETURN 2 * I;
+                            END IF;
+                            IF I BETWEEN 0 AND 4 THEN
+                                RETURN tst_2(3 + I);
+                            END IF;
+                            IF I BETWEEN 6 AND 10 THEN
+                                RETURN tst_2(I - 2);
+                            END IF;
+                            RETURN I;
+                        END TST_1;
+                        FUNCTION tst_2(I IN INTEGER) RETURN INTEGER IS
+                        BEGIN
+                            IF I BETWEEN 6 AND 8 THEN
+                                RETURN tst_1(I - 1);
+                            END IF;
+                            IF I BETWEEN 1 AND 5 THEN
+                                RETURN I * 2;
+                            END IF;
+                            RETURN I - 1;
+                        END TST_2;
+                    END PKG_DBGD;
+                    /
+                </div><p id="-nqj06k_133">A code snippet of the anonymous block:</p><div class="code-collapse" data-lang="sql" data-is-expanded="false" data-synopsis="DECLARE">
+                    DECLARE
+                        V_RESULT INTEGER;
+                    BEGIN
+                        V_RESULT := PKG_DBGD.tst_1(4);
+                    END;
+                </div></section><section class="procedure-steps"><h3 id="debug-pl-sql-triggers-through-queries" data-toc="debug-pl-sql-triggers-through-queries">Debug PL/SQL triggers through queries</h3><p id="-nqj06k_154">A trigger is a PL/SQL program unit that is automatically called by the DBMS when you issue <code class="code" id="-nqj06k_162">INSERT</code>, <code class="code" id="-nqj06k_163">UPDATE</code> or <code class="code" id="-nqj06k_164">DELETE</code> queries. Triggers are associated with a table and are called before or after you insert, update, or delete a data row. A table can have several triggers.</p><p id="-nqj06k_155">To debug a trigger, write an <code class="code" id="-nqj06k_165">INSERT</code>, <code class="code" id="-nqj06k_166">UPDATE</code> or <code class="code" id="-nqj06k_167">DELETE</code> query to a table or a view.</p><ol class="list _decimal"><li class="list__item" id="-nqj06k_156"><p id="-nqj06k_168">Right-click the Oracle data source and select <span class="menupath" id="-nqj06k_170">New | Query Console</span>.</p><p id="-nqj06k_169">Alternatively, select one of the existing query consoles from <span class="control" id="-nqj06k_171">Query Consoles</span> list (<kbd id="-nqj06k_172" data-key="Console.Open">Ctrl+Shift+F10</kbd>).</p></li><li class="list__item" id="-nqj06k_157"><p>Type a query in the query console.</p></li><li class="list__item" id="-nqj06k_158"><p>Place breakpoints in a trigger.</p></li><li class="list__item" id="-nqj06k_159"><p id="-nqj06k_173">Click <span class="control" id="-nqj06k_175">Debug</span>.</p><div class="video-player" id="-nqj06k_174"><object class="article__bordered-element" width="1490" height="1176" data-theme="light" data="https://resources.jetbrains.com/help/img/idea/2026.3/pl_sql_debugging_run_debug_triggers.mp4" data-dark="https://resources.jetbrains.com/help/img/idea/2026.3/pl_sql_debugging_run_debug_triggers_dark.mp4"><param name="cover" value="../../../resources.jetbrains.com/help/img/idea/2026.3/pl_sql_debugging_run_debug_triggers.png"><param name="cover-dark" value="../../../resources.jetbrains.com/help/img/idea/2026.3/pl_sql_debugging_run_debug_triggers_dark.png"></object></div></li></ol><p id="-nqj06k_160">A code snippet of the trigger:</p><div class="code-collapse" data-lang="sql" data-is-expanded="false" data-synopsis="create table Table_with_Triggers">
+                    create table Table_with_Triggers
+                    (
+                        Code char(1),
+                        Name varchar(26)
+                    )
+                    /
+
+                    create trigger Table_with_Triggers_Trg_1
+                        before update on Table_with_Triggers
+                    declare
+                        x positive := 42;
+                    begin
+                        dbms_output.put_line('trigger before update statement');
+                    end;
+                    /
+
+                    create trigger Table_with_Triggers_Trg_2
+                        before update on Table_with_Triggers
+                        for each row
+                    begin
+                        dbms_output.put_line('trigger before update row '||:old.Code);
+                    end;
+                    /
+
+                    create trigger Table_with_Triggers_Trg_3
+                        after update on Table_with_Triggers
+                        for each row
+                    begin
+                        dbms_output.put_line('trigger after update row '||:old.Code);
+                    end;
+                    /
+
+                    create trigger Table_with_Triggers_Trg_4
+                        after update on Table_with_Triggers
+                    begin
+                        dbms_output.put_line('trigger after update statement');
+                    end;
+                    /
+
+                    insert into Table_with_Triggers values ('A', 'Altai');
+                    insert into Table_with_Triggers values ('B', 'Barnaul');
+                    commit;
+
+                    alter trigger Table_with_Triggers_Trg_1 compile debug;
+                    alter trigger Table_with_Triggers_Trg_2 compile debug;
+                    alter trigger Table_with_Triggers_Trg_3 compile debug;
+                    alter trigger Table_with_Triggers_Trg_4 compile debug;
+
+                    begin
+                        dbms_output.enable(4000);
+                    end;
+                    /
+
+                    begin
+                        update Table_with_Triggers
+                            set Name = Name || '+';
+                    end;
+                    /
+
+                    update Table_with_Triggers
+                    set Name = Name || '+'
+                    /
+
+                    rollback
+                    /
+
+
+                    select *
+                    from user_source
+                    /
+                </div></section></section><section class="chapter"><h2 id="stepping-modes" data-toc="stepping-modes">Stepping modes</h2><p id="-nqj06k_176">When you debug PL/SQL code, you can select between two stepping modes: <span class="control" id="-nqj06k_181">Graceful</span> and <span class="control" id="-nqj06k_182">Native</span>.</p><p id="-nqj06k_177">In <span class="control" id="-nqj06k_183">Graceful</span> mode, you can pause the session that you debug (the target session), set and remove breakpoints. If no valid breakpoints are set, the debugger steps through code on a line-by-line basis.</p><p id="-nqj06k_178">In <span class="control" id="-nqj06k_184">Native</span> mode, the debugger uses Oracle native debugging commands. You cannot pause the target session or manage breakpoints but you might experience a boost in performance in CPU-intensive operations (operations that include a lot of computations and loops). You can read more about Oracle debugging commands in <a href="https://docs.oracle.com/database/121/ARPLS/d_debug.htm#ARPLS66129" id="-nqj06k_185" data-external="true" rel="noopener noreferrer" target="_blank">the official Oracle documentation</a>. If no valid breakpoints are set, the debugger executes the whole routine.</p><section class="procedure-steps"><h3 id="change-the-stepping-mode" data-toc="change-the-stepping-mode">Change the stepping mode</h3><ol class="list _decimal"><li class="list__item" id="-nqj06k_186"><p>Open settings (<kbd id="-nqj06k_188" data-key="ShowSettings">Ctrl+Alt+S</kbd>) and navigate to <span class="menupath" id="-nqj06k_189">Build, Execution, Deployment Tools | Debugger | Stepping</span>.</p></li><li class="list__item" id="-nqj06k_187"><p>From the <span class="control" id="-nqj06k_190">Stepping mode</span> list, select the stepping mode that you need.</p></li></ol></section><section class="procedure-steps"><h3 id="pause-at-the-beginning-of-debuggable-code" data-toc="pause-at-the-beginning-of-debuggable-code">Pause at the beginning of debuggable code</h3><p id="-nqj06k_191">You can force the debugger to pause at the beginning of debuggable code. The place where the debugger pauses is detected automatically. If you assign variable values in the declaration section, the debugger pauses at the variable declaration. If no values are assigned to variables, the debugger skips the declaration section and pauses at the <code class="code" id="-nqj06k_195">BEGIN</code> keyword in the execution section.</p><ol class="list _decimal"><li class="list__item" id="-nqj06k_192"><p>Open settings (<kbd id="-nqj06k_196" data-key="ShowSettings">Ctrl+Alt+S</kbd>) and navigate to <span class="menupath" id="-nqj06k_197">Build, Execution, Deployment Tools | Debugger | Stepping</span>.</p></li><li class="list__item" id="-nqj06k_193"><p>Select <span class="control" id="-nqj06k_198">Pause at begin</span>.</p></li></ol><figure id="-nqj06k_194"><img alt="Pause at the beginning of debuggable code" src="https://resources.jetbrains.com/help/img/idea/2026.3/db_pause_at_debuggable_code.svg" class="article__bordered-element" title="Pause at the beginning of debuggable code" width="296" height="350"></figure></section></section><div class="last-modified">28 October 2025</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="run-sql-files.html" class="navigation-links__prev">Run SQL files</a><a href="code-editor-tips-and-ref-db-tools-and-sql.html" class="navigation-links__next">Code editor tips and reference</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="../../../resources.jetbrains.com/writerside/apidoc/6.32/app.js"></script></body>
+<!-- Mirrored from www.jetbrains.com/help/idea/debugging-oracle-pl-sql-code.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 16 Dec 2026 10:16:47 GMT -->
+</html>

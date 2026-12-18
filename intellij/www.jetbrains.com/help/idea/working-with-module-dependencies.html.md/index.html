@@ -1,0 +1,102 @@
+# Module dependencies
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+Modules can depend on SDKs, JAR files (libraries) or other modules within a project. When you compile or run your code, the list of module dependencies is used to form the classpath for the compiler or the JVM.
+
+> **Note:**
+> This information is valid for projects that are built with the native IntelliJ IDEA builder. If you're using a build tool, such as [Maven](https://www.jetbrains.com/help/idea/maven-support.html.md) or [Gradle](https://www.jetbrains.com/help/idea/gradle.html.md), make all changes using the build file.
+
+<a id="add-a-new-dependency"></a>
+
+Procedure: Add a new dependency
+
+1. In the main menu, go to `File | Project Structure` [Project Structure… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowProjectStructureSettings") and click `Modules | Dependencies`.
+
+2. Click ![the Add button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) [New Directory… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "FileChooser.NewFolder") and select a dependency type:
+
+* JARs or directories: select a Java archive or a directory from files on your computer.
+
+* Library: select an existing library or create a new one and then add it to the list of dependencies.
+
+* Module Dependency: select another module in the project.
+
+![Adding a new dependency](https://resources.jetbrains.com/help/img/idea/2026.3/add-dependency.png)
+
+<a id="remove-dependency"></a>
+
+Procedure: Remove a dependency
+
+Before removing a dependency, make sure that it is not used in other modules in the project. To do so, select the necessary dependency and press [Find Usages shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "FindUsages"). You can also use the Find Usages option of the context menu.
+
+* Select the dependency that you want to remove and click ![the Remove button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.remove.svg) or press [Safe Delete… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "SafeDelete").
+
+<a id="analyze-dependencies"></a>
+
+Procedure: Analyze dependencies
+
+If you want to check whether a dependency still exists in your project, and find its exact usages, you can run dependency analysis:
+
+1. In the main menu, go to `File | Project Structure` [Project Structure… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowProjectStructureSettings") and click `Modules | Dependencies`.
+
+2. Right-click the necessary dependency and select Analyze This Dependency.
+
+You can analyze several dependencies one by one without closing the dialog. The result of each analysis will be opened in a separate tab of the Dependency Viewer tool window. After you analyze all necessary dependencies, you can close the Project Structure dialog and view the results.
+
+If IntelliJ IDEA finds no dependency usages in the project, you will be prompted to remove this dependency.
+
+![Results of the dependencies analysis in the Dependency Viewer tool window](https://resources.jetbrains.com/help/img/idea/2026.3/dependencies-analysed.png)
+
+> **Note:**
+> For more information about [Maven dependencies](https://www.jetbrains.com/help/idea/work-with-maven-dependencies.html.md) or [Gradle dependencies](https://www.jetbrains.com/help/idea/work-with-gradle-dependency-diagram.html.md), refer to their appropriate sections.
+
+<a id="dependency-scope"></a>
+
+## Configure a dependency scope
+
+Procedure: Specify a dependency scope
+
+Specifying a dependency scope allows you to control at which step of the build the dependency should be used. The classpath may be different when your sources are compiled, your test sources are compiled, your compiled sources are run, your tests are run.
+
+1. In the main menu, go to `File | Project Structure` [Project Structure… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowProjectStructureSettings") and click `Modules | Dependencies`.
+
+2. Select the necessary scope from the list in the Scope column:
+
+* Compile: required to build, test, and run a project (the default scope).
+
+* Test: required to compile and run unit tests.
+
+* Runtime: included in the classpath for your sources and test sources but only at the run phase.
+
+* Provided: used for building and testing a project.
+
+3. The Export option lets you control the compilation classpath for the modules that depend on this one: the marked items will be included in the compilation classpath of the dependent module.
+
+![Configuring dependency scopes](https://resources.jetbrains.com/help/img/idea/2026.3/module-dependencies.png)
+
+IntelliJ IDEA processes dependencies for test sources differently from other build tools (for example, Gradle and Maven).
+
+If your module (say, module A) depends on another module (module B), IntelliJ IDEA assumes that the test sources in A depend not only on the sources in B but also on its own test sources. Consequently, the test sources of B are also included in the corresponding classpaths.
+
+The following table summarizes the classpath information for the possible dependency scopes.
+
+| Scope | Sources, when compiled | Sources, when run | Tests, when compiled | Tests, when run |
+| Compile | + | + | + | + |
+| Test | - | - | + | + |
+| Runtime | - | + | - | + |
+| Provided | + | - | + | + |
+
+<a id="sort-dependencies"></a>
+
+## Sort dependencies
+
+The order of dependencies is important as IntelliJ IDEA will process them in the same order as they are specified in the list.
+
+During compilation, the order of dependencies defines the order in which the compiler (javac) looks for classes to resolve the corresponding references. At runtime, this list defines the order in which the JVM searches for the classes.
+
+To sort dependencies, select `File | Project Structure` [Project Structure… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowProjectStructureSettings") and click `Modules | Dependencies`
+
+You can sort dependencies by their names and scopes. You can also use ![the Move up button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.moveUp.svg) and ![the Move down button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.moveDown.svg) to move the items up and down the list.
+
+![Sorting dependencies](https://resources.jetbrains.com/help/img/idea/2026.3/sort-dependencies.png)
+

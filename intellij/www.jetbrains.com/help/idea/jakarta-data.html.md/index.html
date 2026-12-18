@@ -1,0 +1,332 @@
+# Jakarta Data
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+[Jakarta Data](https://jakarta.ee/specifications/data/) is a specification in the [Jakarta EE](https://www.jetbrains.com/help/idea/java-ee.html.md) ecosystem that focuses on database operations. It provides an API that you can use to create repositories: interfaces with methods to insert, update, delete, and query entities in the database.
+
+A key feature of Jakarta Data is that you do not need to manually implement your repository methods. As long as you use the annotations and keywords from the [Jakarta
+Data API](https://jakarta.ee/specifications/data/1.0/apidocs/jakarta.data/module-summary.html), a compatible [implementation library](https://jakarta.ee/specifications/data/1.0/#compatible-implementations) will supply their underlying logic and turn your method declarations into working database calls.
+
+IntelliJ IDEA provides the following support for Jakarta Data:
+
+* Coding assistance for repositories: completion and validation of method names based on the entity class, validation of method parameters based on the method name
+
+* Execution of repository methods in the [JPA Console](https://www.jetbrains.com/help/idea/using-jpa-console.html.md)
+
+* Navigation between repositories in the [Beans tool window](https://www.jetbrains.com/help/idea/beans-tool-window.html.md)
+
+* Assistance for [Jakarta Data Query Language (JDQL)](https://jakarta.ee/specifications/data/1.0/jakarta-data-1.0#_jakarta_data_query_language): syntax highlighting, autocompletion of statements based on the entity class, and validation of statements
+
+<a id="enable-plugin"></a>
+
+Procedure: Enable the Jakarta EE: Data plugin
+
+> **Note:**
+> The Jakarta EE: Data plugin is not available in IntelliJ IDEA without the Ultimate subscription.
+
+This functionality relies on the [Jakarta EE: Data](https://plugins.jetbrains.com/plugin/25287)  plugin, which  is bundled and enabled in IntelliJ IDEA   Ultimate by default. If the relevant features are not available, make sure that you did not disable the plugin.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Plugins`.
+
+2. Find the Jakarta EE: Data plugin and click Enable.
+
+<a id="add-jakarta-data-to-project"></a>
+
+## Add Jakarta Data to your project
+
+To enable Jakarta Data support in IntelliJ IDEA, you need to add its API to your project dependencies. It provides the annotations, interfaces, and keywords you need to declare repositories and repository methods. However, for these repositories to be functional, you also need the following dependencies:
+
+* An API that provides annotations for entities, for example [Jakarta Persistence (JPA)](https://jakarta.ee/specifications/persistence/) or [Jakarta NoSQL](https://jakarta.ee/specifications/nosql/). You need this to define the entity classes that your repository methods will operate on.
+
+* An implementation library. It implements your repository methods, manages the lifecycle of your entities, and handles the communication with your database. This is what turns your abstract repository methods into actual database operations. > **Tip:** > You can find a list of all compatible implementations on the [official Jakarta Data website](https://jakarta.ee/specifications/data/1.0/#compatible-implementations).
+
+In this guide, we use the following dependency combinations based on whether the database is [relational](https://en.wikipedia.org/wiki/Relational_database) or [non-relational](https://en.wikipedia.org/wiki/NoSQL):
+
+| Database type | APIs | Implementation |
+| --- | --- | --- |
+|    Relational    | Jakarta Data + Jakarta Persistence (JPA)  | [Hibernate](https://docs.hibernate.org/orm/7.2/repositories/html_single/) |
+|    Non-relational    | Jakarta Data + Jakarta NoSQL | [Eclipse JNoSQL](https://www.jnosql.org) |
+
+<a id="create-new-project"></a>
+
+Procedure: Create a new Jakarta EE project with Jakarta Data
+
+1. Open the New Project wizard:
+
+* If you are on the Home screen, select `![Plus sign](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.icons.expui.general.add.svg) New | ![Folder icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.icons.expui.nodes.folder.svg) Project…`.
+
+* If you have another project open, go to `File | New | Project`.
+
+2. From the Generators list on the left, select ![Jakarta EE logo](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.java.ultimate.icons.icons.javaee.newui.jakartaEE.svg) Jakarta EE.
+
+![First step of the Jakarta EE project wizard](https://resources.jetbrains.com/help/img/idea/2026.3/jakarta_new_project_step_1_web.png)
+
+3. Set up the
+
+[Jakarta EE project settings](https://www.jetbrains.com/help/idea/new-project-wizard.html.md#java-ee).
+
+> **Note:**
+> When selecting a JDK, note that Jakarta Data requires Java 17 or later.
+
+When you are ready, click Next.
+
+4. From the Version drop-down list, select
+
+the Jakarta EE version you want to use.
+
+> **Note:**
+> The earliest version that supports Jakarta Data is Jakarta EE 11.
+
+5. From the Dependencies list, select Data. Then, depending on the database type, select the following items:
+
+* Relational: Persistence (JPA) and Hibernate.
+
+* Non-relational: NoSQL. You will need to [add Eclipse JNoSQL manually](#add-to-existing-project) after you create the project.
+
+![New Jakarta EE project with JPA and Hibernate](https://resources.jetbrains.com/help/img/idea/2026.3/java_enterprise_new_project_step_2_jakartadata.png)
+
+6. Click Create.
+
+For more information about creating Jakarta EE projects, such as how to set up an application server, refer to [Tutorial: Your first Jakarta EE application](https://www.jetbrains.com/help/idea/creating-and-running-your-first-jakarta-ee-application.html.md).
+
+<a id="add-to-existing-project"></a>
+
+Procedure: Add Jakarta Data to an existing project
+
+1. Open the build file in the editor (`pom.xml` or `build.gradle` depending on the [build tool](https://www.jetbrains.com/help/idea/build-tools.html.md) used in your project).
+
+2. Depending on the database type, add the following dependencies:
+
+Maven:
+
+Relational databases
+: ```XML
+: <!-- Jakarta Data specification -->
+: <dependency>
+: <groupId>jakarta.data</groupId>
+: <artifactId>jakarta.data-api</artifactId>
+: <version>1.0.1</version>
+: </dependency>
+:
+: <!-- Jakarta Persistence specification -->
+: <dependency>
+: <groupId>jakarta.persistence</groupId>
+: <artifactId>jakarta.persistence-api</artifactId>
+: <version>3.2.0</version>
+: </dependency>
+:
+: <!-- Implementation (Hibernate) -->
+: <dependency>
+: <groupId>org.hibernate.orm</groupId>
+: <artifactId>hibernate-core</artifactId>
+: <version>7.4.5.Final</version>
+: </dependency>
+:
+: ```
+:
+:
+:
+:
+:
+: Hibernate may require additional dependencies. Refer to the [official documentation](https://docs.hibernate.org/orm/7.4/repositories/html_single/#configuration-integration) for guidance.
+
+Non-relational databases
+: ```XML
+:
+: <!-- Jakarta Data specification -->
+: <dependency>
+: <groupId>jakarta.data</groupId>
+: <artifactId>jakarta.data-api</artifactId>
+: <version>1.0.1</version>
+: </dependency>
+:
+: <!-- Jakarta NoSQL specification -->
+: <dependency>
+: <groupId>jakarta.nosql</groupId>
+: <artifactId>jakarta.nosql-api</artifactId>
+: <version>1.0.1</version>
+: </dependency>
+:
+: <!-- Implementation (Eclipse JNoSQL) -->
+: <dependency>
+: <groupId>org.eclipse.jnosql.mapping</groupId>
+: <artifactId>jnosql-mapping-document</artifactId>
+: <version>1.1.12</version>
+: </dependency>
+:
+: ```
+:
+:
+:
+: Different NoSQL databases require different Eclipse JNoSQL dependencies. Refer to the [official documentation](https://github.com/eclipse-jnosql/jnosql?tab=readme-ov-file#getting-started) for guidance.
+
+Gradle (Groovy):
+
+Relational databases
+: ```GROOVY
+: // Jakarta Data specification
+: implementation('jakarta.data:jakarta.data-api:1.0.1')
+:
+: // Jakarta Persistence specification
+: implementation('jakarta.persistence:jakarta.persistence-api:3.2.0')
+:
+: // Implementation (Hibernate)
+: implementation('org.hibernate.orm:hibernate-core:7.4.5.Final')
+: ```
+:
+:
+:
+:
+:
+: Hibernate may require additional dependencies. Refer to the [official documentation](https://docs.hibernate.org/orm/7.4/repositories/html_single/#configuration-integration) for guidance.
+
+Non-relational databases
+: ```GROOVY
+: // Jakarta Data specification
+: implementation('jakarta.data:jakarta.data-api:1.0.1')
+:
+: // Jakarta NoSQL specification
+: implementation('jakarta.nosql:jakarta.nosql-api:1.0.1')
+:
+: // Implementation (Eclipse JNoSQL)
+: implementation('org.eclipse.jnosql.mapping:jnosql-mapping-document:1.1.12')
+: ```
+:
+:
+:
+: Different NoSQL databases require different Eclipse JNoSQL dependencies. Refer to the [official documentation](https://github.com/eclipse-jnosql/jnosql?tab=readme-ov-file#getting-started) for guidance.
+
+Gradle (Kotlin):
+
+Relational databases
+: ```KOTLIN
+: // Jakarta Data specification
+: implementation("jakarta.data:jakarta.data-api:1.0.1")
+:
+: // Jakarta Persistence specification
+: implementation("jakarta.persistence:jakarta.persistence-api:3.2.0")
+:
+: // Implementation (Hibernate)
+: implementation("org.hibernate.orm:hibernate-core:7.4.5.Final")
+: ```
+:
+:
+:
+:
+:
+: Hibernate may require additional dependencies. Refer to the [official documentation](https://docs.hibernate.org/orm/7.4/repositories/html_single/#configuration-integration) for guidance.
+
+Non-relational databases
+: ```KOTLIN
+: // Jakarta Data specification
+: implementation("jakarta.data:jakarta.data-api:1.0.1")
+:
+: // Jakarta NoSQL specification
+: implementation("jakarta.nosql:jakarta.nosql-api:1.0.1")
+:
+: // Implementation (Eclipse JNoSQL)
+: implementation("org.eclipse.jnosql.mapping:jnosql-mapping-document:1.1.12")
+: ```
+:
+:
+:
+: Different NoSQL databases require different Eclipse JNoSQL dependencies. Refer to the [official documentation](https://github.com/eclipse-jnosql/jnosql?tab=readme-ov-file#getting-started) for guidance.
+
+3. Press `Ctrl+Shift+O` to import the changes.
+
+For more information about working with build tools, refer to [Maven](https://www.jetbrains.com/help/idea/maven-support.html.md) or [Gradle](https://www.jetbrains.com/help/idea/gradle.html.md).
+
+<a id="create-repository"></a>
+
+## Create a Jakarta Data repository
+
+Jakarta Data repositories are interfaces annotated with `@Repository` that declare database operations on entities, such as finding, inserting, updating, or deleting them. Typically, one repository manages a single entity class.
+
+Procedure:
+
+1. Open the Project tool window ([ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow")) and go to the package where you want to create the repository.
+
+2. Right-click the package and select `New | Java Class`.
+
+3. In the New Java Class popup, select Interface, name the repository, and press Enter.
+
+4. Annotate the interface declaration with `@Repository`. If prompted, import the class.
+
+![Created interface with a Repository annotation and import](https://resources.jetbrains.com/help/img/idea/2026.3/jakarta_data_repository_created.png)
+
+Now IntelliJ IDEA recognizes the interface as a Jakarta Data repository and can provide coding assistance.
+
+5. (Optional) Extend one of Jakarta Data's built-in repositories:
+
+* [DataRepository](https://jakarta.ee/specifications/platform/11/apidocs/jakarta/data/repository/datarepository): Lets you specify the entity class and its ID type but does not provide any predefined methods.
+
+* [BasicRepository](https://jakarta.ee/specifications/platform/11/apidocs/jakarta/data/repository/basicrepository): Extends `DataRepository` with basic methods for finding, saving, and deleting entities.
+
+* [CrudRepository](https://jakarta.ee/specifications/platform/11/apidocs/jakarta/data/repository/crudrepository): Extends `BasicRepository` with additional methods for updating and inserting entities.
+
+After you create a repository, you can start declaring methods. Note that for Jakarta Data to recognize what type of database operation a method represents, you need to use one of its supported declaration patterns: an annotation (for example, `@Find`) or a specific prefix in the method name (for example, `findByName`). To learn more about declaring repository methods, refer to the [Jakarta Data API documentation](https://jakarta.ee/specifications/data/1.0/apidocs/jakarta.data/module-summary.html).
+
+<a id="run-repository-methods"></a>
+
+## Run repository methods
+
+If your project uses Jakarta Data with [Jakarta Persistence](https://www.jetbrains.com/help/idea/jakarta-persistence-jpa.html.md), IntelliJ IDEA lets you test your repository methods without having to launch the whole application. Instead, you can invoke a dedicated action that translates a method into a database query and executes it in the [JPA Console](https://www.jetbrains.com/help/idea/using-jpa-console.html.md).
+
+> **Note:**
+> This feature cannot be used for queries that accept entities as parameters.
+
+The following method types are supported:
+
+* Methods where the query is [derived from the method name](https://jakarta.ee/specifications/data/1.0/jakarta-data-addendum-1.0.html)
+
+* Methods annotated with `@Query` that define explicit JPQL or JDQL queries
+
+* Methods annotated with `@Find`
+
+The JPA Console runs the queries against a data source from the [Database](https://www.jetbrains.com/help/idea/database-tool-window.html.md) tool window. If there is more than one data source, the IDE
+
+checks which one is assigned to the persistence unit in the [Persistence](https://www.jetbrains.com/help/idea/persistence-tool-window.html.md) tool window.
+
+If IntelliJ IDEA cannot determine which data source to use, you will be prompted to select one.
+
+> **Warning:**
+> When you run a query in the JPA Console, it is immediately executed and committed to the database. You cannot preview the changes or roll them back.  Make sure to use a database where your queries are safe to run.
+
+<a id="run-Jakarta-data-query-methods-from-the-gutter"></a>
+
+Procedure: Run a Jakarta Data query method from the gutter
+
+1. Open a Jakarta Data repository in the editor.
+
+2. In the gutter, click  ![Console icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.database.icons.expui.consoleRun.svg) Run Query in Console
+
+next to a query method.
+
+3. If the query accepts parameters, the [Parameters](https://www.jetbrains.com/help/idea/using-jpa-console.html.md#parameters-dialog) dialog opens. Specify their values and click Execute (or press [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEnter")).
+
+The JPA Console executes the query and [displays its results](https://www.jetbrains.com/help/idea/using-jpa-console.html.md#jpa-console-reference)  .
+
+![Running a Jakarta Data repository method in the JPA Console using the gutter icon and filling out the parameter values](https://resources.jetbrains.com/help/img/idea/2026.3/jakarta_data_run_query_in_jpa_console.gif)
+
+<a id="jdql-queries"></a>
+
+## Working with JDQL queries
+
+[Jakarta Data Query Language (JDQL)](https://jakarta.ee/specifications/data/1.0/jakarta-data-1.0#_jakarta_data_query_language) lets you write explicit queries for repository methods as an alternative to querying by method name or using other annotations. When you type JDQL inside a `@Query` annotation, IntelliJ IDEA automatically recognizes it, suggests field names based on the entity class, and validates the query statements.
+
+![releaseYear field gets suggested while writing a JDQL query](https://resources.jetbrains.com/help/img/idea/2026.3/jdql_field_suggestion.png)
+
+<a id="edit-JDQL-query"></a>
+
+Procedure: Edit JDQL in a dedicated editor
+
+Opening JDQL in a dedicated editor helps you focus on your query without the surrounding code. This can be useful if your query is complex or spans multiple lines.
+
+1. Place the caret at the JDQL query.
+
+2. Press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions") (or click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.codeInsight.intentionBulb.svg) Show Context Actions) and select Edit Jakarta Data QL Fragment.
+
+IntelliJ IDEA opens the query in a fragment editor.
+
+![JDQL query in a dedicated fragment editor](https://resources.jetbrains.com/help/img/idea/2026.3/jdql_fragment_editor.png)
+

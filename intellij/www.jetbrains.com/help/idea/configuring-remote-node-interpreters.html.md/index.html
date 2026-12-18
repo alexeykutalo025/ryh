@@ -1,0 +1,404 @@
+# Configuring remote Node.js runtimes
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> Required plugins:
+>
+>
+>
+> `JavaScript and TypeScript`, `Node.js`, `Node.js Remote Interpreter` -    the plugins are bundled with IntelliJ IDEA and enabled by default.
+
+In IntelliJ IDEA, you need to configure a remote Node.js runtime when you want to develop, test, lint, run and debug your application on Node.js installed on a remote host or in a virtual environment.
+
+Remote Node.js runtimes are configured in the Configure Node.js Remote Runtime dialog. You can open this dialog from the [JavaScript Runtime](https://www.jetbrains.com/help/idea/javascript-runtime.html.md) page of the Settings dialog or later,  when you create or edit a Node.js run/debug configuration for running or debugging your application in a remote environment.
+
+The recommended way is to configure a remote Node.js runtime in the Settings dialog. In this case you can set the runtime and the associated package manager as default for your project.
+
+A remote Node.js runtime that you configure right in the Node.js run/debug configuration can be used only with this run/debug configuration.
+
+<a id="ws_node_install_node_js_in_remote_environment"></a>
+
+## Install Node.js in a remote environment
+
+When you open a file that requires Node.js in a remote environment without a Node.js runtime configured, IntelliJ IDEA suggests downloading it. Select the required runtime version and the location to install it in.
+
+![Install Node.js in a remote environment](https://resources.jetbrains.com/help/img/idea/2026.3/ws_node_install_node_js_in_remote_environment.png)
+
+<a id="ws_node_remote_interpreter_via_ssh"></a>
+
+## Remote Node.js runtime on a host accessible through SSH connection
+
+<a id="ws_node_remote_interpreter_via_ssh_before_you_start"></a>
+
+Procedure: Before you start
+
+1. Make sure the  JavaScript and TypeScript plugin is enabled in the settings.   Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Plugins`.  In the search field, type JavaScript and TypeScript. For more information about plugins, refer to [Managing plugins](https://www.jetbrains.com/help/idea/managing-plugins.html.md).
+
+2. Install the Node.js, Node.js Remote Interpreter, and FTP/SFTP/WebDAV Connectivity plugins on the Settings | Plugins page as described in [Installing plugins from
+JetBrains Marketplace](https://www.jetbrains.com/help/idea/managing-plugins.html.md#install_plugin_from_repo).     The plugins are available only in IntelliJ IDEA with the Ultimate subscription.
+
+3. Configure access to an SSH server on the target remote host as described in [Create SSH configurations](https://www.jetbrains.com/help/idea/create-ssh-configurations.html.md) and make sure this server is running.
+
+Node.js runtime via SSH are configured in the Configure Node.js Remote Runtime dialog. You can open this dialog from the [JavaScript Runtime](https://www.jetbrains.com/help/idea/javascript-runtime.html.md) page of the Settings dialog or later,  when you [create or edit a Node.js
+run/debug configuration](#ws_node_configure_remote_interpreter_ssh_run_configuration) for running or debugging your application.
+
+The recommended way is to configure a remote Node.js runtime in the Settings dialog. In this case you can set the runtime and the associated package manager as default for your project.
+
+A remote Node.js runtime that you configure right in the Node.js run/debug configuration can be used only with this run/debug configuration.
+
+<a id="ws_node_remote_interpreter_via_ssh_settings_dialog"></a>
+
+Procedure: Configure a remote Node.js runtime via SSH in the Settings dialog
+
+1. Open the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")) and go to `Languages & Frameworks | JavaScript Runtime`.
+
+2. Click ![the Browse button](https://resources.jetbrains.com/help/img/idea/2026.3/app.general.ellipsis.svg) next to the Node runtime field.
+
+![Add runtime - Browse button](https://resources.jetbrains.com/help/img/idea/2026.3/ws_node_interpreter_from_settings_browse_button.png)
+
+3. In the [Node.js Runtimes](https://www.jetbrains.com/help/idea/node-js-interpreters.html.md) dialog with a list of all the currently configured runtimes, click ![the Add button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) on the toolbar and select  Add Remote from the context menu .
+
+![Configure Node.js runtime via SSH: Add Remote](https://resources.jetbrains.com/help/img/idea/2026.3/ws_node_interpreter_from_settings_docker_add_remote.png)
+
+4. In the [Configure Node.js Remote
+Runtime dialog](https://www.jetbrains.com/help/idea/configure-node-js-remote-interpreter.html.md) that opens, select SSH.
+
+5. Select an SSH configuration to use.
+
+![Configure remote Node.js runtime via SSH: select SSH configuration](https://resources.jetbrains.com/help/img/idea/2026.3/ws_configure_remote_node_interpreter_ssh_select_ssh_configuration.png)
+
+Alternatively, click ![the Browse button](https://resources.jetbrains.com/help/img/idea/2026.3/app.general.ellipsis.svg) and create a new SSH configuration as described in [Create SSH
+configurations](https://www.jetbrains.com/help/idea/create-ssh-configurations.html.md).
+
+6. Click OK to return to the Node.js Runtimes dialog where the new runtime is added to the list.
+
+![Remote Runtimes dialog: the new Node.js runtime via SSH added to the list](https://resources.jetbrains.com/help/img/idea/2026.3/ws_node_node_configure_interpreter_remote_interpreters_dialog_ssh_node_added.png)
+
+7. To set the newly configured runtime as the project default, select it in the list and click OK to return to the JavaScript Runtime dialog.
+
+IntelliJ IDEA automatically uses this interpreter every time you select the `Project` alias from Node runtime lists, for example, when creating run/debug configurations.
+
+To use the package manager associated with the new runtime for managing your project dependencies, set this package manager as default in your project. To do that, specify the location of the package manager in the Package manager field.
+
+The default location for npm executable is `/usr/local/lib/node_modules/npm`.
+
+![Configure Node.js runtime via SSH: set as default project interpreter](https://resources.jetbrains.com/help/img/idea/2026.3/ws_node_interpreter_from_settings_ssh_default_project_interpreter_and_package_manager.png)
+
+<a id="ws_node_configure_remote_interpreter_ssh_run_configuration"></a>
+
+Procedure: Configure a remote Node.js runtime via SSH in a run/debug configuration
+
+1. Go to `Run | Edit Configurations`. In the Edit Configuration dialog that opens, click ![the Add New Configuration button ](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) on the toolbar and select Node.js from the context menu.  The [Run/Debug Configuration: Node.js](https://www.jetbrains.com/help/idea/run-debug-configuration-node-js.html.md) dialog opens.
+
+2. Click ![the Browse button](https://resources.jetbrains.com/help/img/idea/2026.3/app.general.ellipsis.svg) next to the Node runtime field .
+
+![Node.js run/debug configuration: file specified](https://resources.jetbrains.com/help/img/idea/2026.3/ws_node_ssh_configure_interpreter_run_configuration_new.png)
+
+The [Node.js Runtimes](https://www.jetbrains.com/help/idea/node-js-interpreters.html.md) dialog opens.
+
+3. Click ![the Add button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) on the toolbar and select Add Remote from the context menu.
+
+![Node.js via SSH: run/debug configuration, configure runtime, select Add Remote](https://resources.jetbrains.com/help/img/idea/2026.3/ws_node_ssh_run_configuration_add_remote_new.png)
+
+4. Configure a remote Node.js runtime via SSH [as described above](#ws_node_ssh_configure_remote_interpreter_preferences_remote_interpreters_dialog).
+
+<a id="ws_node_configure_remote_node_interpreter_docker"></a>
+
+## Remote Node.js runtime in a Docker container
+
+<a id="ws_node_with_docker_before_you_start"></a>
+
+Procedure: Before you start
+
+1. Install and enable the Node.js Remote Interpreter plugin on the Settings | Plugins page, as described in [Installing plugins from
+JetBrains Marketplace](https://www.jetbrains.com/help/idea/managing-plugins.html.md#install_plugin_from_repo).
+
+2. Make sure the Node.js and Docker required plugins are enabled on the Settings | Plugins page. For more information, refer to [Plugins](https://www.jetbrains.com/help/idea/managing-plugins.html.md).
+
+3. Download, install, and configure Docker as described in [Docker](https://www.jetbrains.com/help/idea/docker.html.md).
+
+Node.js runtimes in Docker are configured in the Configure Node.js Remote Runtime dialog. You can open this dialog from the [JavaScript Runtime](https://www.jetbrains.com/help/idea/javascript-runtime.html.md) page of the Settings dialog or later,  when you [create or edit a Node.js
+run/debug configuration](#ws_node_configure-remote_interpreter_docker_run_configuration) for running or debugging your application in Docker.
+
+The recommended way is to configure a remote Node.js runtime in the Settings dialog. In this case you can set the runtime and the associated package manager as default for your project.   As a result, you can not only run and debug your app with configured Node.js runtime in Docker but also manage your project dependencies, run tests, and lint your code.
+
+A remote Node.js runtime that you configure right in the Node.js run/debug configuration can be used only with this run/debug configuration.
+
+Procedure: Configure a Node.js runtime in the Settings dialog
+
+1. Go to `Run | Edit Configurations`. In the Edit Configuration dialog that opens, click ![the Add New Configuration button ](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) on the toolbar and select Node.js from the context menu.
+
+In the [Run/Debug Configuration: Node.js](https://www.jetbrains.com/help/idea/run-debug-configuration-node-js.html.md) dialog that opens, click ![the Browse button](https://resources.jetbrains.com/help/img/idea/2026.3/app.general.ellipsis.svg) next to the Node runtime field.
+
+2. In the [Node.js Runtimes](https://www.jetbrains.com/help/idea/node-js-interpreters.html.md) dialog with a list of all the currently configured runtimes, click ![the Add button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) on the toolbar and select  Add Remote from the context menu .
+
+3. In the [Configure Node.js Remote
+Runtime dialog](https://www.jetbrains.com/help/idea/configure-node-js-remote-interpreter.html.md) that opens, select the Docker option.
+
+1.
+
+In the Server field,   specify the Docker configuration to use. For more information, refer to  [Configure the Docker daemon connection settings](https://www.jetbrains.com/help/idea/docker.html.md#connect_to_docker). Select a configuration from the list or click ![the Browse button](https://resources.jetbrains.com/help/img/idea/2026.3/app.general.ellipsis.svg)  and create a new configuration on the [Docker page](https://www.jetbrains.com/help/idea/settings-docker.html.md) that opens.
+
+2.  In the Image name field,     specify the base Docker image to use. Choose one of the previously downloaded or your custom images from the list or type the image name manually, for example, `node:argon` or `mhart/alpine-node`.
+
+When you later launch the run configuration, Docker will search for the specified image on your machine. If the search fails, the image will be downloaded from the [Docker Official Images](https://hub.docker.com/_/node/) repository on the [Docker Registry page](https://www.jetbrains.com/help/idea/settings-docker-registry.html.md).
+
+3.  The Node.js runtime path field shows the location of the default Node.js runtime from the specified image.
+
+4.  When you click OK, IntelliJ IDEA closes the Configure Node.js Remote Interpreter dialog and brings you to the [Node.js Runtimes](https://www.jetbrains.com/help/idea/node-js-interpreters.html.md) dialog where the new runtime configuration is added to the list. Click OK to return to the run configuration.
+
+<a id="ws_node_configure-remote_interpreter_docker_run_configuration"></a>
+
+Procedure: Configure a Node.js runtime in the Node.js run/debug configuration
+
+1. Go to `Run | Edit Configurations`. In the Edit Configuration dialog that opens, click ![the Add New Configuration button ](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) on the toolbar and select Node.js from the context menu.  The [Run/Debug Configuration: Node.js](https://www.jetbrains.com/help/idea/run-debug-configuration-node-js.html.md) dialog opens.
+
+2. Click ![the Browse button](https://resources.jetbrains.com/help/img/idea/2026.3/app.general.ellipsis.svg) next to the Node runtime field . The [Node.js Runtimes](https://www.jetbrains.com/help/idea/node-js-interpreters.html.md) dialog opens.
+
+3. Click ![the Add button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) on the toolbar and select Add Remote from the context menu.
+
+![Node.js with Docker: run/debug configuration, configure runtime, select Add Remote](https://resources.jetbrains.com/help/img/idea/2026.3/ws_node_docker_run_configuration_add_remote.png)
+
+4. Configure a remote Node.js runtime [as described above](#ws_node_docker_configure_remote_interpreter_preferences_remote_interpreters_dialog).
+
+<a id="ws_node_with_docker_compose"></a>
+
+## Using a remote Node.js runtime in a Docker container with a Docker Compose definition
+
+With [Docker Compose](https://docs.docker.com/compose/overview/), you can run a Node.js server and your application code as separate services. Each service can be scaled by adding more containers if necessary. This enables you to perform efficient development and testing in a dynamic environment that is similar to production one.
+
+<a id="ws_node_with_docker_compose_before_you_start"></a>
+
+Procedure: Before you start
+
+1. Install and enable the Node.js Remote Interpreter plugin on the Settings | Plugins page, as described in [Installing plugins from
+JetBrains Marketplace](https://www.jetbrains.com/help/idea/managing-plugins.html.md#install_plugin_from_repo).
+
+2. Make sure the Node.js and Docker required plugins are enabled on the Settings | Plugins page. For more information, refer to [Plugins](https://www.jetbrains.com/help/idea/managing-plugins.html.md).
+
+3. Download, install, and configure Docker as described in [Docker](https://www.jetbrains.com/help/idea/docker.html.md).
+
+Node.js runtimes in multi-container Docker application are configured in the Configure Node.js Remote Runtime dialog. You can open this dialog from the [JavaScript Runtime](https://www.jetbrains.com/help/idea/javascript-runtime.html.md) page of the Settings dialog or later,  when you create or edit a Node.js
+run/debug configuration for running or debugging your application in a Vagrant environment.
+
+The recommended way is to configure a remote Node.js runtime in the Settings dialog. In this case you can set the runtime and the associated package manager as default for your project.   As a result, you can not only run and debug your app with configured Node.js runtime in Docker but also manage your project dependencies, run tests, and lint your code.  See [npm, pnpm, and yarn with Docker](https://www.jetbrains.com/help/idea/node-with-docker.html.md#ws_node_docker_manage_dependencies), [Test your application](https://www.jetbrains.com/help/idea/node-with-docker.html.md#ws_node_docker_test_app), and [ESLint with Docker](https://www.jetbrains.com/help/idea/node-with-docker.html.md#ws_node_docker_lint) below.
+
+A remote Node.js runtime that you configure right in the Node.js run/debug configuration can be used only with this run/debug configuration.
+
+<a id="ws_node_docker_compose_configure_interpreter_settings_dialog_steps"></a>
+
+Procedure:
+
+1. Open the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")) and go to `Languages & Frameworks | JavaScript Runtime`.
+
+2. Click ![the Browse button](https://resources.jetbrains.com/help/img/idea/2026.3/app.general.ellipsis.svg) next to the Node runtime field.
+
+![Add runtime - Browse button](https://resources.jetbrains.com/help/img/idea/2026.3/ws_node_interpreter_from_settings_browse_button.png)
+
+3. In the [Node.js Runtimes](https://www.jetbrains.com/help/idea/node-js-interpreters.html.md) dialog with a list of all the currently configured runtimes, click ![the Add button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) on the toolbar and select  Add Remote from the context menu .
+
+![Configure Node.js runtime in Docker container: Add Remote](https://resources.jetbrains.com/help/img/idea/2026.3/ws_node_interpreter_from_settings_docker_add_remote.png)
+
+4. In the [Configure Node.js Remote
+Runtime dialog](https://www.jetbrains.com/help/idea/configure-node-js-remote-interpreter.html.md) that opens, select Docker Compose.
+
+5. From the Server list, select the Docker configuration to use.
+
+![Configure a Node.js runtime via Docker Compose: select the Docker Server](https://resources.jetbrains.com/help/img/idea/2026.3/ws_node_interpreter_from_settings_docker_compose_docker_server.png)
+
+Alternatively, click New next to the field and configure a Docker server as described in [Enable Docker support](https://www.jetbrains.com/help/idea/docker.html.md#connect_to_docker).
+
+6. In the Configuration files field, specify the `docker-compose` configuration files to use. Click Browse and create a list of configuration files in the Docker Compose Configuration Files dialog that opens.
+
+![Configure a Node.js runtime via Docker Compose: configuration files](https://resources.jetbrains.com/help/img/idea/2026.3/ws_node_interpreter_from_settings_docker_compose_configuration_files.png)
+
+7. From the Service list, select the service to use:
+
+![Configure Node.js runtime via Docker Compose: select service](https://resources.jetbrains.com/help/img/idea/2026.3/ws_node_interpreter_from_settings_docker_compose_select_service.png)
+
+8. Click OK to return to the Node.js Runtimes dialog where the new runtime is added to the list.   To set the newly configured runtime as the project default, select it in the list and click OK to return to the JavaScript Runtime dialog.
+
+![Remote Runtimes dialog: the new Node.js runtime in Docker added to the list](https://resources.jetbrains.com/help/img/idea/2026.3/ws_node_configure_interpreter_docker_compose_added.png)
+
+IntelliJ IDEA automatically uses this interpreter every time you select the `Project` alias from Node runtime lists, for example, when creating run/debug configurations.
+
+To use the package manager associated with the new runtime for managing your project dependencies, set this package manager as default in your project. To do that, specify the location of the package manager in the Package manager field.  Learn more from [Specify the default Node.js runtime and package manager in a project](https://www.jetbrains.com/help/idea/node-with-docker-compose.html.md#ws_node_docker_specify_default_project_interpreter_and_package_manager).
+
+<a id="ws_node_docker_specify_default_project_interpreter_and_package_manager"></a>
+
+### Specify the default Node.js runtime and package manager in a project
+
+IntelliJ IDEA automatically uses the default project interpreter every time you select the `Project` alias from Node runtime lists, for example, when creating run/debug configurations.
+
+The default project package manager is used automatically for managing dependencies, for example, when you run `<package manager> install` from a `package.json` file or install third-party tools, such as ESLint, Prettier, and so on.
+
+<a id="ws_node_docker_specify_default_project_interpreter_and_package_manager_steps"></a>
+
+Procedure:
+
+1. Open the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")) and go to `Languages & Frameworks | JavaScript Runtime`.
+
+2. Make sure Node.js is selected in the Preferred runtime list.
+
+![Select preferred runtime](https://resources.jetbrains.com/help/img/idea/2026.3/ws_node_docker_specify_default_project_interpreter_and_package_manager_steps_select_preferred_runtime.png)
+
+3. From the Node runtime list, select the configuration to use by default in the current project.
+
+![Select default Node.js configuration](https://resources.jetbrains.com/help/img/idea/2026.3/ws_node_docker_specify_default_project_interpreter_and_package_manager_steps_select_default_runtime.png)
+
+4. From the Package manager list, select the alias associated with the package manager to use. IntelliJ IDEA detects its location automatically.
+
+![Settings: newly configured remote Node.js runtime selected as default](https://resources.jetbrains.com/help/img/idea/2026.3/ws_node_interpreter_from_settings_docker_compose_default_project_interpreter_and_package_manager_detected.png)
+
+Alternatively, specify the location of the required package manager manually.
+
+* The default location for npm executable is `/usr/local/lib/node_modules/npm`.
+
+* The default location for pnpm depends on the installation method: 1. `/usr/local/lib/node_modules/pnpm` for installation through npm. 2. `/usr/local/pnpm-global/<version>/node_modules/pnpm` for installation through curl (`curl -f https://get.pnpm.io/<version>.js | node - add --global pnpm`). Learn more from the [pnpm official website](https://pnpm.io/installation).
+
+* The default location for yarn is `/opt/yarn-<version>5`, for example, `/opt/yarn-v1.22.5`.
+
+<a id="ws_node_docker_compose_create_run_configuration"></a>
+
+### Configure a Node.js runtime with a Docker Compose definition in the Node.js run/debug configuration
+
+<a id="ws_node_docker_compose_create_run_configuration_steps"></a>
+
+Procedure:
+
+1. Go to `Run | Edit Configurations`. In the Edit Configuration dialog that opens, click ![the Add New Configuration button ](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) on the toolbar and select Node.js from the context menu.  The [Run/Debug Configuration: Node.js](https://www.jetbrains.com/help/idea/run-debug-configuration-node-js.html.md)  dialog opens.
+
+2. In the File field, specify the path to the main file of the application that starts it (for example, `bin/www` for [Express](http://expressjs.com/) applications).
+
+![Node.js run/debug configuration: JavaScript file specified](https://resources.jetbrains.com/help/img/idea/2026.3/ws_node_docker_compose_run_configuration_js_file_specified.png)
+
+3. If necessary, specify some optional settings as described in [Running and debugging Node.js applications](https://www.jetbrains.com/help/idea/running-and-debugging-node-js.html.md#ws_node_run_config_optionally).
+
+4. From the Node runtime list, select the relevant remote Node.js runtime via Docker Compose.
+
+![Node.js with Docker Compose: run/debug configuration, select interpreter](https://resources.jetbrains.com/help/img/idea/2026.3/ws_node_docker_compose_run_configuration_select_interpreter.png)
+
+Alternatively,  click ![the Browse button](https://resources.jetbrains.com/help/img/idea/2026.3/app.general.ellipsis.svg) next to the Node runtime field . and configure a remote Node.js runtime [as described above](https://www.jetbrains.com/help/idea/node-with-docker-compose.html.md#ws_node_docker_compose_configure_interpreter).
+
+![Node.js with Docker: run/debug configuration, configure runtime, select Add Remote](https://resources.jetbrains.com/help/img/idea/2026.3/ws_node_docker_compose_run_configuration_add_remote.png)
+
+5. In the Docker Compose area,  specify the commands and options to be passed to Docker Compose. Accept the default settings or click ![the Expand button](https://resources.jetbrains.com/help/img/idea/2026.3/app.general.expandComponent.svg) and specify custom ones, for example, custom Docker Compose flags, like `--rm` or `--service-ports`. Learn more from the [Docker official website](https://docs.docker.com/compose/reference/).
+
+Check the Command Preview.
+
+![Docker Compose area preview](https://resources.jetbrains.com/help/img/idea/2026.3/ws_node_docker_compose_run_configuration_docker_compose_area.png)
+
+<a id="ws_node_with_vagrant"></a>
+
+## Node.js runtime in a Vagrant instance
+
+With [Vagrant](https://www.vagrantup.com/), you can quickly bootstrap your Node.js application to run, debug, and profile it from IntelliJ IDEA.
+
+<a id="ws_node_with_vagrant_before_you_start"></a>
+
+Procedure: Before you start
+
+1. Install the Node.js, Node.js Remote Interpreter, and Vagrant plugins on the Settings | Plugins page as described in [Installing plugins from
+JetBrains Marketplace](https://www.jetbrains.com/help/idea/managing-plugins.html.md#install_plugin_from_repo).
+
+2. Make sure [Vagrant](https://www.vagrantup.com/downloads) and [Oracle's VirtualBox](https://www.virtualbox.org/) are downloaded, installed, and configured on your computer. For more information, refer to [Vagrant](https://www.jetbrains.com/help/idea/vagrant-support.html.md) .
+
+3. Make sure that the parent folders of the following executable files are added to the system PATH  variable:
+
+* `vagrant.bat` or `vagrant` from your Vagrant installation. This should be done automatically by the Vagrant installer.
+
+* `VBoxManage.exe` or `VBoxManage` from your Oracle's VirtualBox installation.
+
+Node.js runtimes in Vagrant environments are configured in the Configure Node.js Remote Runtime dialog. You can open this dialog from the [JavaScript Runtime](https://www.jetbrains.com/help/idea/javascript-runtime.html.md) page of the Settings dialog or later,  when you create or edit a Node.js
+run/debug configuration for running or debugging your application in a Vagrant environment.
+
+The recommended way is to configure a remote Node.js runtime in the Settings dialog. In this case you can set the runtime and the associated package manager as default for your project.
+
+A remote Node.js runtime that you configure right in the Node.js run/debug configuration can be used only with this run/debug configuration.
+
+<a id="ws_node_with_vagrant_settings_dialog_steps"></a>
+
+Procedure: Configure a Node.js runtime in the Settings dialog
+
+1. Open the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")) and go to `Languages & Frameworks | JavaScript Runtime`.
+
+2. Click ![the Browse button](https://resources.jetbrains.com/help/img/idea/2026.3/app.general.ellipsis.svg) next to the Node runtime field.
+
+![Add runtime - Browse button](https://resources.jetbrains.com/help/img/idea/2026.3/ws_node_interpreter_from_settings_browse_button.png)
+
+3. In the [Node.js Runtimes](https://www.jetbrains.com/help/idea/node-js-interpreters.html.md) dialog with a list of all the currently configured runtimes, click ![the Add button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) on the toolbar and select  Add Remote from the context menu .
+
+![Configure Node.js remote runtime in Vagrant instance: Add Remote](https://resources.jetbrains.com/help/img/idea/2026.3/ws_node_interpreter_from_settings_docker_add_remote.png)
+
+4. In the [Configure Node.js Remote
+Runtime dialog](https://www.jetbrains.com/help/idea/configure-node-js-remote-interpreter.html.md) that opens, select Vagrant.
+
+5. Specify the Vagrant instance folder that points at the environment you are going to use.
+
+Technically, it is the folder where the VagrantFile configuration file for the desired environment is located. Based on this setting, IntelliJ IDEA detects the Vagrant host and shows it as a link in the  Vagrant Host URL  read-only field.
+
+By default, the field shows the current project folder.
+
+6. In the Node.js runtime path field, specify the location of the Node.js executable file.
+
+![Configure remote Node.js runtime in Vagrant environment: specify instance folder and location of Node executable](https://resources.jetbrains.com/help/img/idea/2026.3/ws_node_interpreter_from_settings_vagrant.png)
+
+To locate the Node.js executable,    open your command-line shell or  the embedded Terminal ([ActivateTerminalToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateTerminalToolWindow"))  and type:
+
+```
+vagrant ssh
+whereis node
+exit
+```
+
+![Locate Node.js executable in a Vagrant environment](https://resources.jetbrains.com/help/img/idea/2026.3/ws_node_vagrant_init_node_location.png)
+
+7. Click OK to return to the Node.js Runtimes dialog where the new runtime is added to the list.
+
+8. To set the newly configured runtime as the project default, select it in the list and click OK to return to the JavaScript Runtime dialog.
+
+![Remote Runtimes dialog: the new Node.js runtime in a Vagrant environment added to the list](https://resources.jetbrains.com/help/img/idea/2026.3/ws_node_vagrant_configure_interpreter_run_configuration_remote_interpreters_dialog_vagrant_node_added.png)
+
+IntelliJ IDEA automatically uses this interpreter every time you select the `Project` alias from Node runtime lists, for example, when creating run/debug configurations.
+
+9. Specify the path to the package manager to use.
+
+![Configure remote Node.js runtime: package manager specified](https://resources.jetbrains.com/help/img/idea/2026.3/ws_node_interpreter_from_settings_vagrant_package_manage_specified.png)
+
+To locate the package manager,    open your command-line shell or  the embedded Terminal ([ActivateTerminalToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateTerminalToolWindow"))  and type:
+
+```
+vagrant ssh
+whereis <package manager>
+exit
+```
+
+![Locate a package manager in a Vagrant environment](https://resources.jetbrains.com/help/img/idea/2026.3/ws_node_vagrant_npm_location.png)
+
+<a id="ws_node_with_vagrant_run_config_steps"></a>
+
+Procedure: Configure a Node.js runtime in the Node.js run/debug configuration
+
+1. Go to `Run | Edit Configurations`. In the Edit Configuration dialog that opens, click ![the Add New Configuration button ](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) on the toolbar and select Node.js from the context menu.  The [Run/Debug Configuration: Node.js](https://www.jetbrains.com/help/idea/run-debug-configuration-node-js.html.md) dialog opens.
+
+2. Click ![the Browse button](https://resources.jetbrains.com/help/img/idea/2026.3/app.general.ellipsis.svg) next to the Node runtime field . The [Node.js runtimes](https://www.jetbrains.com/help/idea/node-js-interpreters.html.md) dialog opens.
+
+3. Click ![the Add button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) on the toolbar and select Add Remote from the context menu.
+
+4. Configure a remote Node.js runtime in a Vagrant environment [as described above](#ws_node_vagrant_configure_remote_interpreter_preferences_remote_interpreters_dialog).
+
+## See also
+
+### Procedures
+
+[Node.js](https://www.jetbrains.com/help/idea/developing-node-js-applications.html.md) [Vagrant](https://www.jetbrains.com/help/idea/vagrant-support.html.md)
+
+### Language and Framework-Specific Guidelines
+
+[Deploy files to a server](https://www.jetbrains.com/help/idea/deploying-applications.html.md)
+
+### Reference
+
+[Node.js Runtimes Dialog](https://www.jetbrains.com/help/idea/node-js-interpreters.html.md) [Deployment](https://www.jetbrains.com/help/idea/settings-deployment.html.md)
+

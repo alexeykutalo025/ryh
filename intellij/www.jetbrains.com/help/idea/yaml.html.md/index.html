@@ -1,0 +1,319 @@
+# YAML
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+IntelliJ IDEA enables you to work with YAML files (`.yml`, `.yaml`) and supports the following capabilities:
+
+* Syntax highlighting You can change [color settings](https://www.jetbrains.com/help/idea/configuring-colors-and-fonts.html.md) on the Editor | Color Scheme | YAML page of the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")).
+
+* [Code formatting](https://www.jetbrains.com/help/idea/reformat-and-rearrange-code.html.md) You can access code style settings related to YAML on the Editor | Code Style | YAML page of the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")).
+
+* [Inspections](https://www.jetbrains.com/help/inspectopedia/YAML.html) IntelliJ IDEA detects duplicated keys, unused [anchors](#anchors_and_aliases) in YAML documents, and so on.
+
+* [Code completion](https://www.jetbrains.com/help/idea/auto-completing-code.html.md) For example, you can use code completion for YAML documents that have the [JSON schema](#json_schema), or you can complete anchor aliases.
+
+* [Navigation and search](https://www.jetbrains.com/help/idea/navigating-through-the-source-code.html.md) For instance, you can navigate between [anchors and aliases](#anchors_and_aliases).
+
+* [Finding anchor usages](#find-usages)
+
+* [Rename refactorings](https://www.jetbrains.com/help/idea/rename-refactorings.html.md) (for example, for [anchors and aliases](#anchors_and_aliases))
+
+* [Typing handlers](#typing-handlers) IntelliJ IDEA maintains indentation, sequence markers, brackets, and quotes as you type.
+
+Let us explore some YAML-specific features available in the editor.
+
+<a id="anchors_and_aliases"></a>
+
+## Anchors and aliases
+
+IntelliJ IDEA supports working with anchors and aliases. If you specify a new anchor in the YAML file, the editor will show a warning that this anchor is not used by any node.
+
+![YAML: unused anchor warning](https://resources.jetbrains.com/help/img/idea/2026.3/yaml_unused_anchor_warning.png)
+
+The editor enables you now to [complete](https://www.jetbrains.com/help/idea/auto-completing-code.html.md) aliases for this anchor.
+
+![YAML: complete alias](https://resources.jetbrains.com/help/img/idea/2026.3/yaml_complete_alias.png)
+
+> **Note:**
+> You can [navigate](https://www.jetbrains.com/help/idea/navigating-through-the-source-code.html.md) from aliases to the anchor using the [Go to Declaration or Usages shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoDeclaration") shortcut.
+
+To quickly find usages of an anchor, place the caret on the anchor and press [Go to Declaration or Usages shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoDeclaration").
+
+![YAML: navigate to aliases](https://resources.jetbrains.com/help/img/idea/2026.3/yaml_navigate_aliases.png)
+
+IntelliJ IDEA supports the [rename refactoring](https://www.jetbrains.com/help/idea/rename-refactorings.html.md) for anchors and aliases: Place the caret on the anchor and press [Rename… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "RenameElement"). Alternatively, right-click the anchor and select `Refactor | Rename`.
+
+![renaming the YAML anchor](https://resources.jetbrains.com/help/img/idea/2026.3/yaml_rename_anchor.animated.gif)
+
+Use the Structure tool window ([ActivateStructureToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateStructureToolWindow")) to quickly navigate through YAML files. To show or hide elements of reused anchors in the  Structure  tool window, click ![View Options](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.show.svg) use  Aliased sub-trees .
+
+![YAML structure view](https://resources.jetbrains.com/help/img/idea/2026.3/yaml_structure_view.png)
+
+<a id="json_schema"></a>
+
+## JSON schemas
+
+IntelliJ IDEA supports code completion and inspections for YAML files using the JSON schema. IntelliJ IDEA can infer a schema automatically (based on the file location or structure), or you can [select it manually](#select-schema-for-file). For example, if you have GitHub Actions workflow files in the `.github/workflows` directory, IntelliJ IDEA will suggest completing its options based on the `github-workflow.json` schema automatically loaded from [schemastore.org](http://schemastore.org):
+
+![YAML: complete based on schema](https://resources.jetbrains.com/help/img/idea/2026.3/yaml_complete_github_actions.png)
+
+You can manage loading JSON schemas using the Languages & Frameworks | Schemas and DTDs | Remote JSON Schemas page   of the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")).
+
+If necessary, you can specify a path to the required schema file in Languages & Frameworks | Schemas and DTDs | JSON Schema Mappings.
+
+> **Tip:**
+> For more information about managing JSON schemas in IntelliJ IDEA, refer to [Use schemas from JSON Schema Store](https://www.jetbrains.com/help/idea/json.html.md#ws_json_using_schemas).
+
+<a id="select-schema-for-file"></a>
+
+Procedure: Select a JSON schema for a file
+
+You can specify a custom schema for a particular file.
+
+1. Click the schema switcher in the status bar.
+
+![Select schema for a file](https://resources.jetbrains.com/help/img/idea/2026.3/yaml_select_json_schema.png)
+
+2. In the list that opens, select one of the suggested schemas or click New Schema Mapping…. This will open the JSON Schema Mappings settings where you can specify a local or remote schema for your file.
+
+<a id="get-properties-from-schema"></a>
+
+Procedure: Get properties from a schema
+
+If IntelliJ IDEA detects a schema for your YAML file, you can quickly insert all of its properties into that file using a dedicated action, removing the need for manual typing.
+
+* If a schema contains required properties, and you want to insert only these particular properties, press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions") (Show Context Actions) anywhere in a file and select Add missing properties.
+
+* If you want to insert all properties available in the schema, press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions") ( Show Context Actions) anywhere in a file and select Fill in all properties from JSON schema.
+
+<a id="use-schema-keyword"></a>
+
+Procedure: Use $schema keyword
+
+You can also refer to a schema right in the file itself.
+
+1. At the top of the file, enter `# $schema:`.
+
+2. Start typing the name of a schema file. You will get completion for the names of schemas loaded from [schemastore.org](http://schemastore.org).
+
+If you want to use a local schema file, specify the path to it relative to the file where you want to use the schema, for example, `# $schema: ./my-schema.json`. This will enable the same coding assistance that you would have when you use a remote schema, including inspections, completion, and property filling actions.
+
+![Completion from local schema](https://resources.jetbrains.com/help/img/idea/2026.3/yaml_completion_from_local_schema.animated.gif)
+
+<a id="copying-keys"></a>
+
+## Copying keys
+
+IntelliJ IDEA provides the ability to copy a full path to a specific option specified in the YAML file.  You can do this in two ways:
+
+* Place a caret to the required key and press [Copy Reference shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "CopyReference").
+
+* Hover over the required key, right-click it and select Copy Reference.
+
+![YAML: copy references](https://resources.jetbrains.com/help/img/idea/2026.3/yaml_copy_references.png)
+
+For example, on the image above, `default.server.port` will be copied.
+
+> **Tip:**
+> You can [search](https://www.jetbrains.com/help/idea/searching-everywhere.html.md) for nested YAML keys using flattened syntax. For instance, to find the `port` value in the example, press `Shift` twice and type `default.server.port`.
+
+<a id="typing-handlers"></a>
+
+## Typing handlers
+
+As you edit YAML files, IntelliJ IDEA maintains indentation, sequence markers, brackets, and quotes for you. In the following examples, `<caret>` marks the caret position.
+
+<a id="sequence-markers"></a>
+
+### Sequence markers
+
+When you press [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEnter") after a sequence item, IntelliJ IDEA starts a new item and inserts the `-` marker automatically:
+
+Before:
+
+```YAML
+services:
+  - nginx<caret>
+```
+
+After:
+
+```YAML
+services:
+  - nginx
+  - <caret>
+```
+
+If you press [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEnter") again on the empty item, IntelliJ IDEA removes the marker and moves the caret to the parent indentation level, including in nested sequences.
+
+When a sequence item holds a mapping, pressing [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEnter") continues the mapping on a new indented line without adding a second marker, even when marker insertion is on:
+
+Before:
+
+```YAML
+services:
+  - name: web<caret>
+  - name: db
+```
+
+After:
+
+```YAML
+services:
+  - name: web
+    <caret>
+  - name: db
+```
+
+To delete an empty item, press [Backspace shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorBackSpace") after the space that follows the `-` marker. IntelliJ IDEA removes the `-` and the space that follows it in a single action. If a value follows the marker on the same line, IntelliJ IDEA still removes the marker together with the space and keeps the value in place:
+
+Before:
+
+```YAML
+services:
+  - <caret>nginx
+```
+
+After:
+
+```YAML
+services:
+  <caret>nginx
+```
+
+> **Tip:**
+> To break a line without adding a marker, disable the Automatically insert hyphen on enter option on the Editor | Code Style | YAML page   of the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")).
+
+<a id="typing-indentation"></a>
+
+### Indentation
+
+When you press [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEnter"), IntelliJ IDEA keeps the new line at the indentation level that matches the current structure:
+
+* After a key that has no value, the new line is indented one level deeper.
+
+* After a key-value pair, the new line stays at the same level.
+
+* After a block scalar indicator (`|`), the new line is indented one level deeper, and the following lines stay at that level.
+
+Before:
+
+```YAML
+database:<caret>
+```
+
+After:
+
+```YAML
+database:
+  <caret>
+```
+
+Inside a block scalar, the new line lands at the standard block indentation, one level under the key. If the current line is over-indented manually, the new line still uses the standard block indentation instead of aligning with the over-indented text.
+
+If you press [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEnter") on a line that contains only whitespace below a completed entry, IntelliJ IDEA keeps the indentation that you set manually instead of re-aligning the new line.
+
+When you type `-` followed by a space on an empty line in a sequence that has no items yet, IntelliJ IDEA corrects the marker indentation. With the Indent sequence value option on, the marker is placed one level deeper than the parent key; with the option off, the marker is aligned with the parent key. If the sequence already contains items, the marker keeps the current indentation. You can find this option on the Editor | Code Style | YAML page   of the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")).
+
+<a id="brackets-and-quotes"></a>
+
+### Brackets and quotes
+
+In a key or value position, IntelliJ IDEA closes flow collections and quoted scalars automatically. When you type `[`, `{`, `"`, or `'`, IntelliJ IDEA inserts the matching character and places the caret between the pair:
+
+Before:
+
+```YAML
+ports: <caret>
+```
+
+After typing [:
+
+```YAML
+ports: [<caret>]
+```
+
+Auto-closing applies only where the character starts a YAML structural token, such as a new key or value position or a point inside an existing flow collection. When the caret is within or directly after plain scalar text, IntelliJ IDEA inserts the character as ordinary text and closes nothing.
+
+When you type a closing `]`, `}`, or quote right before the same character, IntelliJ IDEA moves the caret past it instead of inserting a duplicate. However, if the next character is an unpaired quote, typing the same quote character creates a new pair rather than moving over the existing one.
+
+To delete an empty pair, press [Backspace shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorBackSpace") between the two characters, and IntelliJ IDEA removes both.
+
+> **Note:**
+> Parentheses (`()`) are plain characters in YAML, so IntelliJ IDEA neither closes nor types over them. Inside a block scalar, brackets and quotes are inserted as plain text and are not auto-closed.
+
+<a id="moving-keys-and-items"></a>
+
+### Moving keys and items
+
+To move a key, a nested block, or a sequence item, place the caret on it and press [Move Statement Up shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "MoveStatementUp") or [Move Statement Down shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "MoveStatementDown"). IntelliJ IDEA moves the whole entry, including its nested content, and keeps the indentation correct:
+
+Before:
+
+```YAML
+services:
+  web<caret>:
+    image: nginx
+  db:
+    image: postgres
+```
+
+After:
+
+```YAML
+services:
+  db:
+    image: postgres
+  web<caret>:
+    image: nginx
+```
+
+If you select several entries, IntelliJ IDEA expands the selection to whole entries and moves them as a group.
+
+> **Note:**
+> This behavior applies only when you move the first entry of a mapping or sequence up, or the last entry down: there is nothing above or below it to swap with. You can still move the first entry down or the last entry up as usual.
+>
+>
+>
+> When you move the last entry down, only the key line with the caret moves down: that key line stays as an empty entry, and its former first child joins the preceding entry.
+>
+>
+>
+> When you move the first entry up, only the line with the caret moves up: it joins the preceding entry, and its parent key stays as an empty entry.
+
+<a id="typing-pasting"></a>
+
+### Pasting
+
+When you paste content into a YAML file, IntelliJ IDEA adjusts it to the target structure:
+
+* Plain lines pasted into a sequence become separate items, each with its own `-` marker.
+
+* If the pasted lines start with `-`, or mix prefixed and unprefixed lines, IntelliJ IDEA normalizes the markers so that each line has exactly one.
+
+* A dotted path, such as `spring.datasource.url`, expands into nested keys.
+
+* A multi-line block is re-indented so that its first line matches the caret indentation, while inner lines keep their relative indentation. Blank lines remain empty.
+
+* When you paste directly in front of an existing key, IntelliJ IDEA re-indents the pasted block and keeps the existing key at its original column.
+
+For example, paste `spring.datasource.url` at a mapping position:
+
+Before:
+
+```YAML
+config:
+  <caret>
+```
+
+After:
+
+```YAML
+config:
+  spring:
+    datasource:
+      url:<caret>
+```
+
+To turn dotted-key expansion on or off, use the Auto expand key sequences upon paste option on the Editor | General | Smart Keys | YAML page   of the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")).
+

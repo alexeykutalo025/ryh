@@ -1,0 +1,128 @@
+# Program arguments, VM options, environment variables
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+You can configure program arguments, VM options, and environment variables for your Java application using [run configuration settings](https://www.jetbrains.com/help/idea/run-debug-configuration.html.md).
+
+> **Tip:**
+> If you are new to run configurations, consider starting with the following quick tutorial: [Tutorial: Run a Java application](https://www.jetbrains.com/help/idea/run-java-applications.html.md)
+
+<a id="program_arguments"></a>
+
+## Program arguments
+
+<a id="configure-args"></a>
+
+Procedure:
+
+1. Open the [run widget](https://www.jetbrains.com/help/idea/guided-tour-around-the-user-interface.html.md#toolbar)'s menu. From the menu, select Edit Configurations.
+
+2. In the Run/Debug Configurations dialog, open the run configuration, for which you want to modify program arguments.
+
+3. In the run configuration settings, use the Program arguments field to pass arguments to your application.
+
+!['Program arguments' field in run configuration settings](https://resources.jetbrains.com/help/img/idea/2026.3/ij-add-program-arguments.png)
+
+> **Note:**
+> This is the most common location of the option, which corresponds to run configurations such as Application, Maven, or Spring Boot. The option's exact location and availability might vary depending on the run configuration type.
+
+If you want to use dynamic values from the context, such as the name of the currently opened file, use [macros](#macros).
+
+<a id="environment_variables"></a>
+
+## Environment variables
+
+<a id="set_environment_variables"></a>
+
+Procedure:
+
+1. Open the [run widget](https://www.jetbrains.com/help/idea/guided-tour-around-the-user-interface.html.md#toolbar)'s menu. From the menu, select Edit Configurations.
+
+2. In the Run/Debug Configurations dialog, open the run configuration, for which you want to modify environment variables.
+
+3. In the run configuration settings, use the Environment variables field to set the environment for your application:
+
+* For quick configuration – type the environment variables directly into the Environment variables field, using the following format: `VAR1=ABC;VAR2=CDE`.
+
+* For managing numerous environment variables in a table format and accessing system environment variables, click Edit environment variables in the Environment variables field.
+
+* For configuration through an `.env` file or a [script](#environment_scripts) – enter the path to the file or use the Browse for .env files and scripts button in the Environment variables field. In the case of multiple files, separate them with semicolons (`;`).
+
+!['Environment variables' field in run configuration settings](https://resources.jetbrains.com/help/img/idea/2026.3/ij-add-env-vars.png)
+
+> **Note:**
+> This is the most common location of the option, which corresponds to run configurations such as Application, Maven, or Spring Boot. The option's exact location and availability might vary depending on the run configuration type.
+
+<a id="reference_parent_variables"></a>
+
+### Parent environment variables
+
+You can reference existing variables, including the parent environment variables, using the `$VAR$` syntax. Note that such references are case-sensitive: for example, `PATH=xxx:$PATH$` for Linux/macOS and `Path=xxx;$Path$` for Windows.
+
+<a id="environment_scripts"></a>
+
+### Environment scripts
+
+You can set the environment for your program [using a script](#environment_variables).
+
+Use the following syntax for setting variables in your script:
+
+Windows:
+
+```SHELL
+set VAR=value
+```
+
+Linux/macOS:
+
+```SHELL
+export VAR=value
+```
+
+Note that the environment created by a script is applied only to a single launch of the corresponding configuration and takes precedence over custom values.
+
+The specified script will run after all the [Before Launch](https://www.jetbrains.com/help/idea/run-debug-multiple.html.md#before_launch) tasks.
+
+<a id="vm_options"></a>
+
+## VM options
+
+<a id="configure-vm-opts"></a>
+
+Procedure:
+
+1. Open the [run widget](https://www.jetbrains.com/help/idea/guided-tour-around-the-user-interface.html.md#toolbar)'s menu. From the menu, select Edit Configurations.
+
+2. In the Run/Debug Configurations dialog, open the run configuration, for which you want to modify VM options.
+
+3. In the run configuration settings, click Modify Options, then select Add VM Options.
+
+4. Use the VM options field to specify options that you want to pass to the virtual machine.
+
+!['VM Options' field in run configuration settings](https://resources.jetbrains.com/help/img/idea/2026.3/ij-add-vm-options.png)
+
+> **Note:**
+> This is the most common location of the option, which corresponds to run configurations such as Application, Maven, or Spring Boot. The option's exact location and availability might vary depending on the run configuration type.
+
+If you want to use dynamic values from the context, such as the name of the currently opened file, use [macros](#macros).
+
+<a id="macros"></a>
+
+## Macros
+
+In some of the run configuration fields, you can insert dynamic values from the context, such as clipboard content, the working directory, or a value from a prompt that will be shown before each launch.
+
+<a id="insert-macros"></a>
+
+Procedure:
+
+1. Click the Insert Macros button in the run configuration field.
+
+!['Insert Macros' icon in the 'Program arguments' field](https://resources.jetbrains.com/help/img/idea/2026.3/ij-insert-macros.png)
+
+2. Select the macro from the list and click Insert.
+
+!['Macros' dialog showing the list of available macros and their preview](https://resources.jetbrains.com/help/img/idea/2026.3/ij-insert-macro.png)
+
+For the list and descriptions of available macros, refer to [Built-in IDE macros](https://www.jetbrains.com/help/idea/built-in-macros.html.md).
+

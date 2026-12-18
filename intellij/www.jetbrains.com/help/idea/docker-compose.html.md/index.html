@@ -1,0 +1,135 @@
+# Docker Compose
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+[Docker Compose](https://docs.docker.com/compose/overview/) is used to run multi-container applications. For example, you can run a web server, a backend database, and your application code as separate services. Each service can be scaled by adding more containers if necessary. This enables you to perform efficient development and testing in a dynamic environment, similar to production.
+
+Procedure: Enable the Docker plugin
+
+This functionality relies on the [Docker](https://plugins.jetbrains.com/plugin/7724-docker)  plugin, which  is bundled and enabled in IntelliJ IDEA   by default. If the relevant features are not available, make sure that you did not disable the plugin.
+
+> **Note:**
+> The Docker plugin is available by default only in IntelliJ IDEA  with the Ultimate subscription. For IntelliJ IDEA, you need to install the Docker plugin as described in [Plugins](https://www.jetbrains.com/help/idea/managing-plugins.html.md).
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Plugins`.
+
+2. Find the Docker plugin and click Enable.
+
+IntelliJ IDEA recognizes [Docker Compose files](https://docs.docker.com/compose/compose-file/) and marks them with the ![](https://resources.jetbrains.com/help/img/idea/2026.3/clouds-docker-impl.icons.expui.dockerCompose.svg) icon. It also adds [gutter icons](https://www.jetbrains.com/help/idea/editor-gutter.html.md#gutter-action-icons) to run various services defined in the Docker Compose file.
+
+IntelliJ IDEA can detect a Docker Compose file by its name or content. If a Docker Compose file is detected by its content, the editor shows a banner at the top of the file, where you can choose to keep it as Docker Compose or exclude it from detection.
+
+![The Docker Compose file detection banner](https://resources.jetbrains.com/help/img/idea/2026.3/docker-compose-autoconfiguration.png)
+
+<a id="disable-compose-detection-by-content"></a>
+
+Procedure: Disable detection by content for all YAML files
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Build, Execution, Deployment | Docker | Docker Compose`.
+
+2. Clear the Detect Docker Compose files by content option and apply the changes.
+
+IntelliJ IDEA recognizes only files with standard names as Docker Compose files: `compose.yaml`, `compose.yml`, `compose.override.yaml`, `compose.override.yml`, and YAML files whose names contain `docker-compose`. Files that you marked as Keep as Docker Compose are still recognized.
+
+<a id="create-docker-compose-file"></a>
+
+Procedure: Create a Docker Compose file
+
+1. In the   Project tool window  ([ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow")) , right-click the project root, select New or press [New… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "NewElement"), and then select Docker Compose File.
+
+![Create a docker-compose.yml](https://resources.jetbrains.com/help/img/idea/2026.3/ws_docker_compose_containerize_docker_compose_menu.png)
+
+2. In the popup that opens, accept the default Docker Compose file name or specify a custom one and press [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEnter").
+
+![Create a docker-compose.yml](https://resources.jetbrains.com/help/img/idea/2026.3/ws_docker_compose_containerize_docker_compose.png)
+
+<a id="complete-service-configuration"></a>
+
+Procedure: Complete a service configuration
+
+1. Open a Docker Compose file in the editor.
+
+2. Start typing the service name. IntelliJ IDEA will display the Services popup, where you can select the corresponding configuration.
+
+![Docker Compose completion. Choose a service](https://resources.jetbrains.com/help/img/idea/2026.3/docker-compose-select-service.png)
+
+> **Tip:**
+> You can use the basic completion shortcut ([Basic shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "CodeCompletion")) to invoke the Services popup.
+>
+>
+>
+> To disable this behavior, go to `Settings | Build, Execution, Deployment | Docker | Docker Compose` and deselect the Show popup on basic completion invocation option.
+
+<a id="create-docker-compose-run-configuration"></a>
+
+Procedure: Run a multi-container Docker application
+
+1. Define necessary services in one or several [Docker Compose files](https://docs.docker.com/compose/compose-file/).
+
+2. In the main menu, go to `Run | Edit Configurations`.
+
+3. Click ![The Add icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg), point to Docker and then click Docker Compose.
+
+![Docker Compose run configuration dialog](https://resources.jetbrains.com/help/img/idea/2026.3/docker-compose-run-config.png)
+
+4. Specify the Docker Compose files with your service definitions. If necessary, you can define the services that this configuration will start, specify [environment variables](https://docs.docker.com/compose/environment-variables/), and force building of images before starting corresponding containers (that is, add the `--build` option for the [docker compose up](https://docs.docker.com/compose/reference/up/) command).
+
+For more information about the available options, refer to [Docker compose run configuration](https://www.jetbrains.com/help/idea/docker-compose-run-configuration.html.md).
+
+5. Click OK to save the Docker Compose run configuration, select it in the main toolbar, and click ![the Run button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.run.svg) or press [Run shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Run") to start the configuration.
+
+> **Tip:**
+> To quickly create a Docker Compose run configuration and run it with default settings, right-click a Docker Compose file in the Project tool window and click Run in the context menu. You can also use gutter icons and the context menu in the Docker Compose file to run and manage services.
+
+When Docker Compose runs your multi-container application, you can use the  [Services](https://www.jetbrains.com/help/idea/services-tool-window.html.md#docker)  tool window ([ActivateServicesToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateServicesToolWindow")) to control specific services and [interact with containers](https://www.jetbrains.com/help/idea/docker-containers.html.md#interacting-with-containers). The containers that run as part of Docker Compose are listed under the dedicated Compose nodes, not under the Containers node (which is only for standalone containers).
+
+When you open a Docker Compose file in the editor, IntelliJ IDEA displays [inlay hints](https://www.jetbrains.com/help/idea/inlay-hints.html.md) with statuses of services and available port actions.
+
+* Service status A status inlay hint is displayed next to each service name and indicates whether the service is running or failed. Clicking the inlay hint navigates you to container logs in the Services tool window. ![Service status in a Docker Compose file in the editor](https://resources.jetbrains.com/help/img/idea/2026.3/docker-compose-state-inlay.png)
+
+* Port actions (Open URL) For services that expose ports, IntelliJ IDEA provides quick actions directly in the editor: * Open in browser: opens the service URL in the default browser. * Connect to database: opens the corresponding database connection workflow, allowing you to inspect the database and run queries directly from the IDE. For more details, refer to [Data sources](https://www.jetbrains.com/help/idea/managing-data-sources.html.md). > **Note:** > Port actions are currently available only for local Docker environments.
+
+<a id="scale-service"></a>
+
+Procedure: Scale a service
+
+1. In the  Services  tool window, select the service you want to scale and click ![The Scale button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.expandAll.svg) or select  Scale  from the context menu.
+
+2. In the Scale dialog, specify how many containers you want for this service and click OK.
+
+<a id="stop-service"></a>
+
+Procedure: Stop a running service
+
+* In the  Services  tool window, select the service and click ![The Stop button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.run.stop.svg) or select  Stop  from the context menu.
+
+<a id="stop-all-services"></a>
+
+Procedure: Stop all running services
+
+* In the  Services  tool window, select the Compose node and click ![The Stop button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.run.stop.svg) or select  Stop  from the context menu.
+
+<a id="down-app"></a>
+
+Procedure: Bring your application down
+
+* In the  Services  tool window, select the Compose node and click ![The Down button](https://resources.jetbrains.com/help/img/idea/2026.3/app.nodes.undeploy.svg) or select  Down  from the context menu.
+
+This stops and removes containers along with all related networks, volumes, and images.
+
+<a id="open-docker-compose-file"></a>
+
+Procedure: Open the Docker Compose file that was used to run the application
+
+* In the  Services  tool window, right-click the Compose node or a nested service node and then click  Jump to Source  in the context menu or press [Jump to Source shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditSource").
+
+## See also
+
+### Tutorials
+
+[Run and debug a Spring Boot application using Docker Compose](https://www.jetbrains.com/help/idea/run-and-debug-a-spring-boot-application-using-docker-compose.html.md)
+
+### Reference
+
+[Services tool window](https://www.jetbrains.com/help/idea/services-tool-window.html.md)
+

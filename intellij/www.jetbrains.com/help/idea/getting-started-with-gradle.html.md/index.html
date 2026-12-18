@@ -1,0 +1,335 @@
+# Getting Started with Gradle
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> Required plugins: Gradle and Gradle for Java ([installed and enabled](https://www.jetbrains.com/help/idea/managing-plugins.html.md#open-plugin-settings) by default)
+>
+>
+>
+> Tutorial Gradle version: 9.3.0
+>
+>
+>
+> Tutorial JDK version: 25
+>
+>
+>
+> Tutorial JUnit version: 6
+
+This tutorial will teach you how to create and manage Gradle-based projects in IntelliJ IDEA. You will learn how to create, run and test a Gradle application, and create and run an executable JAR file using Gradle.
+
+You can find the project used in this tutorial on [GitHub](https://github.com/JetBrains/ij_tutorial_gradle). The tutorial uses [Java 25](https://openjdk.org/projects/jdk/25/) syntax.
+
+<a id="create_project"></a>
+
+## Step 1. Create a project
+
+Let’s create a new Java project with the Gradle build system that will become the basis of our application.
+
+<a id="create_gradle_project"></a>
+
+Procedure: Create a new Gradle Project
+
+1. Launch IntelliJ IDEA.
+
+On the IntelliJ IDEA Home screen, click `New | Project`. If you already have a project open, select `File | New Project` from the main menu.
+
+2. In the New Project wizard, select Java from the New Project list.
+
+3. Name the project (for example, `FizzBuzz`) and change the default location if necessary.
+
+4. Select Gradle as the Build system.
+
+5. From the JDK list, select the latest available Oracle OpenJDK version.
+
+If the JDK is installed on your computer but not defined in the IDE, select Add JDK and specify the path to the JDK home directory.
+
+If you do not have the necessary JDK on your computer, select Download JDK.
+
+6. Select Kotlin as the Gradle DSL and leave the Add sample code option disabled.
+
+7. Open the Advanced Settings node. Select the Auto-select option for the Gradle version.
+
+8. Leave default values in the ArtifactId and GroupId fields. Click Create.
+
+![New Gradle project](https://resources.jetbrains.com/help/img/idea/2026.3/gradle_project_wizard_start.png)
+
+After that, IntelliJ IDEA will create and load the new Gradle-based project. Let’s examine its components in more detail:
+
+* IntelliJ IDEA creates a `build.gradle.kts` file with the following code: ```KOTLIN plugins { id("java") } group = "org.example" version = "1.0-SNAPSHOT" repositories { mavenCentral() } dependencies { testImplementation(platform("org.junit:junit-bom:6.0.0")) testImplementation("org.junit.jupiter:junit-jupiter") testRuntimeOnly("org.junit.platform:junit-platform-launcher") } tasks.test { useJUnitPlatform() } ``` IntelliJ IDEA automatically adds a test dependency when creating a project.
+
+* IntelliJ IDEA also creates the `src` directory with `main` and `test` subdirectories. You can find them in the Project tool window ([ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow") ). ![Gradle project view](https://resources.jetbrains.com/help/img/idea/2026.3/gradle_project_view.png)
+
+* The dedicated [Gradle tool window](https://www.jetbrains.com/help/idea/jetgradle-tool-window.html.md) (`View | Tool Windows | Gradle`) with a linked project and its default tasks becomes available. We will use this tool window to run tutorial tasks. ![Gradle tool window](https://resources.jetbrains.com/help/img/idea/2026.3/gradle_tool_window.png)
+
+* The [Gradle settings](https://www.jetbrains.com/help/idea/gradle-settings.html.md) in your project are used to store the information about the linked projects, Gradle JVM, and build actions. You can quickly access them from the Gradle tool window by clicking ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.settings.svg) Build Tool Settings on the toolbar. ![the Gradle settings](https://resources.jetbrains.com/help/img/idea/2026.3/gradle_settings_FizzBuzz.png) The build and test actions are delegated to Gradle. Also, the Gradle Wrapper ensures the project uses a specific Gradle version.
+
+* The [project structure](https://www.jetbrains.com/help/idea/project-settings-and-structure.html.md) ([Project Structure… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowProjectStructureSettings")) contains information about the project's SDK and a language level used in the project. ![Project Structure](https://resources.jetbrains.com/help/img/idea/2026.3/project_structure_FizzBuzz.png)
+
+<a id="add_code"></a>
+
+## Step 2. Add Java code
+
+Now let's create a Java application that outputs the first 100 [FizzBuzz](https://en.wikipedia.org/wiki/Fizz_buzz) numbers.
+
+<a id="java_classes_in_gradle"></a>
+
+Procedure: Add a Java class to the Gradle project
+
+1. In the Project tool window ([ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow")), select the `src/main/java` directory.
+
+2. Click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.add.svg) New File or Directory on the tool window toolbar (or press [New… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "NewElement")) and select Package.
+
+3. In the New Package dialog, name the package `org.gradle.tutorial` and press [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEnter").
+
+4. In the Project tool window, right-click the created package and select `New | Java Class`.
+
+5. Specify a name for your Java class (for example, `FizzBuzzProcessor`) and press [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEnter").
+
+6. Add the following code to the main `FizzBuzzProcessor.java` class:
+
+```JAVA
+package org.gradle.tutorial;
+
+public class FizzBuzzProcessor {
+    private FizzBuzzProcessor() {
+    }
+
+    static void main(String[] args) {
+        for (int i = 1; i <= 100; i++) {
+            System.out.println(convert(i));
+        }
+    }
+
+    public static String convert(int fizzBuzz) {
+        if (fizzBuzz % 15 == 0) {
+            return "FizzBuzz";
+        }
+        if (fizzBuzz % 3 == 0) {
+            return "Fizz";
+        }
+        if (fizzBuzz % 5 == 0) {
+            return "Buzz";
+        }
+        return String.valueOf(fizzBuzz);
+    }
+}
+```
+
+Our application is ready. Let's create the necessary tests for it.
+
+<a id="create_test"></a>
+
+Procedure: Create a test class
+
+1. Open the `FizzBuzzProcessor.java` class in the editor, place the caret at the class name, and go to `Navigate | Test` ([Go to Test shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoTest")). Click Create New Test.
+
+2. In the Create Test dialog, select `JUnit6` as the Testing library and make sure that `org.gradle.tutorial` as the Destination package is selected.
+
+In the Class name field, specify a name for the test class (for example, `FizzBuzzTest`) and leave the rest of the default options as is. Click OK.
+
+![The Create Test dialog](https://resources.jetbrains.com/help/img/idea/2026.3/create_test_FizzBuzz.png)
+
+3. Open the created test class in the editor and add the following code:
+
+```JAVA
+package org.gradle.tutorial;
+
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
+
+public class FizzBuzzTest {
+    @Test
+    public void FizzBuzzNormalNumbers() {
+        Assertions.assertEquals
+                ("1", FizzBuzzProcessor.convert(1));
+        Assertions.assertEquals
+                ("2", FizzBuzzProcessor.convert(2));
+    }
+
+    @Test
+    public void FizzBuzzThreeNumbers() {
+        Assertions.assertEquals
+                ("Fizz", FizzBuzzProcessor.convert(3));
+    }
+
+    @Test
+    public void FizzBuzzFiveNumbers() {
+        Assertions.assertEquals
+                ("Buzz", FizzBuzzProcessor.convert(5));
+    }
+
+    @Test
+    public void FizzBuzzThreeAndFiveNumbers() {
+        Assertions.assertEquals
+                ("FizzBuzz", FizzBuzzProcessor.convert(15));
+    }
+}
+```
+
+<a id="run_gradle"></a>
+
+## Step 3. Run the application with Gradle
+
+Let's run the application to see if it works.
+
+<a id="run_app"></a>
+
+Procedure: Run main class from the editor
+
+1. Open the `FizzBuzzProcessor.java` class in the editor. Click the ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.gutter.run.svg) gutter icon and select Run 'FizzBuzzProcessor.main()' to run the application.
+
+![Run application in Gradle](https://resources.jetbrains.com/help/img/idea/2026.3/run_java_app_in_gradle_project.png)
+
+2. Check the result in the [Run tool window](https://www.jetbrains.com/help/idea/run-tool-window.html.md).
+
+![Run tool window](https://resources.jetbrains.com/help/img/idea/2026.3/run_java_app_with_gradle_result.png)
+
+<a id="test_gradle"></a>
+
+## Step 4. Run tests
+
+Now, let's run the created test.
+
+<a id="run_test_gradle"></a>
+
+Procedure: Run tests in a Gradle project
+
+* Open the `FizzBuzzTest.java` test class in the editor. Click the ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.actions.runAll.svg) Run Test gutter icon next to class definition and select Run 'FizzBuzzTest'.
+
+![Gradle Run test from the gutter](https://resources.jetbrains.com/help/img/idea/2026.3/gradle_run_test_editor.png)
+
+The result of the test will be displayed in the Run tool window.
+
+![Run tool window /test passed](https://resources.jetbrains.com/help/img/idea/2026.3/gradle_test_result_passed.png)
+
+If you change the default number in one of the tests, it will fail.
+
+![Run tool window / test failed](https://resources.jetbrains.com/help/img/idea/2026.3/gradle_test_failed.png)
+
+The Run tool window displays information about the failed test including the specific line of the code where the error occurred.
+
+<a id="deploy_gradle"></a>
+
+## Step 5. Create an executable JAR file
+
+Let's build our application to create an executable JAR file.
+
+<a id="create_jar"></a>
+
+Procedure:
+
+1. In the Project tool window, find the `build.gradle.kts` file and open it in the editor.
+
+2. Add the following code as a separate element at the end of the file:
+
+```KOTLIN
+tasks.jar {
+    manifest {
+        attributes["Main-Class"] = "org.gradle.tutorial.FizzBuzzProcessor"
+    }
+
+    from({
+        configurations.runtimeClasspath.get().map { if (it.isDirectory) it else zipTree(it) }
+    })
+}
+```
+
+3. Click ![](https://resources.jetbrains.com/help/img/idea/2026.3/gradle.icons.gradleLoadChanges.svg) Sync Gradle Changes in the editor to synchronize the changes to your project.
+
+4. In the Gradle tool window, open the project's node, then go to the `Tasks | build` node, and double-click the `build` task to run it.
+
+![Gradle tool window: build task](https://resources.jetbrains.com/help/img/idea/2026.3/gradle_tool_window_build.png)
+
+IntelliJ IDEA creates the `build` directory that contains your JAR file.
+
+![Project tool window: build directory](https://resources.jetbrains.com/help/img/idea/2026.3/project_tool_window_build.png)
+
+5. Check the Run tool window for the results.
+
+![Run tool window: build task](https://resources.jetbrains.com/help/img/idea/2026.3/run_tool_window_build_task.png)
+
+Note that the build task includes the test task that Gradle executes. So, if you make a mistake in one of the tests, the test task will fail and the build task will fail as well.
+
+![Run tool window: build with failed test](https://resources.jetbrains.com/help/img/idea/2026.3/run_tool_window_test_fail.png)
+
+<a id="run_terminal"></a>
+
+## Step 6. Run the JAR file with Gradle
+
+Let's make a few adjustments to the `build.gradle.kts` file so that you can execute your JAR file in the [Run anything](https://www.jetbrains.com/help/idea/running-anything.html.md) popup.
+
+<a id="terminal"></a>
+
+Procedure: Run the JAR file
+
+1. In the Project tool window, find the `build.gradle.kts` file and open it in the editor.
+
+2. Change the code at the top of the file as follows:
+
+```KOTLIN
+plugins {
+    id ("java")
+    id ("application")
+}
+
+application {
+    mainClass.set("org.gradle.tutorial.FizzBuzzProcessor")
+}
+```
+
+The final version of the `build.gradle.kts` file, including all changes, is available on [GitHub](https://github.com/JetBrains/ij_tutorial_gradle/blob/master/build.gradle.kts).
+
+3. Click ![](https://resources.jetbrains.com/help/img/idea/2026.3/gradle.icons.gradleLoadChanges.svg) Sync Gradle Changes in the editor to synchronize the changes to your project.
+
+4. In the Gradle tool window, open the project's Tasks node. Gradle added the new distribution node here. Open this node and double-click the `assembleDist` task to run it.
+
+IntelliJ IDEA creates additional subdirectories in the `build` directory.
+
+![Project tool window: build directory](https://resources.jetbrains.com/help/img/idea/2026.3/project_view_build_app.png)
+
+5. In the Gradle tool window, click ![Run anything](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.runAnything.svg) Execute Gradle Task on the toolbar.
+
+6. In the Run Anything popup that opens, find the `gradlew :run` command and double-click it.
+
+![Run anything: gradlew run](https://resources.jetbrains.com/help/img/idea/2026.3/run_anything_gradle_run.png)
+
+7. Check the result in the Run tool window. It should be the same as when you ran the application from the IntelliJ IDEA editor.
+
+![Run tool window: run task output](https://resources.jetbrains.com/help/img/idea/2026.3/gradle_run_app_task_output.png)
+
+<a id="summary"></a>
+
+## Summary
+
+In this tutorial, you have learned how to:
+
+* [Create and manage Gradle-based projects](#create_project) in IntelliJ IDEA
+
+* [Create](#create_test) and [run tests](#run_test_gradle) using Gradle
+
+* [Create](#deploy_gradle) and [run an executable JAR file](#run_terminal) using Gradle
+
+<a id="next-steps"></a>
+
+## Next steps
+
+Learn how to complete other tasks using Gradle in IntelliJ IDEA from these tutorials:
+
+* [Publish a Java library to a Maven repository](https://www.jetbrains.com/help/idea/add-a-gradle-library-to-the-maven-repository.html.md)
+
+* [Set up JNI development in Gradle project](https://www.jetbrains.com/help/idea/setting-up-jni-development-in-gradle-project.html.md)
+
+For a full list of available tutorials, refer to [IntelliJ IDEA tutorials](https://www.jetbrains.com/help/idea/instance-tutorials.html.md).
+
+## See also
+
+### Procedures
+
+[Gradle](https://www.jetbrains.com/help/idea/gradle.html.md)
+
+### Reference
+
+[Settings](https://www.jetbrains.com/help/idea/settings-preferences-dialog.html.md) [Gradle settings](https://www.jetbrains.com/help/idea/gradle-settings.html.md)
+

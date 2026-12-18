@@ -1,0 +1,85 @@
+# Surround code fragments
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+IntelliJ IDEA provides standard templates for surrounding code fragments with various constructs based on the language of the source code. This includes `if...else` conditional statements,  `do...while` and `for` loops,  combinations of `try...catch...finally`, XML tags,  folding regions, and other constructs.
+
+<a id="surround-code-block-with-constructs"></a>
+
+Procedure: Surround a code block with language constructs
+
+1. Select a code fragment.
+
+2. Press [Surround With… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "SurroundWith") or go to `Code | Surround With` in the main menu.
+
+Alternatively, on the [toolbar](https://www.jetbrains.com/help/idea/working-with-source-code.html.md#floating_toolbar) that appears, click Surround.
+
+3. Select the necessary surround statement from the list. When you hover over an option, you will see a preview of the change that will be applied if you select that statement.
+
+![Preview for surround with options](https://resources.jetbrains.com/help/img/idea/2026.3/surround_with_preview.png)
+
+You can edit code templates that are used in the surround statements.
+
+In the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")), go to `Editor | File and Code Templates`.
+
+For example, you can configure final modifier, name or even a type of the exception for the `try...catch` conditional statement.
+
+![Code template settings](https://resources.jetbrains.com/help/img/idea/2026.3/code_template.png)
+
+> **Note:**
+> If live templates contain the [$SELECTION$ variable](https://www.jetbrains.com/help/idea/template-variables.html.md#pdtv), they can be used as surround statements.
+>
+>
+>
+> To create your own surround statement, [create a live template](https://www.jetbrains.com/help/idea/creating-and-editing-live-templates.html.md)  and use the `$SELECTION$` variable in the template text.
+
+## Example
+
+In the following example, we select the `int number = scanner.nextInt();` Java statement and apply the try / catch surround statement to it.
+
+Before:
+
+```JAVA
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Enter a number: ");
+        int number = scanner.nextInt();
+        System.out.println("You entered: " + number);
+    }
+}
+```
+
+After:
+
+```JAVA
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Enter a number: ");
+        int number = 0;
+        try {
+            number = scanner.nextInt();
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+        System.out.println("You entered: " + number);
+    }
+}
+```
+
+This feature applies to the following languages (contexts):
+
+| Context | Surround with |
+| --- | --- |
+| Java statements |      * `if`    * `if/else`    * `while`    * `do/while`    * `for`    * `try/catch`    * `try/finally`    * `try/catch/finally`    * `synchronized`    * `Runnable`    * `{}`    |
+| Java expressions |      * `(expr)`    * `((Type)expr)`    * `!(expr instanceof Type)`    |
+|  XML/HTML /JSP/JSPX   tags  |      * Tag    * CDATA section    * <% ... %>    * [Emmet](https://www.jetbrains.com/help/idea/using-zen-coding-support.html.md)    |
+| JavaScript statements |      * `(expr)`    * `!(expr)`    * `if`    * `if / else`    * `while`    * `do / while`    * `for`    * `try / catch`    * `try / finally`    * `try / catch / finally`    * `with`    * `function`    * `{ }`    * `function expression`    |
+| PHP statements |      * `if`    * `if / else`    * `while`    * `do / while`    * `for`    * `foreach`    * `try / catch`    * `function`    |
+|   Custom folding region comments  | Any fragment of code, where Surround With is applicable. |
+

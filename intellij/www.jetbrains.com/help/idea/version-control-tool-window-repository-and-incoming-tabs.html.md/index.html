@@ -1,0 +1,108 @@
+# Repository and Incoming tabs
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> `<specific_VCS> | Show Changes View - Repository/Incoming`
+>
+> `View | Tool Windows | <specific_VCS> - Repository/Incoming`
+>
+> [ActivateVersionControlToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateVersionControlToolWindow")
+
+The Repository and Incoming tabs are only available for non-distributed version control systems (that is all VCSs supported by IntelliJ IDEA except for Git and Mercurial).
+
+The Repository tab shows the changes committed to the repository under the VCS roots within the current project. The Incoming tab shows the changes committed to the repository by other team members, and not yet checked out locally. Both tabs display the information stored in the history cache. The number of changelists displayed depends on the cache scope.
+
+Each tab contains the following panes:
+
+* The [Changelists](#left) pane shows changelists.
+
+* The [Changed Files](#right) pane shows the list of files that were modified and committed within the selected changelist.
+
+Note that if you are using SVN 1.5 or later both on the server and in the local working copies, the Repository tab also features a [Merge Info](#mergeInfo) pane that configures the view in the other two panes and provides control over integration between branches.
+
+<a id="left"></a>
+
+## Changelists Pane
+
+The pane shows the changelists committed and stored in the history cache. When you click a changelist, the files affected by the selected commit are displayed in the [Changed Files](#right) pane.
+
+Committed changelists often correspond to issues in tracking systems. You can have such issues opened in the browser right from the Changelists pane. This functionality has the following prerequisites:
+
+* The [pattern](https://www.jetbrains.com/help/idea/handling-issues.html.md#issueNavigationPattern) of the bug tracking system is specified in the [Issue Navigation](https://www.jetbrains.com/help/idea/handling-issues.html.md) Settings Preferences dialog.
+
+* The corresponding issue number is mentioned in the commit message.
+
+After issue navigation has been configured, issue numbers in commit messages are rendered as links. Clicking such link brings you to the corresponding page of your issue tracker.
+
+| Item | Tooltip and Shortcut | Description | Available In |
+| --- | --- | --- | --- |
+|  ![Refresh](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.refresh.svg)  |    Refresh    [Refresh shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Refresh")     |  Click this button to refresh the information in the view.  |  Both tabs  |
+|  ![View details](https://resources.jetbrains.com/help/img/idea/2026.3/icon_viewDetails.png)  |    Show Details      [Quick Documentation shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "QuickJavaDoc")     |  Click this button to show the following information on the selected changelist:     * Changelist number    * User and client name    * Date and time of commit    | Both tabs |
+|  ![Patch](https://resources.jetbrains.com/help/img/idea/2026.3/app.vcs.patch.svg)  |  Create Patch  |  Click this button to [create a patch](https://www.jetbrains.com/help/idea/using-patches.html.md) based on the selected changelist.  |  Repository tab  |
+|  ![Rollback](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.rollback.svg)  |  Revert Changes  |  Click this button to create a reverse patch for the selected changelist and roll back the changes made previously. You can use this action to revert changes committed by any user.    The Select Target Changelist dialog opens.       Note that if the reverse patch applies to a version committed earlier, this rollback attempt may fail because of the conflicts with the later changes.     | Repository tab |
+|  ![the Clear button](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.gc.svg)  |  Clear  |  Click this button to clear the history cache. The list of commits will be emptied. To restore it, click [Refresh](#refresh).  |  Repository  |
+|  ![Edit](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.edit.svg)  |  Edit Revision Comment  |  Click this button to edit the message for the selected commit.  |  Repository  |
+|  ![Check out](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.checkOut.svg)  |    Update Project      [Update Project shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Vcs.UpdateProject")     |  Click this button to update the project to the latest available version.  |  Incoming tab  |
+|  ![Expand all](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.expandAll.svg)  |    Expand All      [Expand All shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ExpandAll")     |  Click this button to expand all nodes.  |  Both tabs  |
+|  ![Collapse all](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.collapseAll.svg)  |    Collapse All      [Collapse All shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "CollapseAll")     |  Click this button to collapse all nodes.  |  Both tabs  |
+|  ![Copy](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.copy.svg)  |    Copy      [Copy shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "$Copy")     |  Click this button to copy the commit message of the selected changelist to the Clipboard.  |  Both tabs  |
+|  ![the Help icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.help.svg)  |    Help   [Context Help shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ContextHelp")  | Open a browser and show the corresponding help page. |  Both tabs  |
+|  ![Highlight integrated](https://resources.jetbrains.com/help/img/idea/2026.3/highlightIntegrated.png)  |  Highlight Integrated  |  Click this button to have the Merge Info pane displayed.    The button is enabled only when both the server side and the client side use Subversion 1.5.     |  Repository tab  |
+|  Filter by  |  Use this list to hide the changelists that are of no interest to you, and view only the changelists that satisfy a certain criterion.    The following options are available:        * User: select this option to filter the commits by the user.    * Structure: select this option to filter the commits by the target module or folder.    * Client: select this option to filter the commits by the computer from which they were made.    * None: select this option to turn off filtering and return to the default view.    | Both tabs |
+|  Group by  |  Use this list to group changelists following a certain criterion.    The following options are available:        * Date: select this option to group the commits by date.    * User: select this option to group the commits by users.    * Client: select this option to group the commits by the computer from which they were made.    | Both tabs |
+|  Search  |  Use this field to enter a search pattern and locate the commits whose commit messages matches the specified string. As you type, the list dynamically reduces to show the changelists with the commit messages that match the specified pattern.    To save the search pattern, press [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEnter").       To view the list of recent search patterns, click the ![Find](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.toolwindow.find.svg) button.       To clear the list of search patterns, click the ![Clear](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.closeSmall.svg) button.     |  Repository tab  |
+
+<a id="right"></a>
+
+## Changed files pane
+
+| Item | Tooltip and Shortcut | Description |
+| --- | --- | --- |
+|  ![Diff](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.vcs.diff.svg)  |    Show Diff      [Duplicate Line or Selection shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorDuplicate")     |  Click this button to show the differences between the current and the previous revision of the selected file.  |
+|  ![Diff](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.vcs.diff.svg)  |  Show Diff with Local  |  Click this button to show the differences between the selected revision of the selected file and its current local copy.  |
+|  ![Edit](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.edit.svg)  |    Edit Source      [Jump to Source shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditSource")     |  Click this button to open the local copy of the selected file for editing.  |
+|  ![Edit source](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.edit.svg)  |  Open Repository Version  |  Click this button to open the repository version of the selected file.  |
+|  ![Roll back](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.rollback.svg)  |  Revert Selected Changes  |  Click this button to revert the changes to the selected file and roll back to its previous revision.  |
+|  ![Integrate to branch](https://resources.jetbrains.com/help/img/idea/2026.3/integrateToBranch.png)  |  Integrate to Branch  |  Click this button to integrate the changes from the selected file to the target branch.  |
+|  ![Diff](https://resources.jetbrains.com/help/img/idea/2026.3/propertiesDiff.png)  |  Compare Subversion Properties  |  This option is only available if you are using [Subversion](https://www.jetbrains.com/help/idea/using-subversion-integration.html.md) as your version control system.    Click this button to view the differences in file properties between the current version and the previous revision.     |
+|  ![History](https://resources.jetbrains.com/help/img/idea/2026.3/app.vcs.history.svg)  |  Show History  |  Click this button to open the History view of the selected file in the   Version Control tool window  [ActivateVersionControlToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateVersionControlToolWindow") .  |
+|  ![Toolbar group by DirIcon](https://resources.jetbrains.com/help/img/idea/2026.3/vcsToolbarGroupByDirIcon.png)  |    Group by Directory      [Directory shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ChangesView.GroupBy.Directory")     |  Click this button to transform a flat list of files into a tree of packages with files.  |
+|  ![Expand all](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.expandAll.svg)  |    Expand All      [Expand All shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ExpandAll")     |  Click this button to expand all nodes.    The button is available only when the files in the pane are displayed grouped by directories.     |
+|  ![Collapse all](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.collapseAll.svg)  |    Collapse All      [Collapse All shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "CollapseAll")     |  Click this button to collapse all nodes.    The button is available only when the files in the pane are displayed grouped by directories.     |
+
+<a id="mergeInfo"></a>
+
+## Merge Info pane
+
+The pane is available only if you are using SVN 1.5 or later both on the server and in the local working copies.
+
+In this pane, specify a pair of branches whose integration with each other you want to monitor. The Changelists pane will show the changelists related to the specified branches and provide the information on the integration status of each changelist.
+
+You can specify several pairs of branches if several projects or roots are involved.
+
+| Item | Tooltip and Shortcut | Description |
+| --- | --- | --- |
+|  From  |  Specify the URL address of the source branch.    IntelliJ IDEA suggests the URL address selected in the Checkout from Subversion dialog.     |
+|  To  |  Do the following:     * Specify the path to the target branch. Click ![Ellipsis](https://resources.jetbrains.com/help/img/idea/2026.3/app.general.ellipsis.svg) or press [Start New Line shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorStartNewLine") to open the Select Branch dialog.    * Specify the path to the local working copy to which you will apply patches created based on the selected changelists. Click ![Ellipsis](https://resources.jetbrains.com/help/img/idea/2026.3/app.general.ellipsis.svg) to open the Configure Working Copy Paths dialog and select a working copy.    |
+|  ![Highlight integrated](https://resources.jetbrains.com/help/img/idea/2026.3/highlightIntegrated.png)  |  Highlight Integrated  | Click this button to have each changelist in the Changelists pane supplied with an indication of whether it is integrated or not.  |
+|  ![Integrate to branch](https://resources.jetbrains.com/help/img/idea/2026.3/integrateToBranch.png)  | Integrate To Branch | Click this button to integrate the selected changelist into the working copy.    The Integrate To Branch dialog opens.     |
+|  ![Undo integrate to branch](https://resources.jetbrains.com/help/img/idea/2026.3/undoIntegrateToBranch.png)  | Undo Integrate To Branch | Click this button to revert the last integration of the selected changelist into the working copy. |
+|  ![Mark as merged](https://resources.jetbrains.com/help/img/idea/2026.3/markAsMerged.png)  | Mark As Merged | Click this button to indicate that the selected changelist is integrated into the working copy without actually integrating the changelist.                     The action affects the administrative information in the `.svn` folder.       The icon next to the selected changelist changes from ![Not merged](https://resources.jetbrains.com/help/img/idea/2026.3/notMerged.png) to ![Merged](https://resources.jetbrains.com/help/img/idea/2026.3/merged.png).     |
+|  ![Mark as not merged](https://resources.jetbrains.com/help/img/idea/2026.3/markAsNotMerged.png)  | Mark As Not Merged | Click this button to indicate that the selected changelist is not integrated into the working copy without actually reverting integration.                     Update the administrative information in the `.svn` folder.       The icon next to the selected changelist changes from ![Merged](https://resources.jetbrains.com/help/img/idea/2026.3/merged.png) to ![Not merged](https://resources.jetbrains.com/help/img/idea/2026.3/notMerged.png).     |
+|  ![Filter out integrated](https://resources.jetbrains.com/help/img/idea/2026.3/filterOutIntegrated.png)  | Filter Out Integrated | Click this button to display only changelists that have not been integrated into the working copy. |
+|  ![Filter out not integrated](https://resources.jetbrains.com/help/img/idea/2026.3/filterOutNotIntegrated.png)  | Filter Out Not Integrated | Click this button to display only changelists that have been integrated into the working copy. |
+|  ![Filter out others](https://resources.jetbrains.com/help/img/idea/2026.3/filterOutOthers.png)  | Filter Out Others | Click this button to hide extraneous changelists in the Changelists pane.                     Extraneous changelists are changelists that are managed in another VCS or are located under another root.                  |
+|  ![Show working copies](https://resources.jetbrains.com/help/img/idea/2026.3/showWorkingCopies.png)  | Show Working Copies | Click this button to open the Subversion Working Copies Information dialog.  |
+|  ![Refresh](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.refresh.svg)  | Refresh | Click this button to refresh the information in the Changelists pane.  |
+
+## See also
+
+### Procedures
+
+[Investigate changes in Git repository](https://www.jetbrains.com/help/idea/investigate-changes.html.md)
+
+### Reference
+
+[Version control settings](https://www.jetbrains.com/help/idea/settings-version-control.html.md)
+

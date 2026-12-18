@@ -1,0 +1,46 @@
+# Pull members up, push members down
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+The Pull Members Up refactoring lets you move fields if two classes have the same field, or move methods if your subclasses have methods performing similar work. This helps you to get rid of duplicate code. You can also move class members to a superclass or an interface, or interface to superinterface.
+
+The Push Members Down refactoring lets you clean up the class hierarchy by moving class members to a subclass or a subinterface. The members are then relocated into the direct subclasses/interfaces only. This improves internal class coherency.
+
+<a id="push_pull"></a>
+
+Procedure:
+
+1. Select an item you want to pull up or push down.
+
+2. From the main or context menu, select `Refactor | Pull Members Up` or `Refactor | Push Members Down`.
+
+3. In the dialog that opens, depending on your refactoring, specify a destination object, members you want to move, and other additional information.
+
+4. Click Refactor.
+
+<a id="pull_up_example"></a>
+
+## Pull Members Up example
+
+| Before | After |
+| --- | --- |
+|     ```JAVA // File Class.java public class Class extends SuperClass {     public void publicMethod() {      }      public void hiddenMethod() {     } }   // File SuperClass.java public abstract class SuperClass {     public abstract void publicMethod(); } ```                         |     ```JAVA // File Class.java public class Class extends SuperClass {     public void publicMethod() {      } }  // File SuperClass.java public abstract class SuperClass {     public abstract void publicMethod();      public void hiddenMethod() {      } } ```                         |
+
+<a id="push_down_example"></a>
+
+## Push Members Down example
+
+| Before | After |
+| --- | --- |
+|     ```JAVA // File Class.java public class Class extends SuperClass {     public void publicMethod() {      } }  // File SuperClass.java public abstract class SuperClass {     public abstract void publicMethod();      public void hiddenMethod() {      } } ```    |     ```JAVA // File Class.java public class Class extends SuperClass {     public void publicMethod() {      }      public void hiddenMethod() {      } }  // File SuperClass.java public abstract class SuperClass {     public abstract void publicMethod(); } ```    |
+
+## See also
+
+### Procedures
+
+[Code refactoring](https://www.jetbrains.com/help/idea/refactoring-source-code.html.md)
+
+### Reference
+
+[Pull Members Up Dialog](https://www.jetbrains.com/help/idea/pull-members-up-dialog.html.md) [Push Members Down Dialog](https://www.jetbrains.com/help/idea/push-members-down-dialog.html.md)
+

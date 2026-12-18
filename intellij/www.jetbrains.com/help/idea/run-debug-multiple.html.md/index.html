@@ -1,0 +1,148 @@
+# Run multiple configurations
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+IntelliJ IDEA provides several ways to run/debug multiple things  at once, for example,   a client-server app or a complex test, which requires launching several different processes or tasks.  The first step in any case would be to [create run configurations](https://www.jetbrains.com/help/idea/run-debug-configuration.html.md#createExplicitly) for each of the tasks or processes that need to be launched. Once all necessary configurations are in place, you have the following options:
+
+* [Launch multiple configurations in parallel](#compound-configs) using a compound run configuration
+
+* [Launch multiple configurations in sequence](#before_launch) using the Before Launch tasks
+
+* [Launch multiple configurations in a specific order](#ij-multi-launch-configuration) using a multi-launch configuration. This option requires that you install the [Multi-Launch Configuration](https://plugins.jetbrains.com/plugin/34324-multi-launch-configuration) plugin.
+
+When multiple configurations are launched at once, each will be available in a separate tab in the Run or Debug tool window.
+
+<a id="ij-multi-launch-configuration"></a>
+
+## Multi-launch configurations
+
+A multi-launch configuration lets you start several run/debug configurations and tasks from a single configuration. Unlike a compound run configuration, which starts all included configurations simultaneously, multi-launch lets you specify the start order and conditions for individual items.
+
+Procedure: Install the Multi-Launch Configuration plugin
+
+This functionality relies on the [Multi-Launch Configuration](https://plugins.jetbrains.com/plugin/34324-multi-launch-configuration)  plugin, which   you need to install and enable.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Plugins`.
+
+2. Find the Multi-Launch Configuration plugin, and click Install. Restart the IDE if prompted.
+
+<a id="create-multi-launch-configuration"></a>
+
+Procedure: Create a multi-launch configuration
+
+1. [Create a run/debug configuration](https://www.jetbrains.com/help/idea/run-debug-configuration.html.md) for each application or process that you want to launch.
+
+2. In the main menu, go to `Run | Edit Configurations`.
+
+3. In the Run/Debug Configurations dialog, click ![the Add New Configuration button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) Add New Configuration to add a new configuration, then select Multi-Launch.
+
+4. Specify the configuration name in the Name field.
+
+5. Click Add configuration or task and select an existing run/debug configuration or a task. To add several run/debug configurations at once, select Add multiple.
+
+If you need configurations or tasks to start in a specific order, rearrange the configurations using the ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.drag.svg) buttons on the left.
+
+6. For each configuration or task, click the When to launch field and select one of the following options:
+
+* Immediately: start the configuration or task immediately, without waiting for the previous one.
+
+* After previous finished: start the configuration or task after the previous one finishes.
+
+* After previous started: start the configuration or task after the previous one starts, without waiting for it to finish.
+
+* After port opened: start the configuration or task when the specified port becomes available. Enter the port number in the field next to this option.
+
+7. To run a configuration without debugging, select its checkbox in the ![](https://resources.jetbrains.com/help/img/idea/2026.3/php.icons.expui.debugListenOff.svg) Do not debug column. This prevents the debugger from attaching to that configuration, even when you start the multi-Launch configuration in debug mode.
+
+8. Click Apply or OK to save the multi-Launch configuration.
+
+![Creating a Multi-Launch configuration](https://resources.jetbrains.com/help/img/idea/2026.3/ij_multi_configuration.png)
+
+The newly created multi-launch configuration ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.runConfigurations.multiLaunch.png) will be displayed in the toolbar drop-down list, and you will be able to [run](https://www.jetbrains.com/help/idea/run-debug-configuration.html.md#launch-run-configuration) or [debug](https://www.jetbrains.com/help/idea/starting-the-debugger-session.html.md) it when necessary.
+
+![Created multi-launch configuration](https://resources.jetbrains.com/help/img/idea/2026.3/ij_multi_configuraton_created.png)
+
+<a id="compound-configs"></a>
+
+## Parallel launch with a compound run/debug configuration
+
+A Compound run configuration lets you launch several run/debug configurations simultaneously.
+
+> **Note:**
+> The exact order of launching configurations within a compound configuration is not guaranteed.
+
+<a id="create-compound-config"></a>
+
+Procedure: Create a compound run/debug configuration
+
+1. [Create a run/debug configuration](https://www.jetbrains.com/help/idea/run-debug-configuration.html.md#createExplicitly) for each app and process that should be launched in your session.
+
+2. Go to `Run | Edit Configurations`. Alternatively, press [Run… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ChooseRunConfiguration"), then `0`.
+
+3. In the Run/Debug Configurations dialog, click ![the Add button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) or press [New… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "NewElement"), then select Compound.
+
+4. Specify the run/debug configuration name in the Name field. This name will be used to identify the run/debug configuration in lists and menus.
+
+5. To include a new run/debug configuration into the compound configuration , click Add ![the Add button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) and select the desired one from the list.
+
+6. Apply the changes and close the dialog.
+
+<a id="before_launch"></a>
+
+## Sequential launch with a 'Before Launch' task
+
+You can use run/debug configuration's Before Launch tasks for different tasks , including launching other run/debug configurations.
+
+<a id="before_launch_steps"></a>
+
+Procedure: Launch another run/debug configuration in a 'Before Launch' task
+
+1. [Create a run/debug configuration](https://www.jetbrains.com/help/idea/run-debug-configuration.html.md#createExplicitly) for each app and process that should be launched in your session.
+
+2. Go to `Run | Edit Configurations`. Alternatively, press [Run… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ChooseRunConfiguration"), then `0`.
+
+3. In the Run/Debug Configuration dialog, select the configuration that should be launched last.
+
+4. Click Modify options and select Add before launch task.
+
+5. Click ![Add](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) Add task, then select ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.run.svg) Run Another Configuration, and choose the desired configuration.
+
+6. Make sure that all necessary configurations are added. Use the ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.moveUp.svg) Up [Move up shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Arrangement.Rule.Match.Condition.Move.Up") and ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.moveDown.svg) Down [Move down shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Arrangement.Rule.Match.Condition.Move.Down") to arrange the launch order (configurations at the top will be launched first).
+
+7. Apply the changes and close the dialog.
+
+IntelliJ IDEA supports the following 'Before Launch' tasks:
+
+* Launch Web Browser: select this option to have a browser started. In the dialog that opens, select the type of the browser and provide the start URL. Also, specify if you want the browser to be launched with the JavaScript debugger.
+
+* Run External tool: select to run an external application. In the dialog that opens, select one or multiple applications you want to run. If it is not defined in IntelliJ IDEA yet, add its definition. For more information, refer to [External tools](https://www.jetbrains.com/help/idea/configuring-third-party-tools.html.md) and [External tools settings](https://www.jetbrains.com/help/idea/settings-tools-external-tools.html.md).
+
+* Run Another Configuration: select to execute another run/debug configuration and wait until it finishes before starting the current configuration. If you want to run several configurations in parallel, use a [compound run/debug configuration](#compound-configs) .
+
+* Build: select to compile the specified module. The [Build Module command](https://www.jetbrains.com/help/idea/compiling-applications.html.md#compile_module) will be executed. If an error occurs during compilation, IntelliJ IDEA won't attempt to start the run/debug configuration.
+
+* Build Project: select to compile the entire project. The [Build Project command](https://www.jetbrains.com/help/idea/compiling-applications.html.md#compile_module) will be executed. If an error occurs during compilation, IntelliJ IDEA won't attempt to start the run/debug configuration.
+
+* Build, no error check: the same as the Build option, but IntelliJ IDEA will try to start the run/debug configuration irrespective of the compilation results.
+
+* Build Artifacts: select this option to build an [artifact](https://www.jetbrains.com/help/idea/working-with-artifacts.html.md) or artifacts. In the dialog that opens, select the artifact or artifacts that should be built.
+
+* Run Remote External Tool: adds a [remote SSH external tool](https://www.jetbrains.com/help/idea/settings-tools-remote-ssh-external-tools.html.md).
+
+* Run Grunt task: select this option to run a Grunt task. In the Grunt task dialog that opens, specify the `Gruntfile.js` where the required task is defined, select the task to execute, and specify the arguments to pass to the Grunt tool. Specify the location of the Node.js runtime, the parameters to pass to it, and the path to the grunt-cli package.
+
+* Run gulp task: select this option to run a Gulp task. In the Gulp task dialog that opens, specify the `Gulpfile.js` where the required task is defined, select the task to execute, and specify the arguments to pass to the Gulp tool. Specify the location of the Node.js runtime, the parameters to pass to it, and the path to the gulp package.
+
+* Run Maven Goal: select this option to [run a Maven goal](https://www.jetbrains.com/help/idea/work-with-maven-goals.html.md). In the dialog that opens, select the goal to be run.
+
+* Run npm script: select this option to execute an npm script. In the NPM Script dialog that opens, specify the npm run/debug configuration settings.
+
+* Compile TypeScript: select to run the built-in TypeScript compiler and thus make sure that all the changes you made to your TypeScript code are reflected in the generated JavaScript files. In the TypeScript Compile Settings dialog that opens, select or clear the Check errors checkbox to configure the behaviour of the compiler in case any errors are detected: * If the Check errors checkbox is selected, the compiler will show all the errors and the run configuration will not start. * If the Check errors checkbox is cleared, the compiler will show all the detected errors but the run configuration still will be launched.
+
+* Upload files to Remote Host: select this option to have the application files automatically [uploaded to the server](https://www.jetbrains.com/help/idea/configuring-synchronization-with-a-remote-host.html.md) according to the default server access configuration.
+
+* Disconnect Data Source: select this option if you want to disrupt the connection to a data source before the run/debug configuration is run.
+
+> **Tip:**
+> Use compound to launch configurations together, multi-launch to control how they start, and Before Launch to execute prerequisites for an individual configuration.
+

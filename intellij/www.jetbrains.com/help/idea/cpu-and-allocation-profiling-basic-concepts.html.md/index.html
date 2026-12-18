@@ -1,0 +1,63 @@
+# Introduction to CPU and allocation profiling
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> Profiler home page: `View | Tool Windows | Profiler`
+
+This topic describes the basic concepts of CPU and allocation profiling. These concepts will help you understand how IntelliJ Profiler works.
+
+> **Tip:**
+> If you want to get your hands dirty without diving into much theory, take a look at the [IntelliJ Profiler tutorial](https://blog.jetbrains.com/idea/2021/05/get-started-with-profiling-in-intellij-idea/). It will get you started using a simple example and give you the idea how to use the profiler in your projects.
+
+<a id="how-profiler-works"></a>
+
+## How IntelliJ Profiler works
+
+For CPU and allocation profiling, IntelliJ IDEA provides integration with the following profilers:
+
+* Java Flight Recorder – a standard profiling tool shipped as part of the JDK.
+
+* Async Profiler – a very accurate profiler that can also collect native call and memory allocation data.
+
+By default, IntelliJ IDEA runs both profilers in parallel to provide the most accurate results. While it is possible to use the supported profilers separately, the combined configuration that you get out of the box is a better choice for most scenarios. This approach leverages the advantages of both profilers and abstracts you from any setup whatsoever unless you have very specific requirements.
+
+IntelliJ Profiler collects both CPU and allocation profiling data. Here's the brief explanation of what this means.
+
+<a id="cpu-profiling"></a>
+
+### CPU profiling
+
+CPU profiling works by periodically collecting the stack traces of all running threads. To achieve this, IntelliJ Profiler uses both JVM and OS APIs, which allows you to get insight into the native part and ensures accurate JVM profiling even for corner-cases where profilers that only query JVM usually fail.
+
+Profilers in IntelliJ IDEA use sampling. This means that instead of capturing all method entries and exits, which instrumentation-based profilers do, IntelliJ Profiler will only get the stack traces at a regular interval.
+
+![Diagram illustrating the capturing of stack traces](https://resources.jetbrains.com/help/img/idea/2026.3/sampling.png)
+
+This sacrifices a small portion of data, which does not affect the overall picture, but brings in a couple of significant benefits, such as minimized footprint on the profiled application. This gives you an unbiased view of things and even allows you to profile applications in production with little impact on their performance.
+
+The frequency with which the profiler collects samples is called the sample rate. You can [configure](https://www.jetbrains.com/help/idea/custom-profiler-configurations.html.md) it according to your profiling scenario. A higher sample rate provides a more accurate picture at the expense of snapshot size. Conversely, a lower sample rate may be preferable for long-running scenarios where keeping the snapshot size within manageable limits is an important factor.
+
+<a id="memory-allocation-profiling"></a>
+
+### Memory allocation profiling
+
+IntelliJ Profiler reacts to memory allocation events. When such an event happens, IntelliJ Profiler records the call stack for the thread from which the request was made and the type of the allocated object.
+
+This information helps you understand which code paths account for the allocation of particular types, and how massive these allocations are.
+
+As with CPU profiling, the profiler minimizes the footprint by only recording the data that is sufficient to form a meaningful picture.
+
+<a id="profiling-workflow"></a>
+
+## Profiling workflow
+
+Typically, the profiling procedure consists of the following steps:
+
+1.  [Collect the data](https://www.jetbrains.com/help/idea/create-a-profiling-report.html.md). You may attach the profiler at the application start or do it at a later time. After you stop profiling, IntelliJ IDEA will generate the snapshot.
+
+2.  [Open and analyze the profile](https://www.jetbrains.com/help/idea/read-the-profiling-report.html.md). At this step, the built-in tools help you organize the raw data in a meaningful form and slice it as required. The approaches to analysis may differ depending on your goal.
+
+> **Note:**
+> Either of the steps are optional. For example, in some cases, you only need to collect the data and attach it to a bug report or send it over to someone. On the other hand, you can read someone else's snapshot without running the application yourself.
+

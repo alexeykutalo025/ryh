@@ -1,0 +1,121 @@
+# Enable Web application support
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> Required plugins: [Jakarta EE: Persistence (JPA)](https://plugins.jetbrains.com/plugin/20202) (bundled), [Jakarta EE: Web/Servlets](https://plugins.jetbrains.com/plugin/20216) (bundled), and [Jakarta EE: Enterprise Java Beans (EJB)](https://plugins.jetbrains.com/plugin/16939) (not bundled)
+
+When you enable Web Application support in IntelliJ IDEA, it can do the following:
+
+* Create a web resource directory `web` with `index.jsp` intended as a starting page of your app and, optionally, a web app [deployment descriptor](https://en.wikipedia.org/wiki/Deployment_descriptor) `WEB-INF/web.xml`.
+
+* Create a Web facet that lets you manage your deployment descriptors, web resource directories, and your Java web source roots.
+
+* Create an Exploded [WAR](https://en.wikipedia.org/wiki/WAR_(file_format)) [artifact](https://www.jetbrains.com/help/idea/working-with-artifacts.html.md) configuration.
+
+* Provide access to the [Web](https://www.jetbrains.com/help/idea/web-tool-window.html.md) tool window.
+
+If you enable Web Application support when creating a project or module and specify an application server, IntelliJ IDEA also creates a [run/debug configuration for that server](https://www.jetbrains.com/help/idea/creating-run-debug-configuration-for-application-server.html.md).
+
+<a id="create-new-project"></a>
+
+Procedure: Create a new Jakarta EE project with Servlet
+
+1. Open the New Project wizard:
+
+* If you are on the Home screen, select `![Plus sign](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.icons.expui.general.add.svg) New | ![Folder icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.icons.expui.nodes.folder.svg) Project…`.
+
+* If you have another project open, go to `File | New | Project`.
+
+2. From the Generators list on the left, select ![Jakarta EE logo](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.java.ultimate.icons.icons.javaee.newui.jakartaEE.svg) Jakarta EE.
+
+![First step of the Jakarta EE project wizard](https://resources.jetbrains.com/help/img/idea/2026.3/jakarta_new_project_step_1_web.png)
+
+3. Select the Web application template and set up the rest of the
+
+[Jakarta EE project settings](https://www.jetbrains.com/help/idea/new-project-wizard.html.md#java-ee).
+
+When you are ready, click Next.
+
+4. From the Version drop-down list, select
+
+the Jakarta EE version you want to use.
+
+5. (Optional) From the Dependencies list, select additional specifications or implementations you want to include in your project.
+
+Because of the web application template, the Servlet specification is already selected.
+
+6. Click Create.
+
+For more information about creating Jakarta EE projects, such as how to set up an application server, refer to [Tutorial: Your first Jakarta EE application](https://www.jetbrains.com/help/idea/creating-and-running-your-first-jakarta-ee-application.html.md).
+
+<a id="add-web-services-to-module"></a>
+
+Procedure: Add web application support to existing module
+
+> **Note:**
+> This information is valid for projects that are built with the native IntelliJ IDEA builder. If you're using a build tool, such as [Maven](https://www.jetbrains.com/help/idea/maven-support.html.md) or [Gradle](https://www.jetbrains.com/help/idea/gradle.html.md), make all changes using the build file.
+
+1. In the   Project tool window  ([ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow")) , select the necessary module.
+
+2. Press [Find Action… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoAction") and type `Add Framework Support`.
+
+Once the action is found, click it to open the Add Framework Support dialog.
+
+3. In the dialog that opens, select Web Application and select a version of the Servlet specification.
+
+4. If you want the deployment descriptor `web.xml` file to be created, select the `Create web.xml` checkbox.
+
+Click OK.
+
+![Adding support for a framework](https://resources.jetbrains.com/help/img/idea/2026.3/ij_add_framework_support.png)
+
+<a id="Mmanage-web-application-settings"></a>
+
+Procedure: Manage web application settings
+
+You can manage your web app [deployment descriptors](https://en.wikipedia.org/wiki/Deployment_descriptor), web resource directories, and Java web source roots in the Project Structure dialog.
+
+1. In the main menu, go to `File | Project Structure` or press [Project Structure… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowProjectStructureSettings").
+
+2. In the left pane, select Modules or Facets.
+
+3. Select the Web facet.
+
+4. Configure the following:
+
+Deployment Descriptors
+: List of deployment descriptors for your app
+
+Web Resource Directories
+: Directories that contain your web app resources, such as web pages and images
+
+Source Roots
+: Source roots contain your web application Java classes, such as servlets, filters, and managed beans.
+
+For more information, refer to [Web facet page](https://www.jetbrains.com/help/idea/web-facet-page.html.md).
+
+<a id="manage_app_artifacts"></a>
+
+## Manage application artifacts
+
+To manage your artifact configurations, use the Project Structure dialog (`File | Project Structure | Artifacts`).
+
+To deploy your application to a server, you need an application [artifact](https://www.jetbrains.com/help/idea/working-with-artifacts.html.md). For Java web applications, IntelliJ IDEA provides the following artifact formats:
+
+* Web Application: Exploded. This is a decompressed Web application archive ([WAR](https://en.wikipedia.org/wiki/WAR_(file_format))), a directory structure that is ready for deployment onto a web server.
+
+* Web Application: Archive. This is a WAR file.
+
+For more information, refer to [Artifacts](https://www.jetbrains.com/help/idea/working-with-artifacts.html.md).
+
+## See also
+
+### Procedures
+
+[Developing a Jakarta EE Web Application](https://www.jetbrains.com/help/idea/creating-and-running-your-first-jakarta-ee-application.html.md) [Application servers](https://www.jetbrains.com/help/idea/application-servers-support.html.md)
+
+### Reference
+
+[Web facet page](https://www.jetbrains.com/help/idea/web-facet-page.html.md)
+

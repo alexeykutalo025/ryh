@@ -1,0 +1,843 @@
+# TypeScript
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> Required plugin:
+>
+>
+>
+> `JavaScript and TypeScript`:   the plugin is bundled with IntelliJ IDEA and enabled by default.
+
+IntelliJ IDEA recognizes `.ts` and `.tsx` files and provides coding assistance for editing them without any additional steps from your side. TypeScript files are marked with the ![TypeScript file](https://resources.jetbrains.com/help/img/idea/2026.3/ac_iconFileType_TypeScript.png) icon.
+
+TypeScript-aware coding assistance includes [completion](https://www.jetbrains.com/help/idea/auto-completing-code.html.md) for keywords, labels, variables, parameters, and functions, [error and syntax highlighting](#ws_ts_syntax_highlighting), formatting, [numerous code inspections](https://www.jetbrains.com/help/idea/code-inspection.html.md) and quick-fixes, as well as [common and
+TypeScript-specific
+refactoring](https://www.jetbrains.com/help/idea/specific-typescript-refactorings.html.md). IntelliJ IDEA also [verifies TypeScript code](#ws_verify_typescript) on the fly and shows errors in a dedicated [Problems tool window](https://www.jetbrains.com/help/idea/problems-tool-window.html.md).
+
+Compilation errors are reported in the [TypeScript tool window](https://www.jetbrains.com/help/idea/typescript-compiler-tool-window.html.md). Learn more from [Compiling TypeScript into
+JavaScript](https://www.jetbrains.com/help/idea/running-and-debugging-typescript.html.md#ws_ts_compile).
+
+<a id="typescript_before_you_start"></a>
+
+## Before you start
+
+Procedure:
+
+* Make sure the  JavaScript and TypeScript plugin is enabled in the settings.   Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Plugins`.  In the search field, type JavaScript and TypeScript. For more information about plugins, refer to [Managing plugins](https://www.jetbrains.com/help/idea/managing-plugins.html.md).
+
+<a id="ws_creating_ts_app"></a>
+
+## Create a new application
+
+Since IntelliJ IDEA version 2024.1, the New Project wizard has no longer an option to create a TypeScript project (or module) with a general static web page structure. Use one of the following options to create a more specific structure: [React](https://www.jetbrains.com/help/idea/new-project-wizard.html.md#react), [Angular CLI](https://www.jetbrains.com/help/idea/new-project-wizard.html.md#angular), [Vue](https://www.jetbrains.com/help/idea/new-project-wizard.html.md#vue_js), or [Vite](https://www.jetbrains.com/help/idea/new-project-wizard.html.md#vite).
+
+Alternatively, create an empty project:
+
+Procedure:
+
+1. Click New | Project on the IntelliJ IDEA Home screen or select `File | New | Project` from the main menu.
+
+2. Select Empty Project in the left pane.
+
+<a id="ws_ts_start_existing_app"></a>
+
+## Start with an existing TypeScript application
+
+If you are going to continue developing an existing TypeScript application, just open it in IntelliJ IDEA. Optionally [download the required npm dependencies](https://www.jetbrains.com/help/idea/javascript-specific-guidelines.html.md#ws_js_download_npm_dependencies).
+
+Procedure: Open the application sources that are already on your machine
+
+* Click Open on the  IntelliJ IDEA Home screen or select `File | Open`   from the main menu. In the dialog that opens, select the folder where your sources are stored.
+
+Procedure: Check out the application sources from your version control
+
+1. Click Clone Repository on the  IntelliJ IDEA Home screen.
+
+Alternatively, select  `File | New | Get from Version Control` or  `Git | Clone…` or `VCS | Get from Version Control` from the main menu.
+
+Instead of Git in the main menu, you may see any other Version Control System that is associated with your project. For example, Mercurial or Perforce.
+
+2. In the dialog that opens, select your version control system from the list and specify the repository to check out the application sources from. For more information, refer to [Check out a
+project (clone)](https://www.jetbrains.com/help/idea/manage-projects-hosted-on-github.html.md#clone-from-GitHub).
+
+<a id="starting_with_existing_javascript_app_project_security"></a>
+
+### Project security
+
+When you open a project that was created outside IntelliJ IDEA and was imported into it, IntelliJ IDEA displays a dialog where you can decide how to handle this project with unfamiliar source code.
+
+Select one of the following options:
+
+* Preview in Safe Mode: in this case, IntelliJ IDEA opens the project in a preview mode. It means that you can browse the project's sources but you cannot run tasks and script or run/debug your project. IntelliJ IDEA displays a notification on top of the editor area, and you can click the Trust project… link and load your project at any time.
+
+* Trust Project: in this case, IntelliJ IDEA opens and loads a project. That means the project is initialized, project's plugins are resolved, dependencies are added, and all IntelliJ IDEA features are available.
+
+* Don't Open: in this case, IntelliJ IDEA doesn't open the project.
+
+Learn more from [Project security](https://www.jetbrains.com/help/idea/project-security.html.md).
+
+> **Tip:**
+> Projects created from the IntelliJ IDEA Home screen or via `File | New | Project`  are automatically considered trusted.
+
+<a id="ws_verify_typescript"></a>
+
+## Verify TypeScript
+
+IntelliJ IDEA verifies TypeScript code mainly based on the data from the [TypeScript Language
+Service](https://github.com/Microsoft/TypeScript/wiki/Using-the-Language-Service-API) which also compiles TypeScript into JavaScript.
+
+Descriptions of the errors detected in the current file and quick-fixes for them are available from the editor and from the File tab of the [Problems](https://www.jetbrains.com/help/idea/linters.html.md#ws_js_linters_general_problems_tool_window) tool window.
+
+Errors across the entire project and quick-fixes for them are shown in the Project Errors tab of the Problems tool window. To open the tool window, click the Inspection widget in the upper-right corner of the editor:
+
+![Inspection widget](https://resources.jetbrains.com/help/img/idea/2026.3/inspection-widget.png)
+
+For more information, refer to [View problems and
+apply quick-fixes in the editor](https://www.jetbrains.com/help/idea/linters.html.md#ws_js_linters_editor) and [Problems tool window](https://www.jetbrains.com/help/idea/linters.html.md#ws_js_linters_general_problems_tool_window).
+
+<a id="ws_verify_typescript_current_file"></a>
+
+Procedure: Verify TypeScript in the current file
+
+* In the editor, hover over the highlighted problem. IntelliJ IDEA shows a tooltip with a description of the problem.
+
+![View description of an error in the editor](https://resources.jetbrains.com/help/img/idea/2026.3/ws_ts_detect_error_in_editor.png)
+
+Apply the suggested quick-fix or click More actions… and select the relevant one from the list.
+
+![Apply quick-fix in the editor](https://resources.jetbrains.com/help/img/idea/2026.3/ws_ts_detect_error_in_editor_quick_fix.png)
+
+* Alternatively, open the File tab of the Problems tool window [ActivateProblemsViewToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProblemsViewToolWindow"), where you can view problem descriptions, apply quick-fixes, navigate to the fragments in the source code where errors occurred, as well as fix them in the Editor Preview pane without leaving the tool window. Learn more from [Problems tool window](https://www.jetbrains.com/help/idea/problems-tool-window.html.md).
+
+<a id="ws_verify_typescript_across_project"></a>
+
+Procedure: Verify TypeScript in the entire project
+
+1. To open the Problems tool window, click the Inspections widget in the upper-right corner of the editor.
+
+![Inspection widget](https://resources.jetbrains.com/help/img/idea/2026.3/inspection-widget.png)
+
+Alternatively, select `View | Tool windows | Problems` from the main menu or press [ActivateProblemsViewToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProblemsViewToolWindow").
+
+2. Open the Project Errors tab, which shows the errors across the entire project, with error messages grouped by files in which they were detected.
+
+![Problems tool window, TypeScript. Project Errors tab shows syntax errors across the project](https://resources.jetbrains.com/help/img/idea/2026.3/ws_ts_toolwindow_syntax_errors.png)
+
+Here you can view problem descriptions, apply quick-fixes, navigate to the fragments in the source code where errors occurred, as well as fix them in the Editor Preview pane without leaving the tool window. Learn more from [Problems tool window](https://www.jetbrains.com/help/idea/problems-tool-window.html.md).
+
+> **Note:**
+> Checking TypeScript code across the whole project is enabled by default. To turn it off,   open the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")), go to `Languages and Frameworks | TypeScript`, and clear the Show project errors checkbox in the TypeScript language service area.
+
+<a id="ws_ts_use_ts_service_checkbox"></a>
+
+### Configure integration with the TypeScript language service
+
+In most cases, everything works out of the box and no manual configuration is required. However, if you want to use a custom `typescript` package or pass some [command-line options](http://www.typescriptlang.org/docs/handbook/compiler-options.html) to the TypeScript language service, you can customize the default settings.
+
+<a id="ws_ts_use_ts_service_checkbox_steps"></a>
+
+Procedure:
+
+1. In the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")), go to `Languages & Frameworks | TypeScript`.
+
+Alternatively, click the Language Services widget on the Status  bar and then click ![Open settings](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.settings.svg).
+
+![TypeScript widget](https://resources.jetbrains.com/help/img/idea/2026.3/ws_ts_typescript_widget.png)
+
+> **Tip:**
+> If no other language services are running against the current file, the title of the widget changes to TypeScriptt.
+>
+>
+>
+> The TypeScript widget is shown on the Status bar all the time after you have opened a TypeScript file in the editor.
+
+The [TypeScript page](https://www.jetbrains.com/help/idea/settings-languages-typescript.html.md) opens.
+
+2. Specify the Node.js runtime to use.
+
+If you choose the Project alias, IntelliJ IDEA will automatically use the project default interpreter from the Node runtime field on the [JavaScript Runtime](https://www.jetbrains.com/help/idea/javascript-runtime.html.md) page . In most cases, IntelliJ IDEA detects the project default runtime and fills in the field itself.
+
+You can also choose another configured local or remote interpreter or click ![the Browse button](https://resources.jetbrains.com/help/img/idea/2026.3/app.general.ellipsis.svg) and configure a new one.
+
+3. In the TypeScript field,  specify the version of the TypeScript to use (IntelliJ IDEA displays the currently chosen version).
+
+* By default, the `typescript` package from the project's `node_modules` folder is used.
+
+* Bundled: choose this option to use the `typescript` package that is shipped with IntelliJ IDEA without attempting to find another one.
+
+* Select: choose this option to use a custom `typescript` package instead of the one bundled with IntelliJ IDEA. In the dialog that opens, choose the path to the relevant package.
+
+* If your project package manager is [Yarn 2](https://yarnpkg.com/getting-started), you have to use the `typescript` package installed via Yarn 2. In this case, `yarn:package.json:typescript` is by default selected. Learn more about package managers from [npm and Yarn](https://www.jetbrains.com/help/idea/installing-and-removing-external-software-using-node-package-manager.html.md#ws_npm_yarn_configure_package_manager).
+
+4. Make sure the TypeScript Language Service checkbox is selected. As a result:
+
+* Syntax and error highlighting is based on the annotations from the TypeScript language service.
+
+* Completion lists contain both suggestions from the TypeScript language service and suggestions calculated by IntelliJ IDEA.
+
+* TypeScript code is compiled into JavaScript.
+
+5. Use the controls below to configure the behavior of the TypeScript language service.
+
+* Show project errors - By default, this checkbox is selected and the TypeScript language service checks the code across the entire project. The detected errors are listed in the Project Errors tab of the [Problems tool window](https://www.jetbrains.com/help/idea/problems-tool-window.html.md) grouped by files where they occurred. To avoid performance issues, clear the Show project errors checkbox so the TypeScript language service checks files only when you open them. The Project Errors tab will then list the errors that are detected only in the files that you have already opened.
+
+* Show suggestions - By default, this checkbox is selected and IntelliJ IDEA shows potential problems that the TypeScript language service detects in your code in addition to actual errors. Show suggestions is on: ![Show suggestions is enabled](https://resources.jetbrains.com/help/img/idea/2026.3/typescript_settings_show_suggestions_on.png) Show suggestions is off: ![Show suggestions is disabled](https://resources.jetbrains.com/help/img/idea/2026.3/typescript_settings_show_suggestions_off.png)
+
+* Enable service-powered type engine - Select this checkbox to evaluate types of symbols based on the data from the TypeScript Compiler. By default, the checkbox is cleared, so type evaluation, resolution, code inspections and refactorings are based on the type information from the IntelliJ IDEA internal TypeScript engine. This default behavior may result in performance issues and in bugs in type resolution because the type evaluation algorithm that the IntelliJ IDEA internal TypeScript engine uses differs from the algorithm of the TypeScript Compiler. Selecting the checkbox may help avoid these problems. > **Note:** > Some of the code highlighting and completion are always retrieved from the TypeScript language service if the TypeScript Language Service checkbox is selected, no matter whether the Enable service-powered type engine checkbox is selected or cleared.
+
+6. In the Options field,  specify the command-line options to be passed to the TypeScript language service when the `tsconfig.json` file is not found. See the list of acceptable options at [TSC arguments](http://www.typescriptlang.org/docs/handbook/compiler-options.html). Note that the `-w` or `--watch` (Watch input files) option is irrelevant.
+
+> **Tip:**
+> You can enhance completion in JavaScript files with suggestions from the TypeScript language service. To do that, add `'allowJS' : true` to your `jsconfig.json` or `tsconfig.json` file.  Learn more from [Code completion](https://www.jetbrains.com/help/idea/auto-completing-code.html.md) and [Configure JavaScript libraries](https://www.jetbrains.com/help/idea/configuring-javascript-libraries.html.md).
+
+<a id="ws_ts_restart_ts_service"></a>
+
+### Restart the TypeScript language service
+
+<a id="ws_ts_restart_ts_service_steps"></a>
+
+Procedure:
+
+* Click the Language Services widget on the Status  bar and then click ![the Restart Service icon](https://resources.jetbrains.com/help/img/idea/2026.3/app_client_expui_run_restart_language_service.png).
+
+![TypeScript widget on the Status bar: restart the TypeScript Language service](https://resources.jetbrains.com/help/img/idea/2026.3/ws_ts_restart_ts_language_service.png)
+
+> **Tip:**
+> If no other language services are running against the current file, the title of the widget changes to TypeScriptt.
+
+<a id="ws_ts_localize_error_messages"></a>
+
+### Localize error messages
+
+![Localized error messages](https://resources.jetbrains.com/help/img/idea/2026.3/ws_ts_verification_localize_error_messages.animated.gif)
+
+<a id="ws_ts_localize_error_messages_procedure"></a>
+
+Procedure:
+
+1. In the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")), go to `Languages & Frameworks | TypeScript`.
+
+2. In the TypeScript field, specify a `typescript` package different from Bundled. This may be the `typescript` package from your project `node_modules` folder or from any other location.
+
+3. In the Options field, type `--locale <abbreviation of the language to use>`. Currently, Korean (`ko`) and Japanese (`ja`) are supported.
+
+<a id="ws_ts_add_import_statements_automatically"></a>
+
+## Auto import
+
+IntelliJ IDEA can generate import statements for modules, classes, components, and any other symbols that are exported.    Import statements can be added on the fly, as you type, paste or complete a symbol, or later, via an import tooltip or using a quick-fix or an intention action.
+
+See [Auto import](https://www.jetbrains.com/help/idea/creating-and-optimizing-imports.html.md)  to learn how to optimize import statements and configure their style.
+
+Auto-import on the fly:
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/ws_ts_auto_import_on_paste.mp4)
+
+<a id="ws_add_ts_imports_on_the_fly_steps"></a>
+
+Procedure:
+
+1. In the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")) , go to `Editor | General | Auto Import`.  The [Auto Import](https://www.jetbrains.com/help/idea/settings-auto-import.html.md) page opens.
+
+2. In the TypeScript/JavaScript area, make sure the Add TypeScript imports automatically and  Unambiguous imports on the fly checkboxes are selected.
+
+Auto-import on completion:
+
+![Auto import on completion](https://resources.jetbrains.com/help/img/idea/2026.3/ws_ts_import_on_completion.animated.gif)
+
+<a id="ws_ts_add_import_statement_on_completion_steps"></a>
+
+Procedure:
+
+1. In the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")) , go to `Editor | General | Auto Import`.  The [Auto Import](https://www.jetbrains.com/help/idea/settings-auto-import.html.md) page opens.
+
+2. In the TypeScript/JavaScript area, make sure the Add TypeScript imports automatically and  On code completion checkboxes are selected.
+
+Use import tooltips:
+
+<a id="ws_ts_add_import_with_popup_steps"></a>
+
+Procedure:
+
+* If an import statement for a TypeScript symbol was not added on completion or editing, IntelliJ IDEA shows you a tooltip that suggests importing the symbol. To accept the suggestion, press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions")
+
+![Import tooltip - single source of import](https://resources.jetbrains.com/help/img/idea/2026.3/ws_import_tooltip_single_source.png)
+
+If there's more than one possible source of import, IntelliJ IDEA informs you about that:
+
+![Auto import tooltip: multiple choices](https://resources.jetbrains.com/help/img/idea/2026.3/ws_import_pop_up_multiple_choices.png)
+
+Pressing [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions") in this case opens a list of suggestions:
+
+![Auto import tooltip: multiple choices, suggestion list](https://resources.jetbrains.com/help/img/idea/2026.3/ws_import_multiple_choices_suggestion_list.png)
+
+* To hide auto-import tooltips,   open the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")) , go to `Editor | General | Auto Import`, and clear the  With auto-import tooltip checkbox.
+
+* To change the background color for auto-import tooltips, press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") and go to `Editor | Color Scheme | General | Popups and Hints | Question hints`.
+
+Use quick-fix or intention action:
+
+<a id="ws_ts_auto_import_quick_fix_steps"></a>
+
+Procedure:
+
+If an auto-import tooltip doesn't show up, you can always press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions") and add an import statement via a quick-fix.
+
+* To generate an import, select  Insert import from:
+
+![Auto import with quick-fix: no choices](https://resources.jetbrains.com/help/img/idea/2026.3/ws_ts_auto_import_quick_fix_single_choice.png)
+
+If there is only one source to import a symbol from, IntelliJ IDEA generates an import statement:
+
+![Auto import with quick-fix: import statement added](https://resources.jetbrains.com/help/img/idea/2026.3/ws_ts_auto_import_quick_fix_import_atatement_added.png)
+
+* If there are several sources to import a symbol from, select the relevant one from the suggestion list:
+
+![Auto import with quick-fix, multiple choices: suggestion list](https://resources.jetbrains.com/help/img/idea/2026.3/ws_ts_auto_import_quick_fix_multiple_choices_suggestion_list.png)
+
+* If the TypeScript language service is enabled in your project, you can also use its suggestion:
+
+![Auto import with suggestion from the TypeScript language service: multiple choices](https://resources.jetbrains.com/help/img/idea/2026.3/ws_ts_auto_import_quick_fix_ts_service_multiple_choices.png)
+
+<a id="ws_ts_import_type_imports"></a>
+
+### Configure the use of the type modifier in import statements
+
+Procedure:
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Editor | Code Style | TypeScript`.
+
+2. Switch to the Imports tab and in the Use type modifier in imports field  configure the use of the `type` modifier in import statements for types. Note that the settings apply only for types, no `type` modifier is inserted for not types, no matter which option you select.
+
+Auto:
+
+With this option, a `type` modifier is added if ["importsNotUsedAsValues": "error"](https://www.typescriptlang.org/tsconfig#importsNotUsedAsValues) or ["verbatimModuleSyntax":
+true](https://www.typescriptlang.org/tsconfig#verbatimModuleSyntax) is specified in your `tsconfig.json`.
+
+Otherwise, if no import type is preferred, no `type` modifier is inserted.
+
+![Auto](https://resources.jetbrains.com/help/img/idea/2026.3/ws_ts_auto_import_configure_type_modifier_auto.animated.gif)
+
+Always with type:
+
+With this option, a `type` modifier is always inserted, no matter whether ["importsNotUsedAsValues": "error"](https://www.typescriptlang.org/tsconfig#importsNotUsedAsValues) or ["verbatimModuleSyntax": true](https://www.typescriptlang.org/tsconfig#verbatimModuleSyntax) is specified in your `tsconfig .json`:
+
+![Always with type](https://resources.jetbrains.com/help/img/idea/2026.3/ws_ts_auto_import_configure_type_modifier_always.animated.gif)
+
+Never:
+
+With this option, IntelliJ IDEA never uses the `type` modifier, regardless of the ["importsNotUsedAsValues": "error"](https://www.typescriptlang.org/tsconfig#importsNotUsedAsValues) or ["verbatimModuleSyntax": true](https://www.typescriptlang.org/tsconfig#verbatimModuleSyntax) flags in your `tsconfig.json`:
+
+![Never](https://resources.jetbrains.com/help/img/idea/2026.3/ws_ts_auto_import_configure_type_modifier_never.animated.gif)
+
+If there is already an import statement with a `type` modifier, this modifier is always used for further importing types regardless of the selected option and of the settings in your `tsconfig.json`.
+
+For constants, a `{<constant name>}` specifier is used instead of a `type` modifier. For TypeScript 4.5 and later with Auto or Always  selected, all the previous modifiers are converted to `{type}` specifiers. Otherwise, all the existing specifiers remain unchanged.
+
+Learn more from the [TypeScript
+official website](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html).
+
+<a id="ws_ts_import_code_style"></a>
+
+Procedure: Configure the appearance of import statements
+
+* In the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")) , go to `Editor | Code Style | TypeScript`, and use the controls in the Imports tab.
+
+<a id="ws_ts_documentation_look_up"></a>
+
+## Documentation look-up
+
+IntelliJ IDEA lets you get reference for symbols from your project and from its dependencies, for symbols defined in external libraries, and for standard JavaScript APIs because TypeScript implements all of them.
+
+By default, documentation is shown in the Documentation popup but you can always open it in the  [Documentation tool window](https://www.jetbrains.com/help/idea/documentation-tool-window.html.md) or even configure it to appear in the Documentation tool window by default.
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/ws_ts_quick_doc_popup_and_tw.mp4)
+
+<a id="ws_ts_quick_doc_popup"></a>
+
+Procedure: View Quick Documentation
+
+* Hover over the necessary symbol in the editor.
+
+Alternatively, place the caret at the symbol and press [Quick Documentation shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "QuickJavaDoc") or select `View | Quick Documentation` from the main menu.
+
+* To open Quick Documentation in the Documentation tool window by default, click ![the Options icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.more.svg) in the popup or on the toolbar of the tool window and clear the Show Documentation Popup First option.
+
+* Click ![the Show Options Menu icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.more.svg)  in the popup to change the font size, display the quick documentation toolbar, or go to the source code.
+
+For more information, refer to  [Quick Documentation in a popup](https://www.jetbrains.com/help/idea/viewing-reference-information.html.md#quick_doc_popup_configure) .
+
+You can open a piece of documentation for a specific code element in the tool window and keep viewing documentation for other elements in your current file  as described in  [Keep documentation in the tool window](https://www.jetbrains.com/help/idea/viewing-reference-information.html.md#keep-docs-in-tool-window)  .
+
+In the tool window, code documentation is displayed on the unpinned tab (the tab marked with the asterisk symbol (`*`). You can view this documentation by hovering over a symbol or placing the caret at it. For more information, refer to  [Quick
+Documentation tool window: modes](https://www.jetbrains.com/help/idea/viewing-reference-information.html.md#quick_doc_tw_modes).
+
+<a id="ws_ts_view_doc_mdn"></a>
+
+### View the MDN documentation for a symbol at caret
+
+For standard JavaScript methods available in TypeScript, IntelliJ IDEA also shows a link to the corresponding [MDN
+article](https://developer.mozilla.org/en-US/docs/Web/JavaScript).
+
+![Quick Documentation Lookup: MDN](https://resources.jetbrains.com/help/img/idea/2026.3/ws_ts_doc_from_mdn.png)
+
+<a id="ws_ts_view_doc_mdn_steps"></a>
+
+Procedure:
+
+1. In the Documentation window [Quick Documentation shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "QuickJavaDoc"), click the MDN link.
+
+2. Alternatively, press [External Documentation shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ExternalJavaDoc") or choose `View | External Documentation` from the main menu.
+
+IntelliJ IDEA opens the MDN article in the   [default
+IntelliJ IDEA browser](https://www.jetbrains.com/help/idea/configuring-third-party-tools.html.md#web-browsers).
+
+<a id="ws_ts_inlay_hints"></a>
+
+## View inlay hints
+
+Inlay hints appear in the editor and provide you with additional information about your code to make it easier to read and navigate.
+
+Inlay hints are available in `.ts` and `.tsx` files.
+
+* If the TypeScript Language service is enabled and TypeScript version is 4.4 or higher, inlay hints are retrieved from the TypeScript language service.
+
+* For earlier TypeScript versions or if the TypeScript language service is disabled, inlay hints are retrieved from the internal IntelliJ IDEA evaluator.
+
+> **Tip:**
+> It is strongly recommended that you enable the TypeScript language service [as
+> described above](#ws_ts_use_ts_service_checkbox).
+
+Unlike many inspections and highlights, which always analyze the whole file, hints are retrieved only for the currently visible area and are updated on scrolling. This behavior aims at higher performance.
+
+<a id="typescript_parameter_hints"></a>
+
+### Parameter hints
+
+Parameter hints show the names of parameters in methods and functions to make your code easier to read.
+
+![ws_typescript_parameter_hints.png](https://resources.jetbrains.com/help/img/idea/2026.3/ws_typescript_parameter_hints.png)
+
+With TypeScript version 5.2 and higher, parameter hints turn into links on hover. Clicking such link with `Ctrl` pressed brings you to the method definition.
+
+Procedure: Configure parameter hints
+
+1. Open the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")) and go to `Editor | Inlay Hints`.
+
+2. Expand TypeScript under Parameter names.
+
+3. Specify the context in which you want parameter hints shown by selecting the corresponding checkboxes.
+
+The preview shows how the changes you make in the settings affect the code appearance.
+
+4. To hide parameter hints for any value type in any context, clear the TypeScript checkbox under Parameter names.
+
+<a id="ts_js_return_type_hints"></a>
+
+### Return type hints
+
+IntelliJ IDEA can display function return types in function calls and call chains.
+
+* Function return type hints are retrieved from the [TypeScript Language Service](#ws_ts_use_ts_service_checkbox).
+
+* Return type hints in method chains are displayed if the method calls are split between multiple lines and return at least 2 different types. Return type hints in method chains are provided by the internal IntelliJ IDEA evaluator.
+
+<a id="ts_js_return_type_hints_procedure"></a>
+
+Procedure: Configure function return type hints
+
+1. Open the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")) and go to `Editor | Inlay Hints`.
+
+2. Under Types, expand the TypeScript node, and then select the Function return types checkbox.
+
+3. To show return type hints in method chains, expand the Method chains node and select the TypeScript checkbox.
+
+The preview shows how the changes you make in the settings affect the code appearance.
+
+<a id="ws_ts_type_hints"></a>
+
+### Type hints
+
+Type hints show the types of variables, fields, or parameters. The types of variables and fields are displayed next to their definition. Type hints for parameters are shown in function calls. Type hints are inferred from [JSDoc
+comments](https://www.jetbrains.com/help/idea/creating-jsdoc-comments.html.md) or static analysis of your code.
+
+With TypeScript version 5.3 and higher, type hints turn into links on hover. Clicking such link with `Ctrl` pressed brings you to the type definition.
+
+<a id="configure-type-hints"></a>
+
+Procedure: Configure type hints
+
+1. Open the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")) and go to `Editor | Inlay Hints`.
+
+2. Expand `Types | TypeScript`.
+
+3. Specify the context where you want type hints to be shown.
+
+The preview shows how the changes you make in the settings affect the code appearance.
+
+4. To hide parameter type and return type hints for any value type in any context, clear the TypeScript checkbox under Types.
+
+<a id="ws_ts_inlay_hints_numeric_enum_values"></a>
+
+### Numeric enum values
+
+IntelliJ IDEA shows hints for [numeric enums](https://www.typescriptlang.org/docs/handbook/enums.html) to make your code easier to read. These hints are retrieved from the TypeScript language service and are displayed by default.
+
+<a id="ws_ts_inlay_hints_numeric_enum_values_steps"></a>
+
+Procedure: Hide numeric enum values
+
+1. Open the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")) and go to `Editor | Inlay Hints`.
+
+2. Expand the Values node and select the TypeScript checkbox. IntelliJ IDEA will hide the hints and show only the values of explicitly initialized constants.  The preview shows how the changes you make in the settings affect the code appearance.
+
+<a id="typescript_js_libraries_install_typescript_type_declarations"></a>
+
+## JavaScript libraries in TypeScript
+
+When working with JavaScript libraries in TypeScript, you need to [install type declarations](https://www.typescriptlang.org/docs/handbook/declaration-files/consumption.html) for them. IntelliJ IDEA reminds you to install them via npm or yarn and updates your `package.json` file accordingly.
+
+<a id="ws_ts_js_libs_install_type_declarations"></a>
+
+Procedure: Install the type declarations
+
+1. Place the caret at the warning and press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions").
+
+![Missing type declaration](https://resources.jetbrains.com/help/img/idea/2026.3/ws_ts_add_types_warning.png)
+
+2. Select the suggestion and press [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEnter").
+
+![Add type declarations](https://resources.jetbrains.com/help/img/idea/2026.3/ws_ts_add_types.png)
+
+<a id="ts_native_previews"></a>
+
+## TypeScript Native Previews (TypeScript-Go)
+
+IntelliJ IDEA provides basic TypeScript-Go support via [TypeScript Native Previews](https://devblogs.microsoft.com/typescript/announcing-typescript-native-previews/).
+
+<a id="ts_native_previews_enable_steps"></a>
+
+Procedure: Enable TypeScript-Go support
+
+* Install the `@typescript/native-preview` package in your project as a dependency instead of the `typescript` package.
+
+To do that, open your `package.json` and replace `typescript` with `@typescript/native-preview`. When you hover over the `@typescript/native-preview` version, IntelliJ IDEA displays a popup that informs you that the specified package is not installed. Click the Run 'npm install' link.
+
+![Install @typescript/native-preview instead of typescript](https://resources.jetbrains.com/help/img/idea/2026.3/ts_native_previews_enable_in_package_json.png)
+
+* Install the `@typescript/native-preview` elsewhere on your computer and specify it as the TypeScript package to use in your project.
+
+To do that:
+
+1.
+
+Install the `@typescript/native-preview` package on your computer, for example, install it globally.
+
+In your command-line shell or in the embedded Terminal ([ActivateTerminalToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateTerminalToolWindow")) , type:
+
+`npm install --g @typescript/native-preview`
+
+2.
+
+In the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")), go to `Languages & Frameworks | TypeScript`, and specify the path to the `@typescript/native-preview` package in the TypeScript field. If you followed the standard installation procedure, IntelliJ IDEA shows the `@typescript /native-preview` package in the  TypeScript drop-down list.
+
+![Enable a globally installed @typescript/native-preview package in the Settings dialog](https://resources.jetbrains.com/help/img/idea/2026.3/ts_native_previews_enable_in_settings_dialog.png)
+
+* Clone and build the [TypeScript-Go
+repository](https://github.com/microsoft/typescript-go/) locally and locate it in the TypeScript field of the Settings | Languages & Frameworks | TypeScript dialog [as described above](#ts_native_previews_enable_in_settings_dialog_specify_path).
+
+> **Note:**
+> This option is still under development. You may encounter minor issues.
+
+<a id="ws_ts_reformat_code"></a>
+
+## Reformat code
+
+IntelliJ IDEA lets you reformat your TypeScript code according to your current [code style scheme](https://www.jetbrains.com/help/idea/configuring-code-style.html.md#configure-code-style-schemes).
+
+You can also specify formatting settings in .editorconfig or use [Prettier.](https://www.jetbrains.com/help/idea/prettier.html.md)
+
+<a id="ws_ts_reformat_code_decorators"></a>
+
+### Decorators
+
+For decorators, it may be important to suppress inserting line breaks after each of them during reformatting.
+
+<a id="ws_ts_reformat_code_decorators_steps"></a>
+
+Procedure: Configure decorators
+
+1. Open the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")) and go to `Editor | Code Style | TypeScript`.
+
+2. On the Wrapping and Braces tab, select the relevant options for types of decorators.
+
+![Configure wrapping for decorators](https://resources.jetbrains.com/help/img/idea/2026.3/ws_ts_reformat_code_decorators_steps.png)
+
+The following formatting options are available for decorators:
+
+<a id="ws_ts_reformat_code_decorators_do_not_wrap"></a>
+
+#### Do not wrap
+
+With this option selected, no wrapping is applied while reformatting lines with decorators.
+
+Class decorators:
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/ws_ts_reformat_class_decorator_do_not_wrap.mp4)
+
+Method decorators:
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/ws_ts_reformat_code_decorators_do_not_wrap_class_method_decorators.mp4)
+
+Field decorators:
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/ws_ts_reformat_code_decorators_do_not_wrap_class_field_decorators.mp4)
+
+Function parameter decorators:
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/ws_ts_reformat_code_decorators_do_not_wrap_function_parameter_decorators.mp4)
+
+<a id="ws_ts_reformat_code_decorators_wrap_if_long"></a>
+
+#### Wrap if long
+
+With this option selected, lines are wrapped if they go beyond the right margin.
+
+The right margin is defined in the Hard wrap at field on the Settings | Editor
+| Code Style | JavaScript | Wrapping and Braces. If the line goes beyond the specified number, then it will be wrapped.
+
+Class decorators:
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/ws_ts_reformat_code_decorators_wrap_if_long_class_decorators.mp4)
+
+Method decorators:
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/ws_ts_reformat_code_decorators_wrap_if_long_class_method_decorators.mp4)
+
+Field decorators:
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/ws_ts_reformat_code_decorators_wrap_if_long_class_field_decorators.mp4)
+
+Function parameter decorators:
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/ws_ts_reformat_code_decorators_wrap_if_long_function_parameter_decorators.mp4)
+
+<a id="ws_ts_reformat_code_decorators_chop_down_if_long"></a>
+
+#### Chop down if long
+
+With this option selected, decorators will be formatted as one per line if they go beyond the right margin.
+
+<a id="ws_ts_reformat_code_decorators_wrap_always"></a>
+
+#### Wrap always
+
+With this option selected, all decorators will be formatted as one per line.
+
+Class decorators:
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/ws_ts_reformat_code_decorators_wrap_always_class_decorators.mp4)
+
+Method decorators:
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/ws_ts_reformat_code_decorators_wrap_always_class_method_decorators.mp4)
+
+Field decorators:
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/ws_ts_reformat_code_decorators_wrap_always_class_field_decorators.mp4)
+
+Function parameter decorators:
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/ws_ts_reformat_code_decorators_wrap_always_function_parameter_decorators.mp4)
+
+<a id="ws_ts_syntax_highlighting"></a>
+
+## Syntax highlighting
+
+You can configure TypeScript-aware syntax highlighting according to your preferences and habits.
+
+<a id="ws_configure_syntax_highlighting_procedure"></a>
+
+Procedure:
+
+1. In the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")), go to `Editor | Color Scheme | TypeScript`.
+
+2. Select the color scheme, accept the highlighting settings inherited from the defaults or customize them as described in [Colors and fonts](https://www.jetbrains.com/help/idea/configuring-colors-and-fonts.html.md).
+
+<a id="typescript_code_navigation"></a>
+
+## Code navigation
+
+You can quickly navigate through your TypeScript project in the IntelliJ IDEA editor using different actions and popups.
+
+<a id="typescript_code_navigation_go_to_declaration"></a>
+
+### Go to declaration of a symbol
+
+You can navigate from a variable, a field, a method, or any other symbol to its declaration or [view
+the symbol definition in a popup](#typescript_code_navigation_go_to_declaration_view_definition_in_popup) without jumping anywhere from the code you are editing.
+
+Procedure:
+
+* To jump to the declaration of a symbol, place the caret at a usage of the symbol and press [Go to Declaration or Usages shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoDeclaration") or select `Navigate | Declaration or Usages` from the main menu.
+
+![Go to declaration](https://resources.jetbrains.com/help/img/idea/2026.3/ws_ts_go_to_declaration.animated.gif)
+
+Alternatively, use `Ctrl+Click`: keeping `Ctrl` pressed, hover over the symbol. When the symbol turns into a hyperlink, click the hyperlink without releasing `Ctrl`.
+
+![Go to Declaration with Ctrl+click](https://resources.jetbrains.com/help/img/idea/2026.3/ws_ts_go_to_declaration_ctrl_click.animated.gif)
+
+*
+
+* To view the definition of a symbol in a popup, place the caret at its usage and press [Quick Definition shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "QuickImplementations") or select `View | Quick Definition` from the main menu.
+
+![View the definition of a symbol on a popup](https://resources.jetbrains.com/help/img/idea/2026.3/ws_ts_go_to_declaration_view_definition_in_popup.png)
+
+<a id="typescript_code_navigation_go_to_usages"></a>
+
+### Go to usages of a symbol
+
+You can view a list of usages of a symbol and select the one to jump to.
+
+Procedure:
+
+1. To get a list of usages of a symbol, place the caret at the declaration of the symbol and do one of the following:
+
+* Press [Go to Declaration or Usages shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoDeclaration") or select `Navigate | Declaration or Usages` from the main menu.
+
+* Press [Show Usages shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowUsages") or select `Edit | Find Usages | Shows Usages` from the main menu.
+
+2. In the popup, use the icons on the toolbar to configure the appearance of the list and filter out irrelevant usages, for example, in import statements.
+
+![Configure the Go To Usages list](https://resources.jetbrains.com/help/img/idea/2026.3/ws_ts_go_to_usages_popup.animated.gif)
+
+3. From the list, select the usage of the symbol where you want to jump and press [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEnter").
+
+![Go to usages of a symbol](https://resources.jetbrains.com/help/img/idea/2026.3/ws_ts_go_to_usages.animated.gif)
+
+<a id="typescript_navigation_go_to_type_declaration"></a>
+
+### Go to type declaration of a symbol
+
+You can navigate from a variable, a field, a method, or any other symbol to its type declaration. Alternatively, [open the
+type
+definition in a popup](#ws_quick_type_definition_procedure) without jumping to the type declaration.
+
+IntelliJ IDEA also shows the [inferred type](https://www.typescriptlang.org/docs/handbook/type-inference.html) of an object. You can view the inferred type information in a tooltip or in the documentation popup.
+
+<a id="typescript_navigation_go_to_type_declaration_steps"></a>
+
+Procedure:
+
+* To jump from a symbol to the declaration of its type, place the caret at a usage of the symbol and press [Go to Type Declaration shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoTypeDeclaration") or select `Navigate | Type Declaration` from the main menu.
+
+![Go to type declaration](https://resources.jetbrains.com/help/img/idea/2026.3/ws_ts_go_to_type_declaration.animated.gif)
+
+* To view the type definition of a symbol in a popup, place the caret at the symbol for which you want to view the type definition and select `View | Quick Type Definition`.
+
+![Quick type definition](https://resources.jetbrains.com/help/img/idea/2026.3/ws_ts_quick_type_definition.png)
+
+For an instance of a class, this will reveal the class itself instead of where this instance is defined.
+
+> **Tip:**
+> IntelliJ IDEA has no default keyboard shortcut for this action, but you can manually configure it as described in [Adding
+> keyboard shortcuts](https://www.jetbrains.com/help/idea/configuring-keyboard-and-mouse-shortcuts.html.md#add-keyboard-shortcut).
+
+Note the difference between `Go To Declaration` and `Go To Type Declaration`. Suppose you have a file `app.ts` with the following code:
+
+```TYPESCRIPT
+import {Dog} from "./dog";
+
+let dog = new Dog();
+dog.bark();
+```
+
+If you place the caret at `dog` in `dog.bark()`, then `Go To Declaration` brings you to the declaration of the variable in `let dog = new Dog ()`, while `Go To Type Declaration` brings you to the declaration of the class `Dog`.
+
+<a id="typescript_parameter_inferred_type_information"></a>
+
+Procedure: View inferred type information of a symbol
+
+* Hold `Ctrl` and hover over the symbol.
+
+![Inferred type of a symbol is shown in a tooltip](https://resources.jetbrains.com/help/img/idea/2026.3/ws_typescript_inferred_types.animated.gif)
+
+* Alternatively, hover over a symbol. IntelliJ IDEA immediately displays the reference for it in the  Documentation  popup.
+
+![Inferred type of an object is shown in the documentation popup](https://resources.jetbrains.com/help/img/idea/2026.3/ws_typescript_inferred_types_popup.animated.gif)
+
+Learn more from [Documentation look-up](#ws_ts_documentation_look_up) above.
+
+<a id="ws_ts_go_to_implementation_or_superclass"></a>
+
+### Navigate between subclasses, superclasses, overrides, and implementations
+
+You can keep track of class implementations and overriding methods either using the gutter icons in the editor or pressing the appropriate shortcuts.
+
+<a id="ws_ts_go_to_descendent_class"></a>
+
+Procedure: Go to a subclass
+
+* Press [Go to Implementation(s) shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoImplementation") or click ![the Overridden method icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.gutter.overridenMethod.svg) in the gutter and then select the relevant class from the list.
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/ws_ts_go_to_implementation.mp4)
+
+* Alternatively, select `Navigate | Implementation(s)` from the main menu or `Go To | Implementation(s)` from the context menu and then select the relevant class from the list.
+
+<a id="ws_ts_go_to_superclass_class_or_overridden_method"></a>
+
+Procedure: Go to a superclass or overridden method
+
+* Place the caret at a subclass and press [Go to Super Method shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoSuperMethod"). IntelliJ IDEA brings you to the declaration of the superclass and places the caret at its name.
+
+* Click ![the Overriding method icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.gutter.overridingMethod.svg) in the gutter next to an overriding method. IntelliJ IDEA brings you to the superclass with the caret at the overridden method.
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/ws_ts_go_to_overridden_method.mp4)
+
+Alternatively, place the caret at the overriding method and press [Go to Super Method shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoSuperMethod") or select `Navigate | Super Method` from the main menu or `Go To | Super Method` from the context menu.
+
+<a id="ws_ts_go_to_implemented_method"></a>
+
+Procedure: Go to an interface or implemented method
+
+* Place the caret at an implementation of an interface and press [Go to Super Method shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoSuperMethod").
+
+![Go to interface from class](https://resources.jetbrains.com/help/img/idea/2026.3/ws_ts_go_to_interface_from_class_name.animated.gif)
+
+IntelliJ IDEA brings you to the declaration of the interface and places the caret at its name.
+
+* Click ![the Implementing method icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.gutter.implementingMethod.svg) in the gutter next to the implementing method. IntelliJ IDEA brings you to the corresponding interface with the caret at the implemented method.
+
+![Go to implemented method](https://resources.jetbrains.com/help/img/idea/2026.3/ws_ts_go_to_implemented_method.animated.gif)
+
+Alternatively, place the caret at the implementing method and press [Go to Super Method shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoSuperMethod") or select `Navigate | Super Method` from the main menu or `Go To | Super Method` from the context menu.
+
+<a id="typescript_refactoring"></a>
+
+## Refactoring in TypeScript
+
+IntelliJ IDEA provides both common refactoring procedures, such as rename/move, and so on, and TypeScript-specific refactoring procedures, such as change signature,  introduce parameter, introduce variable.
+
+For more information, refer to  [Rename refactorings](https://www.jetbrains.com/help/idea/rename-refactorings.html.md),[Move and copy refactorings](https://www.jetbrains.com/help/idea/move-refactorings.html.md), and [Refactoring TypeScript](https://www.jetbrains.com/help/idea/specific-typescript-refactorings.html.md).
+
+<a id="typescript_running_and_debugging"></a>
+
+## Run and debug your application
+
+With IntelliJ IDEA, you can run and debug client-side TypeScript code and TypeScript code running in Node.js. Learn more from [Running and debugging TypeScript](https://www.jetbrains.com/help/idea/running-and-debugging-typescript.html.md).
+
+## See also
+
+### External Links
+
+[TypeScript official website](https://github.com/Microsoft/TypeScript)
+
+### Reference
+
+[TypeScript](https://www.jetbrains.com/help/idea/settings-languages-typescript.html.md)
+
+### Language and Framework-Specific Guidelines
+
+[JavaScript](https://www.jetbrains.com/help/idea/javascript-specific-guidelines.html.md)  [Node.js](https://www.jetbrains.com/help/idea/developing-node-js-applications.html.md) [React](https://www.jetbrains.com/help/idea/react.html.md)
+

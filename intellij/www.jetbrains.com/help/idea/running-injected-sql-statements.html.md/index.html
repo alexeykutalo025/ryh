@@ -1,0 +1,92 @@
+# Injected SQL statements
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+Procedure: Enable the Database Tools and SQL plugin
+
+This functionality relies on the  Database Tools and SQL plugin, which  is bundled and enabled in IntelliJ IDEA   by default. If the relevant features are not available, make sure that you did not disable the plugin.
+
+> **Note:**
+> Database Tools and SQL functionality support is limited in IntelliJ IDEA without the Ultimate subscription.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Plugins`.
+
+2. Find the Database Tools and SQL plugin and click Enable.
+
+Procedure: Temporarily inject a language
+
+1. Place the caret inside a string literal, tag, or attribute, in which you want to inject a language and press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions") (or use the intention action icon ![Intention action icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.codeInsight.intentionBulb.png)).
+
+2. Select Inject language or reference and choose the language you want to inject.
+
+![Temporarily inject a language](https://resources.jetbrains.com/help/img/idea/2026.3/sql_injection_comment_html.png)
+
+> **Note:**
+> If this action is not available, the IDE might have [injected the
+> SQL language automatically](#automatic-dialect-injection).
+
+<a id="automatic-dialect-injection"></a>
+
+### Automatic injection in selected frameworks
+
+If your project uses [Jakarta Persistence](https://www.jetbrains.com/help/idea/jakarta-persistence-jpa.html.md), [Hibernate](https://www.jetbrains.com/help/idea/hibernate.html.md), Spring Data JPA, or Spring Data JDBC, IntelliJ IDEA can automatically detect the SQL dialect of your database and inject it into native SQL queries and statements in your code.
+
+IntelliJ IDEA determines the SQL dialect from your project setup. It checks the following sources and uses the first one that points to exactly one dialect:
+
+1. A [query console](https://www.jetbrains.com/help/idea/query-consoles.html.md) attached to the file
+
+2. A data source from a running [Spring Debugger](https://www.jetbrains.com/help/idea/spring-debugger.html.md) session
+
+3. Data source URLs in [Spring Boot](https://www.jetbrains.com/help/idea/spring-boot.html.md) configuration files
+
+4. Data sources in the [Database tool window](https://www.jetbrains.com/help/idea/database-tool-window.html.md)
+
+5. Data sources assigned in the [Persistence tool window](https://www.jetbrains.com/help/idea/persistence-tool-window.html.md#assign_data_source)
+
+6. JDBC drivers in your project dependencies
+
+If the IDE cannot determine exactly one dialect from your project setup, it uses the [SQL Dialects](https://www.jetbrains.com/help/idea/settings-languages-sql-dialects.html.md) settings. If no dialects are set there, the IDE injects generic SQL.
+
+Procedure: Open a code fragment in the dedicated editor section
+
+1. Place the caret within the injected code piece and press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions") (or use the intention action icon ![Intention action icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.codeInsight.intentionBulb.png)).
+
+2. Select Edit <language ID> Fragment.
+
+IntelliJ IDEA will open a dedicated editor section for editing the code with the injected language. This editor provides full coding assistance, including code completion, inspections, intentions and code style actions.
+
+![Open a code fragment in the dedicated editor section](https://resources.jetbrains.com/help/img/idea/2026.3/sql_injected_html_editor.png)
+
+<a id="cancel_sql_injections"></a>
+
+Procedure: Cancel injections
+
+1. Place the caret at the code fragment and press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions") (or use the intention action icon ![the Intention action button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.codeInsight.intentionBulb.png)).
+
+2. Select Uninject language or reference.
+
+> **Tip:**
+> To cancel a language injection, you can also delete the injection comment or annotation.
+
+<a id="configure_sql_injection_rules"></a>
+
+Procedure: Configure injection rules
+
+You can configure language injection rules on  the Editor | Language Injections settings page [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") .
+
+All pre-defined injection rules are configured for the Built-in scope. In other words, they are global (and therefore available in all IntelliJ IDEA projects). Custom rules can be configured for the IDE or for one project only. To change the scope of custom injections, use the Move to Project/IDE Scope icon ![the Move to Project/IDE Scope icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.import.svg).
+
+To configure custom injection rules, click the Add icon ![the Add icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) to add a new rule, or copy a predefined rule and change its settings.
+
+![Language injections settings](https://resources.jetbrains.com/help/img/idea/2026.3/db_injections-settings.png)
+
+## See also
+
+### Language and Framework-Specific Guidelines
+
+[Database Tools and SQL](https://www.jetbrains.com/help/idea/relational-databases.html.md)
+
+### Reference
+
+[Query console reference](https://www.jetbrains.com/help/idea/query-consoles.html.md#reference)  [Data Sources and Drivers dialog](https://www.jetbrains.com/help/idea/data-sources-and-drivers-dialog.html.md)
+

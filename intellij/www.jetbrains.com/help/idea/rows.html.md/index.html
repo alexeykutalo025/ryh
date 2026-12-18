@@ -1,0 +1,175 @@
+# Rows
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+In the data editor, you can add, clone, delete, and navigate between related rows.
+
+![rows in the data editor](https://resources.jetbrains.com/help/img/idea/2026.3/db_rows_in_the_data_editor.png)
+
+<a id="manipulating-rows"></a>
+
+## Manipulating rows
+
+<a id="adding_row"></a>
+
+Procedure: Add a row
+
+1. Click ![The Add New Row icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.general.add_dark.svg) Add Row on the toolbar. Alternatively, right-click the table and select Add Row from the context menu.
+
+2. Press [New… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "NewElement").
+
+3. Make your changes.
+
+4. [(Optional) Submit and commit your changes to the database.](#submit_and_commit_your_changes_to_the_database)
+
+> **Tip:**
+> Note that the context menu Clone Row command [Duplicate Line or Selection shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorDuplicate") can be used as an alternative.
+
+Procedure: Delete a row
+
+1. Select a row or rows.
+
+To select multiple rows, click numbers in the gutter. Also, you can press `Ctrl` and click the necessary rows.
+
+2. Click ![the Delete Row icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.general.remove_dark.svg) Delete Row on the toolbar. Alternatively, press [Delete Line shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorDeleteLine") or [Delete shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "$Delete").
+
+3. [(Optional) Submit and commit your changes to the database.](#submit_and_commit_your_changes_to_the_database)
+
+<a id="remove-all-rows-in-a-table"></a>
+
+Procedure: Remove all rows in a table
+
+* Right-click a table and navigate to `Object Actions | Truncate…` .
+
+![Remove all rows in a table](https://resources.jetbrains.com/help/img/idea/2026.3/remove_all_rows_of_table.png)
+
+Procedure: Clone rows
+
+1. You can clone a selected row. The copy of the row is added to the end of the table.
+
+To clone a row, right-click the row and select Clone Row. Alternatively, select the row and press [Duplicate Line or Selection shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorDuplicate").
+
+![Clone a row](https://resources.jetbrains.com/help/img/idea/2026.3/db_clone_row.png)
+
+2. Make your changes.
+
+3. [(Optional) Submit and commit your changes to the database.](#submit_and_commit_your_changes_to_the_database)
+
+<a id="paste_csv_lines"></a>
+
+Procedure: Paste CSV lines
+
+In IntelliJ IDEA, you can directly paste multiple CSV lines into a table. The original lines will be split into columns in accordance with the commas. The content of CSV lines will replace that of table rows. If the table does not contain enough rows, new ones will be created.
+
+1. Select the rows that you want to paste your CSV lines into.
+
+Alternatively, select the table row that you want to paste the first line of your CSV lines into.
+
+2. Press [Paste shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "$Paste"). Alternatively, select Paste in the context menu.
+
+3. [(Optional) Submit and commit your changes to the database.](#submit_and_commit_your_changes_to_the_database)
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/db_paste_csv_lines.mp4)
+
+<a id="submit_and_commit_your_changes_to_the_database"></a>
+
+Procedure: Submit and commit your changes to the database
+
+Depending on the current [transaction mode](https://www.jetbrains.com/help/idea/configuring-database-connections.html.md#transaction-mode), you can submit and commit your changes to the database by doing one of the following:
+
+1. Tx:Auto mode: click ![The Submit button](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.submitDB.svg) Submit on the toolbar. The changes will be committed to the database automatically.
+
+2. Tx:Manual mode: click ![The Submit button](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.submitDB.svg) Submit to submit your changes and ![The Commit button](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.commit.svg) Submit and Commit to commit the submitted changes to the database.
+
+For more information about committing changes to the database, refer to  the [Submit changes to a database](https://www.jetbrains.com/help/idea/submitting-and-reverting-changes.html.md) topic.
+
+<a id="set-the-number-of-rows-in-the-data-editor"></a>
+
+## Set the number of rows in the data editor
+
+<a id="making_all_rows_visible_proc"></a>
+
+Procedure: Set a number of rows in the result set
+
+* By default, when you issue a query, the number of returned rows is limited to 500. This limitation is introduced to avoid an overload (for example, when your `SELECT` statement returns one million rows).
+
+To change this limit, open settings [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") and navigate to `Tools | Database | Data Editor and Viewer`. In the `Limitations | Limit page size to` field, specify a new number. To disable the limitation, clear the Limit page size to checkbox.
+
+* Click the current row range in the grid pagination control and select the desired value from the Page Size list.
+
+<a id="making_all_rows_visible"></a>
+
+Procedure: Make all rows visible simultaneously
+
+1. Open settings [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") and navigate to  `Tools | Database | Data Views`.
+
+2. Clear the Limit page size to checkbox, and click OK.
+
+3. Click ![the Refresh button](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.refresh.svg) Refresh or press [Refresh shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Refresh") to refresh the table view.
+
+<a id="navigation-between-rows"></a>
+
+## Navigation between rows
+
+This chapter describes how you can navigate between related rows of one or several tables. For example, you can use this functionality to navigate between tables by using primary or foreign keys.
+
+Depending on the value of the [Limit
+page size to](#making_all_rows_visible_proc) parameter, the result set might be divided into several pages. For example, you set the Limit page size to parameter to 100, but your query returned 200 rows. You will have two pages of rows, with 100 rows on each page.
+
+<a id="navigate-between-subsets-of-rows"></a>
+
+Procedure: Navigate between subsets of rows
+
+To navigate between pages, use the following controls:
+
+* ![The first page icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.play_first.svg) First Page: Navigates to the first page of the result set.
+
+* ![The previous page icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.play_back.svg) Previous Page: Navigates to the previous page of the result set.
+
+Alternatively, press  [Previous Page shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Console.TableResult.PreviousPage")  .
+
+* ![The next page icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.play_forward.svg) Next Page: Navigates to the next page of the result set.
+
+Alternatively, press [Next Page shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Console.TableResult.NextPage") .
+
+* ![Go to the last page icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.play_last.svg) Last Page: Navigates to the last page of the result set.
+
+![Grid pagination toolbar controls to navigate between subsets of rows](https://resources.jetbrains.com/help/img/idea/2026.3/db_navigate_between_subsets_of_rows.png)
+
+<a id="go-to-a-specified-row"></a>
+
+Procedure: Go to a specified row
+
+* To navigate to a row with a specified number, right-click the table and select `Go To | Row…` [Go to Line:Column… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoLine"). In the Go to Row dialog, specify the row number and click OK.
+
+![Go to a specified row](https://resources.jetbrains.com/help/img/idea/2026.3/db_go_to_specified_row.png)
+
+<a id="navigate-to-an-object-ddl"></a>
+
+Procedure: Navigate to an object DDL
+
+* In the data editor, right-click a cell of the column whose DDL you want to open, and navigate to `Go To | DDL`.
+
+Alternatively, open the Go to Action dialog by pressing [Find Action… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoAction") and type `DDL`.
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/db_navigate_to_object_ddl.mp4)
+
+<a id="navigate-between-related-rows"></a>
+
+Procedure: Navigate between related rows
+
+* Right-click a row or cell in a table and select `Go To | Related Rows`.
+
+Alternatively, select a cell and click ![the Related Rows icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.goToTable.svg) Related Rows on the quick actions popup toolbar that appears.
+
+![Referenced and referencing data](https://resources.jetbrains.com/help/img/idea/2026.3/db_referencing_referenced_data.png)
+
+In the data editor, you can select several values and navigate to the related data.
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/db_navigate_between_referenced_referencing.mp4)
+
+For more information about the action behavior options, refer to  [Advanced Settings](https://www.jetbrains.com/help/idea/advanced-settings.html.md#related_rows_action_behavior).
+
+> **Tip:**
+> Also, you can watch [the Navigate by foreign keys video at youtube.com](https://www.youtube.com/watch?v=U5SOD-eeK50&t=1052s) for another example.
+

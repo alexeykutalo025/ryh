@@ -1,0 +1,174 @@
+# Stylelint
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> Required plugin:
+>
+>
+>
+> `CSS`:   the plugin is bundled with IntelliJ IDEA and enabled by default.
+
+IntelliJ IDEA integrates with [Stylelint](http://stylelint.io/) so you can inspect your CSS code from inside the IDE. Stylelint wakes up automatically when you edit a CSS file and highlights the detected problems, refer to [Lint your code](#ws_stylelint_lint_your_code) below.
+
+Besides CSS, you can also use Stylelint to verify other style sheets by applying [customSyntax](https://stylelint.io/user-guide/usage/options/#customsyntax) as described below in [Lint stylesheets
+different from CSS](#ws_stylelint_custom_syntax).
+
+<a id="ws_stylelint_before_you_start"></a>
+
+## Before you start
+
+<a id="ws_stylelint_before_you_start_steps"></a>
+
+Procedure:
+
+1. Download and install [Node.js](http://nodejs.org/#download).
+
+2. Make sure a local Node.js runtime is configured in your project:   open the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")) and go to `Languages & Frameworks | JavaScript Runtime`. The Node runtime field shows the default project Node.js runtime.  Learn more from [Configuring a local Node.js
+interpreter](https://www.jetbrains.com/help/idea/developing-node-js-applications.html.md#ws_node_configure_local_node_interpreter).
+
+3. Make sure the  CSS bundled plugin is enabled in the settings.   Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Plugins`.  In the search field, type CSS. For more information about plugins, refer to [Managing plugins](https://www.jetbrains.com/help/idea/managing-plugins.html.md).
+
+<a id="ws_stylelint_install"></a>
+
+## Install Stylelint
+
+Procedure:
+
+* Open your command-line shell or  the embedded Terminal ([ActivateTerminalToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateTerminalToolWindow"))  and type:
+
+`npm install --save-dev stylelint stylelint-config-standard`
+
+This installs Stylelint and its [standard
+configuration](https://github.com/stylelint/stylelint-config-standard). Learn more from the [Stylelint official website](https://stylelint.io/user-guide/get-started).
+
+<a id="ws_stylelint_configure"></a>
+
+## Activate and configure Stylelint
+
+Procedure:
+
+1. To activate Stylelint,   open the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")), go to Languages & Frameworks | Style Sheets | Stylelint, and select the Enable checkbox. After that the controls in the dialog become available.
+
+2. In the Stylelint Package field,  specify the location of the stylelint package installed globally or in the current project. If you followed the standard installation procedure, IntelliJ IDEA detects the package automaticaly.
+
+3. In the Run for files field, specify the pattern that defines the set of files to be linted. By default, StyleLint processes only plain CSS files therefore the default pattern is `**/*.{css}`.
+
+To lint files of other types or files stored in specific folders, use [glob patterns](https://github.com/isaacs/node-glob#glob) to update the default pattern. To lint files of other types also use custom configs as described in [Lint stylesheets
+different from CSS](#ws_stylelint_custom_syntax) below.
+
+> **Note:**
+> The Process JS files checkbox is no longer on the page. However, if you selected it in previous versions of IntelliJ IDEA, this setting is reflected in the default pattern as follows:
+>
+>
+>
+>
+> ```
+> **/*.{css,js}
+> ```
+
+* For example, to lint HTML, Vue, SCSS, Styled Components, JavaScript, TypeScript, JSX, and TSX as well, update the default pattern as follows: ``` **/*.{html,vue,css,scss,js,ts,jsx,tsx} ```
+
+* To lint files from a specific folder, including subfolders, replace `**/*` with `<path to the folder>/**/*`. Suppose, you have a project with the following structure: ![Stylelint: custom patterns. Example project structure](https://resources.jetbrains.com/help/img/idea/2026.3/ws_stylelint_configure_scope.png) To lint CSS and SCSS files only in the `styles` folder, update the pattern as follows: ``` styles/*.{css,scss} ``` As a result, the files `styles.css` and `lint_scss.scss` will be linted while `no_lint_scss.scss` will not.
+
+4. Optionally:
+
+In the Configuration file field, specify the location of your configuration file.
+
+By default, the field is empty and IntelliJ IDEA uses the Stylelint native mechanism to detect configurations automatically. With this auto-detection mode, Stylelint goes up the folder structure and looks for configurations defined in one of the following ways:
+
+* Through a `stylelint` property in a `package.json` file.
+
+* In a `.stylelintrc.json`, `.stylelintrc.yaml`, `.stylelintrc.yml`, or `.stylelintrc.js` file.
+
+* In a `stylelint.config.js` file that exports a JavaScript object.
+
+* In a `stylelint.config.cjs` file that exports a JavaScript object. When running Stylelint in JavaScript, packages with the `"type":"module"` property in their `package.json`.
+
+Learn more from the [Stylelint official website](https://stylelint.io/user-guide/configure).
+
+To use a custom configuration file, click ![the Browse button](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.menu-open.svg) in the Configuration file field and select the path to the required configuration file in the dialog that opens.
+
+<a id="ws_stylelint_configure_run_stylelint_on_save"></a>
+
+### Fix problems automatically on save
+
+Stylelint can fix the detected problems every time your changes are saved either manually, with [Save All shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "SaveAll"), or automatically, when you launch a run/debug configuration, or close IntelliJ IDEA, or perform version control actions For more information, refer to [Autosave](https://www.jetbrains.com/help/idea/saving-and-reverting-changes.html.md).
+
+Procedure:
+
+* Open the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")), go to `Languages & Frameworks | Style Sheets | Stylelint`, and select the Run stylelint --fix on save checkbox.
+
+> **Tip:**
+> Enabling this option also enables [Run stylelint
+> --fix](https://www.jetbrains.com/help/idea/saving-and-reverting-changes.html.md#actions-on-save) in `Settings | Tools | Actions on Save`.
+
+<a id="ws_stylelint_lint_your_code"></a>
+
+## Lint your code
+
+Stylelint wakes up automatically when you edit a Style Sheet file and highlights the detected problems.
+
+<a id="ws_stylelint_lint_your_code_steps"></a>
+
+Procedure:
+
+* To view the description of a problem in a popup, hover over the highlighted code.
+
+![Stylelint popup](https://resources.jetbrains.com/help/img/idea/2026.3/ws_stylesheets_stylelint_popup.png)
+
+Stylelint can automatically fix detected problems in the current file in unambiguous cases using the [Stylelint Auto Fix](https://stylelint.io/user-guide/usage/options#fix) functionality. To apply Auto Fix, click Stylelint: Fix current file in the popup.
+
+* Alternatively, press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions") and select Stylelint: Fix current file from the list.
+
+![Stylelint quick-fix](https://resources.jetbrains.com/help/img/idea/2026.3/ws_stylesheets_stylelint_quick_fix.png)
+
+* The Fix current file action is also available for rules from additionally installed plugins.
+
+![Fix current file for rules from an extra plugin](https://resources.jetbrains.com/help/img/idea/2026.3/ws_stylesheets_stylelint_fix_current_file_for_extra_plugin.png)
+
+<a id="ws_stylelint_custom_syntax"></a>
+
+## Lint stylesheets different from CSS
+
+To lint stylesheets different from CSS, you need to use [customSyntax](https://stylelint.io/user-guide/usage/options/#customsyntax) either directly or using a community shared configuration. Learn more from [Stylelint official
+website](https://stylelint.io/user-guide/get-started/#linting-everything-else).
+
+<a id="ws_stylelint_custom_syntax_procedure"></a>
+
+Procedure:
+
+1. Install stylelint together with the appropriate shared config depending on the stylesheet you want to lint, for example, SCSS:
+
+```SHELL
+npm install --save-dev stylelint stylelint-config-standard-scss
+```
+
+Learn more about available shared configs from the [Stylelint official website](https://stylelint.io/developer-guide/syntaxes/).
+
+2. Open your Stylelint configuration file and add an `extends` field with the following contents:
+
+```SHELL
+{
+    "extends": "<shared config>"
+}
+```
+
+For example:
+
+```SHELL
+{
+    "extends": "stylelint-config-standard-scss"
+}
+```
+
+## See also
+
+### Procedures
+
+[Code inspections](https://www.jetbrains.com/help/idea/code-inspection.html.md)
+
+### Reference
+
+[Inspections](https://www.jetbrains.com/help/idea/inspections-settings.html.md)
+

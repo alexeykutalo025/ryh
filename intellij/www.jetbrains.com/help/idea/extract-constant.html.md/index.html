@@ -1,0 +1,79 @@
+# Extract constant
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> `Refactor | Extract/Introduce | Constant`
+>
+>
+>
+> [Introduce Constant… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "IntroduceConstant")
+
+The Extract Constant refactoring makes your source code easier to read and maintain. It also helps you avoid usage of hardcoded constants without any explanation about their values or purpose.
+
+<a id="extract_constant"></a>
+
+Procedure:
+
+1. In the editor, select an expression or declaration of a variable you want to replace with a constant.
+
+2. Press [Introduce Constant… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "IntroduceConstant") to introduce a constant or select `Refactor | Extract | Constant` in the main menu.
+
+Alternatively, on the [toolbar](https://www.jetbrains.com/help/idea/working-with-source-code.html.md#floating_toolbar) that appears, click Extract and select Constant.
+
+> **Note:**
+> By default, IntelliJ IDEA uses the in-place refactoring. To use the [Extract Constant](https://www.jetbrains.com/help/idea/extract-constant-refactoring-dialog.html.md) dialog for the refactoring,           open the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")), go to Editor | Code Editing, and select the In modal dialogs refactoring option in the Refactorings area.
+
+![Extract constant](https://resources.jetbrains.com/help/img/idea/2026.3/extract_constant.png)
+
+3. Select a name from a list that opens or type your own name and press [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEnter").
+
+Alternatively, press [Introduce Constant… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "IntroduceConstant") twice to open the [Extract Constant](https://www.jetbrains.com/help/idea/extract-constant-refactoring-dialog.html.md) dialog where you can specify the additional options for the constant such as making it `private` or `public`, move the constant to another class, and so on.
+
+> **Tip:**
+> Use mnemonics to quickly change visibility. For example, press `Alt` to display mnemonics and then press `V` to change visibility to `private`
+
+![the Extract Constant dialog](https://resources.jetbrains.com/help/img/idea/2026.3/extract_constant_dialog.png)
+
+## Example
+
+Before:
+
+Let's introduce a constant for the expression `"string"` that occurs twice throughout code.
+
+```JAVA
+public class Class {
+public void method() {
+ArrayList list = new ArrayList();
+list.add("string");
+anotherMethod("string");
+}
+
+private void anotherMethod(String string) {
+}
+}
+```
+
+After:
+
+IntelliJ IDEA extracts the constant and replaces the expression with the constant `STRING`.
+
+```JAVA
+public class Class {
+private static final String STRING = "string";
+
+public void method() {
+ArrayList list = new ArrayList();
+list.add(STRING);
+anotherMethod(STRING);
+}
+
+private void anotherMethod(String string) {
+}
+}
+```
+
+## See also
+
+### External Links
+

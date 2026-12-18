@@ -1,0 +1,222 @@
+# Prepare for testing
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+IntelliJ IDEA works with multiple Java testing frameworks out of the box, for example, [JUnit](https://www.jetbrains.com/help/idea/junit.html.md), [Spock](https://www.jetbrains.com/help/idea/spock.html.md), or [TestNG](https://www.jetbrains.com/help/idea/testng.html.md) .
+
+In the IDE, you can create a test class directly from the source code together with the necessary test methods. You can switch between test classes and source code with a shortcut, run multiple tests, view statistics for each test, and export test results to a file.
+
+IntelliJ IDEA also features [code coverage](https://www.jetbrains.com/help/idea/code-coverage.html.md) that allows you to analyze your code and understand which areas of your code are covered by tests and which areas require more testing.
+
+For more information about testing your code in other languages, refer to:
+
+* [Testing JavaScript](https://www.jetbrains.com/help/idea/unit-testing-javascript.html.md)
+
+* [Testing Node.js](https://www.jetbrains.com/help/idea/unit-testing-node-js.html.md)
+
+* [Testing PHP](https://www.jetbrains.com/help/phpstorm/testing.html) (PhpStorm documentation)
+
+* [Testing Python](https://www.jetbrains.com/help/pycharm/testing-frameworks.html)
+
+<a id="add-testing-libraries"></a>
+
+## Add testing libraries
+
+IntelliJ IDEA projects:
+
+IntelliJ IDEA allows you to add missing libraries as you code: once the IDE detects that you're using some code from the library that is not yet added to your project, it will prompt you to download and install it.
+
+![Adding a missing library via quick-fix](https://resources.jetbrains.com/help/img/idea/2026.3/add-lib-with-quickfix.png)
+
+You can also [add libraries to your project manually](https://www.jetbrains.com/help/pycharm/installing-uninstalling-and-upgrading-packages.html). For example, this can be helpful if you need a specific library version or distribution.
+
+<a id="ij-add-library"></a>
+
+Procedure: Manually add a testing library
+
+Follow these steps to add a library if you're building your project with the native IntelliJ IDEA builder:
+
+1. In the main menu, go to `File | Project Structure` ([Project Structure… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowProjectStructureSettings")).
+
+2. Under Project Settings, select Libraries and click ![the New Project Library button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) `| From Maven`.
+
+3. In the dialog that opens, specify the necessary library artifact, for example: `org.junit.jupiter:junit-jupiter:5.9.1` .
+
+4. Apply the changes and close the dialog.
+
+![Manually adding a testing library to a project](https://resources.jetbrains.com/help/img/idea/2026.3/add-testlib-manually.png)
+
+Maven projects:
+
+IntelliJ IDEA allows you to add missing libraries as you code: once the IDE detects that you're using some code from the library that is not added to your project yet, it will prompt you to download it. In this case, the IDE automatically adds the necessary dependencies to your `pom.xml`.
+
+![Adding a missing library via quick-fix](https://resources.jetbrains.com/help/img/idea/2026.3/add-lib-with-quickfix.png)
+
+You can also add libraries to your project manually. For example, this can be helpful if you need a specific library version or distribution.
+
+<a id="maven-add-library"></a>
+
+Procedure: Add libraries using the Dependencies tool window
+
+Follow these steps if you're using Maven in your project:
+
+1. In your `pom.xml`, press [Generate… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Generate") and select Dependency.
+
+2. In the Maven Artifact Search tool window, type the name of the required dependency, for example: `org.junit.jupiter:junit-jupiter`. In the list of results, select the one you need and click Add.
+
+![Adding a Maven dependency](https://resources.jetbrains.com/help/img/idea/2026.3/add-maven-tests.png)
+
+3. When the dependency is added to `pom.xml`, press `Ctrl+Shift+O` or click ![Reimport All Maven Projects](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.refresh.svg) in the Maven tool window to import the changes.
+
+For more information about working with Maven, refer to [Maven dependencies](https://www.jetbrains.com/help/idea/work-with-maven-dependencies.html.md).
+
+Gradle projects:
+
+In Gradle projects, add the necessary dependencies to your build file manually.
+
+Procedure:
+
+1. In your `build.gradle`, press [Generate… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Generate") and select Add Maven artifact dependency.
+
+2. In the Maven Artifact Search tool window, type the name of the required dependency, for example: `org.junit.jupiter:junit-jupiter`. In the list of results, select the one you need and click Add.
+
+![Adding a Maven dependency](https://resources.jetbrains.com/help/img/idea/2026.3/add-maven-tests.png)
+
+3. When the dependency is added to `build.gradle`, press `Ctrl+Shift+O` or click ![Reimport All Gradle Projects](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.refresh.svg) in the Gradle tool window to import the changes.
+
+<a id="add-test-root"></a>
+
+## Test Sources Root
+
+Before you start creating tests, make sure that the Test Sources Root is configured for your project. The Test Sources Root is a folder that stores your test code. In the Project tool window, this folder is marked with the ![the Tests root icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.nodes.testRoot.svg) Test Root icon.
+
+The IDE processes the code from different sources differently. For example, compilation results for sources and test sources are normally placed into different folders. That is why, if the test sources root is missing, you need to create one. Otherwise, your code might be processed incorrectly.
+
+IntelliJ IDEA projects:
+
+<a id="add-test-root-for-ij"></a>
+
+Procedure: Create a test root for your project
+
+Follow these steps if you're building your project with the native IntelliJ IDEA builder:
+
+1. In the Project tool window ([ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow")), [create a new directory](https://www.jetbrains.com/help/idea/add-items-to-project.html.md#new-directory)  in which you will store your test code.
+
+2. Right-click the new directory and select `Mark Directory As | Test Sources Root`.
+
+The tests folder should be marked with the ![the Tests root icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.nodes.testRoot.svg) icon.
+
+![Creating the test sources root](https://resources.jetbrains.com/help/img/idea/2026.3/test-s-root.png)
+
+Maven projects:
+
+Maven uses a [standard directory layout](https://maven.apache.org/guides/introduction/introduction-to-the-standard-directory-layout.html) for applications. Generally, it's recommended that you conform to this layout in your projects. For example, when you create a test folder in IntelliJ IDEA for a Maven project, the IDE suggests setting the standard name and location for such a folder. In this case, the IDE is also already aware that this test folder is your Test Sources Root.
+
+However, you can override the standard directory layout by modifying the build file.
+
+<a id="maven-change-test-root"></a>
+
+Procedure: Change the test root
+
+1. In the Project tool window ([ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow")), [create a new directory](https://www.jetbrains.com/help/idea/add-items-to-project.html.md#new-directory) in which you will store your test code.
+
+2. In your `pom.xml`, change the `testSourceDirectory` element.
+
+Replace `src/new-test/test` with the path to the new folder that you want to use as a test root.
+
+```XML
+<build>
+    <testSourceDirectory>src/new-test/test</testSourceDirectory>
+</build>
+```
+
+3. Press `Ctrl+Shift+O` or click ![Reimport All Maven Projects](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.refresh.svg) in the Maven tool window to import the changes.
+
+The new test root should be marked with the ![the Tests root icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.modules.testRoot.svg) icon in the Project tool window.
+
+Gradle projects:
+
+Just like Maven, Gradle also has a strict project [directory layout](https://docs.gradle.org/current/userguide/organizing_gradle_projects.html). When you create a test folder in IntelliJ IDEA for a Gradle project, the IDE suggests setting the standard name and location for such a folder. In this case, the IDE is also already aware that this test folder is your Test Sources Root.
+
+However, you can override the standard directory layout by modifying the build file.
+
+<a id="gradle-use-custom-test-root"></a>
+
+Procedure: Use another test root
+
+1. In the Project tool window ([ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow")), [create a new directory](https://www.jetbrains.com/help/idea/add-items-to-project.html.md#new-directory) in which you will store your test code.
+
+2. Open your `build.gradle` and add the following code.
+
+Replace `src/new-test/test` with the path to the new folder that you want to use as a test root.
+
+```GENERIC
+sourceSets {
+    test {
+        java {
+            srcDirs = ['src/new-test/test']
+        }
+    }
+}
+```
+
+3. Press `Ctrl+Shift+O` or click ![Reimport All Gradle Projects](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.refresh.svg) in the Gradle tool window to import the changes.
+
+<a id="gradle-use-multiple-test-roots"></a>
+
+Procedure: Add one more test root
+
+1. In the Project tool window ([ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow")), [create a new directory](https://www.jetbrains.com/help/idea/add-items-to-project.html.md#new-directory) in which you will store your test code.
+
+2. Open your `build.gradle` and add the following code.
+
+Replace `src/new-test/test` with the path to the new folder that you want to use as a test root.
+
+```GENERIC
+sourceSets {
+    test {
+        java {
+            srcDir 'src/new-test/test'
+        }
+    }
+}
+```
+
+3. Press `Ctrl+Shift+O` or click ![Reimport All Gradle Projects](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.refresh.svg) in the Gradle tool window to import the changes.
+
+The new test root should be marked with the ![the Tests root icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.modules.testRoot.svg) icon in the Project tool window.
+
+By creating a dedicated test folder, you separate test code from production code. This helps the IDE recognize tests, apply the right settings, and organize them consistently. It also ensures that tests are compiled and run correctly without interfering with your main source files.
+
+For more information about different types of folders, refer to [Folder categories](https://www.jetbrains.com/help/idea/content-roots.html.md#folder-categories).
+
+<a id="create-test-resources-root"></a>
+
+## Test Resources Root
+
+Test Resources Root is a folder that stores files associated with your test sources. In the Project tool window, this folder is located in the test root and is marked with ![Test Resources Root icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.nodes.testResourcesRoot.svg).
+
+For Maven and Gradle projects, the test resources folder is usually created automatically. If you're building your project with the native IntelliJ IDEA builder, you might need to create the resource root manually.
+
+<a id="test-resources"></a>
+
+Procedure: Configure the folder for test resources
+
+1. In the main menu, go to `File | Project Structure` ([Project Structure… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowProjectStructureSettings")).
+
+2. Under Project Settings, click Modules and then open the Sources tab on the right.
+
+3. Right-click the [test folder](#create-test-resources-root) and select New Folder. Name the folder `resources`.
+
+4. Right-click the new folder and select Test Resources. The folder will be marked with the ![Test Resources Root icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.nodes.testResourcesRoot.svg) icon.
+
+5. Apply the changes and close the dialog.
+
+![Test Resources Root created in the Project Structure dialog](https://resources.jetbrains.com/help/img/idea/2026.3/cucumber-resources-root.png)
+
+## See also
+
+### Procedures
+
+[Testing in Maven projects](https://www.jetbrains.com/help/idea/work-with-tests-in-maven.html.md) [Testing in Gradle projects](https://www.jetbrains.com/help/idea/work-with-tests-in-gradle.html.md) [Working with module dependencies](https://www.jetbrains.com/help/idea/working-with-module-dependencies.html.md)
+

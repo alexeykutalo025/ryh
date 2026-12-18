@@ -1,0 +1,166 @@
+# Find vulnerable and malicious dependencies
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+Large and complex projects usually have a number of third-party dependencies that enhance productivity by extending the functionality of common libraries and frameworks.
+
+However, relying on third-party code raises security concerns, as it may involve the use of vulnerable dependencies in your project.
+
+The bundled IntelliJ IDEA Package Checker plugin is powered by [https://www.mend.io/](https://www.mend.io/jetbrains-lp/?utm_source=JetBrains) The plugin analyzes Gradle, Maven, NPM, PyPI, and sbt dependencies for known vulnerabilities. It allows you to handle such cases by retrieving information about a vulnerable dependency and updating it to the latest released version.
+
+Procedure: Enable the Package Checker plugin
+
+This functionality relies on the [Package Checker](https://plugins.jetbrains.com/plugin/18337-package-checker)  plugin, which  is bundled and enabled in IntelliJ IDEA   by default. If the relevant features are not available, make sure that you did not disable the plugin.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Plugins`.
+
+2. Find the Package Checker plugin and click Enable.
+
+[Video](https://www.youtube.com/v/RWtN4WNQsX4)
+
+<a id="find-declared-vulnerable-dependencies"></a>
+
+## Vulnerable dependencies
+
+<a id="vulnerable-dependencies-editor"></a>
+
+Procedure: Fix vulnerable dependencies in the editor
+
+1. Open  `pom.xml` or `build.gradle`   in the editor.
+
+The IDE highlights packages that are considered vulnerable.
+
+2. Place the caret at a highlighted package and press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions") to see the suggested fixes. They may suggest updating to a safe version, visiting the [Mend.io](https://www.mend.io/) website to learn more about a particular vulnerability, or [ignoring](#ignore-vulnerabilities) the vulnerability.
+
+![Change dependency](https://resources.jetbrains.com/help/img/idea/2026.3/change_dependency.png)
+
+<a id="find-all-vulnerable-dependencies"></a>
+
+Procedure: Analyze code to find all vulnerable dependencies
+
+In addition, you can run an inspection to display the list of all declared and imported vulnerable dependencies in the project.
+
+* In the main menu, navigate to `Code | Analyze Code | Vulnerable Dependencies`.
+
+* Alternatively, right-click a folder or a file in the Project tool window [ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow") (for example,  `pom.xml` or `build.gradle`  ) and select `Analyze | Vulnerable Dependencies`.
+
+The result is displayed on the Security tab of the Problems tool window (`View | Tool Windows | Problems` or [ActivateProblemsViewToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProblemsViewToolWindow")) .
+
+![Vulnerable Dependencies](https://resources.jetbrains.com/help/img/idea/2026.3/ij_vulnerable_dependencies_tab.png)
+
+For each vulnerability, you can see an indication of the severity. Click a specific dependency to see more information about the vulnerabilities that were found in that dependency.
+
+> **Tip:**
+> To see all project dependencies regardless of whether they are vulnerable or not, click the ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.inspections.inspectionsEye.svg) button on the left panel of the Security tab and select Show Safe Dependencies.
+
+<a id="ignore-vulnerabilities"></a>
+
+Procedure: Ignore vulnerabilities
+
+Ignored vulnerabilities are added to a list in inspection settings. If required, you can share the profile with this list with other members of your team.
+
+1. Open  `pom.xml` or `build.gradle`   in the editor, place the caret at a highlighted package, and press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions").
+
+2. From the list of suggestions, select Ignore vulnerable <package name and version>, and in the dialog that opens, select a reason for ignoring the dependency. Click Ignore.
+
+![Ignoring vulnerability](https://resources.jetbrains.com/help/img/idea/2026.3/ij-ignore-vulnerability.png)
+
+To access the list with ignored vulnerabilities, press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open the IDE settings and then select `Editor | Inspections`. Expand the Security node and click Vulnerable declared dependency. The list is located in the Options section in inspection details.
+
+Learn how to share inspection profiles from [Synchronize profiles between computers](https://www.jetbrains.com/help/idea/customizing-profiles.html.md#sync-inspection-profiles).
+
+<a id="find-vulnerable-api"></a>
+
+## Find vulnerable APIs
+
+The Vulnerable API usage inspection automatically highlights vulnerable APIs and open-source libraries right in your code. You can also [run the inspection manually](#find-all-vulnerable-apis) to get a report about all vulnerable APIs and open-source libraries in your project.
+
+<a id="vulnerable-api-in-editor"></a>
+
+Procedure: Show vulnerable APIs in the editor
+
+1. Hover over the detected problem in the editor.
+
+A popup with vulnerability details appears.
+
+2. Place the caret at the problem, press, and select Go to file with declared dependency.
+
+You will be taken to the file in which the dependency is defined.
+
+3. Place the caret at a highlighted package and press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions") to see the suggested fixes. They may suggest updating to a safe version, visiting the [Mend.io](https://www.mend.io/) website to learn more about a particular vulnerability, or [ignoring](#ignore-vulnerabilities) the vulnerability.
+
+<a id="find-all-vulnerable-apis"></a>
+
+Procedure: Analyze code to find all vulnerable APIs
+
+1. Press [Run Inspection by Name… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "RunInspection") or go to `Code  | Analyze Code | Run Inspection by Name…` in the main menu.
+
+2. Type `Vulnerable API usage` and double-click the inspection to open the dialog with settings.
+
+3. Select the scope of files that you want to analyze.
+
+The File mask(s) option helps you narrow down the files to process. Specify one or more file name patterns using wildcards to match the files you want to include. Separate multiple file masks with commas.  Learn more from [Search in the specific file types](https://www.jetbrains.com/help/idea/finding-and-replacing-text-in-project.html.md#exclude_type).
+
+4. Click OK to run the inspection.
+
+The result appears in the Problems tool window (`View | Tool Windows | Problems` or [ActivateProblemsViewToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProblemsViewToolWindow")) from which you can navigate to the file with declared vulnerable dependencies, suppress the inspection, or [generate a report](https://www.jetbrains.com/help/idea/resolving-problems.html.md#export-inspection-results).
+
+<a id="report-false-positive"></a>
+
+## Report false positives
+
+Procedure:
+
+If you believe that a dependency identified as vulnerable is safe, you can report a false positive.
+
+1. Click a dependency on the Security tab of the Problems tool window (`View | Tool Windows | Problems` or [ActivateProblemsViewToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProblemsViewToolWindow")) to open its description.
+
+2. Locate the vulnerability that you want to report and click Report false positive.
+
+You will see a notification with confirmation.
+
+![Report false vulnerable dependency](https://resources.jetbrains.com/help/img/idea/2026.3/report-false-vulnerable-dependency.png)
+
+<a id="malicious-dependencies"></a>
+
+## Malicious dependencies
+
+The Package Checker plugin features the Malicious dependency [inspection](#configure_inspections) that detects malicious NPM and PyPI dependencies declared in your project. Fixing the reported problems stops your software from being compromised by an attacker.
+
+<a id="show-malicious-dependencies"></a>
+
+Procedure: Show malicious dependencies
+
+* Open a file in which NPM or PyPI dependencies are declared.
+
+The IDE highlights the dependencies that are considered malicious.
+
+It is recommended that you remove the detected dependencies. Malicious dependencies data is provided by [Mend.io](https://www.mend.io/).
+
+<a id="find-malicious-dependencies-on-commit"></a>
+
+Procedure: Find malicious dependencies on commit
+
+> **Note:**
+> This feature is only available for [Git](https://www.jetbrains.com/help/idea/using-git-integration.html.md) and [Mercurial](https://www.jetbrains.com/help/idea/using-mercurial-integration.html.md).
+
+1. Press [Commit shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateCommitToolWindow") to open the Commit tool window and click Show Commit Options ![the Settings button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.settings.svg).
+
+2. Enable the Check malicious dependencies option.
+
+![advanced commit options popup](https://resources.jetbrains.com/help/img/idea/2026.3/ij_VCS_advanced_commit_options.png)
+
+<a id="configure_inspections"></a>
+
+## Configure Security inspections
+
+Procedure:
+
+You can change the [severity](https://www.jetbrains.com/help/idea/configuring-inspection-severities.html.md) of the Security inspections, enable and disable them, and configure problem highlighting in settings.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Editor | Inspections`.
+
+2. From the options on the right, select the Security node and select the name of the inspection.
+
+Change the [severity](https://www.jetbrains.com/help/idea/configuring-inspection-severities.html.md), scope, and [highlighting](https://www.jetbrains.com/help/idea/configuring-inspection-severities.html.md#change_highlighting) as needed. Click OK to save the changes.
+

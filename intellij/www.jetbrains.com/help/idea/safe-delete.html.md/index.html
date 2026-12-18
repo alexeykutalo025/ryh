@@ -1,0 +1,113 @@
+# Safe delete
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+IntelliJ IDEA lets you use the Safe Delete refactoring to remove files and symbols from the source code safely. Before IntelliJ IDEA deletes a file or a symbol, it searches for usages and if they are found, IntelliJ IDEA lets you check them to make necessary adjustments.
+
+<a id="to_safe_delete"></a>
+
+Procedure: Safe delete
+
+1. Select an item you want to delete.
+
+2. Select `Refactor | Safe Delete` from the main or context menu or press [Safe Delete… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "SafeDelete").
+
+3. In the dialog that opens, select necessary options and click OK.
+
+The available options are:
+
+* Search in comments and strings: if this checkbox is selected, IntelliJ IDEA will look for occurrences within comments and string literals in your source code files.
+
+* Search for text occurrences: if this checkbox is selected, IntelliJ IDEA will look for occurrences in files that don't contain source code. These may be the text files, properties files, HTML files, documentation files, and so on.
+
+4. If IntelliJ IDEA encountered potential problems, it displays the Usages Detected dialog. Proceed with the appropriate action.
+
+<a id="safe_delete_example"></a>
+
+## Examples
+
+<a id="SafeDeleteParameterCallHierarchies"></a>
+
+### Safe delete a parameter
+
+Safe delete a parameter for a call hierarchy (here performed on the parameter `i` within `baz(int i)`).
+
+If a parameter is passed only through a call hierarchy, the Safe Delete action will delete the parameter through the whole hierarchy. IntelliJ IDEA displays the appropriate dialog where you can select the caller methods in which the parameter should be deleted.
+
+Before:
+
+```JAVA
+class CallHierarchySample {
+    private void foo(int i) { bar(i);}
+    private void bar(int i) { baz(i);}
+    private void baz(int i) { }
+}
+```
+
+After:
+
+```JAVA
+class CallHierarchySample {
+    private void foo() { bar();}
+    private void bar() { baz();}
+    private void baz() { }
+}
+```
+
+<a id="SafeDeleteMethodCallHierarchies"></a>
+
+### Safe delete a method
+
+Safe delete a method in a call hierarchy (here performed on the `foo(int i)` method).
+
+IntelliJ IDEA analyzes the corresponding call hierarchy and displays the appropriate dialog, suggesting you delete all unused methods in that call hierarchy.
+
+Before:
+
+```JAVA
+class CallHierarchySample {
+    private void foo(int i) { bar(i);}
+    private void bar(int i) { baz(i);}
+    private void baz(int i) { }
+}
+```
+
+After:
+
+```JAVA
+class CallHierarchySample {
+
+}
+```
+
+<a id="SafeDeleteUnusedClassField"></a>
+
+### Safe delete the unused class field
+
+Safe delete the unused class field (here performed on `myProperty`).
+
+When you remove an unused class field that is injected via constructor, IntelliJ IDEA removes the associated constructor parameter as well. IntelliJ IDEA opens the appropriate dialog where you can check and confirm your code deletion.
+
+Before:
+
+```JAVA
+public class MyClass{
+    private final MyProperty myProperty;
+
+    public MyClass(MyProperty myProperty){
+        this.myProperty = myProperty;
+    }
+}
+```
+
+After:
+
+```JAVA
+public class MyClass {
+
+    public MyClass(){
+    }
+
+}
+```
+

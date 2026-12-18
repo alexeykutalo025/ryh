@@ -1,0 +1,50 @@
+# BSP support
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> Required plugin: Scala: [how to install](https://www.jetbrains.com/help/idea/get-started-with-scala.html.md#scala_plugin)
+
+The Build Server Protocol (BSP) defines a standard way for the build tool such as [sbt](https://www.jetbrains.com/help/idea/sbt-support.html.md) or [Mill](http://www.lihaoyi.com/mill/) to interact with IDEs, letting you import your project, run compilation and other tasks, get error messages and progress updates directly in the IDE.
+
+The Scala plugin for IntelliJ IDEA supports BSP as a client.
+
+<a id="import_bsp"></a>
+
+## Open an sbt project from the BSP model
+
+On the IntelliJ IDEA Home screen, press [Find Action… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoAction") and search for the Project from Existing Sources action. Alternatively, go to `File | New | Project from Existing Sources` in the main menu.
+
+> **Note:**
+> If you already have an existing sbt project, you can follow the same [procedure](#import_bsp) to convert your project to a BSP one.
+
+In the dialog that opens, select a directory that contains your sbt project. On the page that opens, select the BSP option and click Next.
+
+![The BSP import model](https://resources.jetbrains.com/help/img/idea/2026.3/bsp_model.png)
+
+Click Finish. IntelliJ IDEA opens the project, configures the BSP server, and loads all the necessary dependencies. The BSP tool window displays the imported project and its dependencies.
+
+![BSP downloaded project](https://resources.jetbrains.com/help/img/idea/2026.3/bsp_download_project.png)
+
+On the status bar there is the BSP Connection icon that you can click and disable the connection either just one project or for all BSP connections.
+
+> **Note:**
+> If you come across problems with importing a BSP project, check whether you have the latest version of the sbt, Bloop, or Mill server downloaded.
+
+<a id="BSP_regeneration_file"></a>
+
+## BSP connection file generation
+
+For Scala CLI and Mill, the BSP connection file is regenerated before each BSP server startup. You can disable this in the settings.
+
+When the project is imported, you will see a popup informing you about that the connection file is regenerated. It contains a link to the BSP Settings page. You can also access that page manually at `Settings | Build, Execution, Deployment | Build Tools | BSP`.
+
+![BSP Regeneration File Settings](https://resources.jetbrains.com/help/img/idea/2026.3/bsp_regeneration_file.png)
+
+> **Note:**
+> To quickly stop a BSP connection, or all BSP connections at once, you can click on a BSP icon in the bottom-right corner of the editor.
+>
+>
+>
+> ![Stop BSP connections](https://resources.jetbrains.com/help/img/idea/2026.3/bsp_stop_connections.png)
+

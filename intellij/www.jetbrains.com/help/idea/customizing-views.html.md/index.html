@@ -1,0 +1,222 @@
+# Customize views
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+During a debugging session, IntelliJ IDEA shows you information about your variables, types, threads, frames, and more. However, you may want to focus on specific runtime details and have the data filtered or rendered in a specific format. In this scenario, IntelliJ IDEA lets you customize the how the debugger's output appears Debug tool window and the editor.
+
+<a id="customize-threads-view"></a>
+
+## Customize the threads view
+
+You can customize how threads are displayed on the Frames and Threads tabs. It might be helpful when you are often navigating in the application's threads, and are interested in their specific details, such as which group a thread belongs to.
+
+Procedure:
+
+* Right-click anywhere in the Frames or Threads tab and select Customize Threads View.
+
+![Customize Threads View item in the menu](https://resources.jetbrains.com/help/img/idea/2026.3/debug_customize_threads.png)
+
+| Item | Description |
+| --- | --- |
+|  Show thread groups  |     If this option is selected, threads appear in a hierarchy of thread groups. Having a tree-like hierarchy is useful when your program manages a number of similar threads in groups. Also, the option separates system threads from the user-defined ones, making it easier to navigate in the list.       In order for a thread to appear in a particular group, use `java.lang.ThreadGroup` in your program.     |
+|  Show stack frames for synthetic methods  |  Specify whether you want to see stack frames for synthetic methods (the methods introduced by the compiler, which are not present in the source code). An example of such method is a method created by an inner class so that the enclosing class could access its private members.  |
+|  Move current thread to the top  |  Keeps the current thread on top of the list (when Show thread groups is disabled).  |
+|  Show line number  |  Shows the number of the line that is currently executed. This feature requires that the application is compiled with line number information.  |
+|  Show class name  |     Shows the name of the class containing the method. When the code inside an anonymous inner class is executed, the name of the enclosing class is displayed instead, followed by a dollar sign and a number, for example: `MyClass$1`.       Keeping this option enabled is useful when you are dealing with inherited methods and there is a need to quickly differentiate between method implementations in subclasses.     |
+|  Show package name  |  Shows the name of the package for classes. The code in the default package is not marked. This option is only active when Show class name is enabled. Use it when there is ambiguity that class name alone does not eliminate (like `java.util.Date` vs. `java.sql.Date`).  |
+|  Show source file name  |  Shows the name of the source file for classes.  |
+|  Show method arguments types  |  Shows the types of the arguments that a method takes. This is useful when dealing with overloaded versions of the same method.  |
+
+<a id="customize-data-view"></a>
+
+## Customize data view
+
+IntelliJ IDEA allows you to configure which information about the variables you want to get. For example, you may choose to show/hide instance IDs or use the `toString` representation for viewing particular sets of classes.
+
+Unless explicitly specified, these preferences apply to all the places where the variable values are displayed (the Variables tab, inline values view, tooltips, and so on).
+
+Procedure: Sort variables alphabetically
+
+If required, you can enforce alphabetic ordering for items in the Variables tab.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Settings | Build, Execution, Deployment | Debugger | Data Views`.
+
+2. Select the Sort Variables Alphabetically option.
+
+<a id="auto-expressions"></a>
+
+Procedure: Configure automatic expression evaluation
+
+The debugger analyzes the statement at the breakpoint and its nearest surrounding statements to find various expressions in the source code, such as `myvar.myfield`.
+
+If they don't contain explicit method invocations, the debugger evaluates them and shows the corresponding values in the Variables view.
+
+> **Note:**
+> In languages such as Groovy, it is impossible to tell whether any methods are invoked when evaluating an expression, and such method invocations often cause unwanted side effects, so it is recommended to disable this option when debugging Groovy code.
+
+To disable automatic evaluation of expressions:
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Settings | Build, Execution, Deployment | Debugger | Data Views`.
+
+2. Clear the Enable auto expressions in Variables view option.
+
+<a id="show-object-types"></a>
+
+Procedure: Show/hide object types
+
+You can select whether to display the type of the object for the corresponding reference-type variables.
+
+* Right-click anywhere in the Variables tab and turn Show types on or off.
+
+The displayed type is the type of the actual object and not the type of the variable that holds the reference. If you want to toggle the visibility of the declared type, use the [Declared type](#data-view-properties) option in the [Customize Data Views](#data-view-properties) dialog.
+
+<a id="configure-additional-options"></a>
+
+### Configure display of specific types
+
+You can fine-tune how particular types are displayed. The properties described here are suitable for the most common cases. For custom configuration, refer to [type renderers](#renderers).
+
+<a id="type_renderers"></a>
+
+Procedure:
+
+* Right-click anywhere in the Variables tab and select Customize Data Views.
+
+| Item | Description |
+| --- | --- |
+| Autoscroll to new local variables  |    Automatically scrolls to new variables that appear in the scope when stepping.    |
+|  Predict condition values and exceptions based on data flow analysis.  |     Enables editor hints for boolean expressions or exceptions that are known beforehand based on information from data flow analysis. For more information, refer to [Inline variables view](https://www.jetbrains.com/help/idea/examining-suspended-program.html.md#inline-view).     |
+|  Show  |      * Declared type: shows the type of the variable that holds the reference to the object.    * Synthetic fields: shows synthetic fields (for example, compiler-generated fields of inner classes).    * $val fields as local variables: shows outside variables used in anonymous classes as if they were local. Requires Synthetic fields.    * Fully qualified names: shows fully qualified names for actual and declared types.    * Object id: provides the ID of the particular instance, for example, `java.util.ArrayList@798`. For ID to be displayed, the [Show Types](#show-object-types) option needs to be enabled.    * Static fields: shows static fields in the Variables tab and tooltips.    * Static final fields: shows static final constants in the Variables tab and tooltips. Requires Static fields.    |
+| Show type for strings | Shows type for `java.lang.String` instances. When disabled, this type can be identified by the enclosing double quotes. |
+|  Show hex value for primitives  |  Adds hexadecimal format for `byte`, `short`, `int`, `long`, and `char` types. When enabled, both decimal and hexadecimal formats are shown.  |
+|  Hide null elements in arrays and collections  |  Excludes `null` references when displaying the contents of arrays and classes that implement `Collection` (not applicable to descendants of `Map`).  |
+|  Auto populate Throwable object's stack trace  |  When the program is suspended after throwing an exception or error, its stack trace doesn't have any elements in it yet. For the stack trace to be populated, you have to call `getStackTrace()` on this `Throwable`. When Auto populate Throwable object's stack trace is enabled, IntelliJ IDEA does this for you.  |
+|  Enable alternative view for Collection classes  |  Select this option to display contents of classes that implement `Collection` or `Map` in a more convenient format (for example, to display each map entry as a key-value pair).  |
+|  Enable toString() object view  |     Allows you to configure which classes use the result of `toString()` as their display value. When specified through fully qualified class names, this option applies to the descendants of these classes as well. You can also define a class pattern, using regular expressions syntax, for example:        * `*.Test`: all classes called `Test` regardless of the package    * `javax.swing.*`: all code in the `javax.swing` package and all its subpackages    * `?est.Tes?`: all classes starting with `Tes` followed by any letter in packages starting with any letter followed by `est`    * `*.T*`: all classes starting with `T` in all packages    |
+
+<a id="renderers"></a>
+
+## Custom type renderers
+
+IntelliJ IDEA allows you to provide a custom display format for various types. This can be achieved by using renderers. A renderer is a special expression associated with a particular type, which controls how the instances of this type are displayed during a debugging session.
+
+![A user defined object displayed as one of its fields in the Variables tab](https://resources.jetbrains.com/help/img/idea/2026.3/debug_renderers.png)
+
+Renderers support all types including primitives and arrays. Also, renderers disregard all access modifiers, so you can access any field irrespective of whether it is encapsulated.
+
+In renderers, you can implement any transformations including sorting and reduction to produce the desired output. You can even utilize `sun.misc.Unsafe` to display the actual memory addresses during debugging (although this is not recommended).
+
+Renderers are particularly useful when you are working with custom collections, whose contents aren't easily readable, and you need to identify their contents at a glance.
+
+> **Note:**
+> Note the following:
+>
+>
+>
+> * using heavy expressions in renderers may downgrade debugging performance
+>
+> * method calls should be used with caution because of their possible side-effects
+
+<a id="add-renderer"></a>
+
+Procedure: Add a renderer
+
+1. Right-click anywhere in the Variables tab and select Customize Data Views.
+
+2. On the Java type renderers tab, click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.add.svg) [New… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "NewElement") and configure the renderer expression.
+
+For example, if you want to view an object according to its `name` field, use `this.name` as the expression. For more advanced configuration, see the [Renderer properties](#renderer_properties) chapter.
+
+3. Apply the changes and review the updated presentation in the Variables tab.
+
+> **Tip:**
+> If multiple renderers apply to the same type (for example, when a class extends another class and implements some interface, and there are renderers for both), the conflict can be resolved by ordering the list of renderers according to their priority.
+
+<a id="renderer_properties"></a>
+
+### Renderer properties
+
+| Item | Description |
+| --- | --- |
+|  Renderer name  |  The name of the renderer. This name is used for managing renderers and doesn't affect how actual data is displayed.  |
+|  Apply renderer to objects of type  (fully-qualified name) |     The object type to which this renderer applies. Enter the fully qualified name of the class or click Browse ![the Browse button](https://resources.jetbrains.com/help/img/idea/2026.3/app.general.ellipsis.svg) and choose the desired type from the list.       If the class uses generics, use raw types for them. Due to type erasure, generic types have no effect in renderers.     |
+|  When rendering a node  |     This option determines how an object itself is displayed:        * Show type and object id: controls whether class name and instance ID are shown.    * Use default renderer: displays the object as it would be displayed without this renderer. Use this option if you want to only customize the way the object's contents are displayed.    * Use following expression: lets you use the return value of some expression for displaying the object. All method calls and member variable access are relative to the rendered instance. For example, `this.getName()` will use the result of the `getName()` getter for displaying the object. The On-demand option disables automatic evaluation of the expression and only calculates the result when you expressly request so.    |
+| When expanding a node |     This option determines how the contents of an object are displayed when it is expanded.        * Use default renderer: displays the node children as they would be displayed without this renderer. This is useful if you want to only customize the way the object itself is displayed.    * Use following expression: lets you use the return value of some expression for displaying the contents of a node, for example, `this.toArray()`. The expression has to return an array of primitive or reference types. The elements of the returned array are used to represent the node's children. Test if a node can be expanded (optional): adds an automatic check whether the node representing the object can be expanded. The check uses the specified boolean expression, for example `!this.isEmpty()`. The expression is called on the instance, and if it evaluates to `true`, the debugger makes the node expandable.    * Use list of expressions: allows you to specify multiple expressions each providing its own representation of the node's children. The On-demand option disables their automatic evaluation and only calculates the result when you select a specific expression.    |
+|  Append default children  |  Controls whether the fields of the object (that would be normally displayed when no renderer is specified) should appear along with the expression results. This option is only available with Use list of expressions.  |
+
+<a id="remove-renderer"></a>
+
+Procedure: Remove a renderer
+
+1. Right-click anywhere in the Variables tab and select Customize Data Views.
+
+2. On the Java type renderers tab, select the renderer that you are going to remove and click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.remove.svg) [Delete shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "$Delete"). Then, apply the changes.
+
+<a id="mute-renderers"></a>
+
+Procedure: Mute renderers
+
+You can temporarily disable renderers without removing them altogether:
+
+* To mute a single renderer, right-click anywhere in the Variables tab and select Customize Data Views. On the Java type renderers tab, clear the box against the renderer you are going to mute and apply the changes.
+
+* To mute all renderers, right-click anywhere in the Variables tab and select Mute Renderers.
+
+When required, you can unmute the renderers using the same procedure.
+
+<a id="renderer-annotation"></a>
+
+Procedure: Add a renderer using annotation
+
+You can assign type renderers to your classes using IntelliJ IDEA's [built-in annotations](https://www.jetbrains.com/help/idea/annotating-source-code.html.md#jetbrains-annotations). Annotations are useful when you need to share renderers with your team members. Once configured, the renderer will apply to the class (and its subclasses) every time you debug the code that is using them.
+
+Add the `@Debug.Renderer` annotation to the class in one of the following ways:
+
+* In the source code, add the annotation on the line preceding the class declaration, for example:
+
+```JAVA
+import org.jetbrains.annotations.Debug.Renderer;
+
+@Renderer(text = "name",
+	childrenArray = "courses.toArray()",
+	hasChildren = "courses.!isEmpty()")
+public class Student {
+	private String name;
+	private List<String> courses;
+	Student(String name, List<String> courses){
+		this.name=name;
+		this.courses=courses;
+	}
+}
+```
+
+* If you cannot change the source code of the class, for example, because it belongs to a library, add the annotation as an [external annotation](https://www.jetbrains.com/help/idea/annotating-source-code.html.md#external-annotations). In the [annotations root directory](https://www.jetbrains.com/help/idea/annotating-source-code.html.md#configure-annotations-root) of the library, create `annotations.xml` in the directory that matches the package of the class, for example, `com/example/school/annotations.xml`, and add the annotation to the file:
+
+```XML
+<root>
+  <item name='com.example.school.Student'>
+    <annotation name='org.jetbrains.annotations.Debug.Renderer'>
+      <val name="text" val="&quot;name&quot;"/>
+      <val name="childrenArray" val="&quot;courses.toArray()&quot;"/>
+      <val name="hasChildren" val="&quot;!courses.isEmpty()&quot;"/>
+    </annotation>
+  </item>
+</root>
+```
+
+Enclose each expression in `&quot;`, because the value is a Java string literal.
+
+|  text()  |  Specifies the expression for displaying the rendered object.  |
+|  childrenArray()  |  Specifies the expression for displaying the children of the rendered object. The return value of the expression has to be an array.  |
+|  hasChildren()  |  Specifies the expression for checking whether the node should be expandable.  |
+
+<a id="productivity_tips"></a>
+
+## Productivity tips
+
+Use renderers in big projects
+: While creating your own renderers takes some time, it will pay back if you are working with a big project where you spend a lot of time working with custom classes.
+
+Implement sorting in renderers
+: The expression used for displaying node children returns an array. Since arrays are ordered, this allows you to implement sorting for otherwise unordered structures like `HashMap`. This is useful, for example, when you have a map of users and want to view them sorted by email address.
+

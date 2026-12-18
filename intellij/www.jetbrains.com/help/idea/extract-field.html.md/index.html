@@ -1,0 +1,49 @@
+# Extract field
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> `Refactor | Extract/Introduce | Field`
+>
+>
+>
+> [Introduce Field… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "IntroduceField")
+
+The Extract Field refactoring lets you declare a new field and initialize it with the selected expression. The original expression is replaced with the usage of the field.
+
+<a id="extract_field_refactoring"></a>
+
+Procedure: Extract a field in place
+
+1. Place the caret within a piece of code you want to extract into a field.
+
+2. Press [Introduce Field… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "IntroduceField") or go to `Refactor | Extract/Introduce | Field` in the main menu.
+
+3. Select an expression you want to introduce as a field.
+
+![Select an expression](https://resources.jetbrains.com/help/img/idea/2026.3/extract_field.png)
+
+If IntelliJ IDEA detects more than one occurrence in your code, it lets you specify which occurrences to replace.
+
+![Extract multiple occurrences of a field](https://resources.jetbrains.com/help/img/idea/2026.3/extract_field_occurrences.png)
+
+You can press [Introduce Field… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "IntroduceField") twice to open the Extract Field dialog where you can specify additional details, such as visibility options, or options for initializing your variable.
+
+![Extract Field Dialog](https://resources.jetbrains.com/help/img/idea/2026.3/extract_field_dialog.png)
+
+<a id="extract_field_example"></a>
+
+## Example
+
+Let's extract the `anotherClass.intValue();` variable into a field. As a result, IntelliJ IDEA changes the selected variable name to `number` and declares it as the `private int number` field.
+
+| Before | After |
+| --- | --- |
+|     ```JAVA public class Class {     AnotherClass anotherClass;     public void method() {         int a = 1;          int b = a + anotherClass.intValue();         int c = b + anotherClass.intValue();     } } ```    |     ```JAVA public class Class {     public AnotherClass anotherClass;     private int number;      public void method() {         int a = 1;         number = anotherClass.intValue();         int b = a + number;         int c = b + number;     } } ```    |
+
+## See also
+
+### Reference
+
+[Extract Field Dialog](https://www.jetbrains.com/help/idea/extract-field-dialog.html.md)
+

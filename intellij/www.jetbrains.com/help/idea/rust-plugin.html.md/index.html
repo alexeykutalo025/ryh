@@ -1,0 +1,398 @@
+# Rust
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> Required plugin: [Rust](https://plugins.jetbrains.com/plugin/22407-rust) – free for IntelliJ IDEA with the Ultimate subscription
+
+The [Rust](https://plugins.jetbrains.com/plugin/22407-rust) plugin equips IntelliJ IDEA with full-fledged Rust support. This guide overviews the basic procedures to get you started. You can find more information about the supported features in [RustRover documentation](https://www.jetbrains.com/help/rust/getting-started.html).
+
+> **Note:**
+> Rust plugin maintains feature parity with [RustRover](https://www.jetbrains.com/rust/), the JetBrains standalone IDE for Rust development. Using the plugin with IntelliJ IDEA results in a slightly different setup – refer to [Rust plugin vs. RustRover](#rust-plugin-rustrover-ide-comparison) for a detailed comparison.
+
+> **Tip:**
+> If you do not need IntelliJ IDEA-specific features and prefer dedicated Rust support, try out [RustRover](https://www.jetbrains.com/rust/). It is [free for non-commercial use](https://www.jetbrains.com/rust/buy/) and included in [All Products Pack](https://www.jetbrains.com/all/) and [Student Pack](https://www.jetbrains.com/academy/student-pack/).
+
+<a id="install-rust-plugin"></a>
+
+## Install Rust plugin
+
+Procedure:
+
+1. Launch IntelliJ IDEA. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open the Settings dialog and then select Plugins.
+
+2. Find the Rust plugin.
+
+![Installing Rust plugin from Settings](https://resources.jetbrains.com/help/img/idea/2026.3/cl_install_rust_plugin_from_settings.png)
+
+3. Click Install and wait for the download to complete.
+
+Restart the IDE if prompted.
+
+The plugin is activated automatically. To check that it is active, go to `Help | Register` and select Rust in the left pane.
+
+![Activating Rust plugin from the Licenses dialog](https://resources.jetbrains.com/help/img/idea/2026.3/ij_activated_rust_plugin_in_licences_dialog.png)
+
+> **Note:**
+> If Rust plugin has not been activated, make sure you have purchased the license in your [JetBrains Account](https://account.jetbrains.com/licenses) and [activate manually](https://www.jetbrains.com/help/idea/register.html.md#activate-license).
+
+<a id="install-rust-toolchain"></a>
+
+## Install Rust toolchain
+
+To develop in Rust, you need several basic tools: a compiler, a package manager, a formatter, and so on. This set of tools is referred to as the Rust toolchain. You will also need the [Rust Standard Library](https://doc.rust-lang.org/std/).
+
+<a id="install-rust-from-ide"></a>
+
+Procedure:
+
+If you have already opened a project and the Rust toolchain is missing, you will see a notification banner right above the editor:
+
+![No Rust toolchain configured notification](https://resources.jetbrains.com/help/img/idea/2026.3/rust_no_toolchain_notification.png)
+
+1. Click Set up toolchain.
+
+Alternatively, open IDE settings ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")) and select `Languages & Frameworks | Rust`.
+
+2. If the Rust toolchain is not detected, Toolchain version will display N/A. To install the Rust toolchain, click the Install Rustup button – IntelliJ IDEA will attempt to install both the toolchain and the standard library using [Rustup](https://rustup.rs/).
+
+![Rust toolchain settings](https://resources.jetbrains.com/help/img/idea/2026.3/ij_settings_no_toolchain.png)
+
+3. Once the installation is complete, IntelliJ IDEA will automatically detect its location, populating the Toolchain version and Standard library paths.
+
+4. Click OK to apply the settings.
+
+<a id="create-open-clone"></a>
+
+## Open or create a Rust project
+
+You have three options to start working on a Rust project.
+
+> **Note:**
+> Before proceeding, make sure you have [installed Rust plugin](#install-rust-plugin).
+
+<a id="create-new-rust-cargo-project"></a>
+
+Procedure: Create a new Cargo project
+
+1. Launch IntelliJ IDEA.
+
+To start a new project, do one of the following:
+
+* Click `New | Project` on the IntelliJ IDEA Home screen.
+
+* Select `File | New | Project` from the main menu.
+
+* If you already have a project open, click the Project widget in the main window header and select New Project. ![Create a new project using the Project widget](https://resources.jetbrains.com/help/img/idea/2026.3/ij_new_project_from_widget.png)
+
+2. In the left pane, make sure Rust is selected.
+
+3. Specify the project location and name.
+
+4. Specify the location of the [Rust
+toolchain and standard library](https://www.jetbrains.com/help/rust/rust-toolchain.html).
+
+If the toolchain and standard library are installed, IntelliJ IDEA will detect them automatically. Otherwise, you will be suggested to download [Rustup](https://rustup.rs/).
+
+![Install Rustup from the New Project wizard](https://resources.jetbrains.com/help/img/idea/2026.3/ri_new_project_install_rustup.png)
+
+5. Select the required [project
+template](https://www.jetbrains.com/help/rust/rust-project-templates.html) and click Create.
+
+![New project wizard](https://resources.jetbrains.com/help/img/idea/2026.3/ij_new_rust_project_wizard.png)
+
+<a id="open-project"></a>
+
+Procedure: Open a local Cargo project
+
+1. In the main menu, go to `File | Open`. In the file chooser, select the directory containing the root `Cargo.toml` file (or `Cargo.toml` itself) and click Open:
+
+![Open a project (not as file)](https://resources.jetbrains.com/help/img/idea/2026.3/ri_qsg_openprj.png)
+
+2. In the dialog that opens, select Open as project.
+
+![Open a project](https://resources.jetbrains.com/help/img/idea/2026.3/ri_open_as_project.png)
+
+3. When opening the project for the first time, IntelliJ IDEA will prompt you to confirm that you consider it safe.
+
+![Untrusted project](https://resources.jetbrains.com/help/img/idea/2026.3/ij_trust_cargo_project.png)
+
+Click Trust Project if you are certain the project poses no threats and you would like to enable all IDE features. If you have any doubts, select Preview in Safe Mode. For more information, refer to [Project security](https://www.jetbrains.com/help/idea/project-security.html.md).
+
+![Open a project](https://resources.jetbrains.com/help/img/idea/2026.3/ij_open_rustprj_result.png)
+
+<a id="clone-repository"></a>
+
+Procedure: Clone a repository from VCS
+
+1. In the main menu, go to `File | New | Get from Version Control`.
+
+2. Specify the repository URL and the destination directory. Click Clone:
+
+![Cloning a repo](https://resources.jetbrains.com/help/img/idea/2026.3/ri_qsg_clonerepo.png)
+
+<a id="explore-workspace"></a>
+
+## Explore the workspace and features
+
+The plugin's feature set is designed to simplify the Rust development process. Here is a closer look at what it offers.
+
+<a id="syntax-code-reference"></a>
+
+### Syntax highlighting and code reference
+
+To help you quickly read and understand Rust code, the plugin provides highlighting, [Inlay hints](https://www.jetbrains.com/help/idea/inlay-hints.html.md), [macro expansion,](https://www.jetbrains.com/help/rust/viewing-reference-information.html#macro-expansion) [quick access to documentation](https://www.jetbrains.com/help/idea/viewing-reference-information.html.md#quick-doc-popup), and more.
+
+![Interactive inlay hints](https://resources.jetbrains.com/help/img/idea/2026.3/ri_inlay_hints.animated.gif)
+
+Here are some shortcuts you may find useful:
+
+| Action | Shortcut |
+| --- | --- |
+|  [Expand macro](https://www.jetbrains.com/help/rust/viewing-reference-information.html#macro-expansion) | [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions") |
+| [Go                         to declaration](https://www.jetbrains.com/help/idea/navigating-through-the-source-code.html.md#go_to_declaration) | `Ctrl+Click` |
+| Get [type                         info](https://www.jetbrains.com/help/idea/viewing-reference-information.html.md#type-info)  | [Type Info shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ExpressionTypeInfo") |
+| [Quick documentation](https://www.jetbrains.com/help/idea/viewing-reference-information.html.md#view-quick-docs)  | [Quick Documentation shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "QuickJavaDoc") |
+|  [Quick definition](https://www.jetbrains.com/help/rust/viewing-reference-information.html#quick-defs) | [Quick Definition shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "QuickImplementations") |
+
+For more information, refer to [RustRover documentation](https://www.jetbrains.com/help/rust/viewing-reference-information.html).
+
+<a id="code-analysis-errors"></a>
+
+### Code analysis and error reporting
+
+To help you fight errors and inconsistencies in code, the plugin offers [built-in inspections](https://www.jetbrains.com/help/idea/code-inspection.html.md) and integrates with  [external
+linters](https://www.jetbrains.com/help/rust/rust-external-linters.html).
+
+For a summary of all detected problems, use the Inspections widget in the upper-right corner of the editor. To see the details, click the widget and refer to the [Problems tool window](https://www.jetbrains.com/help/idea/problems-tool-window.html.md) (or select `View | Tool Windows | Problems`):
+
+![Code analysis results: Problems tool window and Inspections widget](https://resources.jetbrains.com/help/img/idea/2026.3/ri_code_analysis_results.png)
+
+For more information, refer to [Code inspections](https://www.jetbrains.com/help/rust/code-inspection.html) and [External linters](https://www.jetbrains.com/help/rust/rust-external-linters.html) in RustRover documentation.
+
+<a id="formatting"></a>
+
+### Formatting
+
+You can format your code using either the [IDE's built-in formatter](https://www.jetbrains.com/help/idea/reformat-and-rearrange-code.html.md) or [Rustfmt](https://github.com/rust-lang/rustfmt) (enabled by default).
+
+<a id="enable-disable-rustfmt"></a>
+
+Procedure: Enable (or disable) Rustfmt instead of the built-in formatter
+
+1. Open settings by pressing [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") and navigate to `Languages & Frameworks | Rust | Rustfmt`.
+
+2. To enable Rustfmt, set the Use Rustfmt instead of built-in formatter checkbox. To disable Rustfmt, clear the checkbox.
+
+> **Note:**
+> When Rustfmt is enabled, IntelliJ IDEA will only use it for formatting whole files and Cargo projects. For code fragments, groups of files, and directories, IntelliJ IDEA will automatically switch to the [built-in formatter](https://www.jetbrains.com/help/idea/reformat-and-rearrange-code.html.md).
+
+![Enabling rustfmt instead of the build-in formatter](https://resources.jetbrains.com/help/img/idea/2026.3/ij_enable_rustfmt.png)
+
+3. Click OK to apply the changes.
+
+<a id="reformat-file"></a>
+
+Procedure: Reformat a file
+
+1. Open the file you want to reformat in the editor.
+
+2. Press [Reformat File… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowReformatFileDialog") or select `Code | Reformat File`.
+
+3. In the `Reformat File` dialog, select additional options if necessary and click `Run`.
+
+![Reformat file dialog](https://resources.jetbrains.com/help/img/idea/2026.3/ri-reformat-file-dialog.png)
+
+For more information, refer to [Reformat code](https://www.jetbrains.com/help/idea/reformat-and-rearrange-code.html.md) and [Rustfmt](https://www.jetbrains.com/help/rust/rustfmt.html).
+
+<a id="cargo"></a>
+
+### The Cargo tool window
+
+The [Cargo tool window](https://www.jetbrains.com/help/rust/rust-cargo-tool-window.html) is designed to help you with Cargo tasks. By default, it is pinned to the tool windows bar. You can show or hide it by clicking the window indicator on the sidebar ![the Rust icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij-rust-242.23151.icons.expui.toolWindow.svg) (alternatively, select `View | Tool Windows | Cargo` from the main menu).
+
+![Cargo tool window](https://resources.jetbrains.com/help/img/idea/2026.3/cargo_tw.png)
+
+For more information, refer to [RustRover documentation](https://www.jetbrains.com/help/rust/rust-cargo-tool-window.html).
+
+### Sharing code in Playground
+
+You can share your code in [Rust Playground](https://play.rust-lang.org/) without leaving the editor.
+
+<a id="share-in-playground"></a>
+
+Procedure: Share in Playground
+
+1. Select the code fragment that you want to share. If you do not select anything, the IDE copies the whole file.
+
+2. Right-click and choose `Rust | Share in Playground`.
+
+IntelliJ IDEA will create a [GitHub Gist](https://docs.github.com/en/rest/gists/gists?apiVersion=2022-11-28#about-gists) and display a notification popup with a link to the playground.
+
+![Sharing code in Playground](https://resources.jetbrains.com/help/img/idea/2026.3/ri_sharing_in_playground.animated.gif)
+
+For more features, refer to [RustRover documentation](https://www.jetbrains.com/help/rust/).
+
+<a id="run"></a>
+
+## Build and run
+
+Use the Build action to compile your code and Run to execute it. There are several ways to perform these actions:
+
+<a id="build-run"></a>
+
+Procedure: Build/run Rust code
+
+* To build or run a particular target, open the Cargo tool window (`View | Tool Windows | Cargo`) and double-click the target.
+
+![Running a target from Cargo tool window](https://resources.jetbrains.com/help/img/idea/2026.3/ri_cargo_tw_run.png)
+
+* To run from a particular entry point, locate it in the editor, click ![Execute button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.run.run.svg) in the gutter, and select Run:
+
+![Run from the gutter menu](https://resources.jetbrains.com/help/img/idea/2026.3/ri_run_from_gutter.png)
+
+* To run a particular file or module, open the Project view, right-click the necessary file or module, and select Run:
+
+![Run file from the context menu in Project view](https://resources.jetbrains.com/help/img/idea/2026.3/ri_runfromprjview.png)
+
+* If you want to build or run code using a [predefined configuration](https://www.jetbrains.com/help/idea/run-debug-configuration.html.md) (with custom parameters and settings), select it in the switcher on the main toolbar and:
+
+* click ![Build button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.build.build.svg) to build ([Build Project shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "CompileDirty"))
+
+* click ![Execute button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.run.run.svg) to run ([Run shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Run"))
+
+![Build icon on the main toolbar](https://resources.jetbrains.com/help/img/idea/2026.3/ri_build_from_toolbar.png)
+
+* You can always build or run  [using a Cargo command](https://www.jetbrains.com/help/rust/rust-cargo-tool-window.html#run-command).
+
+For more information, refer to [RustRover documentation](https://www.jetbrains.com/help/rust/rust-building-and-running.html).
+
+<a id="debug"></a>
+
+## Debug
+
+Rust plugin provides a full-fledged debugger – with [breakpoints](https://www.jetbrains.com/help/idea/using-breakpoints.html.md), [variable monitoring](https://www.jetbrains.com/help/idea/examining-suspended-program.html.md#watches), [stepping](https://www.jetbrains.com/help/idea/stepping-through-the-program.html.md),  [memory and disassembly views](https://www.jetbrains.com/help/rust/rust-memory-disassembly-hex-views.html)  and other handy features.
+
+> **Note:**
+> Make sure the [Native Debugging Support](https://plugins.jetbrains.com/plugin/12775-native-debugging-support) plugin is installed. The Rust plugin requires it. With this plugin, both LLDB and GDB debuggers are available on Windows and Linux. On macOS, only LLDB is available.
+
+<a id="start-debug"></a>
+
+Procedure: Start a debug session
+
+* To start debugging from a particular entry point, locate it in the editor, click ![Run icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.run.run.svg) in the gutter, and select Debug:
+
+![Debug gutter option](https://resources.jetbrains.com/help/img/idea/2026.3/ri_debug_from_gutter.png)
+
+* To debug code using a [predefined configuration](https://www.jetbrains.com/help/idea/run-debug-configuration.html.md) (with custom parameters and settings), select it in the configuration switcher on the main toolbar and click ![Run icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.run.debug.svg):
+
+![Initiating debug from the toolbar](https://resources.jetbrains.com/help/img/idea/2026.3/ri_debug_from_toolbar.png)
+
+* You can always start a debug session  [by running a Cargo command](https://www.jetbrains.com/help/rust/rust-cargo-tool-window.html#run-command).
+
+For more information, refer to [Start the debugger session](https://www.jetbrains.com/help/idea/starting-the-debugger-session.html.md).
+
+Learn how to perform basic debugging actions from these guides:
+
+* [Setting breakpoints](https://www.jetbrains.com/help/idea/using-breakpoints.html.md)
+
+* [Using watches](https://www.jetbrains.com/help/idea/examining-suspended-program.html.md#watches)
+
+* [Stepping through](https://www.jetbrains.com/help/idea/stepping-through-the-program.html.md)
+
+* [Viewing memory and disassembly code representation](https://www.jetbrains.com/help/rust/rust-memory-disassembly-hex-views.html)
+
+![Debug session](https://resources.jetbrains.com/help/img/idea/2026.3/ri_qsg_debug_session.png)
+
+For more information, refer to [RustRover documentation](https://www.jetbrains.com/help/rust/debugging-code.html).
+
+<a id="test"></a>
+
+## Test
+
+You can support your code with tests,  [doctests](https://www.jetbrains.com/help/rust/rust-doctest-support.html), and benchmarks. Here are a few quick ways to run them:
+
+<a id="run-tests"></a>
+
+Procedure: Run tests, doctests, or benchmarks
+
+* To run a single test or doctest, open it in the editor, click ![Run icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.run.run.svg) in the gutter, and select Run:
+
+![Running a test using the gutter icon](https://resources.jetbrains.com/help/img/idea/2026.3/ri_run_test.png)
+
+* To run a test/benchmark target, open the Cargo tool window (`View | Tool Windows | Cargo`) and double-click the target:
+
+![Running a target from Cargo tool window](https://resources.jetbrains.com/help/img/idea/2026.3/rust_cargo_tw_run.animated.gif)
+
+* You can always run tests  [using a Cargo command](https://www.jetbrains.com/help/rust/rust-cargo-tool-window.html#run-command).
+
+The [Run tool window](https://www.jetbrains.com/help/idea/run-tool-window.html.md) will open, automatically displaying the results:
+
+![Test runner window](https://resources.jetbrains.com/help/img/idea/2026.3/ri_test_runner_tab.png)
+
+For more information, refer to [RustRover
+documentation](https://www.jetbrains.com/help/rust/performing-tests.html).
+
+<a id="dynamic-analysis"></a>
+
+## Run with code coverage
+
+The plugin provides [code coverage analysis](https://www.jetbrains.com/help/idea/code-coverage.html.md) for Rust code.
+
+<a id="run-coverage"></a>
+
+Procedure: Run with Code Coverage
+
+To get code coverage statistics, do one of the following:
+
+* Locate the required entry point, click ![Execute button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.run.run.svg) in the gutter, and select Run with Coverage:
+
+![Running with coverage from Project view](https://resources.jetbrains.com/help/img/idea/2026.3/ri_coverage_gutter.png)
+
+* Locate the necessary file in Project view, right-click, and select Run with Coverage:
+
+![Running with coverage using gutter menu](https://resources.jetbrains.com/help/img/idea/2026.3/ri_coverage_prjview.png)
+
+* If you want to run a [predefined configuration](https://www.jetbrains.com/help/idea/run-debug-configuration.html.md) (with custom parameters and settings), select it in the switcher on the main toolbar, then press ![Run icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.moreVertical.png) and select Run with Coverage:
+
+![Running a configuration with coverage](https://resources.jetbrains.com/help/img/idea/2026.3/ri_coverage_toolbar.png)
+
+The Coverage tool window (`View | Tool Windows | Coverage`) will open, automatically displaying the results:
+
+![Coverage tool window](https://resources.jetbrains.com/help/img/idea/2026.3/ri_coverage_tw.png)
+
+For more information, refer to [Code coverage](https://www.jetbrains.com/help/idea/code-coverage.html.md).
+
+To learn more about Rust support, refer to [RustRover documentation](https://www.jetbrains.com/help/rust/) or [contact our support team](https://www.jetbrains.com/help/rust/getting-help.html#contact-support).
+
+<a id="rust-plugin-rustrover-ide-comparison"></a>
+
+## Rust plugin vs. RustRover
+
+<a id="feature-set-diff-rustrover-plugin"></a>
+
+### Differences in the feature set
+
+|  | [RustRover](https://www.jetbrains.com/rust/) | [CLion](https://www.jetbrains.com/clion/)+[Rust plugin](https://plugins.jetbrains.com/plugin/22407-rust) | [IntelliJ IDEA Ultimate](https://www.jetbrains.com/idea/)+[Rust plugin](https://plugins.jetbrains.com/plugin/22407-rust) | [PyCharm Pro](https://www.jetbrains.com/pycharm/)+[Rust plugin](https://plugins.jetbrains.com/plugin/22407-rust) |
+| --- | --- | --- | --- | --- |
+| [Debugger](https://www.jetbrains.com/help/rust/debugging-code.html) | For Linux, both LLDB and GDB are available. For macOS, only LLDB is available. For Windows, LLDB is supported for MSVC, GDB is supported for GNU. [Learn more](https://www.jetbrains.com/help/rust/rust-switch-debuggers-and-renderers.html#switch-debuggers) | For Windows and Linux, both LLDB and GDB are available. For macOS, only LLDB is available.  Allows to debug on-chip   | For Windows and Linux, both LLDB and GDB are available ([Native Debugging Support](https://plugins.jetbrains.com/plugin/12775-native-debugging-support) free plugin required). For macOS, only LLDB is available.   | For Windows and Linux, both LLDB and GDB are available ([Native Debugging Support](https://plugins.jetbrains.com/plugin/12775-native-debugging-support) free plugin required). For macOS, only LLDB is available.   |
+| Profiler | Available on macOS, Linux, and WSL | Available on macOS, Linux, and WSL | ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.close.svg) | ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.close.svg) |
+| [Valgrind Memcheck](https://www.jetbrains.com/help/clion/memory-profiling-with-valgrind.html) | ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.close.svg) | Available on Linux, WSL, and macOS (10.12 or later) | ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.close.svg) | ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.close.svg) |
+| Database support | ![Supported](https://resources.jetbrains.com/help/img/idea/2026.3/app.com.intellij.ide.ui.laf.icons.intellij.checkmark.svg) | ![Supported](https://resources.jetbrains.com/help/img/idea/2026.3/app.com.intellij.ide.ui.laf.icons.intellij.checkmark.svg) | ![Supported](https://resources.jetbrains.com/help/img/idea/2026.3/app.com.intellij.ide.ui.laf.icons.intellij.checkmark.svg) | ![Supported](https://resources.jetbrains.com/help/img/idea/2026.3/app.com.intellij.ide.ui.laf.icons.intellij.checkmark.svg) |
+
+<a id="language-support-diff-rustrover-plugin"></a>
+
+### Language support
+
+|  | [RustRover](https://www.jetbrains.com/rust/) | [CLion](https://www.jetbrains.com/clion/)+[Rust plugin](https://plugins.jetbrains.com/plugin/22407-rust) | [IntelliJ IDEA Ultimate](https://www.jetbrains.com/idea/)+[Rust plugin](https://plugins.jetbrains.com/plugin/22407-rust) | [PyCharm Pro](https://www.jetbrains.com/pycharm/)+[Rust plugin](https://plugins.jetbrains.com/plugin/22407-rust) |
+| --- | --- | --- | --- | --- |
+| Rust | ![Supported](https://resources.jetbrains.com/help/img/idea/2026.3/app.com.intellij.ide.ui.laf.icons.intellij.checkmark.svg) | ![Supported](https://resources.jetbrains.com/help/img/idea/2026.3/app.com.intellij.ide.ui.laf.icons.intellij.checkmark.svg) | ![Supported](https://resources.jetbrains.com/help/img/idea/2026.3/app.com.intellij.ide.ui.laf.icons.intellij.checkmark.svg) | ![Supported](https://resources.jetbrains.com/help/img/idea/2026.3/app.com.intellij.ide.ui.laf.icons.intellij.checkmark.svg) |
+| Java, Groovy, Kotlin | ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.close.svg) | ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.close.svg) | ![Supported](https://resources.jetbrains.com/help/img/idea/2026.3/app.com.intellij.ide.ui.laf.icons.intellij.checkmark.svg) | ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.close.svg) |
+| C/C++, Objective С/С++ | ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.close.svg) | ![Supported](https://resources.jetbrains.com/help/img/idea/2026.3/app.com.intellij.ide.ui.laf.icons.intellij.checkmark.svg) | ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.close.svg) | ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.close.svg) |
+| Python | Via [free plugin](https://plugins.jetbrains.com/plugin/631-python) | ![Supported](https://resources.jetbrains.com/help/img/idea/2026.3/app.com.intellij.ide.ui.laf.icons.intellij.checkmark.svg) | ![Supported](https://resources.jetbrains.com/help/img/idea/2026.3/app.com.intellij.ide.ui.laf.icons.intellij.checkmark.svg) | ![Supported](https://resources.jetbrains.com/help/img/idea/2026.3/app.com.intellij.ide.ui.laf.icons.intellij.checkmark.svg) |
+| JavaScript, TypeScript | ![Supported](https://resources.jetbrains.com/help/img/idea/2026.3/app.com.intellij.ide.ui.laf.icons.intellij.checkmark.svg) | ![Supported](https://resources.jetbrains.com/help/img/idea/2026.3/app.com.intellij.ide.ui.laf.icons.intellij.checkmark.svg) | ![Supported](https://resources.jetbrains.com/help/img/idea/2026.3/app.com.intellij.ide.ui.laf.icons.intellij.checkmark.svg) | ![Supported](https://resources.jetbrains.com/help/img/idea/2026.3/app.com.intellij.ide.ui.laf.icons.intellij.checkmark.svg) |
+| HTML, CSS | ![Supported](https://resources.jetbrains.com/help/img/idea/2026.3/app.com.intellij.ide.ui.laf.icons.intellij.checkmark.svg) | ![Supported](https://resources.jetbrains.com/help/img/idea/2026.3/app.com.intellij.ide.ui.laf.icons.intellij.checkmark.svg) | ![Supported](https://resources.jetbrains.com/help/img/idea/2026.3/app.com.intellij.ide.ui.laf.icons.intellij.checkmark.svg) | ![Supported](https://resources.jetbrains.com/help/img/idea/2026.3/app.com.intellij.ide.ui.laf.icons.intellij.checkmark.svg) |
+| Sass, SCSS, Less | ![Supported](https://resources.jetbrains.com/help/img/idea/2026.3/app.com.intellij.ide.ui.laf.icons.intellij.checkmark.svg) | ![Supported](https://resources.jetbrains.com/help/img/idea/2026.3/app.com.intellij.ide.ui.laf.icons.intellij.checkmark.svg) | ![Supported](https://resources.jetbrains.com/help/img/idea/2026.3/app.com.intellij.ide.ui.laf.icons.intellij.checkmark.svg) | ![Supported](https://resources.jetbrains.com/help/img/idea/2026.3/app.com.intellij.ide.ui.laf.icons.intellij.checkmark.svg) |
+| XML, JSON, YAML, XSLT, XPath | ![Supported](https://resources.jetbrains.com/help/img/idea/2026.3/app.com.intellij.ide.ui.laf.icons.intellij.checkmark.svg) | ![Supported](https://resources.jetbrains.com/help/img/idea/2026.3/app.com.intellij.ide.ui.laf.icons.intellij.checkmark.svg) | ![Supported](https://resources.jetbrains.com/help/img/idea/2026.3/app.com.intellij.ide.ui.laf.icons.intellij.checkmark.svg) | ![Supported](https://resources.jetbrains.com/help/img/idea/2026.3/app.com.intellij.ide.ui.laf.icons.intellij.checkmark.svg) |
+| Markdown | ![Supported](https://resources.jetbrains.com/help/img/idea/2026.3/app.com.intellij.ide.ui.laf.icons.intellij.checkmark.svg) | ![Supported](https://resources.jetbrains.com/help/img/idea/2026.3/app.com.intellij.ide.ui.laf.icons.intellij.checkmark.svg) | ![Supported](https://resources.jetbrains.com/help/img/idea/2026.3/app.com.intellij.ide.ui.laf.icons.intellij.checkmark.svg) | ![Supported](https://resources.jetbrains.com/help/img/idea/2026.3/app.com.intellij.ide.ui.laf.icons.intellij.checkmark.svg) |
+

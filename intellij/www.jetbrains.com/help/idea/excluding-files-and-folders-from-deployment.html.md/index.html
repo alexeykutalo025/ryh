@@ -1,0 +1,143 @@
+# Exclude files and folders from uploading and downloading
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+Exclude files and folders from upload, download, and synchronization to prevent accidental updates during file transfers. Excluding media, caches, and temporary files that you do not need also reduces unnecessary transfers and resource use.
+
+You may need to exclude files and folders in the following cases:
+
+1. You work with source code created and uploaded outside IntelliJ IDEA. Download the files you need and open them as a project. Exclude source files that should not be updated and remote media, caches, or temporary files that you do not need.
+
+2. You have already downloaded files from the server and opened them as a project in IntelliJ IDEA. Exclude files or folders to prevent later uploads or downloads from overwriting the copies you want to keep.
+
+3. Your local application contains source code and other files that the server does not need. Exclude those files from upload, and exclude any source files that should not be overwritten during transfers.
+
+Use Excluded Paths in a deployment configuration to exclude specific files or folders. Use Exclude items by name in the deployment options to exclude matching file and folder names across configurations.
+
+> **Note:**
+> Exclusions control file transfers in IntelliJ IDEA. They do not change file permissions or restrict access to files on the server.
+
+There are two ways to exclude folders from upload/download:
+
+* Explicitly, by marking the corresponding paths as excluded in the [Remote Host](https://www.jetbrains.com/help/idea/remote-host-tool-window.html.md) tool window or in the [Excluded Paths](https://www.jetbrains.com/help/idea/deployment-excluded-paths-tab.html.md) tab of the [Deployment dialog](https://www.jetbrains.com/help/idea/settings-deployment.html.md). 1. The names of all the not-excluded folders and files are displayed on a green background. The names of excluded items are displayed without a background. 2. In the [Remote Host](https://www.jetbrains.com/help/idea/remote-host-tool-window.html.md) tool window, you can exclude both entire folders and specific files.
+
+* By name, that is, by specifying [patterns that determine the names](#exclude_by_name) of files and folders to be excluded in the Exclude Items by Name field of the [Options](https://www.jetbrains.com/help/idea/settings-deployment-options.html.md) dialog.
+
+> **Note:**
+> In any case, exclusion is applied recursively. If the path to a folder is explicitly marked as excluded or the folder name matches the pattern, the contents of all its subfolders, if any, are also protected against upload/download.
+>
+>
+>
+> Also note that separate files can be protected against upload/download only through [excluding them by name](#exclude_by_name).
+
+Procedure: Enable the FTP/SFTP/WebDAV Connectivity plugin
+
+This functionality relies on the [FTP/SFTP/WebDAV Connectivity](https://plugins.jetbrains.com/plugin/13125-ftp-sftp-webdav-connectivity)  plugin, which  is bundled and enabled in IntelliJ IDEA   by default. If the relevant features are not available, make sure that you did not disable the plugin.
+
+> **Note:**
+> The FTP/SFTP/WebDAV Connectivity plugin is not available in IntelliJ IDEA without the Ultimate subscription.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Plugins`.
+
+2. Find the FTP/SFTP/WebDAV Connectivity plugin and click Enable.
+
+<a id="exclude-after-creation"></a>
+
+## Exclude a folder on server from upload/download after project creation
+
+<a id="add-folder-to-list-of-excluded-paths"></a>
+
+Procedure: Add a folder to the list of excluded paths
+
+1. Open the [Deployment](https://www.jetbrains.com/help/idea/settings-deployment.html.md) dialog by doing one of the following:
+
+* Choose `Tools | Deployment | Configuration` from the main menu.
+
+* In the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")), select Deployment under Build, Execution, Deployment.
+
+2. In the [Deployment](https://www.jetbrains.com/help/idea/settings-deployment.html.md) dialog, click the [Excluded Paths](https://www.jetbrains.com/help/idea/deployment-excluded-paths-tab.html.md) tab. The tab shows the list of the previously excluded local and remote folders.
+
+3. Click the Add button ![the Add button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) and select Deployment path.
+
+4. Double-click the empty line that is added to the list.
+
+5. At the end of the added line, click the Browse button ![the Browse button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.open.svg).
+
+6. In the Choose remote excluded path dialog, navigate to the folder that you want to exclude.
+
+You can also type the path manually, but note that only absolute paths are accepted.
+
+7. When you click OK, you return to the [Excluded Paths](https://www.jetbrains.com/help/idea/deployment-excluded-paths-tab.html.md) tab, where the selected remote folder is added to the list.
+
+<a id="add-a-folder-to-the-list-of-excluded-paths-in-the-remote-host-tool-window"></a>
+
+Procedure: Add a folder to the list of excluded paths in the Remote Host tool window
+
+1. In the main menu, go to `Tools | Deployment | Browse Remote Host` or `View | Tool Windows | Remote Host` .
+
+2. In the  [Remote Host](https://www.jetbrains.com/help/idea/remote-host-tool-window.html.md) tool window that opens, select the relevant [server configuration](https://www.jetbrains.com/help/idea/creating-in-place-server-configuration.html.md) from the list.
+
+3. Select the folder to exclude and choose Exclude Path from the context menu of the selection.
+
+<a id="exclude-local-folder"></a>
+
+## Exclude a local folder from upload/download
+
+Procedure:
+
+1. Open the [Deployment](https://www.jetbrains.com/help/idea/settings-deployment.html.md) dialog by doing one of the following:
+
+* Choose `Tools | Deployment | Configuration` from the main menu.
+
+* In the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")), select Deployment under Build, Execution, Deployment.
+
+2. In the [Deployment](https://www.jetbrains.com/help/idea/settings-deployment.html.md) dialog, click the [Excluded Paths](https://www.jetbrains.com/help/idea/deployment-excluded-paths-tab.html.md) tab. The tab shows the list of the previously excluded local and remote folders.
+
+3. Click the Add button ![the Add button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) and select Local path.
+
+4. At the end of the added line, click the Browse button ![Browse button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.open.svg) and navigate to the folder that you want to exclude.
+
+You can also type the path manually, but note that only absolute paths are accepted.
+
+<a id="exclude_by_name"></a>
+
+## Exclude files and folders from upload/download by name
+
+Procedure:
+
+1. Open the [Options](https://www.jetbrains.com/help/idea/settings-deployment-options.html.md) dialog by doing one of the following:
+
+* Go to `Tools | Deployment | Options`.
+
+* In the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")), go to `Build, Execution, Deployment | Deployment | Options`.
+
+2. In the [Options](https://www.jetbrains.com/help/idea/settings-deployment-options.html.md) dialog that opens, specify the patterns that define the names of these files and folders in the Exclude items by name field.
+
+Use semicolons `;` as delimiters, asterisks `*` to match zero or more characters, and question marks `?` to match a single character.
+
+For example, if you have a folder `stylesheets` with three files `style.css`, `style1.css`, and `style2.scss`, then `style*` excludes the entire folder, `style?.css` excludes `style1.css`, and `style?.*` excludes `style1.css` and `style2.scss`.
+
+Learn more from [Regular-Expressions.info](https://www.regular-expressions.info/quickstart.html).
+
+The exclusion is applied recursively. This means that if a matching folder has subfolders, the contents of these subfolders are not deployed either.
+
+<a id="remove-exclusion"></a>
+
+## Remove the exclusion mark
+
+Procedure:
+
+* Select a file or folder to upload/download and choose Remove Path from Excluded from the context menu.
+
+Returning a folder to upload/download affects all its subfolders and files.
+
+## See also
+
+### Language and Framework-Specific Guidelines
+
+[Deploy files to a server](https://www.jetbrains.com/help/idea/deploying-applications.html.md)  [Customize upload and download](https://www.jetbrains.com/help/idea/customizing-upload.html.md)
+
+### Reference
+
+[Deployment: Excluded Paths Tab](https://www.jetbrains.com/help/idea/deployment-excluded-paths-tab.html.md) [Options](https://www.jetbrains.com/help/idea/settings-deployment-options.html.md) [Deployment](https://www.jetbrains.com/help/idea/settings-deployment.html.md) [Remote Host tool window](https://www.jetbrains.com/help/idea/remote-host-tool-window.html.md)
+

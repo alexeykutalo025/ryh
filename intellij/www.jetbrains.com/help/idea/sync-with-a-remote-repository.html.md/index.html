@@ -1,0 +1,143 @@
+# Sync with a remote Git repository (fetch, pull, update)
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+Before you can share the results of your work by [pushing
+your changes to the upstream](https://www.jetbrains.com/help/idea/commit-and-push-changes.html.md#push), you need to synchronize with the remote repository to make sure your local copy of the project is up to date. You can do this in one of the following ways: [fetch changes](#fetch), [pull changes](#pull), or [update your project](#update).
+
+The VCS widget indicates the number of incoming commits that have not yet been fetched (blue arrow icon ![Incoming commits indicator](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.vcs.changesUpdate%4012x12.svg) next to the branch name) and the number of outgoing commits (green arrow icon ![Outgoing commits indicator](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.vcs.changesPush%4012x12.svg) next to the branch name).
+
+![Incoming commits indicator](https://resources.jetbrains.com/help/img/idea/2026.3/Git_branches_incoming_commits_indicator.png)
+
+<a id="fetch"></a>
+
+## Fetch changes
+
+When you fetch changes from the upstream, all new data from commits that were made since you last synced with the remote repository is downloaded into your local copy. This new data is not integrated into your local files, and changes are not applied to your code.
+
+Fetched changes are stored as a remote branch, which gives you a chance to review them before you [merge](https://www.jetbrains.com/help/idea/apply-changes-from-one-branch-to-another.html.md#merge) them with your files. Since fetch does not affect your local development environment, this is a safe way to get an update of all changes to a remote repository.
+
+<a id="git_fetch"></a>
+
+Procedure:
+
+There are three ways to fetch changes from the upstream:
+
+* Select Git | Fetch in the main menu.
+
+![Fetch option in the main menu](https://resources.jetbrains.com/help/img/idea/2026.3/fetch_main_menu.png)
+
+* Open the VCS widget and click ![the Fetch icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.vcs.fetch.svg) in the upper right corner.
+
+![Fetch icon in VCS widget](https://resources.jetbrains.com/help/img/idea/2026.3/VCS_fetch_from_branches_popup.png)
+
+* Enable automatic fetch of all remotes in your project: in `Settings | Version Control | Git | Update`, select the Fetch remote changes automatically option.
+
+This background task runs every 20 minutes by default (configurable via the `git.update.incoming.info.time` registry key).
+
+[Watch this video](https://youtu.be/tnz2I9rxrfk) to get a better view on how fetch operation is performed in IDE.
+
+<a id="update-git-branch"></a>
+
+## Update branch
+
+Use update if you need to sync a specific branch with its remote tracked branch. This is a convenient shortcut for [fetching](#fetch) and subsequently applying changes to the selected branch.
+
+<a id="update-git-branch-procedure"></a>
+
+Procedure:
+
+* In the VCS widget or in the  Branches pane of the Version Control tool window, select a branch and choose Update from the context menu.
+
+IntelliJ IDEA will [pull](https://git-scm.com/docs/git-pull) changes from the remote branch and will [rebase](https://www.jetbrains.com/help/idea/apply-changes-from-one-branch-to-another.html.md#rebase-branch) or [merge](https://www.jetbrains.com/help/idea/apply-changes-from-one-branch-to-another.html.md#merge) them into the local branch depending on which update method is selected in `Settings | Version Control | Git`.
+
+If the branch is not checked out in the current project but is checked out in another [Git worktree](https://www.jetbrains.com/help/idea/use-git-worktrees.html.md), IntelliJ IDEA fetches the changes and fast-forwards the branch in that worktree. If the branch is checked out in several worktrees, IntelliJ IDEA updates it in each of them. If the fast-forward is not possible, for example, because the local and remote branches have diverged, IntelliJ IDEA shows a notification. To resolve the problem, click Open Worktree in the notification and update the branch in that worktree.
+
+<a id="pull"></a>
+
+## Pull changes
+
+If you need to get changes into the current branch from another branch instead of its remote tracked branch, use pull. When you pull, you not only download new data, but also integrate it into your local working copy of the project.
+
+<a id="git_pull"></a>
+
+Procedure:
+
+1. In the main menu, go to `Git | Pull`. The Pull Changes dialog opens:
+
+![The Pull dialog](https://resources.jetbrains.com/help/img/idea/2026.3/git_pull_dialog.png)
+
+2. If you have a multi-repository project, an additional drop-down appears letting you choose the repository.
+
+3. If you have several remotes defined for your project, select a remote from the list (by default, it is `origin`).
+
+4. Select the branch from which you want to pull changes into the branch that is currently checked out. By default, the remote branch tracked by the current local branch is selected. If you specify a different branch, IntelliJ IDEA will remember your choice and display this branch by default in the future.
+
+5. If you need to pull with options, click Modify options and choose from the following:
+
+* `--rebase`: after [fetching](#fetch) the changes from a remote branch, IntelliJ IDEA will [rebase](https://www.jetbrains.com/help/idea/apply-changes-from-one-branch-to-another.html.md#rebase-branch) local unpushed changes onto the fetched changes.
+
+* `--ff-only`: the merge will be resolved only if it is possible to fast-forward.
+
+* `--no-ff`: a merge commit will be created in all cases, even if the merge could be resolved as a fast-forward.
+
+* `--squash`: a single commit with all pulled changes will be created on top of the current branch.
+
+* `--no-commit`: a merge will be performed, but a merge commit will not be created so that you can inspect the result of the merge before committing.
+
+* `--no-verify`: performs the merge while bypassing the pre-merge and commit-message hooks that normally run by default.
+
+For more information about `pull` options, refer to [https://git-scm.com/docs/git-pull](https://git-scm.com/docs/git-pull).
+
+6. Click Pull.
+
+<a id="update"></a>
+
+## Update your project
+
+If you have several project roots, or want to fetch changes from all branches each time you sync with the remote repository, you may find updating your project a more convenient option.
+
+When you perform the update operation, IntelliJ IDEA [fetches](#fetch) changes from all project roots and branches, and [merges](https://www.jetbrains.com/help/idea/apply-changes-from-one-branch-to-another.html.md#merge) the tracked remote branches into your local working copy (equivalent to pull).
+
+> **Note:**
+> If your project contains [submodules](https://git-scm.com/book/en/v2/Git-Tools-Submodules), and they are on a branch, they will also be updated automatically.
+>
+>
+>
+> If a submodule is in a detached HEAD state, IntelliJ IDEA will call `git submodule update`, which will check out the commit referenced in the root repository. This means an update will only be performed if the submodule reference changes in the root repo, or if a new submodule is added.
+
+<a id="vcs-update-project"></a>
+
+Procedure:
+
+1. In the main menu, go to `Git | Update Project` or press [Update Project shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Vcs.UpdateProject"). The Update Project dialog opens.
+
+2. Select the update type (this strategy will be applied to all roots that are under Git version control):
+
+* Merge the incoming changes into the current branch: select this option to perform [merge](http://schacon.github.io/git/git-merge.html) during the update. This is equivalent to running `git fetch` and then `git merge`, or `git pull --no-rebase`.
+
+* Rebase the current branch on top of the incoming changes: select this option to perform [rebase](http://schacon.github.io/git/git-rebase.html) during the update. This is equivalent to running `git fetch` and then `git rebase`, or `git pull --rebase` (all local commits will be put on top of the updated upstream head).
+
+* Reset to the Remote Branch: select this option to drop all local commits and align your branch exactly with the remote version.
+
+If you choose not to show the Update Project dialog in the future, and then want to modify the default update strategy later, go to  the Version Control | Confirmation settings page [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") , select Update under Show options before, and modify the update strategy the next time you perform an update.
+
+When the update operation is completed, the [Update Info](https://www.jetbrains.com/help/idea/version-control-tool-window-update-info-tab.html.md) tab is added to the   Git tool window  [ActivateVersionControlToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateVersionControlToolWindow") . It lists all commits that were made since the last sync with the remote, and lets you review the changes the same way as in the [Log tab](https://www.jetbrains.com/help/idea/log-tab.html.md). By default, the tab opens automatically. To change this behavior, in `Settings | Advanced Settings | Version Control | Git`, clear the Automatically open the 'Update info' tab after updating the project checkbox.
+
+> **Tip:**
+> If you want to see a full list of all files modified since the last update, place the caret anywhere in the list of commits and press [Select All shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "$SelectAll"). You can disable grouping to see a flat list: click ![Group By](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.groupBy.svg) on the toolbar in the Changed Files pane.
+
+<a id="update-recent-project"></a>
+
+Procedure: Update a recent project without opening it
+
+You can update a recent project from the IntelliJ IDEA Home screen. IntelliJ IDEA loads the project in the background without indexing it.
+
+1. On the IntelliJ IDEA Home screen, hover over the project and click ![Version Control](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.vcs.vcs.svg) Version Control.
+
+![IntelliJ IDEA Home screen with the Version Control button highlighted for a hovered recent project, used to update the project without opening it.](https://resources.jetbrains.com/help/img/idea/2026.3/home_screen_vcs.png)
+
+2. In the popup that opens, select Update Project.
+
+For more information, refer to [Manage Git branches](https://www.jetbrains.com/help/idea/manage-branches.html.md#branches-popup-home-screen).
+

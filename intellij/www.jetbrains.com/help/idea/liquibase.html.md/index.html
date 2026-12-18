@@ -1,0 +1,856 @@
+# Liquibase
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+[Liquibase](https://docs.liquibase.com/) is a database migration tool that lets you version, track, and apply database changes. IntelliJ IDEA provides a dedicated plugin for Liquibase that lets you perform the following tasks:
+
+* [Generate](#generate-changelogs) changelogs.
+
+* [View](#changelog-structure) the changelog structure in the Structure tool window.
+
+* [Navigate](#quick-navigation) between changelogs, entity classes, and the Database tool window.
+
+* [Deploy](#deploy-changes) changes to the database with a dedicated run configuration.
+
+* [Customize](#liquibase-settings) changelog file names and changeset attributes.
+
+The plugin also provides [coding assistance](#coding-assistance) for changelogs and Liquibase configuration files.
+
+<a id="prerequisites"></a>
+
+## Prerequisites
+
+* The following plugins are enabled: * [Liquibase](https://plugins.jetbrains.com/plugin/23741-liquibase) (bundled) * Database Tools and SQL (bundled) * [Jakarta EE: Persistence (JPA)](https://plugins.jetbrains.com/plugin/20202) (bundled): required for generating changelogs from entity mappings * YAML (bundled): required for working with YAML changelogs To check if the plugins are enabled, open Settings ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")) and go to Plugins. [Open in the IDE](jetbrains://tool/settings?name=Plugins&tool=IU)
+
+* Your build file (`pom.xml` or `build.gradle`) includes the `liquibase-core` dependency. [Learn how to add Liquibase to your project.](#add-to-existing-project)
+
+* The Database tool window lists at least one data source. [Learn how to create a data source.](https://www.jetbrains.com/help/idea/managing-data-sources.html.md#create_a_data_source)
+
+<a id="add-to-existing-project"></a>
+
+Procedure: Add Liquibase to an existing project
+
+1. Open the build file in the editor (`pom.xml` or `build.gradle` depending on the [build tool](https://www.jetbrains.com/help/idea/build-tools.html.md) used in your project).
+
+2. Add the Liquibase library, and make sure its version matches the rest of your project:
+
+Maven:
+
+```XML
+<dependency>
+    <groupId>org.liquibase</groupId>
+    <artifactId>liquibase-core</artifactId>
+    <version>4.32.0</version>
+</dependency>
+```
+
+Gradle (Groovy):
+
+```GROOVY
+implementation 'org.liquibase:liquibase-core:4.32.0'
+```
+
+Gradle (Kotlin):
+
+```KOTLIN
+implementation("org.liquibase:liquibase-core:4.32.0")
+```
+
+3. (Optional) If you want to run Liquibase commands using Maven or Gradle, add the dedicated plugin:
+
+Maven:
+
+```XML
+<plugin>
+    <groupId>org.liquibase</groupId>
+    <artifactId>liquibase-maven-plugin</artifactId>
+    <version>5.0.4</version>
+
+    <configuration>
+        <url>${YOUR_DATABASE_URL}</url>
+        <username>${YOUR_DATABASE_USERNAME}</username>
+        <password>${YOUR_DATABASE_PASSWORD}</password>
+    </configuration>
+</plugin>
+```
+
+For more information about configuring the plugin, refer to the [official
+Liquibase documentation](https://docs.liquibase.com/community/integration-guide-5-0-4/maven-properties).
+
+Gradle (Groovy):
+
+```GROOVY
+buildscript {
+    repositories {
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'org.liquibase:liquibase-core:5.0.4'
+    }
+}
+
+plugins {
+    id 'org.liquibase.gradle' version '3.1.0'
+}
+
+dependencies {
+    liquibaseRuntime 'org.liquibase:liquibase-core:5.0.4'
+    liquibaseRuntime 'org.liquibase:liquibase-groovy-dsl:4.0.1'
+    liquibaseRuntime 'info.picocli:picocli:4.7.7'
+    liquibaseRuntime '<DATABASE DRIVER>'
+}
+
+liquibase {
+    activities {
+        main {
+            changelogFile 'src/main/resources/db/changelog/db.changelog-master.xml'
+            url '<YOUR DATABASE URL>'
+            username '<YOUR DATABASE USERNAME>'
+            password '<YOUR DATABASE PASSWORD>'
+        }
+    }
+}
+```
+
+For more information about configuring the plugin, refer to the [Liquibase Gradle Plugin repository on GitHub](https://github.com/liquibase/liquibase-gradle-plugin/blob/main/doc/usage.md#usage).
+
+Gradle (Kotlin):
+
+```KOTLIN
+
+buildscript {
+    repositories {
+        mavenCentral()
+    }
+    dependencies {
+        classpath("org.liquibase:liquibase-core:5.0.4")
+    }
+}
+
+plugins {
+    id("org.liquibase.gradle") version "3.1.0"
+}
+
+dependencies {
+    liquibaseRuntime("org.liquibase:liquibase-core:5.0.4")
+    liquibaseRuntime("org.liquibase:liquibase-groovy-dsl:4.0.1")
+    liquibaseRuntime("info.picocli:picocli:4.7.7")
+    liquibaseRuntime("<DATABASE DRIVER>")
+}
+
+liquibase {
+    activities.register("main") {
+        arguments = mapOf(
+            "changelogFile" to "src/main/resources/db/changelog/db.changelog-master.xml",
+            "url" to "<YOUR DATABASE URL>",
+            "username" to "<YOUR DATABASE USERNAME>",
+            "password" to "<YOUR DATABASE PASSWORD>"
+        )
+    }
+}
+
+```
+
+For more information about configuring the plugin, refer to the [Liquibase Gradle Plugin repository on GitHub](https://github.com/liquibase/liquibase-gradle-plugin/blob/main/doc/usage.md#usage).
+
+4. Press `Ctrl+Shift+O` to import the changes.
+
+For more information about working with build tools, refer to [Maven](https://www.jetbrains.com/help/idea/maven-support.html.md) or [Gradle](https://www.jetbrains.com/help/idea/gradle.html.md).
+
+<a id="liquibase-changelogs"></a>
+
+## Liquibase changelogs
+
+[Liquibase
+changelogs](https://docs.liquibase.com/community/user-guide-5-0-4/what-is-a-changelog) define changes to the database schema or data.   Liquibase supports changelogs written in XML, YAML, JSON, and SQL.
+
+<a id="generate-changelogs"></a>
+
+### Generate changelogs
+
+IntelliJ IDEA provides built-in actions for generating the following types of Liquibase migrations:
+
+* [Init changelog](#initialize-schema): captures a selected data model (database, persistence unit, or mapping context) in its current form. The result is a changelog file that you can use to recreate that data model in an empty database.
+
+* [Diff changelog](#generate-migration-script): captures the differences between two data models: for example, between the current database schema and the entity mappings in your code. The result is a changelog file that you can run against the target model to make it match the source.
+
+* [Empty changelog](#generate-empty-file): creates an XML or YAML changelog from a file template.
+
+> **Tip: Primary and secondary changelogs**
+> When you generate changelogs, you can organize changes into two changelog types: primary and secondary. Each type is saved to its own directory. This can be useful, for example, when you want to keep changes that are safe to run automatically (like adding a column) separate from changes that need your review (like dropping a column).
+>
+>
+>
+>
+>
+> * To assign change types to primary or secondary changelogs, go to `Settings [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") | Tools | Database Versioning | Diff Changes` ([Open in the IDE](jetbrains://tool/settings?name=Tools--Database+Versioning--Diff+Changes&tool=IU)).
+>
+> * To configure where to save primary and secondary changelogs, go to the [Liquibase plugin settings](#changelog-templates) ([Open in the IDE](jetbrains://tool/settings?name=Tools--Database+Versioning--Liquibase&tool=IU)).
+
+<a id="initialize-schema"></a>
+
+Procedure: Generate an init changelog
+
+With IntelliJ IDEA, you can initialize your database schema based on the mappings provided in your entity classes. It will generate a set of DDL commands for your current entities in the form of a Liquibase changelog.
+
+1. Open the [Persistence](https://www.jetbrains.com/help/idea/persistence-tool-window.html.md) tool window.
+
+2. In the tool window, right-click a persistence unit, mapping context, or entity, and select
+
+`![Plus icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.ide.expui.general.add.svg) New | ![Database icon with a blue plus](https://resources.jetbrains.com/help/img/idea/2026.3/jpa-model.icons.newui.initLiquibaseChangelog.svg) Liquibase Init Changelog` .
+
+3. In the   Init Schema Changelog  dialog that opens, select which data model the migration should be based on:
+
+* Model: entity mappings from one of the following: * [persistence unit](https://www.jetbrains.com/help/idea/persistence-tool-window.html.md#create-persistence-unit) (in JPA and Spring Data JPA projects) * [mapping context](https://www.jetbrains.com/help/idea/persistence-tool-window.html.md#create-mapping-context) (in Spring Data JDBC projects)
+
+* DB: schema from a [connected database](https://www.jetbrains.com/help/idea/connecting-to-a-database.html.md)
+
+![Liquibase Init Schema Migration dialog](https://resources.jetbrains.com/help/img/idea/2026.3/init_schema_changelog_dialog.png)
+
+Based on your selection, IntelliJ IDEA automatically fills in the persistence unit, mapping context, or database connection, which you can change if needed.
+
+4. Click OK.
+
+5. In the  [Changelog Preview](#changelog-preview-dialog) dialog that opens, configure the changelog and click Save.
+
+<a id="generate-migration-script"></a>
+
+Procedure: Generate a diff changelog
+
+1. Make sure IntelliJ IDEA is [connected
+to your database](https://www.jetbrains.com/help/idea/managing-data-sources.html.md#create_a_data_source).
+
+> **Tip:**
+> If your project uses [Spring](https://www.jetbrains.com/help/idea/spring-support.html.md), [Micronaut](https://www.jetbrains.com/help/idea/micronaut.html.md), or [Quarkus](https://www.jetbrains.com/help/idea/quarkus.html.md), you can quickly create a database connection right from your configuration file (`application.properties` or `application.yml`).
+>
+>
+>
+>
+>
+> To do so, open the file in the editor and click ![Database connection icon](https://resources.jetbrains.com/help/img/idea/2026.3/javaee-persistence-impl.icons.expui.add-db-from-config.svg) Create new datasource from existing properties in the editor gutter.
+
+2. Open the [Database](https://www.jetbrains.com/help/idea/database-tool-window.html.md) tool window, right-click a database or table, and select   ![Database icon with two blue arrows](https://resources.jetbrains.com/help/img/idea/2026.3/jpa-model.icons.newui.diffLiquibaseChangelog.svg) Create Liquibase Changelog…  .
+
+* Alternatively, open the [Persistence](https://www.jetbrains.com/help/idea/persistence-tool-window.html.md) tool window, right-click a persistence unit, mapping context, or entity, and select `![Plus icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.ide.expui.general.add.svg) New | ![Database icon with two blue arrows](https://resources.jetbrains.com/help/img/idea/2026.3/jpa-model.icons.newui.diffLiquibaseChangelog.svg) Liquibase Changelog…` .
+
+3. In the   Diff Database Changelog  dialog that opens, select which data models to compare:
+
+* Source (referenceURL) (current data model): * DB: schema from a connected database * Model: entity mappings from one of the following: * [persistence unit](https://www.jetbrains.com/help/idea/persistence-tool-window.html.md#create-persistence-unit) (in JPA and Spring Data JPA projects) * [mapping context](https://www.jetbrains.com/help/idea/persistence-tool-window.html.md#create-mapping-context) (in Spring Data JDBC projects)
+
+* Target (URL) (previous data model): * DB: schema from a connected database * Snapshot: schema from a [data model snapshot](https://www.jetbrains.com/help/idea/database-versioning.html.md#generate-data-model-snapshot)
+
+![Diff Database Changelog dialog](https://resources.jetbrains.com/help/img/idea/2026.3/diff_database_changelog_dialog.png)
+
+If you select DB or Model, IntelliJ IDEA automatically fills in the persistence unit, mapping context, or database connection, which you can change if needed.
+
+> **Tip:**
+> If you frequently generate diff migrations between the same database connection and persistence unit or mapping context, you can select Default connection for persistence unit so IntelliJ IDEA remembers this association in the future.
+
+4. Click OK.
+
+5. In the  [Changelog Preview](#changelog-preview-dialog) dialog that opens, configure the changelog and click Save.
+
+<a id="generate-empty-file"></a>
+
+Procedure: Create an empty changelog
+
+Apart from generating changelogs that are already filled with   changes  , you can also create an empty  changelog and fill it out yourself.
+
+An empty changelog uses the Liquibase Changelog [file template](https://www.jetbrains.com/help/idea/settings-file-and-code-templates.html.md) for the format you select (XML or YAML).
+
+1. Open the [Project](https://www.jetbrains.com/help/idea/project-tool-window.html.md) tool window ([ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow")).
+
+2. Right-click the folder with your  changelogs and select  `New | ![New changelog icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.liquibase.core.icons.newui.addChangelog.svg) Liquibase Empty Changelog` .
+
+* Alternatively, select the folder, press [Generate… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Generate"), and select ![New changelog icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.liquibase.core.icons.newui.addChangelog.svg) Liquibase Empty Changelog .
+
+> **Note:**
+> If this action is not available, verify that the folder matches the primary or secondary directory in the [Liquibase plugin settings](#liquibase-settings).
+
+3. In the New Liquibase Changelog popup that opens, specify the file name and select the format (XML or YAML).
+
+IntelliJ IDEA   creates the changelog from the template and opens it  in the editor.
+
+<a id="changelog-preview-dialog"></a>
+
+### Reference: Changelog Preview dialog
+
+The Changelog Preview dialog lets you review the generated changes, organize them into changelogs and changesets, and configure how to save them.
+
+![Changelog Preview dialog with generated changesets on the left and changelog save options on the right](https://resources.jetbrains.com/help/img/idea/2026.3/changelog-preview.png)
+
+The left side of the dialog displays a tree of the generated changelogs, changesets, and the changes they contain. Each change is color-coded by its [danger level](https://www.jetbrains.com/help/idea/database-versioning.html.md#danger-level-settings) and marked with an icon that represents its type. The right side of the dialog displays the code for the selected tree item and options that let you configure it.
+
+The icons in the toolbar let you manage the generated changes, changesets, and changelogs:
+
+![Add icon](https://resources.jetbrains.com/help/img/idea/2026.3/jpa-model.icons.newui.addChangelog.svg)
+: Add Changelog
+:
+:
+:
+: Create an additional changelog.
+
+![Add Changeset](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.javaee.jpa.jpb.model.icons.newui.addChangeset.svg)
+: Add Changeset
+:
+:
+:
+: Create an additional changeset in the selected changelog.
+
+![Remove icon](https://resources.jetbrains.com/help/img/idea/2026.3/jpa-model.icons.newui.removeDropDown.svg)
+: Remove from Changelog
+:
+:
+:
+: Remove the selected changesets or changes from the changelog and, optionally, move them to the Ignored section so they are excluded from future changelogs.
+
+![Restore icon](https://resources.jetbrains.com/help/img/idea/2026.3/jpa-model.icons.newui.restoreFromIgnore.svg)
+: Restore from Ignored
+:
+:
+:
+: Move the selected changesets or changes from the Ignored section to a changelog of your choice.
+
+![Move icon](https://resources.jetbrains.com/help/img/idea/2026.3/jpa-model.icons.newui.moveToAnotherChangelog.svg)
+: Move to Another Changelog
+:
+: Move the selected changesets or changes to another changelog.
+:
+:
+:
+: If you select this option when there are no other changelogs in the dialog, IntelliJ IDEA creates one automatically.
+
+![Set context icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.javaee.jpa.jpb.model.icons.newui.setContext.svg)
+: Set Context
+:
+:
+:
+: Set a [context](https://docs.liquibase.com/community/reference-guide-5-0-4/changelog-attributes/what-are-contexts) for the selected changesets.
+
+![Set label icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.javaee.jpa.jpb.model.icons.newui.setLabel.svg)
+: Set Label
+:
+:
+:
+: Set [labels](https://docs.liquibase.com/community/reference-guide-5-0-4/changelog-attributes/what-are-labels) for the selected changesets.
+
+![Gearwheel icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.inline.inlineSettings.svg)
+: Show Other Actions
+:
+:
+:
+: Interact with multiple changes at once: Select All with a specific danger level, Expand All, or Collapse All.
+
+> **Tip:**
+> You can also organize changes by dragging them between sections.
+
+Changelog options:
+
+If you select a changelog in the changes tree, the following options appear on the right side of the dialog:
+
+| Item | Description |
+| --- | --- |
+|  Save as  |  Choose whether to save the changelog as   a regular file or a [scratch file](https://www.jetbrains.com/help/idea/scratches.html.md)  .  |
+|  Directory  |     Select a location where IntelliJ IDEA should save the  file.       IntelliJ IDEA fills in the directory automatically based on the [Liquibase plugin settings](#changelog-templates).     |
+| File name |     Set the file name.                                                  IntelliJ IDEA fills in  the file name automatically based on the  Liquibase plugin settings .                      |
+| Include to |     If you want to include the new changelog in an existing one (for example, your root changelog), specify the path to it. This will add an `include` tag to the existing changelog, for example:                            ```XML <databaseChangeLog>     <include file="db/changelog/2026/changelog-001.xml"/> </databaseChangeLog> ```    |
+| Include folder |     If you specified a changelog in the Include to field and want to include the whole folder instead of only the new changelog, select this option. This will add an `includeAll` tag to the existing changelog, for example:       ```XML <databaseChangeLog>     <includeAll path="db/changelog/2026"/> </databaseChangeLog> ```    |
+| Include context |     If you want to only include the new changelog only for a particular context, specify it. This will add a `context` attribute to the `include` or `includeAll` tag in the existing changelog, for example:       ```XML <databaseChangeLog>     <include file="db/changelog/2026/changelog-001.xml" context="dev"/> </databaseChangeLog> ```    |
+| File type |     Select the changelog format: XML, YAML, JSON, or SQL.       You can only change the format of the first changelog in the list. All other changelogs in the dialog will use the same format.     |
+
+Changeset options:
+
+If you select a changeset in the changes tree, the following options appear on the right side of the dialog:
+
+| Item | Description |
+| --- | --- |
+|  Id  |  Specify the changeset ID.  |
+|  Author  |     Specify the changeset author.       IntelliJ IDEA automatically fills in this value based on the [Liquibase plugin settings](#liquibase-settings).     |
+|  Context  |     Specify contexts for the changeset.       In case of multiple values, separate them with commas.     |
+|  Labels  |     Specify labels for the changeset.       In case of multiple values, separate them with commas.     |
+
+<a id="work-with-changelogs"></a>
+
+### Tips for working with changelogs
+
+Use coding assistance
+: IntelliJ IDEA provides coding assistance for Liquibase in the following file types:
+:
+:
+:
+: * Changelogs: * Completion for [change types](https://docs.liquibase.com/community/reference-guide-5-0-4/change-types/what-is-a-change-type) and their attributes * Completion for [properties](https://docs.liquibase.com/community/user-guide-5-0-4/what-is-property-substitution) * Completion for table, column, and sequence names * Error highlighting
+:
+: * [liquibase.properties](https://docs.liquibase.com/community/user-guide-5-0-4/what-is-the-liquibase-properties-file) and [Spring Boot](https://www.jetbrains.com/help/idea/spring-boot.html.md) configuration files (`application.properties` or `application.yaml`): * Completion for property keys, which also displays the descriptions and default values of suggested keys * [Quick Documentation](https://www.jetbrains.com/help/idea/viewing-reference-information.html.md#inline-quick-documentation) for property keys
+
+Navigate between changelogs, entities, and the Database tool window
+: You can use quick navigation for the following changelog elements:
+:
+:
+:
+:
+:
+: * Table, column, and sequence names: to the entity class where the database object is declared and to its node in the [Database](https://www.jetbrains.com/help/idea/database-tool-window.html.md) tool window
+:
+: * File names: to the referenced file
+:
+: * Property names: to the changelog where the property is declared
+:
+:
+:
+:
+:
+: To use quick navigation, open the changelog in the editor, place the caret on one of the supported elements, and press [Go to Declaration or Usages shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoDeclaration"). If prompted, select a destination from the Choose Declaration list.
+
+View the changelog structure in the Structure tool window
+: > **Note:**
+: > This feature is only available for changelogs written in YAML or XML.
+:
+:
+:
+:
+:
+: You can view the changes included in your changelogs in the [logical view](https://www.jetbrains.com/help/idea/viewing-structure-of-a-source-file.html.md#logical-structure) of the Structure tool window ([ActivateStructureToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateStructureToolWindow")). This is useful when you work with large changelogs and want to see what changes they contain without reading every changeset in each file.
+:
+:
+:
+:
+:
+: ![Structure tool window with the Logical tab listing the changes and included changelogs of a Liquibase changelog](https://resources.jetbrains.com/help/img/idea/2026.3/structure_tool_window_liquibase.png)
+:
+:
+:
+: Each change in the tree displays the database object it affects, the change type, and the ID of its changeset. Included changelogs appear as separate nodes with their own changes.
+:
+:
+:
+:
+:
+: To open and highlight a change in the editor, click it in the tool window.
+
+<a id="deploy-changes"></a>
+
+## Deploy the changes
+
+Once your changelogs are ready, you can use a dedicated [Liquibase run configuration](#liquibase-run-configuration) to trigger the update and synchronize your database with your code. You can launch this run configuration from the following places in IntelliJ IDEA:
+
+* [Run widget](#run-changelogs-from-run-widget)
+
+* [Selected tool windows](#run-changelogs-from-tw)
+
+* [Root changelog](#run-update-from-root-changelog)
+
+* [Configuration file](#run-process-from-config-file)
+
+<a id="run-changelogs-from-run-widget"></a>
+
+Procedure: Run the update from the run widget
+
+> **Note:**
+> To use this feature, you need to [create a Liquibase run configuration](#create-run-configuration) first.
+
+* If the Liquibase run configuration is already selected in the widget, click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.run.svg) Run.
+
+* Alternatively, press [Run shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Run").
+
+* If another configuration is selected in the widget, click its name. In the popup that opens, find the Liquibase run configuration and click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.run.svg) Run next to it.
+
+* Alternatively, press [Run… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ChooseRunConfiguration"). In the popup that opens, select the Liquibase run configuration.
+
+IntelliJ IDEA launches the run configuration in the [Run](https://www.jetbrains.com/help/idea/run-tool-window.html.md) tool window.
+
+<a id="run-changelogs-from-tw"></a>
+
+Procedure: Run the update from a tool window
+
+> **Note:**
+> If there are no existing Liquibase run configurations when you use this feature, you will be prompted to [create
+> one](#create-run-configuration).
+>
+>
+>
+> ![Spring projects only](https://resources.jetbrains.com/help/img/idea/2026.3/spring.icons.expui.spring.svg) In [Spring](https://www.jetbrains.com/help/idea/spring-support.html.md) projects, if there are no existing Liquibase run configurations when you use this feature, the IDE will try to create one based on your Spring Boot configuration file.
+
+You can launch the Liquibase run configuration from the following tool windows:
+
+* [Persistence](https://www.jetbrains.com/help/idea/persistence-tool-window.html.md) tool window:
+
+* Right-click anywhere in the tool window and select ![](https://resources.jetbrains.com/help/img/idea/2026.3/jpa-model.icons.newui.liquibaseUpdate.svg) Run Liquibase Update… .
+
+* [Database](https://www.jetbrains.com/help/idea/database-tool-window.html.md) tool window:
+
+* Go to the toolbar and select ![](https://resources.jetbrains.com/help/img/idea/2026.3/jpa-model.icons.newui.liquibaseUpdate.svg) Run Liquibase Update… .
+
+* Right-click a database, schema, or table, and select ![](https://resources.jetbrains.com/help/img/idea/2026.3/jpa-model.icons.newui.liquibaseUpdate.svg) Run Liquibase Update… .
+
+IntelliJ IDEA launches the run configuration in the [Run](https://www.jetbrains.com/help/idea/run-tool-window.html.md) tool window.
+
+<a id="run-update-from-root-changelog"></a>
+
+Procedure: Run the update from the root changelog
+
+> **Note:**
+> ![Spring projects only](https://resources.jetbrains.com/help/img/idea/2026.3/spring.icons.expui.spring.svg) This feature is only available in Spring projects.
+>
+>
+>
+>
+>
+> If there are no existing Liquibase run configurations when you use this feature, the IDE will try to create one based on your Spring Boot configuration file.
+
+You can launch the Liquibase run configuration directly from your root changelog file if the `spring.liquibase.change-log` property in your configuration file points to it.
+
+1. Open your root changelog file in the editor.
+
+2. In the [gutter](https://www.jetbrains.com/help/idea/editor-gutter.html.md), click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.run.svg)Run Liquibase Update….
+
+![Location of the Run Liquibase Update icon in the gutter](https://resources.jetbrains.com/help/img/idea/2026.3/liquibase_update_gutter_icon.png)
+
+IntelliJ IDEA launches the run configuration in the [Run](https://www.jetbrains.com/help/idea/run-tool-window.html.md) tool window.
+
+<a id="run-process-from-config-file"></a>
+
+Procedure: Run the update from the configuration file
+
+You can launch the  Liquibase run configuration from the following files:
+
+* Liquibase configuration file (`liquibase.properties`)
+
+* Spring Boot configuration file (`application.properties` or `application.yml`)
+
+1. Open the configuration file in the editor.
+
+2. In the [gutter](https://www.jetbrains.com/help/idea/editor-gutter.html.md), click ![Green triangle pointing to the right icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.ide.expui.run.run.svg)    Run Liquibase Update…   .
+
+> **Note:**
+> If this icon is not displayed in your configuration file, refer to [the
+> troubleshooting guide](#cannot-run-migrations-from-config-file).
+
+IntelliJ IDEA launches the run configuration in the [Run](https://www.jetbrains.com/help/idea/run-tool-window.html.md) tool window.
+
+> **Tip:**
+> If the update fails, the Run tool window provides a link to the changelog where the error occurred.
+>
+>
+>
+>
+>
+> ![Name of the changelog that caused the error highlighted in the Run tool window](https://resources.jetbrains.com/help/img/idea/2026.3/liquibase_update_error_location.png)
+>
+>
+>
+> If you click the link, the IDE opens the changelog in the editor and places the caret at the changeset that caused the error.
+
+<a id="status-icons"></a>
+
+### Statuses of changelogs and changesets
+
+> **Note:**
+> This feature is only available for changelogs written in YAML or XML.
+
+Typically, if you want to check which  changelogs were already applied
+
+, you need to either run
+
+Liquibase's [change tracking commands](https://docs.liquibase.com/community/reference-guide-5-0-4/database-inspection-change-tracking-and-utility-commands/what-are-change-tracking-commands) or inspect its [changelog table](https://docs.liquibase.com/community/user-guide-5-0-4/what-is-the-databasechangelog-table)
+
+in your database. IntelliJ IDEA provides a faster alternative by displaying the statuses of your
+
+changes
+
+directly in the IDE.
+
+Statuses of whole changelog files are displayed in the Project tool window ([ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow")).
+
+![Liquibase icons in the Project tool window with a checkmark for applied migration, exclamation mark for a failed migration](https://resources.jetbrains.com/help/img/idea/2026.3/liquibase_status_icons.png)
+
+Each changelog is represented by the   Liquibase logo (![](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.ide.providers.liquibase.svg)),  and its status is reflected by a small icon in the logo's lower-right corner:
+
+| Icon | Status |
+| --- | --- |
+| ![Green checkmark icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.ide.expui.status.success.svg) |   All changesets in the changelog were successfully applied to the database.  |
+| ![Red exclamation mark icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.ide.expui.status.error.svg) |       The changelog was run, but one of its changesets failed.          You  can find out more about the error by hovering over the file name.                                                         ![Error details displayed in the Project tool window after hovering the mouse over an underlined changelog](https://resources.jetbrains.com/help/img/idea/2026.3/liquibase-error-details-project-tw.png)                             To check which  changeset caused the error, open the underlined changelog in the editor and look for a red exclamation mark in the gutter.       ![Red exclamation mark in the editor gutter next to a changeset](https://resources.jetbrains.com/help/img/idea/2026.3/liquibase-error-gutter-icon.png)   You can click the gutter icon to view the error details again.     > **Note:** > The underline and the  icons can only appear when you run the  update from the IDE by doing one of the following: > > > > > > * [Launching a Liquibase run configuration](#deploy-changes) > > * [Launching a Spring Boot application](https://www.jetbrains.com/help/idea/spring-boot.html.md#run-a-spring-boot-application) > > * [Running a liquibase:update Maven goal](https://www.jetbrains.com/help/idea/work-with-maven-goals.html.md#run_goal) > > * [Running an update Gradle task](https://www.jetbrains.com/help/idea/work-with-gradle-tasks.html.md#gradle_tasks) > > > > > > When you restart the IDE, both the  icon and the error details are cleared.    |
+| (None) |      Status icons are not displayed in the following cases:       * The changelog has not been run yet.    * The changelog was run before, but one of its changesets failed.      > **Note:** > If status icons are not displayed for any changelogs, refer to [the troubleshooting guide](#no-status-icons).    |
+
+Statuses of particular changesets are displayed in the editor gutter when you open a changelog file.
+
+![Status icons in the editor gutter of an opened changelog file](https://resources.jetbrains.com/help/img/idea/2026.3/liquibase_status_icons_gutter.png)
+
+<a id="liquibase-run-configuration"></a>
+
+## Liquibase run configuration
+
+The Liquibase [run configuration](https://www.jetbrains.com/help/idea/run-debug-configuration.html.md) lets you deploy your changes to a connected database without having to run the whole application or use the terminal. Under the hood, this configuration runs the [Liquibase update command](https://docs.liquibase.com/community/reference-guide-5-0-4/init-update-and-rollback-commands/update).
+
+<a id="create-run-configuration"></a>
+
+Procedure: Create a Liquibase run configuration
+
+1. Open the Run/Debug Configurations dialog:
+
+* In the main toolbar, click the [run widget](https://www.jetbrains.com/help/idea/guided-tour-around-the-user-interface.html.md#toolbar) and select Edit Configurations….
+
+* Alternatively, go to `Run | Edit Configurations…`.
+
+2. On the left side of the dialog, select  `![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) Add New Configuration | ![](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.ide.providers.liquibase.svg) Liquibase` .
+
+3. Set up the [run configuration options.](#run-configuration-options)
+
+![Liquibase run configuration options](https://resources.jetbrains.com/help/img/idea/2026.3/liquibase_run_config.png)
+
+<a id="run-configuration-options"></a>
+
+### Reference: Run configuration options
+
+| Item | Description |
+| --- | --- |
+| Name | Specify a name for the run configuration to quickly identify it among others when editing or running. |
+| Store as project file |     Save the run configuration settings to a file that you can share with other team members. The default location is `.idea/runConfigurations`. However, if you do not want to share the `.idea` directory, you can save the configuration to any other directory within the project.                           By default, this option is disabled, and IntelliJ IDEA stores run configuration settings in `.idea/workspace.xml`.    |
+
+<a id="required-options"></a>
+
+#### Required options
+
+| Item | Description |
+| --- | --- |
+|  Root changelog file  |  Specify the path to your root changelog file.  |
+|  DB connection  |     Select which database Liquibase should target when running the changelogs.       You need to select an existing [data                                 source](https://www.jetbrains.com/help/idea/managing-data-sources.html.md) from the Database tool window or create a new one by clicking ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.add.svg).     |
+
+<a id="additional-options"></a>
+
+#### Additional options
+
+To add these options to your run configuration, select Modify options on the right side of the dialog and then select the relevant options from the list.
+
+| Item | Description |
+| --- | --- |
+|  Context  |     Specify [context](https://docs.liquibase.com/community/reference-guide-5-0-4/changelog-attributes/what-are-contexts) filters to narrow down which changesets Liquibase will run during the update.       In case of multiple values, separate them with commas.     |
+|  Labels  |     Specify [label](https://docs.liquibase.com/community/reference-guide-5-0-4/changelog-attributes/what-are-labels) filters to narrow down which changesets Liquibase will run during the update.       In case of multiple values, separate them with commas.     |
+|  Default schema  |     Specify the schema that Liquibase should manage.       Learn more about this setting from [Liquibase's                                 official documentation](https://docs.liquibase.com/community/reference-guide-5-0-4/parameters/default-schema-name).     |
+|  Liquibase schema  |     Specify the schema where Liquibase should create its [tracking tables](https://docs.liquibase.com/community/user-guide-5-0-4/what-is-the-databasechangelog-table).       Learn more about this setting from [Liquibase's                                 official documentation](https://docs.liquibase.com/community/reference-guide-5-0-4/parameters/liquibase-schema-name).     |
+|  Log level  |    Select the minimum severity level that should be logged during the update.      Learn more about this setting from [Liquibase's                                 official documentation](https://docs.liquibase.com/community/reference-guide-5-0-4/parameters/log-level).     |
+
+<a id="liquibase-settings"></a>
+
+## Reference: Liquibase plugin settings
+
+The Liquibase plugin settings in IntelliJ IDEA let you customize how the IDE generates changelogs and changesets, such as their format, naming patterns, and default attributes.
+
+To access the Liquibase plugin settings, open Settings ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")) and go to `Tools | Database Versioning | Liquibase`.
+
+[Open in the IDE](jetbrains://tool/settings?name=Tools--Database+Versioning--Liquibase&tool=IU)
+
+![Liquibase plugin settings in the Settings dialog](https://resources.jetbrains.com/help/img/idea/2026.3/liquibase-settings.png)
+
+The settings are grouped into the following sections:
+
+* [Base settings](#base-settings)
+
+* [Changelog Templates](#changelog-templates)
+
+* [DB Types](#db-types)
+
+* [Changeset Templates](#changeset-templates)
+
+<a id="base-settings"></a>
+
+### Base settings
+
+| Item | Description |
+| --- | --- |
+|  Liquibase version  |     Specify which Liquibase version you want to use in the project.       If you leave this field empty, the IDE will use the version from your build file.     |
+|  Changeset author  |     Specify the value for the `author` attribute in generated changesets.       If you leave this field empty, the IDE will use the username from your operating system.     |
+|  File type  |    Select which language to use when generating changelogs:       * XML    * YAML    * JSON    * SQL    |
+|  Add empty rollback to changesets which don't support implicit one  |     Automatically add an empty `rollback` tag to any changeset whose change type does not support [automatic rollbacks](https://docs.liquibase.com/community/user-guide-5-0-4/what-automatic-rollbacks-does-liquibase-support).       To learn how to write rollback statements, refer to the [official Liquibase documentation](https://docs.liquibase.com/community/user-guide-5-0-4/create-custom-rollback-statements-in-liquibase).     |
+
+<a id="changelog-templates"></a>
+
+### Changelog Templates
+
+The Changelog Templates settings let you specify the naming patterns that the IDE should use when generating changelog files and directories. You can include literal values as well as the following macros:
+
+* `#increment(<start>, <step>, <decimalFormat>)`: numeric sequence. * `start`: first number * `step`: value to increase each number by * `decimalFormat`: [DecimalFormat](https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/text/DecimalFormat.html) pattern used to format the number
+
+* `#date(<simpleDateFormat>)`: current system date. * `simpleDateFormat`: [SimpleDateFormat](https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/text/SimpleDateFormat.html) pattern used to format the date
+
+* `${semVer.<getterMethod>}`: [semantic version](https://en.wikipedia.org/wiki/Software_versioning#Semantic_versioning) from the project's build file. * `getterMethod`: method that extracts a specific segment of the semantic version. Here are examples for a `1.2.3-SNAPSHOT+build4` version: * `${semVer.getRawVersion()}`: 1.2.3-SNAPSHOT+build4 * `${semVer.getMajor()}`: 1 * `${semVer.getMinor()}`: 2 * `${semVer.getPatch()}`: 3 * `${semVer.getPreRelease()}`: SNAPSHOT
+
+<a id="db-types"></a>
+
+### DB Types
+
+The Db Types settings let you select the DBMSes that your changelogs should support. When you generate a changelog from entity mappings, IntelliJ IDEA will replace fixed column types with [properties](https://docs.liquibase.com/community/user-guide-5-0-4/what-is-property-substitution) and map the matching column types for each selected DBMS. This will add `property` tags at the top of the changelogs, for example:
+
+```XML
+<property name="string.type" value="varchar" dbms="postgresql"/>
+<property name="string.type" value="nvarchar" dbms="mssql"/>
+
+<changeSet id="1622118750064-2" author="admin">
+    <createTable tableName="owners">
+        <column name="first_name" type="${string.type}(255)"/>
+        <column name="last_name" type="${string.type}(255)"/>
+    </createTable>
+</changeSet>
+```
+
+> **Note:**
+> If a Java type maps to the same column type in each selected DBMS, IntelliJ IDEA will keep the fixed column type in the changelog instead of using a property.
+
+<a id="changeset-templates"></a>
+
+### Changeset Templates
+
+The Changeset Templates settings let you preconfigure commonly used changeset attributes for each [change type](https://docs.liquibase.com/community/reference-guide-5-0-4/change-types/what-is-a-change-type). IntelliJ IDEA will automatically insert them into the relevant changesets every time you generate a changelog.
+
+| Item | Description |
+| --- | --- |
+|  [failOnError](https://docs.liquibase.com/community/reference-guide-5-0-4/changelog-attributes/failonerror)  |    Select what Liquibase should do if it encounters an error while executing the changeset:       * If you select this option, Liquibase stops the update process.    * If you clear this option, Liquibase suppresses the error and executes subsequent changesets.    |
+|  [runOnChange](https://docs.liquibase.com/community/reference-guide-5-0-4/changelog-attributes/runonchange)  |    Select what Liquibase should do if it detects that an already executed changeset has been modified:       * If you select this option, Liquibase reruns the changeset.    * If you clear this option, Liquibase throws an exception and stops the update process.    |
+|  Create Preconditions  |     Automatically add relevant [preconditions](https://docs.liquibase.com/community/user-guide-5-0-4/what-are-preconditions) to the changeset and select what Liquibase should do if they are not met:        * HALT: stop the update process.    * CONTINUE: skip the changeset and execute subsequent changesets. On the next update, try to execute the skipped changeset again.    * MARK_RAN: skip the changeset, mark it as executed, and execute subsequent changesets.    * WARN: log a warning and execute the changeset regardless.    |
+
+<a id="jpa-buddy-features"></a>
+
+## JPA Buddy integration
+
+> **Note:**
+> This feature is only available for changelogs written in XML.
+
+If you install the [JPA Buddy](https://www.jetbrains.com/help/idea/jpa-buddy.html.md) plugin, you can add and edit changes in Liquibase changelogs from two additional places in IntelliJ IDEA: the [JPA Designer tool window](#jpa-designer) and the [editor toolbar](#editor-toolbar).
+
+<a id="jpa-designer"></a>
+
+### JPA Designer tool window
+
+The JPA Designer tool window (`View | Tool Windows | ![JPA Buddy icon](https://resources.jetbrains.com/help/img/idea/2026.3/buddyIconMono.svg) JPA Designer`) lets you add changes to the currently opened changelog and edit the attributes of its elements.
+
+![JPA Designer tool window with Liquibase change types in the upper part and the attributes of a changeset in the lower part](https://resources.jetbrains.com/help/img/idea/2026.3/liquibase_jpa_designer.png)
+
+The upper section of the tool window ([palette](https://www.jetbrains.com/help/idea/jpa-buddy-entity-designer.html.md#jpa-palette)) lists changes that you can add to the changelog. The lower section ([inspector](https://www.jetbrains.com/help/idea/jpa-buddy-entity-designer.html.md#jpa-inspector)) displays attributes available for the currently selected changelog element (for example, a changeset or a column name). To add a change or edit an attribute, double-click it.
+
+The ![Plus icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) All New Actions icon in the toolbar lets you perform the following actions related to Liquibase:
+
+* Liquibase Empty Changelog: [create an empty changelog](#generate-empty-file).
+
+* Liquibase Changelog…: [generate a diff changelog](#generate-migration-script).
+
+* Liquibase Init Changelog…: [generate an init changelog](#initialize-schema).
+
+* Data Model Snapshot…: [generate a data model snapshot](https://www.jetbrains.com/help/idea/database-versioning.html.md#generate-data-model-snapshot).
+
+The ![Window with a small panel icon](https://resources.jetbrains.com/help/img/idea/2026.3/minimalisticMode.svg) Configure Editor Toolbar and Tool Windows icon in the toolbar lets you customize which sections are displayed in this tool window.
+
+To learn more about the JPA Designer tool window, refer to [Entity Designer](https://www.jetbrains.com/help/idea/jpa-buddy-entity-designer.html.md).
+
+<a id="editor-toolbar"></a>
+
+### Editor toolbar
+
+The toolbar at the top of the editor lets you add new changes to the currently opened changelog and generate new changelogs.
+
+![Editor toolbar of an XML changelog with the Add Liquibase Change menu open on the Drop category](https://resources.jetbrains.com/help/img/idea/2026.3/liquibase_editor-toolbar.png)
+
+![Run icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.icons.expui.run.run.svg)
+: Liquibase Update
+:
+:
+:
+: [Deploy changes to the database.](#run-update-from-root-changelog)
+:
+:
+:
+:
+:
+: > **Note:**
+: > ![Spring projects only](https://resources.jetbrains.com/help/img/idea/2026.3/spring.icons.expui.spring.svg) This icon is only available in root changelog files in Spring projects.
+
+![Plus icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.ide.expui.general.add.svg)
+: Add Liquibase Change
+:
+:
+:
+: Add a change to the changelog.
+
+![Database icon with a blue plus](https://resources.jetbrains.com/help/img/idea/2026.3/jpa-model.icons.newui.initLiquibaseChangelog.svg)
+: Generate Liquibase Init Schema
+:
+:
+:
+: [Generate an init changelog.](#initialize-schema)
+
+![Database icon with two blue arrows](https://resources.jetbrains.com/help/img/idea/2026.3/jpa-model.icons.newui.diffLiquibaseChangelog.svg)
+: Generate Liquibase Diff Changes
+:
+:
+:
+: [Generate a diff changelog.](#generate-migration-script)
+
+![Gearwheel icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.settings.svg)
+: Configure Editor Toolbar and Tool Windows
+:
+:
+:
+: Open the Designer Settings page, where you can hide or display the editor toolbar for Liquibase changelogs.
+
+<a id="troubleshooting"></a>
+
+## Troubleshooting
+
+Spring projects:
+
+Cannot run the migration process from the configuration file
+: Make sure that:
+:
+:
+:
+:
+:
+: * You [added the Liquibase dependency](#add-to-existing-project) to your project's build file.
+:
+: * You [connected to the corresponding database](https://www.jetbrains.com/help/idea/connecting-to-a-database.html.md), and the connection is active in the Database tool window.
+:
+: * Your configuration file (`application.properties` or `application.yml`) meets the following criteria: * `spring.liquibase.change-log` points to your root changelog file. * `spring.liquibase.url` or `spring.datasource.url` matches the URL you used to connect to the database.
+
+Changelogs or changesets are displayed without status icons
+: Make sure that:
+:
+:
+:
+:
+:
+: * You [added the Liquibase dependency](#add-to-existing-project) to your project's build file.
+:
+: * You [connected to the corresponding database](https://www.jetbrains.com/help/idea/connecting-to-a-database.html.md), and the connection is active in the Database tool window.
+:
+: * Your configuration file (`application.properties` or `application.yml`) meets the following criteria: * `spring.liquibase.change-log` points to your root changelog file. * `spring.liquibase.url` or `spring.datasource.url` matches the URL you used to connect to the database. * `spring.liquibase.default-schema` matches the database schema you updated.
+:
+: * You already [ran a Liquibase update](#deploy-changes), and its results were recorded in the [database changelog table](https://docs.liquibase.com/community/user-guide-5-0-4/what-is-the-databasechangelog-table).
+
+Non-Spring projects:
+
+Cannot run the migration process from the configuration file
+: Make sure that:
+:
+:
+:
+:
+:
+: * You [added the Liquibase dependency](#add-to-existing-project) to your project's build file.
+:
+: * You [connected to the corresponding database](https://www.jetbrains.com/help/idea/connecting-to-a-database.html.md), and the connection is active in the Database tool window.
+:
+: * Your configuration file (`liquibase.properties`) meets the following criteria: * `changeLogFile` points to your root changelog file. * `url` matches the URL you used to connect to the database.
+
+Changelogs are displayed without status icons
+: Make sure that:
+:
+:
+:
+:
+:
+: * You [added the Liquibase dependency](#add-to-existing-project) to your project's build file.
+:
+: * You [connected to the corresponding database](https://www.jetbrains.com/help/idea/connecting-to-a-database.html.md), and the connection is active in the Database tool window.
+:
+: * Your configuration file (`liquibase.properties`) meets the following criteria: * `changeLogFile` points to your root changelog file. * `url` matches the URL you used to connect to the database. * `defaultSchemaName` matches the database schema you updated.
+:
+: * You already [ran a Liquibase update](#deploy-changes), and its results were recorded in the [database changelog table](https://docs.liquibase.com/community/user-guide-5-0-4/what-is-the-databasechangelog-table).
+

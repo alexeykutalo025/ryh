@@ -1,0 +1,243 @@
+# Tailwind CSS
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> Available in IntelliJ IDEA with the Ultimate subscription: [download](https://www.jetbrains.com/idea/download/) to try or [explore the features](https://www.jetbrains.com/products/compare/?product=idea&product=idea-ult).
+>
+>
+>
+>
+>
+> Required plugins:
+>
+>
+>
+> `CSS` -    the plugin is bundled with IntelliJ IDEA and enabled by default.
+>
+>
+>
+> `Tailwind CSS` -    install the plugin on the Settings | Plugins page.     The plugin is available only in IntelliJ IDEA with the Ultimate subscription.
+
+IntelliJ IDEA integrates with [Tailwind CSS](https://tailwindcss.com) providing [Tailwind&nbsp;CSS syntax support](https://tailwindcss.com/docs/editor-setup), completion for Tailwind CSS class names, as well as CSS functions and directives, preview of the resulting CSS on hover, and Tailwind CSS-specific inspections.
+
+Tailwind CSS support in IntelliJ IDEA is backed by the [Tailwind&nbsp;CSS Language Server](https://www.npmjs.com/package/@tailwindcss/language-server) that detects the Tailwind CSS package and, based on the package version, searches for a Tailwind CSS-specific project configuration:
+
+* With Tailwind CSS 4, the Language Server looks for a CSS file with an `@import "tailwindcss"` directive.
+
+* With Tailwind CSS 3, the Language Server looks for a `tailwind.config.js` file.
+
+IntelliJ IDEA is shipped with a bundled Tailwind CSS Language Server. However, it is recommended that you keep the Language Server up to date by downloading the latest server version and specifying the path to it on the `Settings | Languages &Frameworks | Style Sheets | Tailwind CSS` page as described in [Configure the Tailwind CSS Language Server](#ws_tailwind_configure_language_server).
+
+<a id="css_tailwind_open_existing_project_before_you_start"></a>
+
+## Before you start
+
+<a id="css_tailwind_open_existing_project_before_you_start_steps"></a>
+
+Procedure:
+
+1. Make sure you have [Node.js](http://nodejs.org/)  on your computer.   Configure a Node.js runtime in your project as described in [Configuring a local Node.js
+interpreter](https://www.jetbrains.com/help/idea/developing-node-js-applications.html.md#ws_node_configure_local_node_interpreter), in [Using
+Node.js on Windows Subsystem for Linux](https://www.jetbrains.com/help/idea/developing-node-js-applications.html.md#ws_node_wsl), or in [Configuring remote Node.js runtimes](https://www.jetbrains.com/help/idea/configuring-remote-node-interpreters.html.md).
+
+2. Make sure the  CSS bundled plugin is enabled in the settings.   Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Plugins`.  In the search field, type CSS. For more information about plugins, refer to [Managing plugins](https://www.jetbrains.com/help/idea/managing-plugins.html.md).
+
+3. Install and enable the Tailwind CSS plugin on the Settings | Plugins page, as described in [Installing plugins from
+JetBrains Marketplace](https://www.jetbrains.com/help/idea/managing-plugins.html.md#install_plugin_from_repo).     The plugin is available only in IntelliJ IDEA with the Ultimate subscription.
+
+4. Make sure, the `tailwindcss` package is listed as a dependency in your `package.json` and you project is configured correctly, via an `@import "tailwindcss"` directive in a CSS file (TailwindCSS 4) or in a `tailwind.config.js` (TailwindCSS 3) file.
+
+Alternatively, install and configure Tailwind CSS [as
+described below](#ws_css_tailwind_install_configure).
+
+<a id="ws_css_tailwind_install_configure"></a>
+
+## Install and configure Tailwind CSS
+
+Find detailed instructions on the [Tailwind
+CSS official website](https://tailwindcss.com/docs/installatione).
+
+<a id="install_with_npm_steps"></a>
+
+Procedure:
+
+1. Open your command-line shell or  the embedded Terminal ([ActivateTerminalToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateTerminalToolWindow"))  and type:
+
+```SHELL
+npm install -D tailwindcss
+```
+
+2. Open the CSS file where you want to use Tailwind CSS and add the following `import` statement to it:
+
+```CSS
+@import "tailwindcss";
+```
+
+3. Restart the Tailwind CSS Language Server. To do that, click the Language Services widget on the Status bar (the icon is either ![the Language
+Services widget](https://resources.jetbrains.com/help/img/idea/2026.3/icon_tailwind_ls_server_status_bar.png) or ![the Language Services widget](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.json.object.svg)), and then click ![the Restart Service icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.stopAndRestart.svg) next to Tailwind CSS.
+
+![Restart Tailwind CSS server](https://resources.jetbrains.com/help/img/idea/2026.3/styles.css" rel="stylesheet">`
+
+<a id="ws_tailwind_configure_language_server"></a>
+
+### Configure the Tailwind CSS Language Server
+
+Tailwind CSS support in IntelliJ IDEA is backed by the [Tailwind&nbsp;CSS Language Server](https://www.npmjs.com/package/@tailwindcss/language-server) that detects the Tailwind CSS package and, based on the package version, searches for a Tailwind CSS-specific project configuration:
+
+* With Tailwind CSS 4, the Language Server looks for a CSS file with an `@import "tailwindcss"` directive.
+
+* With Tailwind CSS 3, the Language Server looks for a `tailwind.config.js` file.
+
+IntelliJ IDEA is shipped with a bundled Tailwind CSS Language Server. However, it is recommended that you keep the Language Server up to date.
+
+You can also customize the default Tailwind CSS [configuration
+options](#ws_css_tailwind_configuration_customize_options).
+
+<a id="ws_tailwind_configure_language_server_steps"></a>
+
+Procedure:
+
+1. Install the latest version of the [@tailwindcss/language-server package](https://www.npmjs.com/package/@tailwindcss/language-server) globally. To do that,    open your command-line shell or  the embedded Terminal ([ActivateTerminalToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateTerminalToolWindow"))  and type:
+
+```SHELL
+npm install -g @tailwindcss/language-server
+```
+
+2. Open the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")) and go to `Settings | Languages & Frameworks | Style Sheets | Tailwind CSS`.
+
+3. In the Language Server field, specify the path to the `@tailwindcss/language -server` package.
+
+4. Optionally, customize the default Tailwind CSS [configuration
+options](https://github.com/tailwindlabs/tailwindcss-intellisense#extension-settings). For example, you may want to tune the [HTML
+attributes](https://github.com/tailwindlabs/tailwindcss-intellisense#tailwindcssclassattributes) list for which to provide class completions or use an experimental [regular
+expression format](https://github.com/tailwindlabs/tailwindcss/issues/7553#issuecomment-735915659) to specify additional places where completions should be triggered.
+
+In the Configuration area, update the properties to add configuration options.
+
+<a id="ws_css_tailwind_complete_classes"></a>
+
+## Complete Tailwind CSS classes
+
+The Tailwind CSS Language Server provides autocompletion for Tailwind CSS classes in various contexts, for example, in HTML and in CSS files after `@apply` directives, in JavaScript string literals, etc. In completion lists, suggestions from the Language Server are marked with ![the Tailwind CSS icon](https://resources.jetbrains.com/help/img/idea/2026.3/icon_tailwind.png) while ![the Class icon](https://resources.jetbrains.com/help/img/idea/2026.3/icon_completion_list_class.png) indicates suggestions from classes that are already used in the project.
+
+![Completion list — suggestions from the server and from the project](https://resources.jetbrains.com/help/img/idea/2026.3/ws_tailwind_completion_tw_classes_and_used_classes.png)
+
+<a id="ws_css_tailwind_preview_resulting_css"></a>
+
+### Preview the resulting CSS
+
+When you hover over a Tailwind CSS class in an HTML or CSS file, IntelliJ IDEA shows you a  Documentation popup with the preview of the resulting CSS. To view the preview in a tool window, click ![the More icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.moreVertical.svg) and select Show in Documentation Tool Window.
+
+![CSS preview](https://resources.jetbrains.com/help/img/idea/2026.3/ws_tailwind_css_preview.png)
+
+The preview is also shown in the Documentation popup ([Quick Documentation shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "QuickJavaDoc")) when you complete your code.
+
+![Preview the resulting CSS while completing code](https://resources.jetbrains.com/help/img/idea/2026.3/ws_tailwind_css_preview_completion.png)
+
+<a id="ws_css_tailwind_complete_classes_custom_context"></a>
+
+### Tailwind CSS support in .slim, .haml, and other files
+
+IntelliJ IDEA can provide completion for Tailwind CSS classes within other filetypes, for example, in `.slim`, `.haml`, `.jte`, `.kte`, etc.
+
+<a id="ws_css_tailwind_complete_classes_custom_context_steps"></a>
+
+Procedure:
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Languages & Frameworks | Style Sheets | Tailwind CSS`.
+
+2. In the `includeLanguages` property, add contexts where you want to get completion for Tailwind CSS classes. Use the following format:
+
+* `"slim": "slim"`
+
+* `"haml": "haml"`
+
+* `"jte": "html"`
+
+* `"kte": "html"`
+
+3. To enable Tailwind CSS class completion in Slim templates and `.haml` files, set the `emmetCompletions` property to `true`.
+
+![Add custom contexts for completion](https://resources.jetbrains.com/help/img/idea/2026.3/ws_css_tailwind_custom_contexts_settings.png)
+
+<a id="tailwind_css_troubleshooting"></a>
+
+## Troubleshooting
+
+If you stop getting Tailwind CSS-specific coding assistance, that may happen for one of the following reasons:
+
+Tailwind CSS Language Server is outdated
+: Install the latest version of the Tailwind CSS Language Server [as described above](#ws_tailwind_configure_language_server).
+
+The CSS file with @import 'tailwindcss' is corrupted
+: > **Note:**
+: > For projects that use Tailwind CSS version 4 and later.
+:
+:
+:
+: If a CSS file with @import 'tailwindcss' is corrupted, it may break server initialization.
+:
+: In that case, an error indicator ![an Error icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.testError.svg)  is shown on the Status bar and also next to the Tailwind CSS item.
+:
+:
+:
+:
+:
+: ![An error indicator is shown on the Status bar](https://resources.jetbrains.com/help/img/idea/2026.3/tailwind_css_troubleshooting_list_css_file_corrupted.png)
+:
+:
+:
+: To fix the problem:
+:
+:
+:
+: 1.
+:
+: Try commenting out everything except `@import "tailwindcss"`, save the CSS file, and restart the server.
+:
+:
+:
+: 2.
+:
+: Remove comments, save the file, and restart the server step by step until you locate the fragment where the problem is.
+:
+:
+:
+: > **Note:**
+: > To restart the server, use the Language Services widget in the Status bar [as described above](#ws_css_tailwind_restart_server).
+
+The Tailwind CSS Language Server does not start
+: When such errors occur, the Language Services widget in the Status bar and the Tailwind CSS item are marked with ![an Error icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.testError.svg).
+:
+:
+:
+: ![Tailwind CSS Language Server error](https://resources.jetbrains.com/help/img/idea/2026.3/ws_css_tailwind_server_error.png)
+:
+: Most often, such errors are caused by incorrect Node.js configuration. To solve the problem:
+:
+:
+:
+: 1.
+:
+: Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Languages&Frameworks | JavaScript Runtime`.
+:
+:
+:
+: 2.
+:
+: Make sure that Node.js is selected in the Preferred runtime field.
+:
+:
+:
+: 3.
+:
+: Make sure that the path to your Node.js runtime is correct.
+:
+:
+:
+:
+:
+: Learn more from [Configuring Node.js
+: interpreters](https://www.jetbrains.com/help/idea/developing-node-js-applications.html.md#ws_node_configure_local_node_interpreter).
+

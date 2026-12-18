@@ -1,0 +1,310 @@
+# Terraform
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+[Terraform](https://developer.hashicorp.com/terraform) is an infrastructure-as-code tool that enables developers and operations teams to define, manage, and provision cloud resources and infrastructure using declarative configuration files instead of manual setup.
+
+With Terraform, you can describe infrastructure resources such as virtual machines, networks, and storage in code. Terraform then creates and manages these resources automatically. This approach makes infrastructure easier to version, review, and reproduce, helping teams maintain consistent environments across development, testing, and production.
+
+Procedure: Install the Terraform and HCL plugin
+
+This functionality relies on the [Terraform and HCL](https://plugins.jetbrains.com/plugin/7808-terraform-and-hcl)  plugin, which   you need to install and enable.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Plugins`.
+
+2. Find the Terraform and HCL plugin, and click Install. Restart the IDE if prompted.
+
+<a id="change-path-to-Terraform-executable"></a>
+
+Procedure: Specify the Terraform executable path
+
+To run Terraform commands from the IDE using run configurations, you need to have Terraform installed on your machine.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Tools | Terraform Tools`.
+
+2. In most cases, IntelliJ IDEA detects the path to the Terraform executable automatically. If the IDE does not detect the version and path to the executable, click Detect and Test.
+
+If Terraform is not installed on your machine, click Install.
+
+![Terraform Tools settings](https://resources.jetbrains.com/help/img/idea/2026.3/terraform_tools_settings.png)
+
+3. If necessary, you can specify the path to Terraform manually in the Terraform executable path field.
+
+> **Tip:**
+> You can also specify a path in WSL:
+>
+>
+>
+>
+> ```SHELL
+> \\wsl$\<Distribution>\<path to Terraform>
+> ```
+>
+>
+>
+> For example:
+>
+>
+>
+>
+> ```SHELL
+> \\wsl$\Ubuntu\usr\bin\terraform
+> ```
+
+<a id="create-tf-file"></a>
+
+## Create Terraform files
+
+IntelliJ IDEA provides preconfigured templates for several Terraform file types. To create a file, in the Project tool window, right-click a directory and select `New | Terraform File`. This opens a dialog allowing you to choose from the available Terraform file templates.
+
+![Terraform file type](https://resources.jetbrains.com/help/img/idea/2026.3/terraform_file_type.png)
+
+| File extension | File template | Description |
+| --- | --- | --- |
+| `.tf` | Configuration | Terraform configuration file. |
+| `.tfcomponent.hcl` | Component | Terraform component file. |
+| `.tfdeploy.hcl` | Deployment | Terraform deployment file. |
+| `.tftest.hcl` | Test | Terraform test file. |
+
+> **Note:**
+> Some Terraform file types do not have preconfigured file templates, but IntelliJ IDEA still provides coding assistance for them, including [syntax highlighting](#syntax-highlighting), [code completion](#completion), [navigation](#navigation), and more.
+
+Terraform configurations often include multiple environments or interconnected components. You can organize setups as [Terraform workspaces](https://developer.hashicorp.com/terraform/language/state/workspaces) and [Terraform Stacks](https://developer.hashicorp.com/terraform/language/stacks), both of which are supported in IntelliJ IDEA.
+
+<a id="tfstacks"></a>
+
+### Terraform Stacks
+
+[Terraform Stacks](https://developer.hashicorp.com/terraform/language/stacks) use the `.tfstack.hcl`, `.tfcomponent.hcl`, and `.tfdeploy.hcl` extensions.
+
+IntelliJ IDEA provides coding assistance for Stack-specific constructs. The IDE offers completion for stack root blocks and their properties, automatically inserts required properties, and highlights missing required properties.
+
+<a id="tftest"></a>
+
+### Terraform Tests
+
+IntelliJ IDEA supports the [Terraform Test Framework](https://developer.hashicorp.com/terraform/language/tests) for testing infrastructure code.
+
+> **Note:**
+> The testing framework is available in Terraform 1.6.0 and later.
+
+IntelliJ IDEA recognizes and provides coding assistance for Terraform test files (`.tftest.hcl`) and reusable mock definitions that can be referenced from tests (`.tfmock.hcl`).
+
+<a id="tftpl"></a>
+
+### Terraform template files
+
+IntelliJ IDEA provides support for Terraform template files that typically use the `.tftpl` extension.
+
+To use live templates, start typing `if` or `for` in a Terraform template file.
+
+![Live templates](https://resources.jetbrains.com/help/img/idea/2026.3/terraform_template_live_template.png)
+
+<a id="navigate-to-template-file"></a>
+
+Procedure: Navigate to a template file
+
+In a Terraform file, you can use the [templatefile](https://developer.hashicorp.com/terraform/language/functions/templatefile) function to inject a template. With IntelliJ IDEA, you can quickly navigate to the template file from your Terraform file.
+
+1. In your Terraform file, locate the `templatefile` function.
+
+2. Place the caret at the template file name and press [Go to Declaration or Usages shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoDeclaration").
+
+<a id="select-template-data-language"></a>
+
+Procedure: Select a template data language
+
+If the language is specified in the template file extension (`file.<lang>.tftpl`), this language is used as a data language. For example, in `file.js.tftpl`, JavaScript will be used. If the data language is not specified (for example, `file.tftpl`), the template file is recognized as plain text.
+
+You can select a data language (or change the detected one) if you want the file syntax to be recognized accordingly.
+
+1. Right-click the file tab in the editor and select Change <Language> template data language to, for example, Change JavaScript template data language to or Change Plain text template data language to.
+
+Alternatively, press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions") ( Show Context Actions ) in the file and select Choose template data language.
+
+2. In the list of languages that opens, select the language.
+
+<a id="tfvars"></a>
+
+### Terraform variables
+
+Terraform variable definition files typically use the `.tfvars` extension. Use these files to provide values for variables declared in your Terraform configuration.
+
+<a id="edit-terraform-files"></a>
+
+## Edit Terraform files
+
+The IDE helps you stay productive by providing smart code insight for core Terraform elements and provider-defined concepts, allowing you to write infrastructure code faster and with fewer distractions. This includes the following features:
+
+* [Syntax highlighting](https://www.jetbrains.com/help/idea/configuring-colors-and-fonts.html.md) You can customize color settings in the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")), on the `Editor | Color Scheme | HCL` and `Editor | Color Scheme | HashiCorp Interpolation Language` pages.
+
+* [Code completion](https://www.jetbrains.com/help/idea/auto-completing-code.html.md) IntelliJ IDEA provides completion inside Terraform files, including known providers, provider functions, resources, data sources, actions, and arguments. ![Terraform resource completion](https://resources.jetbrains.com/help/img/idea/2026.3/terraform_completion.png) When configuring provider requirements, the IDE suggests available providers along with relevant attributes such as `source` and `version` in the `required_providers` block. This helps you define requirements according to the Terraform specification. For more details about provider requirements, refer to the [Terraform documentation](https://developer.hashicorp.com/terraform/language/providers/requirements). In Terraform Stacks files, IntelliJ IDEA offers completion for stack root blocks and their properties. Required properties are inserted automatically, and the IDE highlights any that are missing. In `.tfcomponent.hcl` files, IntelliJ IDEA supports completion for provider declarations and configuration, as well as module variables and providers used in `component` and `stack` blocks.
+
+* [Full Line code completion](https://www.jetbrains.com/help/idea/full-line-code-completion.html.md) Complete entire lines of code using a locally run deep learning model. ![Terraform Full Line code completion](https://resources.jetbrains.com/help/img/idea/2026.3/terraform_full_line_completion.animated.gif) You can disable Full-line code completion for Terraform in the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")) on the `Editor | General | Code Completion | Inline` page.
+
+* [Code navigation](https://www.jetbrains.com/help/idea/navigating-through-the-source-code.html.md) For resources, variables, locals, data sources, and Terraform actions IntelliJ IDEA shows the number of their usages in the form of inlay hints. Click the inlay hint (or press [Go to Declaration or Usages shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoDeclaration")) to show all its usages and navigate to them. ![Terraform find usages](https://resources.jetbrains.com/help/img/idea/2026.3/terraform_usages_inlay_hints.png) You can disable, enable, and change the position of inlay hints for usages in the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")) under `Editor | Inlay Hints | Code vision | Usages`.
+
+* [Refactorings](https://www.jetbrains.com/help/idea/rename-refactorings.html.md) To rename the element and all its usages, press [Rename… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "RenameElement").
+
+* [Structure view](https://www.jetbrains.com/help/idea/viewing-structure-of-a-source-file.html.md#structure-tool-window) Use the Structure tool window to quickly preview and navigate Terraform files. ![Terraform Structure](https://resources.jetbrains.com/help/img/idea/2026.3/terraform_structure.png) The tool window is available in `View | Tool Windows | Structure` or by pressing [ActivateStructureToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateStructureToolWindow").
+
+* [Quick documentation](https://www.jetbrains.com/help/idea/viewing-reference-information.html.md#inline-quick-documentation) Hover over an argument to get quick documentation for it. ![Terraform quick documentation](https://resources.jetbrains.com/help/img/idea/2026.3/terraform_quick_documentation.png) For more details, you can also open Terraform Registry (which is the source of this documentation) by pressing [External Documentation shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ExternalJavaDoc"). > **Tip:** > The Terraform and HCL plugin comes with provider metadata of a specific version (you can see the version number when you start typing a resource name). If your provider version differs, and you want to show relevant quick documentation for it, you may need to perform `terraform init` to retrieve documentation for that specific version.
+
+* [Code inspections](https://www.jetbrains.com/help/idea/code-inspection.html.md) Using [Terraform inspections](https://www.jetbrains.com/help/inspectopedia/Terraform-OpenTofu.html), you can detect duplicate, conflicting, deprecated, or missing elements, unresolved references, unknown resources, and more. ![Terraform missing property inspection](https://resources.jetbrains.com/help/img/idea/2026.3/terraform_inspection_missing_argument.png) You can check all Terraform inspections in the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")) under `Editor | Inspections | Terraform`.
+
+* Coding assistance also includes brace matching [Move Caret to Matching Brace shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorMatchBrace"), code folding [Expand shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ExpandRegion") / [Collapse shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "CollapseRegion"), adding line comments [Comment with Line Comment shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "CommentByLineComment") and block comments [Comment with Block Comment shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "CommentByBlockComment"), and [inserting copyright texts](https://www.jetbrains.com/help/idea/copyright.html.md#paste-copyright) into your Terraform files.
+
+<a id="run-terraform"></a>
+
+## Run Terraform
+
+The Terraform and HCL plugin provides dedicated run configurations for Terraform. These run configurations allow you to customize the execution of `terraform` commands, such as adding arguments or passing environment variables.
+
+<a id="create-run-configuration"></a>
+
+Procedure: Run Terraform using gutter icon
+
+1. In a Terraform file, click ![Run](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.gutter.run.svg) in the gutter.
+
+2. In the window that opens, select either Plan to create an execution plan or Apply if you already have a Terraform plan and want to apply it.
+
+![Terraform run from gutter](https://resources.jetbrains.com/help/img/idea/2026.3/terraform_run.png)
+
+If the Terraform initialization step was not performed for this directory, there will be a warning sign in the Run gutter icon. In this case, IntelliJ IDEA suggests you running the `terraform init` command before running `terraform plan` or `terraform apply`.
+
+Running Terraform from the gutter icon creates a temporary run configuration. You can save it as a permanent one by clicking ![More Actions](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.moreVertical.svg) in the run widget and selecting Save Configuration.
+
+<a id="create-terraform-run-configuration"></a>
+
+Procedure: Create Terraform run configuration manually
+
+1. Go to `Run | Edit Configurations`. Alternatively, press [Run… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ChooseRunConfiguration"), then `0`.
+
+2. Click the Add New Configuration button (![Add a run/debug configuration](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg)) and start typing Terraform.
+
+![Terraform run configuration](https://resources.jetbrains.com/help/img/idea/2026.3/terraform_run_configuration.png)
+
+3. Select a type of the run configuration:
+
+* Terraform Init to run `terraform init` commands
+
+* Terraform Validate to run `terraform validate` commands
+
+* Terraform Plan to run `terraform plan` commands
+
+* Terraform Apply to run `terraform apply` commands
+
+* Terraform Destroy to run `terraform destroy` commands
+
+* Terraform, which lets you provide any other Terraform command
+
+4. In the Command list, select a Terraform command. To run a command not included in this list, select Custom and specify it in the Program arguments field.
+
+5. Give the run configuration a name and, if necessary, change the working directory. If you use environment variables, specify them in the Environment variables field or select a file to use variables from it.
+
+<a id="reformat-terraform-code"></a>
+
+## Reformat Terraform code
+
+With IntelliJ IDEA, you can apply code style to your Terraform files. IntelliJ IDEA includes two formatting tools:
+
+* [Terraform formatter](#use-terraform-formatter)
+
+* [IntelliJ IDEA formatter](#use-jetbrains-formatter)
+
+<a id="use-terraform-formatter"></a>
+
+Procedure: Use Terraform formatter
+
+The Terraform formatting tool (`terraform fmt`) is based on the [Terraform code
+style](https://developer.hashicorp.com/terraform/language/style#code-formatting). It applies to `.tf` and `.tfvars` files.
+
+The use of the Terraform formatting tool requires [Terraform
+to be installed](#change-path-to-Terraform-executable).
+
+* In the main menu, go to `Code | Terraform Tools | Format file`.
+
+* Alternatively, press [Full-Text Search… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "DatabaseView.FullTextSearch").
+
+> **Tip:**
+> If you also want to run the Terraform formatter when you invoke `Code | Reformat File`, you can configure IntelliJ IDEA to do so: Open the IDE settings ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")), go to `Editor | Code Style | Terraform`, open the Other tab, and, under Terraform fmt, select On 'Reformat File' action.
+
+While the Terraform formatter `terraform fmt` applies to an entire file, [IntelliJ IDEA formatter](#use-jetbrains-formatter) can also be applied to a selected piece of code.
+
+<a id="use-jetbrains-formatter"></a>
+
+Procedure: Use IntelliJ IDEA formatter
+
+IntelliJ IDEA formatter is based on the IntelliJ IDEA [code style](https://www.jetbrains.com/help/idea/reformat-and-rearrange-code.html.md)  provided by the Terraform and HCL plugin. You can customize this code style in the IDE settings, under `Editor | Code Style | Terraform`.
+
+In addition to `.tf` and `.tfvars`, it also applies to `.hcl` files.
+
+* To reformat a file, open it in the editor and, in the main menu, go to `Code | Reformat File`. Or press [Reformat File… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowReformatFileDialog").
+
+Alternatively,   in the Find Action… ([Find Action… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoAction")) dialog, start typing `Reformat File`, then select the action from the list.
+
+* To reformat part of the code, select a piece of code and, in the main menu, go to `Code | Reformat Code`. Or press [Reformat Code shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ReformatCode").
+
+Alternatively,   in the Find Action… ([Find Action… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoAction")) dialog, start typing `Reformat Code`, then select the action from the list.
+
+<a id="refresh-terraform-provider-metadata"></a>
+
+## Refresh Terraform provider metadata
+
+The Terraform and HCL plugin comes with provider metadata of a specific version, which enables coding assistance, such as completion for known properties and inspections.
+
+If your project uses a different provider version (for example, after changing it in the `required_providers` block), initialize the project by running `terraform init`.
+
+> **Tip: How to check if initialization is successful**
+> * There are no warnings in the gutter of `.tf` files.
+>
+> * After running `terraform init`, the `.terraform/` directory and the `terraform.lock.hcl` file are added to the project root.
+
+If the [Build local metadata
+automatically](#build-local-metadata-automatically) option is enabled in `Settings | Advanced settings`, IntelliJ IDEA regenerates local provider metadata automatically. If the option is disabled, you can refresh the metadata manually.
+
+<a id="refresh-provider-metadata-manually"></a>
+
+Procedure: Refresh provider metadata manually
+
+1. After initializing the project, do one of the following:
+
+* Open a Terraform configuration file and right-click anywhere in the editor.
+
+* Open the Project tool window ([ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow")) and right-click a Terraform configuration file.
+
+2. From the context menu, select `Terraform Tools | Generate Providers Metadata`.
+
+![The Generate Providers Metadata action](https://resources.jetbrains.com/help/img/idea/2026.3/terraform_generate_providers_metadata.png)
+
+<a id="terraform-advanced-settings"></a>
+
+## Advanced settings
+
+Download Terraform documentation automatically
+: By default, IntelliJ IDEA downloads quick-documentation for Terraform properties from the Terraform Registry. In case you have network or performance issues, you can disable it, and IntelliJ IDEA will show descriptions from metadata instead. The availability of such descriptions depends on the resource developers.
+
+Build local metadata automatically
+: When enabled, IntelliJ IDEA regenerates local provider metadata automatically after you run `terraform init`. This ensures that coding assistance uses the provider versions defined in your configuration files.
+
+Deep search for variables
+: When you use variables in Terraform, IntelliJ IDEA checks all Terraform files in your project for the variable definition. Clear the checkbox if you want IntelliJ IDEA to check only files within the root directory (the one with `.terraform.lock.hcl`).
+
+<a id="terraform-code-style-settings"></a>
+
+## Terraform code style settings
+
+Terraform-specific code style settings are available in `Editor | Code Style | Terraform/OpenTofu | Other`.
+
+Align properties while formatting
+: Select the way to align properties and their values: align equal signs, align values, or do not align anything.
+
+Line commenter symbol
+: Select the symbol to be used for single-line comments when you press [Comment with Line Comment shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "CommentByLineComment").
+
+Import providers automatically on completion
+: Insert the provider requirements into the current file when you complete the resource name. Add the `required_providers` block if it's missing.
+
+Invoke 'terraform/tofu fmt' for formatting
+: Run the Terraform (or OpenTofu) formatter when you invoke `Code | Reformat File` .
+

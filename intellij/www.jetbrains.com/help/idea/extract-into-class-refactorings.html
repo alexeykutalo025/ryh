@@ -1,0 +1,134 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="soft" data-primary-color="#307FFF" data-link-color="#4F86EA">
+<!-- Mirrored from www.jetbrains.com/help/idea/extract-into-class-refactorings.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 16 Dec 2026 10:06:44 GMT -->
+<head><link rel="canonical" href="extract-into-class-refactorings.html" data-react-helmet="true"/><meta charset="UTF-8"></meta><meta name="built-on" content="2026-12-07T14:54:44.248428738"><meta name="build-number" content="3089"><link rel="describedby" href="llms.txt/index.html"><link rel="alternate" type="text/markdown" href="extract-into-class-refactorings.html.md/index.html"><title>Extract into class refactorings | IntelliJ&nbsp;IDEA Documentation</title><script type="application/json" id="virtual-toc-data">[{"id":"extract_delegate","level":0,"title":"Extract delegate example","anchor":"#extract_delegate"},{"id":"extract_method_object","level":0,"title":"Extract method object example","anchor":"#extract_method_object"},{"id":"extract_parameter_object","level":0,"title":"Extract parameter object example","anchor":"#extract_parameter_object"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="../../../resources.jetbrains.com/writerside/apidoc/6.32/app.css" rel="stylesheet"><link rel="manifest" href="https://www.jetbrains.com/site.webmanifest"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="../../favicon-32x32.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content="https://resources.jetbrains.com/storage/products/intellij-idea/img/meta/preview.png"><!-- Open Graph --><meta property="og:title" content="Extract into class refactorings | IntelliJ&nbsp;IDEA"><meta property="og:description" content=""><meta property="og:image" content="https://resources.jetbrains.com/storage/products/intellij-idea/img/meta/preview.png"><meta property="og:site_name" content="IntelliJ&nbsp;IDEA Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="https://www.jetbrains.com/help/idea/extract-into-class-refactorings.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@IntelliJIDEA"><meta name="twitter:title" content="Extract into class refactorings | IntelliJ&nbsp;IDEA"><meta name="twitter:description" content=""><meta name="twitter:creator" content="@IntelliJIDEA"><meta name="twitter:image:src" content="https://resources.jetbrains.com/storage/products/intellij-idea/img/meta/preview.png"><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "https://www.jetbrains.com/help/idea/extract-into-class-refactorings.html#webpage",
+    "url": "https://www.jetbrains.com/help/idea/extract-into-class-refactorings.html",
+    "name": "Extract into class refactorings | IntelliJ IDEA",
+    "description": "",
+    "image": "https://resources.jetbrains.com/storage/products/intellij-idea/img/meta/preview.png",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "https://www.jetbrains.com/help/idea/#website",
+    "url": "https://www.jetbrains.com/help/idea/",
+    "name": "IntelliJ IDEA Help"
+}</script><!-- End Schema.org --><script>
+    (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        var f = d.getElementsByTagName(s)[0], j = d.createElement(s), dl = l != 'dataLayer' ? '&amp;l=' + l : '';
+        j.async = true;
+        j.src = '../../../www.googletagmanager.com/gtm5445.html?id=' + i + dl;
+        f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-5P98');
+</script>
+<script src="../../../resources.jetbrains.com/storage/help-app/v6/analytics.js"></script>
+</head><body data-id="Extract_into_class_refactorings" data-main-title="Extract into class refactorings" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="Refactoring_Source_Code.topic|Refactor code///Extract/Introduce refactorings"><div style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0"><a href="llms.txt/index.html">llms.txt</a>: machine-readable documentation index. <a href="extract-into-class-refactorings.html.md/index.html">Markdown version of this page</a> is also available.</div><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>IntelliJ&nbsp;IDEA 2026.3 Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="Extract_into_class_refactorings" id="Extract_into_class_refactorings.topic">Extract into class refactorings</h1><p id="-o71tom_2">IntelliJ&nbsp;IDEA lets you use refactorings that extract fields, methods, and parameters into a new class. These refactorings are useful when a class has grown too large and "does too many things". In such cases, it may be a good idea to split the class into smaller, more cohesive classes. </p><section class="procedure-steps" id="extract_into_class"><ol class="list _decimal"><li class="list__item" id="-o71tom_8"><p> Select a code fragment that you want to extract into a class. </p></li><li class="list__item" id="-o71tom_9"><p id="-o71tom_13">Depending on what you want to extract, go to one of the following:</p><ul class="list _bullet" id="-o71tom_14"><li class="list__item" id="-o71tom_15"><p><span class="menupath" id="-o71tom_18">Refactor | Extract | Delegate</span></p></li><li class="list__item" id="-o71tom_16"><p><span class="menupath" id="-o71tom_19">Refactor | Extract | Method Object</span></p></li><li class="list__item" id="-o71tom_17"><p><span class="menupath" id="-o71tom_20">Refactor | Extract | Parameter Object</span></p></li></ul></li><li class="list__item" id="-o71tom_10"><p id="-o71tom_21">In the dialog that opens, specify the name of a new class, method and parameter options.</p></li><li class="list__item" id="-o71tom_11"><p>Preview your changes and click <span class="control" id="-o71tom_23">OK</span>.</p></li></ol></section><section class="chapter"><h2 id="extract_delegate" data-toc="extract_delegate">Extract delegate example</h2><p id="-o71tom_24">The <span class="emphasis" id="-o71tom_27">Extract Delegate</span> refactoring lets you extract some of the fields and methods of a class into a separate, newly created class.</p><aside class="prompt" data-type="tip" data-title="" id="-o71tom_25"><p id="-o71tom_28">The <span class="emphasis" id="-o71tom_29">Extract Delegate</span> refactoring can also be accessed from a <a href="class-diagram.html" id="-o71tom_30">UML Class diagram</a>.</p></aside><div class="table-wrapper"><table class="wide" id="-o71tom_26"><thead><tr class="ijRowHead" id="-o71tom_31"><th id="-o71tom_33" width="50%"><p>Before</p></th><th id="-o71tom_34" width="50%"><p>After</p></th></tr></thead><tbody><tr id="-o71tom_32"><td id="-o71tom_35"><div class="code-block" data-lang="java">
+public&nbsp;class Foo {
+    private String b;
+    public String getInfo() {
+        return ("(" + b + ")");
+    }
+...
+}
+
+public class Bar {
+    Foo foo;
+    String t2 = foo.getInfo();
+...
+}
+                    </div></td><td id="-o71tom_36"><div class="code-block" data-lang="java">
+public class Foo {
+    private final Info info = new Info();
+    public String getInfo() {
+        return&nbsp;info.getInfo();
+    }
+...
+}
+
+public class Info {
+    private String b;
+    public Info() {}
+    public String getInfo() {
+        return ("(" + b + ")");
+    }
+}
+
+public class Bar {
+    Foo foo;
+    String t2 = foo.getInfo();
+...
+}
+                    </div></td></tr></tbody></table></div></section><section class="chapter"><h2 id="extract_method_object" data-toc="extract_method_object">Extract method object example</h2><p id="-o71tom_39">The <span class="control" id="-o71tom_42">Extract Method Object</span> refactoring moves method into a new class, converting all the local variables to its fields, allowing you to decompose the method into other methods on the same object. It is an alternative to the <a href="extract-method.html" id="-o71tom_43">Extract method</a>, and can be used when you have multiple return values in an extracted method.</p><aside class="prompt" data-type="note" data-title="" id="-o71tom_40"><p>You cannot extract the method object into an anonymous class, if the selected method code block contains local variables that should be accessed individually somewhere else. In this case, the method object can be extracted into inner class that will contain needed getters.</p></aside><div class="table-wrapper"><table class="wide" id="-o71tom_41"><thead><tr class="ijRowHead" id="-o71tom_44"><th id="-o71tom_46" width="50%"><p>Before</p></th><th id="-o71tom_47" width="50%"><p>After</p></th></tr></thead><tbody><tr id="-o71tom_45"><td id="-o71tom_48"><div class="code-block" data-lang="java">
+class Account {
+int gamma (int val1, ...) {
+//some computations
+return c-2*a;
+}
+}
+                    </div></td><td id="-o71tom_49"><div class="code-block" data-lang="java">
+class Account {
+    int gamma (int val1, ...) {
+        Calculations calculations = new Calculations(val1, ...).invoke();
+        int c = calculations.getC();
+        int a = calculations.getA();
+        return c-2*a;
+    }
+    private class Calculations {
+        private int val1;
+        ...
+        private int a;
+        private int c;
+        public Calculations(int val1, ...) {
+            this.val1 = val1;
+            ...
+        }
+        public int getA() {return a;}
+        public int getC() {return c;}
+        public Calculations invoke() {
+            ...//computations
+               return this;
+        }
+    }
+}
+                    </div></td></tr></tbody></table></div></section><section class="chapter"><h2 id="extract_parameter_object" data-toc="extract_parameter_object">Extract parameter object example</h2><p id="-o71tom_52">The <span class="emphasis" id="-o71tom_54">Extract Parameter Object</span> refactoring lets you select a set of parameters to a method, and either create a wrapper class for those parameters, or use an existing compatible wrapper class. All calls to the method selected will have their parameters appropriately wrapped, and all usages of the wrapped parameter will be replaced by the appropriate calls on the newly created parameter class.</p><div class="table-wrapper"><table class="wide" id="-o71tom_53"><thead><tr class="ijRowHead" id="-o71tom_55"><th id="-o71tom_57" width="50%"><p>Before</p></th><th id="-o71tom_58" width="50%"><p>After</p></th></tr></thead><tbody><tr id="-o71tom_56"><td id="-o71tom_59"><div class="code-block" data-lang="java">
+public class A {
+    private void drawEdge(Graphics g, float edgeWidth,
+        int x1, int x2, int y1, int y2) {
+        final Graphics2D g2d = (Graphics2D) g;
+        g2d.setStroke(new BasicStroke(edgeWidth));
+        g.drawLine(x1, y1, x2, y2);
+    }
+}
+                    </div></td><td id="-o71tom_60"><div class="code-block" data-lang="java">
+public class A {
+    private void drawEdge(Edge edge, Graphics g) {
+        final Graphics2D g2d = (Graphics2D) g;
+        g2d.setStroke(new BasicStroke(edge.getEdgeWidth()));
+        g.drawLine(edge.getX1(), edge.getY1(), edge.getX2(), edge.getY2());
+    }
+}
+
+public class Edge {
+    private final float edgeWidth;
+    private final int x1;
+    ...
+    public Edge(float edgeWidth, int x1, int x2, int y1, int y2) {
+        this.edgeWidth = edgeWidth;
+        this.x1 = x1;
+        ...
+    }
+    public float getEdgeWidth() {
+        return edgeWidth;
+    }
+    public int getX1() {
+        return x1;
+    }
+    ...
+}
+                    </div></td></tr></tbody></table></div></section><div class="last-modified">17 August 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="extract-parameter.html" class="navigation-links__prev">Extract parameter</a><a href="extract-trait-in-scala.html" class="navigation-links__next">Extract trait in Scala</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="../../../resources.jetbrains.com/writerside/apidoc/6.32/app.js"></script></body>
+<!-- Mirrored from www.jetbrains.com/help/idea/extract-into-class-refactorings.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 16 Dec 2026 10:06:45 GMT -->
+</html>

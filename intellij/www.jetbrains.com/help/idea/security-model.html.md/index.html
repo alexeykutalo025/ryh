@@ -1,0 +1,447 @@
+# Security model
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+When your work includes accessing remote servers you want to be sure that the connection between your local machine and the backend is secured and any data going back and forth is well encrypted.
+
+The remote development security model lets you control almost all the security aspects of your work.
+
+There are IDE components running both on the server-side and on the client-side. Any information loaded by the backend may be forwarded to the client without further user interaction, and any information provided to the client may be forwarded to the server-side process without further user interaction as well.
+
+> **Note:**
+> Even though in many cases, JetBrains will inform the user and ask for permission, there may be cases such as GitHub authorization where forwarding takes place in the background.
+
+<a id="security_connection"></a>
+
+## Connection security
+
+The communication between JetBrains Client and the IDE backend is end-to-end encrypted with the 1.3 TLS even if performed in a secure SSH tunnel. JetBrains uses TLS 1.3 and on top of that, the SSH security connection is used.
+
+Since in Remote Development there is no trust hierarchy from root certificates, the additional manual check is performed to ensure that there is no man-in-the-middle attack.
+
+The regular connection link looks as follows:
+
+```
+tcp://0.0.0.0:5990#jt=71b0a870-e082-4e6b-aaf6-757398801cd2&p=IU&fp=17DC5CAB759FD8BB4298AF1116EA7D5E1F1D3C4D520CFC99748DBD0A88840B36&cb=223.2951&jb=17.0.4b535.2
+```
+
+* Upon the connection, a client checks that the fingerprint of a host certificate is exactly `fp`. It verifies for the client that the host is correct (not hijacked by a third-party)
+
+* Upon the connection, a host checks that the client provides a one-time connection token `jt`. It denies connection for anyone on this port who does not know this token.
+
+It is safe to transfer any authentication information via this connection or pass this connection data via public space.  It is done the same way for Code With Me as well.
+
+<a id="collect_data"></a>
+
+## Collecting logs and statistics
+
+JetBrains collects statistics and logs with your permissions. By default, data sharing is disabled in all release versions and enabled in the [Preview and Early Access Program (EAP)](https://www.jetbrains.com/help/idea/discover-intellij-idea.html.md#EAP) versions of IntelliJ IDEA.
+
+<a id="configure_data_sharing"></a>
+
+### Configure data sharing
+
+Release version:
+
+> **Tip:**
+> Data collection is disabled and cannot be enabled in IntelliJ IDEA without the Ultimate subscription.
+
+* Use the Send error reports to JetBrains automatically checkbox to control whether reports about internal IDE errors are sent to JetBrains. This option is enabled by default.
+
+* Use the Send anonymous usage statistics checkbox to control whether JetBrains collects anonymous statistics about the features you use and actions you perform in IntelliJ IDEA.
+
+* Use the Send detailed code-related data checkbox to control whether JetBrains collects AI usage information in IntelliJ IDEA on this machine. Your organization can disable this option.
+
+![Data Sharing dialog](https://resources.jetbrains.com/help/img/idea/2026.3/data_sharing.png)
+
+EAP:
+
+* Use the Send error reports to JetBrains automatically checkbox to control whether reports about internal IDE errors are sent to JetBrains while you are running an EAP or preview build.
+
+* Use the Send me EAP-related feedback requests and surveys checkbox to control whether you want to participate in EAP-related activities and provide your feedback.
+
+* Use the Send anonymous usage statistics when using EAP versions checkbox to control whether JetBrains collects statistics on the features and actions that you use when working with IntelliJ IDEA.
+
+* Use the Send detailed code-related data checkbox to control whether JetBrains collects AI usage information in IntelliJ IDEA on this machine. Your organization can disable this option.
+
+![Data Sharing dialog in the EAP version](https://resources.jetbrains.com/help/img/idea/2026.3/data_sharing_eap.png)
+
+For more information about the collection and usage of this data, refer to [data sharing settings](https://www.jetbrains.com/help/idea/settings-usage-statistics.html.md).
+
+<a id="collect_logs"></a>
+
+Procedure: Collect logs
+
+When JetBrains asks you to collect and send logs, it also warns you that the logs might contain the sensitive data.
+
+1. In the main menu, go to `Help | Collect Logs and Diagnostic Data`.
+
+2. In the dialog that opens, click Show in Finder if you agree to send the data to JetBrains.
+
+![the Sensitive Data dialog](https://resources.jetbrains.com/help/img/idea/2026.3/sensitive_data_dialog.png)
+
+For the full information on JetBrains privacy policy, refer to [JetBrains website](https://www.jetbrains.com/legal/docs/privacy/privacy/).
+
+<a id="open_urls"></a>
+
+## Opening arbitrary links
+
+The IDE can require opening a browser for various features. Keep in mind that there is no browser on the server side. In this case, the request is redirected to JetBrains Client.
+
+Before opening any arbitrary links on the client machine, JetBrains displays a confirmation dialog.
+
+![Confirmation dialog](https://resources.jetbrains.com/help/img/idea/2026.3/arbitrary_links.png)
+
+<a id="copy_paste"></a>
+
+## Copy and paste actions
+
+The Copy / Paste action sends the content of the clipboard only before the actual paste and allows the backend to change the clipboard only during the actual copying.
+
+<a id="ssh_forwarding"></a>
+
+## SSH forwarding settings
+
+The SSH forwarding settings let you use SSH key forwarding to authenticate access to Git repositories from your remote server. Alternatively, you can use the SSH-agent helper to achieve the same result.
+
+<a id="access_ssh_settings"></a>
+
+Procedure: Access SSH forwarding settings
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Tools | SSH Forwarding`.
+
+2. From the options on the right, select Enable SSH agent Forwarding and click OK to save the changes.
+
+![SSH Agent Forwarding](https://resources.jetbrains.com/help/img/idea/2026.3/agent_forwarding.png)
+
+<a id="port_forwarding"></a>
+
+## Port forwarding
+
+You can access a port on the remote server by forwarding it to a local machine. It might be helpful for debugging purposes or bypassing a firewall.
+
+> **Note:**
+> You can use not only the Run tool window or backend control center for adding a port, but the terminal as well.
+
+<a id="forward_port"></a>
+
+Procedure: Forward a remote port through the Run tool window
+
+1. Start a remote session and open your project.
+
+2. Run the application.
+
+In the Run tool window, the application displays listening ports.
+
+![Application is listening on ports](https://resources.jetbrains.com/help/img/idea/2026.3/listening_on_ports.png)
+
+3. Click a port you want to forward, and from the list of options, select Forward Port.
+
+![Forward port](https://resources.jetbrains.com/help/img/idea/2026.3/forward_to_local_port.png)
+
+If you want to open the browser after forwarding, select Forward Port and open in browser.
+
+As a result, the remote port is forwarded to the local machine.
+
+4. Click the created port to check the result in the browser.
+
+![Port forwarding result](https://resources.jetbrains.com/help/img/idea/2026.3/port_forwarding_result.png)
+
+The forwarded port is also added to the backend control center.
+
+![Backend control center](https://resources.jetbrains.com/help/img/idea/2026.3/added_port_to_backend_control_center.png)
+
+<a id="forward_port_cli"></a>
+
+Procedure: Open links in a browser on the frontend via the CLI
+
+You can forward a port from a remote machine to open a link in a browser on the frontend. This can be helpful if you are running a web service on the backend or have hard-coded links in scripts that are executed remotely.
+
+1. Open your remote project.
+
+2. Open the remote terminal [ActivateTerminalToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateTerminalToolWindow").
+
+3. Use one of the following commands to forward the port:
+
+* `idea openUrlOnClient http://localhost:$port`
+
+* `remote-dev-server serverMode openUrlOnClient https://localhost:$port`
+
+> **Note:**
+> On Linux or BSD, the `$BROWSER` environment variable is usually defined, so external tools such as `open-cli` can be used.
+
+<a id="manage_ports"></a>
+
+### Manage port forwarding through the backend control center
+
+You can add, delete, or edit ports through the backend control center.
+
+<a id="add_port"></a>
+
+Procedure: Add a port
+
+1. Open your remote project.
+
+2. On the main toolbar, click the name of the backend to open the backend control center window.
+
+3. In the window that opens, on the Ports tab, click ![Add new](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.add.svg) to add the new port.
+
+You can use ![Remove port](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.remove.svg) to delete a port. It will be also removed from the `forwardedPorts.xml` file on the restart of the project.
+
+4. In the suggested field, type the port number and click Apply to save the changes.
+
+![Adding the new port](https://resources.jetbrains.com/help/img/idea/2026.3/adding_new_port.png)
+
+5. The added port is saved in the `forwardedPorts.xml` file.
+
+Restart your project to see the added port inside the `forwardedPorts.xml` file.
+
+![Forwarded ports](https://resources.jetbrains.com/help/img/idea/2026.3/forwarded_ports.png)
+
+<a id="remove_port"></a>
+
+Procedure: Remove a port
+
+1. Open your remote project.
+
+2. On the main toolbar, click the name of the backend to open the backend control center window.
+
+3. In the window that opens, on the Ports tab, select a port you want to remove and click ![Remove port](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.remove.svg).
+
+The port will be also removed from the `forwardedPorts.xml` file on the restart of the project.
+
+<a id="modify_port"></a>
+
+Procedure: Change a port
+
+1. In the window that opens, on the Ports tab, click ![Add new](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.add.svg) to add the new port.
+
+2. In the suggested field, type the port number and before you click Apply to save the changes, change the port number by clicking the port address field.
+
+![Change port](https://resources.jetbrains.com/help/img/idea/2026.3/change_port.png)
+
+You should note the following:
+
+* If you stop forwarding the port, and the port is not used in other open projects, it is removed from the `forwardedPorts.xml` file.
+
+* When you close your application, the port forwarding stops. When the project is reopened, the ports are loaded from the `forwardedPorts.xml` file (per project), forwarded, and displayed in the necessary locations.
+
+<a id="disable_forward"></a>
+
+### Disable port forwarding
+
+For security reasons, you can disable port forwarding settings for a specific user or for the whole system.
+
+> **Note:**
+> This process can be applied to the Code With Me settings as well.
+
+The changes should be made on the host IDE side.
+
+macOS:
+
+For the user-specific settings, create a text file in the following directory:
+
+```
+/Users/UserName/Library/Application Support/JetBrains/portForwarding/enabled
+```
+
+For the system-wide settings, create a text file in the following directory:
+
+```
+/Library/Application Support/JetBrains/portForwarding/enabled
+```
+
+Linux:
+
+For the user-specific settings, create a text file in the following directory:
+
+```
+$HOME/.config/JetBrains/portForwarding/enabled
+```
+
+For the system-wide settings, create a text file in the following directory:
+
+```
+/etc/xdg/JetBrains/portForwarding/enabled
+```
+
+Windows:
+
+For the user-specific settings, use the following registry key:
+
+```
+HKEY_CURRENT_USER
+```
+
+For system-wide settings, use the following registry key:
+
+```
+HKEY_LOCAL_MACHINE
+```
+
+In the `SOFTWARE\JetBrains\portForwarding` directory create a key enabled with value of this setting.
+
+<a id="disable_port_forwarding"></a>
+
+### Disable port forwarding for a user or the whole system
+
+For the security purpose, you can disable port forwarding (`porForwarding`) for a specific user or for the whole system entirely using the `OsRegistryConfigProvider` OS registry. The location of the registry depends on your OS.
+
+macOS:
+
+For the user-specific settings, create a text file in the following directory:
+
+```
+/Users/UserName/Library/Application Support/JetBrains/portForwarding/enabled
+```
+
+For the system-wide settings, create a text file in the following directory:
+
+```
+/Library/Application Support/JetBrains/portForwarding/enabled
+```
+
+Linux:
+
+For the user-specific settings, create a text file in the following directory:
+
+```
+$HOME/.config/JetBrains/portForwarding/enabled
+```
+
+For the system-wide settings, create a text file in the following directory:
+
+```
+/etc/xdg/JetBrains/portForwarding/enabled
+```
+
+Windows:
+
+For the user-specific settings, use the following registry key:
+
+```
+HKEY_CURRENT_USER
+```
+
+For system-wide settings, use the following registry key:
+
+```
+HKEY_LOCAL_MACHINE
+```
+
+In the `SOFTWARE\JetBrains\portForwarding` directory, create a key enabled with the value of this setting.
+
+If the key is absent, the setting is considered true by default.
+
+<a id="reverse_port_forwarding"></a>
+
+## Reverse port forwarding
+
+You can configure reverse port forwarding to initiate a connection from a remote machine to a local one. This is useful, for example, if you are developing an application on a mobile device or working on a remotely located application that requires access to the database on your local machine. Reverse port forwarding is persisted, so the port is automatically forwarded upon reconnection or when opening a project.
+
+There are some potential security risks that you need to consider and mitigate when using reverse port forwarding:
+
+Unauthorized access
+: Ensure that you only use reverse port forwarding with servers or individuals you fully trust.
+
+Data exposure
+: Ensure that when you forward sensitive data, it is encrypted.
+
+Malware
+: Ensure that security tools on your machine are regularly updated.
+
+<a id="configure_reverse_port_forwarding"></a>
+
+Procedure: Configure reverse port forwarding
+
+1. Open your remote project.
+
+2. Open the [backend control
+center](https://www.jetbrains.com/help/idea/work-inside-remote-project.html.md#control_center).
+
+3. In the window that opens, click the Ports tab, then click ![Add new](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.add.svg) to add a new port and select Local to Remote.
+
+![Reverse port forwarding](https://resources.jetbrains.com/help/img/idea/2026.3/reverse_port_forwarding.png)
+
+4. In the port's field, add the port number you need and click Apply.
+
+![Backend Control Center](https://resources.jetbrains.com/help/img/idea/2026.3/reverse_port_config.png)
+
+5. In the dialog that opens, ensure that you trust the remote server requesting the port forwarding and click Allow.
+
+![Port Forwarding](https://resources.jetbrains.com/help/img/idea/2026.3/security_notification.png)
+
+![Port Forwarding](https://resources.jetbrains.com/help/img/idea/2026.3/go_security_notification.png)
+
+<a id="persist_reverse_port"></a>
+
+Procedure: Persist reverse port forwarding
+
+1. Connect to your remote project.
+
+2. In the remote project, press `Shift` twice to open the [Search Everywhere](https://www.jetbrains.com/help/idea/searching-everywhere.html.md) window, type Registry.
+
+![Search Results](https://resources.jetbrains.com/help/img/idea/2026.3/registry_search_results.png)
+
+Make sure you enable flags on both the backend host and a frontend IDE.
+
+3. Open the Registry (On Host) tool window, which is the backend and check the `portForwarding.store.reverse.enabled` flag.
+
+![Registry (On Host) window](https://resources.jetbrains.com/help/img/idea/2026.3/registry_on_host.png)
+
+4. Open the Registry tool window that is frontend side and check the `rdct.portForwarding.store.reverse.enabled` flag.
+
+![Registry window](https://resources.jetbrains.com/help/img/idea/2026.3/registry_client.png)
+
+The reverse port forwarding is persisted. The information about reverse ports is stored in the `forwardedPorts.xml` file inside the `reversePorts` section.
+
+<a id="change_client_location"></a>
+
+## Change the download location of JetBrains Client
+
+You can redefine where to store the JetBrains Client's folder and files after the download.
+
+macOS:
+
+For the user-specific settings, create a text file in the following directory:
+
+```
+/Users/UserName/Library/Application Support/JetBrains/JetBrainsClient/downloadDestination
+```
+
+The content of the file is `path/to/directory`.
+
+For the system-wide settings, create a text file in the following directory:
+
+```
+/Library/Application Support/JetBrains/JetBrainsClient/downloadDestination
+```
+
+The content of the file is `path/to/directory`.
+
+Linux:
+
+For the user-specific settings, create a text file in the following directory:
+
+```
+$HOME/.config/JetBrains/JetBrainsClient/downloadDestination
+```
+
+The content of the file is `path/to/directory`.
+
+For the system-wide settings, create a text file in the following directory:
+
+```
+/etc/xdg/JetBrains/JetBrainsClient/downloadDestination with content path/to/directory
+```
+
+The content of the file is `path/to/directory`.
+
+Windows:
+
+For the user-specific settings, use the `HKEY_CURRENT_USER` registry.
+
+For the system-wide settings, use the `HKEY_LOCAL_MACHINE` registry.
+
+In `SOFTWARE\\JetBrains\\JetBrainsClient` create a key `downloadDestination` with the value containing `path/to/directory`.
+

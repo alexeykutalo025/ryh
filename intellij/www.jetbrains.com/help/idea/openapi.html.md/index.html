@@ -1,0 +1,240 @@
+# OpenAPI
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> Required plugin: OpenAPI Specifications (bundled)
+
+An OpenAPI Specification (OAS) is a description format for REST APIs. [Swagger](https://swagger.io/) is a set of tools based on this specification for writing, documenting, and consuming REST APIs. For more information, refer to [Swagger documentation](https://swagger.io/docs/specification/about/).
+
+IntelliJ IDEA provides coding assistance for OpenAPI definitions in YAML and JSON files, and integration with [Swagger Codegen](https://swagger.io/docs/open-source-tools/swagger-codegen/) for generating server stubs, client libraries (SDKs), and documentation based on your OpenAPI specification.
+
+> **Note:**
+> IntelliJ IDEA supports OpenAPI Specification versions 2.0, 3.0, 3.1, and 3.2.
+
+You can use the [Endpoints](https://www.jetbrains.com/help/idea/endpoints-tool-window.html.md) tool window to see all endpoints defined in your OpenAPI specifications.
+
+![Endpoints from an OpenAPI specification](https://resources.jetbrains.com/help/img/idea/2026.3/openapi-endpoints.png)
+
+Additionally, you can [create HTTP requests](#http-client) to defined endpoints right from an OpenAPI Specification and execute them via the built-in [HTTP Client](https://www.jetbrains.com/help/idea/http-client-in-product-code-editor.html.md).
+
+<a id="create-spec"></a>
+
+## Create an OpenAPI specification
+
+IntelliJ IDEA recognizes a dedicated OpenAPI Specification file type with relevant coding
+assistance. These are regular YAML or JSON files with the definition of the OpenAPI specification version.
+
+<a id="create-an-openapi-specification-manually"></a>
+
+Procedure: Create an OpenAPI Specification manually
+
+1. In the Project tool window, press [New… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "NewElement") and select OpenAPI Specification from the context menu.
+
+2. Specify a name for the file and select the specification version and file format.
+
+![New OpenAPI specification](https://resources.jetbrains.com/help/img/idea/2026.3/openapi_create_new_specification.png)
+
+In an OpenAPI specification opened in the editor, use the ![Add icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.add.svg) gutter icons to quickly add specification sections.
+
+![OpenAPI gutter icons](https://resources.jetbrains.com/help/img/idea/2026.3/openapi_gutter_icons_add.animated.gif)
+
+You can disable the ![Add icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.add.svg) gutter icon in the IDE settings, under `Languages & Frameworks | OpenAPI Specifications` using the Gutter icons for quick specification edits checkbox.
+
+Depending on the selected format and version, one of the preconfigured [file templates](https://www.jetbrains.com/help/idea/using-file-and-code-templates.html.md) is used for a new OpenAPI specification file.
+
+If you start with an empty YAML or JSON file, you can type `opnp` or `swag` and press [Tab shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorTab") to insert the corresponding [live template](https://www.jetbrains.com/help/idea/using-live-templates.html.md).
+
+<a id="generate_openapi"></a>
+
+Procedure: Generate an OpenAPI Specification based on URL mapping
+
+If you have a REST controller with URL mapping in your source code, you can quickly generate an OpenAPI Specification from the controller code.
+
+1. Click ![Show available actions for URL](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.inlayGlobe.svg) next to a controller path.
+
+2. Select Generate OpenAPI draft.
+
+![Generate OpenAPI action](https://resources.jetbrains.com/help/img/idea/2026.3/openapi_generate_action.png)
+
+The generated file is saved under `Scratches and Consoles | OpenAPI Specifications`.
+
+The action is also available in the Endpoints tool window where you can also generate an OpenAPI specification for the entire module.
+
+<a id="reference-a-definition"></a>
+
+Procedure: Reference a definition from a separate file
+
+With OpenAPI 3.0, you can reference a definition hosted on any location using the [$ref](https://swagger.io/docs/specification/using-ref/) keyword. IntelliJ IDEA provides you with path completion, validation, and quick navigation. For completion, IntelliJ IDEA understands the context of the current file and of external files, and suggests using pointers to relevant elements.
+
+1. Enter the `$ref` keyword.
+
+2. Start typing the path to the external definition.
+
+You can press [Go to Declaration or Usages shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ClickLink") to quickly navigate to the file and element you refer to.
+
+![OpenAPI use ref](https://resources.jetbrains.com/help/img/idea/2026.3/openapi_ref.animated.gif)
+
+<a id="preview-api"></a>
+
+## Preview an OpenAPI specification
+
+You can preview an OpenAPI specification using the integrated Swagger UI or Redoc UI. When an OpenAPI specification file is opened in the editor, use ![the Open Editor Preview button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.previewOnly.svg) and ![the Editor only button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.editorOnly.svg) in the top-right corner to show or hide the preview.
+
+To switch between Swagger UI and Redoc UI, hover over the preview area and click ![Switch View](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.actions.properties.svg).
+
+Swagger:
+
+![Swagger Preview](https://resources.jetbrains.com/help/img/idea/2026.3/openapi_preview_swaggerui.png)
+
+Redoc:
+
+![Swagger Preview](https://resources.jetbrains.com/help/img/idea/2026.3/openapi_preview_redocui.png)
+
+<a id="split-preview-horizontally"></a>
+
+Procedure: Split editor and preview horizontally
+
+By default, the editor and the preview are split vertically (side by side), which is convenient for wide monitors. You can also split it horizontally, so that the preview is displayed in the lower part of the editor, which is more convenient for portrait displays.
+
+1. In the top-right corner of the editor, click ![the Open Editor Preview button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.editorPreview.svg) to open the Editor Preview pane.
+
+2. Click ![the Open Editor Preview button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.editorPreviewVertical.svg) to split the editor and the preview horizontally.
+
+<a id="remote-spec"></a>
+
+## Add a remote OpenAPI specification
+
+Endpoint URLs that you define in OpenAPI specifications in your project are available for [code completion](https://www.jetbrains.com/help/idea/auto-completing-code.html.md). If you are writing client code for an external specification, there is no need to add it as a file to your project for auto-completing endpoint URLs. You can add a link to the relevant remote specification.
+
+<a id="remote-spec_steps"></a>
+
+Procedure:
+
+1. In the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")), select `Languages & Frameworks | OpenAPI Specifications`.
+
+2. Click ![the Add button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) in the Remote Specifications  list and specify the URL of an OpenAPI specification file or find an OpenAPI specification on [SwaggerHub](https://app.swaggerhub.com/).
+
+![The OpenAPI Specification settings](https://resources.jetbrains.com/help/img/idea/2026.3/openapi-remote-spec.png)
+
+Use ![The Reload All Specifications button](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.refresh.svg) to reload specifications that were modified.
+
+To add [private OpenAPI
+specifications](https://app.swaggerhub.com/help/apis/public-and-private-apis), provide your API key.
+
+To add OpenAPI specifications from a self-hosted [SwaggerHub On-Premise](https://app.swaggerhub.com/help/enterprise/index) instance, specify the URL of your instance.
+
+<a id="compare"></a>
+
+## Compare OpenAPI specifications
+
+When there is a newer specification version, you probably want to compare it against the older version to make sure that they are compatible. One way is to look at the [diff](https://www.jetbrains.com/help/idea/comparing-files-and-folders.html.md#comparing_files) [Show Diff shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Diff.ShowDiff") and compare lines that changed. However, not all changes are critical for compatibility. IntelliJ IDEA can compare the structure of OpenAPI specifications and create a summary of changed paths, parameters, responses, and any other elements that may break the compatibility.
+
+<a id="compare_steps"></a>
+
+Procedure:
+
+* In the Project tool window, select two OpenAPI specification files, right-click them and select Compare OpenAPI Specifications.
+
+This generates a Markdown file with a summary of modified specification elements. The file opens in the editor with a preview panel that makes it easy to navigate the changes. It shows the changes in the file that you selected second compared to the first one.
+
+<a id="codegen"></a>
+
+## Generate code from an OpenAPI specification
+
+When you have a valid OpenAPI specification open, IntelliJ IDEA suggests generating code from it :
+
+![Generate code based on the OpenAPI specification](https://resources.jetbrains.com/help/img/idea/2026.3/openapi-codegen.png)
+
+Click ![the Run button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.gutter.run.svg) in the gutter and select Run 'openapi file'. IntelliJ IDEA generates source code files in the specified location and shows a notification with options to open the files or import them into your project as a separate module.
+
+> **Note:**
+> IntelliJ IDEA can generate code from an OpenAPI specification for the most popular languages, which include Java, Kotlin, JavaScript, TypeScript, Python, PHP, Go, C#, C++, C, and so on. For a full list of supported languages, refer to the [OpenAPI Generator documentation](https://openapi-generator.tech/docs/generators/).
+
+<a id="codegen-run-config"></a>
+
+### Swagger Codegen run configuration
+
+IntelliJ IDEA creates a OpenAPI/Swagger Code Generator  [run configuration](https://www.jetbrains.com/help/idea/run-debug-configuration.html.md) when you run code generation for the first time for a particular file. To modify the run configuration, open `Run | Edit Configurations` and select the necessary configuration, or click ![the Run button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.gutter.run.svg) in the gutter and select Modify Run Configuration.
+
+You can configure the following common options at the top of the OpenAPI/Swagger Code Generator  run configuration:
+
+<a id="general-parameteres"></a>
+
+#### General parameteres
+
+| Item | Description |
+| --- | --- |
+| Name | Specify a name for the run configuration to quickly identify it among others when editing or running. |
+| Store as project file |     Save the file with the run configuration settings to share it with other team members. The default location is `.idea/runConfigurations`. However, if you do not want to share the `.idea` directory, you can save the configuration to any other directory within the project.                           By default, it is disabled, and IntelliJ IDEA stores run configuration settings in `.idea/workspace.xml`.    |
+
+<a id="code-generation-settings"></a>
+
+#### Code Generation Settings
+
+| Item | Description |
+| --- | --- |
+|   Output Directory   | Path to the directory for the generated files. |
+|  Code Generator  |     Type of code generator:        * OpenAPI Generator 7    * OpenAPI Generator 6    * OpenAPI Generator 5    * OpenAPI Generator 4    * Swagger Codegen 3    * Swagger Codegen 2                             |
+|   Language   | The target language of the generated code. |
+
+<a id="modify-options"></a>
+
+#### Modify options
+
+If some of the settings are hidden, click  Modify options  to show them.
+
+| Item | Description |
+| --- | --- |
+| Specification Path | Path to the OpenAPI specification. |
+| JRE | Java runtime to use for running Swagger Codegen |
+| Custom Templates Path  | Path to a directory with your [Mustache templates](https://mustache.github.io/). |
+
+<a id="generation-parameters"></a>
+
+#### Generation Parameters
+
+Provide configuration parameters depending on the target language. For more information, refer to the [swagger-codegen/README.md](https://github.com/swagger-api/swagger-codegen#customizing-the-generator).
+
+<a id="http-client"></a>
+
+## Test your OpenAPI specification in the HTTP client
+
+When working with OpenAPI Specification files, you can create HTTP requests to the specified endpoints and execute them via the built-in [HTTP client](https://www.jetbrains.com/help/idea/http-client-in-product-code-editor.html.md).
+
+<a id="create-http-request-to-endpoint"></a>
+
+Procedure: Create an HTTP request to an endpoint
+
+* In an OpenAPI specification file, click ![the Open in HTTP Client button](https://resources.jetbrains.com/help/img/idea/2026.3/swagger.icons.endpointGutter.svg) in the editor gutter next to the endpoint definition.
+
+* Alternatively, open `View | Tool Windows | Endpoints` , right-click an endpoint, and select Generate Request in HTTP Client.
+
+IntelliJ IDEA will create a new HTTP request and save it in the `generated-requests.http` [scratch file](https://www.jetbrains.com/help/idea/http-client-in-product-code-editor.html.md#creating-http-request-files).
+
+To send a request to an endpoint without saving it to a file, use the HTTP Client tab in the Endpoints tool window.
+
+IntelliJ IDEA provides completion for the request URL and for the request body (in JSON format) based on the available OpenAPI specifications. This applies not only to local, but also to remote specifications ([add them in the IDE settings](#remote-spec) to enable completion).
+
+![Body completion](https://resources.jetbrains.com/help/img/idea/2026.3/openapi_body_completion.animated.gif)
+
+<a id="rename-endpoint-and-its-usages"></a>
+
+Procedure: Rename an endpoint and its usages
+
+Use the [Rename refactoring](https://www.jetbrains.com/help/idea/rename-refactorings.html.md) to rename the defined endpoint and its usages in HTTP requests simultaneously.
+
+1. Do any of the following:
+
+* In an OpenAPI specification file, place the caret at the endpoint's definition you want to rename.
+
+* In an HTTP request file, place the caret at the URL path segment you want to rename.
+
+2. Select `Refactor | Rename` from the main menu or the context menu, or press [Rename… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "RenameElement").
+
+3. In the Rename dialog that opens, specify the new endpoint's name.
+
+4. Preview and apply changes.
+
+IntelliJ IDEA will rename the endpoint and its usages.
+

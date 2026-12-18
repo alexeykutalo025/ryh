@@ -1,0 +1,311 @@
+# CoffeeScript
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> Required plugins:
+>
+>
+>
+> `CoffeeScript`, `File Watchers` -    install the plugins on the Settings | Plugins page.     The plugins are available only in IntelliJ IDEA with the Ultimate subscription.
+
+With IntelliJ IDEA, you can use [CoffeeScript](http://coffeescript.org/) that compiles into JavaScript. IntelliJ IDEA recognizes `*.coffee` files and marks them with ![the CoffeeScript icon](https://resources.jetbrains.com/help/img/idea/2026.3/coffeescript.org.coffeescript.images.coffeescript.svg). You can set breakpoints directly in your CoffeeScript code, and IntelliJ IDEA recognizes them using source maps generated during compilation.
+
+IntelliJ IDEA helps you write CoffeeScript code by suggesting completion for keywords, labels, variables, parameters and functions. You can jump from a symbol to its declaration  [Go to Declaration or Usages shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoDeclaration") or implementation [Go to Implementation(s) shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoImplementation") as well as find any symbol by its name [Go to Symbol… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoSymbol").
+
+IntelliJ IDEA integrates with the [coffeescript](https://www.npmjs.com/package/coffeescript) compiler that translates CoffeeScript code into JavaScript. The tool also creates [source maps](http://net.tutsplus.com/tutorials/tools-and-tips/source-maps-101/) that set correspondence between lines in your CoffeeScript code and in the generated JavaScript code so that IntelliJ IDEA debugger recognizes breakpoints in your CoffeeScript code and processes them correctly.
+
+<a id="ws_coffee_before_you_start"></a>
+
+## Before you start
+
+<a id="ws_coffee_before_you_start_steps"></a>
+
+Procedure:
+
+1. Download and install [Node.js](http://nodejs.org/#download).
+
+2. Install the CoffeeScript and File Watchers plugins on the Settings | Plugins page, as described in [Installing plugins from
+JetBrains Marketplace](https://www.jetbrains.com/help/idea/managing-plugins.html.md#install_plugin_from_repo).     The plugins are available only in IntelliJ IDEA with the Ultimate subscription.
+
+> **Note:**
+> When you open a `.coffee` file without a CoffeeScript plugin installed, IntelliJ IDEA displays a pane where installing the plugin is suggested.
+>
+>
+>
+> ![Enable plugin pane](https://resources.jetbrains.com/help/img/idea/2026.3/ws_coffee_enable_plugin_pane.png)
+
+<a id="ws_coffee_compilation"></a>
+
+## Compiling CoffeeScript into JavaScript
+
+To compile your code automatically, you need to configure a [CoffeeScript File Watcher](#ws_coffee_compilation_create_fw) which will track changes to your files and run the compiler.
+
+When you open a file, IntelliJ IDEA checks whether an applicable File Watcher is available in the current project. If such File Watcher is configured but disabled, IntelliJ IDEA displays a popup that informs you about the configured File Watcher and suggests to enable it.
+
+If an applicable File Watcher is configured and enabled in the current project, IntelliJ IDEA starts the compiler automatically upon the event specified in the [New Watcher dialog](https://www.jetbrains.com/help/idea/new-watcher-dialog.html.md).
+
+* If the Auto-save edited files to trigger the watcher checkbox is selected, the File Watcher is invoked as soon as any changes are made to the source code.
+
+* If the Auto-save edited files to trigger the watcher checkbox is cleared, the File Watcher is started upon save (`File | Save All`, [Save All shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "SaveAll")) or when you move focus from IntelliJ IDEA (upon frame deactivation).
+
+Learn more from [File Watchers](https://www.jetbrains.com/help/idea/using-file-watchers.html.md).
+
+The compiler stores the generated output in a separate file. The file has the name of the source CoffeeScript file and the extension `.js` or `.js.map` depending on the compiler type. The location of the generated files is defined in the Output paths to refresh field of the [New Watcher dialog](https://www.jetbrains.com/help/idea/new-watcher-dialog.html.md). Based on this setting, IntelliJ IDEA detects the compiler output.  However, in the   Project tool window  ([ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow")) , they are shown under the source `coffee` file which is now displayed as a node.
+
+<a id="ws_coffee_installation"></a>
+
+### Install the CoffeeScript compiler
+
+Procedure:
+
+1. In your command-line shell or in the embedded Terminal ([ActivateTerminalToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateTerminalToolWindow"))  , type one of the following commands:
+
+* `npm install --global coffeescript` for global installation.
+
+* `npm install --save-dev coffeescript` to install CoffeeScript as a [development dependency](https://docs.npmjs.com/getting-started/using-a-package.json#specifying-packages). Learn more from the [CoffeeScript official website](http://coffeescript.org/#top).
+
+<a id="ws_coffee_compilation_create_fw"></a>
+
+### Create a CoffeeScript File Watcher
+
+Procedure:
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Tools | File Watchers`.
+
+2. Click ![the Add button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) or press [New… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "NewElement") and choose the CoffeeScript predefined template from the list. Your code will be translated to JavaScript and supplied with generated [source maps](http://net.tutsplus.com/tutorials/tools-and-tips/source-maps-101/).
+
+3. Proceed as described in [File Watchers](https://www.jetbrains.com/help/idea/using-file-watchers.html.md).
+
+> **Tip:**
+> You can also use the compiler from the command line or [configure it as a third-party tool](https://www.jetbrains.com/help/idea/configuring-third-party-tools.html.md).
+
+<a id="ws_coffee_compilation_example"></a>
+
+### Customize the behaviour of the compiler
+
+With IntelliJ IDEA, you can adjust the compiler by passing arguments to it just as if you were working in the command-line mode. Below is an example of customizing the default output location for the CoffeeScript compiler.
+
+Suppose, you have a project with the following folder structure:
+
+![File Watchers example of folder structure](https://resources.jetbrains.com/help/img/idea/2026.3/fileWatcherExampleImage1.png)
+
+With the default File Watcher, the generated files will be shown as children of their original files.
+
+![Default File Watcher output](https://resources.jetbrains.com/help/img/idea/2026.3/ws_coffee_example_default_fw_output.png)
+
+You can change this default location and have the generated files stored in a separate `JavaScript` folder.
+
+<a id="ws_coffescript_file_watcher_example_output_separate_folder_plain"></a>
+
+Procedure: Store all the generated files in the output JavaScript folder
+
+1. [Create a CoffeeScript File
+Watcher](#ws_coffee_compilation_create_fw).
+
+![Create a CoffeeScript File Watcher](https://resources.jetbrains.com/help/img/idea/2026.3/ws_coffee_example_create_file_watcher.png)
+
+2. In the Arguments field, type:
+
+```SHELL
+--map --compile -o $ProjectFileDir$/JavaScript $FileName$
+```
+
+3. In the Output paths to refresh field, type:
+
+```SHELL
+$ProjectFileDir$/JavaScript/$FileNameWithoutExtension$.js:$ProjectFileDir$/JavaScript/$FileNameWithoutExtension$.map:$FileNameWithoutExtension$.js.map
+```
+
+As a result, the project tree looks as follows:
+
+![Custom output, flat structure](https://resources.jetbrains.com/help/img/idea/2026.3/fileWatcherExampleImage3.png)
+
+You can also have the generated files stored in the folder structure that repeats the original structure under the `app` node.
+
+<a id="ws_coffescript_file_watcher_example_output_separate_folder_preserve_folder_structure"></a>
+
+Procedure: Preserve the original folder structure in the output folder
+
+1. Create a CoffeeScript File Watcher.
+
+2. In the Arguments field, type:
+
+```SHELL
+--map --compile -o $ProjectFileDir$/JavaScript/$FileDirRelativeToProjectRoot$ $FileName$
+```
+
+3. In the Output paths to refresh field, type:
+
+```SHELL
+$ProjectFileDir$/JavaScript/$FileDirRelativeToProjectRoot$/$FileNameWithoutExtension$.js:$ProjectFileDir$/JavaScript/$FileDirRelativeToProjectRoot$/$FileNameWithoutExtension$.map:$FileNameWithoutExtension$.js.map
+```
+
+As a result, the project tree looks as follows:
+
+![Custom output, folder structure preserved](https://resources.jetbrains.com/help/img/idea/2026.3/ws_coffee_example_custom_fw_preserve_folder_structure.png)
+
+<a id="ws_coffee_compilation_preview_results_without_running_compiler"></a>
+
+### Preview compilation results without running the compiler
+
+IntelliJ IDEA can perform static analyses of your CoffeeScript code without actually running a compiler and display the predicted compilation output in the dedicated read-only viewer.
+
+Procedure:
+
+1. Open the desired CoffeeScript file in the editor, and right-click the editor background.
+
+2. From the context menu, choose `Preview Compiled CoffeeScript File`. The preview is opened in the dedicated read-only viewer: the left pane shows the original CoffeeScript source code, and the right pane shows the JavaScript code that will be generated by the compiler when it runs.
+
+<a id="ws_coffee_running"></a>
+
+## Running CoffeeScript
+
+There are two ways to run CoffeeScript in IntelliJ IDEA:
+
+* Compile the CoffeeScript code manually and then run the output JavaScript code as if it were a Node.js application.
+
+* Run the original CoffeeScript code through the Node.js run configuration and have IntelliJ IDEA compile it on the fly.
+
+<a id="transpileManually"></a>
+
+Procedure: Compile CoffeeScript manually and run the generated JavaScript code
+
+1. [Compile the CoffeeScript code into Javascript](#ws_coffee_compilation).
+
+2. [Start creating a Node.js run configuration](https://www.jetbrains.com/help/idea/running-and-debugging-node-js.html.md#Node.js_run) with the following mandatory settings:
+
+1.
+
+The Node.js engine to use. By default, the field shows the path to the runtime specified on the [JavaScript Runtime](https://www.jetbrains.com/help/idea/javascript-runtime.html.md) page during Node.js configuration.
+
+2.
+
+In the Working directory field, specify the location of the files referenced from the starting CoffeeScript file to run, for example, includes. If this file does not reference any other files, just leave the field empty.
+
+3.
+
+In the Path to Node App JS File field, specify the full path to the JavaScript file that was generated from the original CoffeeScript file during the compilation.
+
+3. Save the configuration and click Run  in the dialog.
+
+Alternatively,   select the newly created run configuration from the list on the main toolbar and click ![the Run button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.run.svg).
+
+4. Proceed as while [running a Node.js application](https://www.jetbrains.com/help/idea/running-and-debugging-node-js.html.md#running) .
+
+<a id="transpileOnTheFly"></a>
+
+Procedure: Compile CoffeeScript on the fly during run
+
+1. This mode requires that the `register.js` file, which is a part of the `coffeescript` package, is located inside your project. Therefore, make sure you have the `coffeescript` package installed locally as described in [Install the CoffeeScript
+compiler](#ws_coffee_installation).
+
+2. Open the starting CoffeeScript file in the editor or select in the   Project tool window  ([ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow"))  and choose `Run <CoffeeScript_file_name>` from the context menu. IntelliJ IDEA runs the file with the automatically generated run/debug configuration.
+
+Alternatively, select `Create <CoffeeScript_file_name>` from the context menu and check the following mandatory settings in the [Run/Debug Configuration: Node.js](https://www.jetbrains.com/help/idea/run-debug-configuration-node-js.html.md) dialog that opens:
+
+1.
+
+The Node.js runtime to use. Select the relevant runtime configuration or create a new one. By default, the field shows the path to the runtime specified on the [JavaScript Runtime](https://www.jetbrains.com/help/idea/javascript-runtime.html.md) page during Node.js configuration.
+
+For Linux and macOS, this setting is overridden by the Node.js from the path to the CoffeeScript compiler executable file.
+
+2.
+
+In the Node parameters field, type `--require coffeescript/register`.
+
+3.
+
+In the Working directory field,  specify the [working directory](http://en.wikipedia.org/wiki/Working_directory) of the application.   By default, the field shows the project root folder.
+
+4.
+
+In the File field, specify the full path to the CoffeeScript file to run.
+
+3. Save the configuration and click ![the Run button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.run.svg) on the toolbar.
+
+Alternatively,   select the newly created run configuration from the list on the main toolbar and click ![the Run button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.run.svg).
+
+4. Proceed as while [running a Node.js application](https://www.jetbrains.com/help/idea/running-and-debugging-node-js.html.md#running) .
+
+## Debugging CoffeeScript
+
+To debug CoffeeScript in IntelliJ IDEA, you need source maps generated in addition to the JavaScript code. [Source maps](http://net.tutsplus.com/tutorials/tools-and-tips/source-maps-101/) set correspondence between lines in your CoffeeScript code and in the generated JavaScript code, otherwise your breakpoints will not be recognised and processed correctly. JavaScript and source maps are generated by compiling the CoffeeScript code manually using the File Watcher of the type CoffeeScript. After that you can debug the output JavaScript code as if it were a Node.js application.
+
+> **Note:**
+> Debugging of JavaScript code is only supported in [Google Chrome](http://www.google.com/chrome/) and in other [Chromium-based browsers](https://www.chromium.org/).
+
+Debugging CoffeeScript is supported only in the local mode. This means that IntelliJ IDEA itself starts the Node.js engine and the target application according to a run configuration and gets full control over the session.
+
+For more information about debugging Node.js applications, refer to [Running and debugging Node.js](https://www.jetbrains.com/help/idea/running-and-debugging-node-js.html.md).
+
+<a id="ws_coffee_debug"></a>
+
+Procedure: Debug CoffeeScript code
+
+1. Set the [breakpoints](https://www.jetbrains.com/help/idea/using-breakpoints.html.md) in the CoffeeScript code where necessary.
+
+2. [Compile the CoffeeScript code into Javascript](#ws_coffee_compilation_create_fw) using the File Watcher of the type CoffeeScript.
+
+3. [Start creating a Node.js run configuration](https://www.jetbrains.com/help/idea/running-and-debugging-node-js.html.md#Node.js_run)  with the following mandatory settings:
+
+1.
+
+The Node.js engine to use. By default, the field shows the path to the runtime specified on the [JavaScript Runtime](https://www.jetbrains.com/help/idea/javascript-runtime.html.md) page during Node.js configuration.
+
+2.
+
+In the Working directory field, specify the location of the files referenced from the starting CoffeeScript file to run, for example, includes. If this file does not reference any other files, just leave the field empty.
+
+3.
+
+In the Path to Node App JS File field, specify the full path to the JavaScript file that was generated from the original CoffeeScript file during the compilation.
+
+4. Save the configuration and click ![the Debug button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.debug.svg) on the toolbar.
+
+5. Proceed as when [starting the debugger
+together
+with a Node.js application locally](https://www.jetbrains.com/help/idea/running-and-debugging-node-js.html.md#debugLocal).
+
+<a id="ws_coffee_refactoring"></a>
+
+## Refactoring CoffeeScript
+
+In the CoffeeScript context, IntelliJ IDEA supports copying, renaming, moving, and safe deleting of files and folders, learn more from [Code refactoring](https://www.jetbrains.com/help/idea/refactoring-source-code.html.md).
+
+<a id="ws_coffee_refactoring_steps"></a>
+
+Procedure:
+
+* To copy, rename, move, or delete safely a file or a folder, select it in the Project tool window and then select the relevant action from the context menu.
+
+![Refactoring CoffeeScript - invoke actions from the Project tool window](https://resources.jetbrains.com/help/img/idea/2026.3/ws_coffee_refactoring_steps_project_tw.png)
+
+* To move or copy a file, open it in the editor and then select `Refactor | Copy File` or `Refactor | Copy File` from the context menu.
+
+![Refactoring CoffeeScript - invoke actions from the editor](https://resources.jetbrains.com/help/img/idea/2026.3/ws_coffee_refactoring_steps_editor.png)
+
+<a id="ws_cs_syntax_highlighting"></a>
+
+## Configuring syntax highlighting
+
+You can configure CoffeeScript-aware syntax highlighting according to your preferences and habits.
+
+<a id="ws_configure_syntax_highlighting_procedure"></a>
+
+Procedure:
+
+1. In the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")), go to `Editor | Color Scheme | CoffeeScript`.
+
+2. Select the color scheme, accept the highlighting settings inherited from the defaults or customize them as described in [Colors and fonts](https://www.jetbrains.com/help/idea/configuring-colors-and-fonts.html.md).
+
+## See also
+
+### External Links
+
+[http://coffeescript.org/](http://coffeescript.org/)
+
+### Language and Framework-Specific Guidelines
+
+[JavaScript](https://www.jetbrains.com/help/idea/javascript-specific-guidelines.html.md)  [Node.js](https://www.jetbrains.com/help/idea/developing-node-js-applications.html.md)
+

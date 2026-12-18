@@ -1,0 +1,304 @@
+# Selenium
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **Note:**
+> Selenium support in IntelliJ IDEA is provided by the [Test Automation](https://plugins.jetbrains.com/plugin/20175-test-automation) plugin, and most of the features described in this section rely on it. However, basic functionality like running and debugging Selenium tests works without the plugin.
+
+![](https://resources.jetbrains.com/help/img/idea/2026.3/aqua-plugin.icons.selenium.svg) [Selenium](https://www.selenium.dev/) is a widely used open-source testing framework for automating web browser interactions. The framework supports various web browsers and platforms, making it versatile for comprehensive web application testing.
+
+Selenium support allows you to create a dedicated project for automated tests in Java, Kotlin, Groovy, and Python. You can choose Maven or Gradle for dependency management. To manage test cases, you can select [TestNG](https://www.jetbrains.com/help/idea/testng.html.md) or [JUnit](https://www.jetbrains.com/help/idea/junit.html.md).
+
+<a id="create-selenium-project"></a>
+
+## Create a new Selenium project
+
+Selenium:
+
+<a id="create_selenium_project"></a>
+
+Procedure:
+
+1. In the main menu, go to `File | New | Project`.
+
+2. From the list on the left, select Selenium.
+
+![Creating a new Selenium project](https://resources.jetbrains.com/help/img/idea/2026.3/selenium-new-project.png)
+
+3. Name the new project and change its location if necessary.
+
+4. (Optional) Enable the Create Git repository  option to place the new project under version control. If you do not want to do it now, you can do it later at any time.
+
+5. Select the Language that you want to use.
+
+6. Select the build system that you want to use in your project: [Maven](https://www.jetbrains.com/help/idea/maven-support.html.md) or [Gradle](https://www.jetbrains.com/help/idea/gradle.html.md).
+
+7. Select the test framework that you want to use for test cases management: [JUnit](https://www.jetbrains.com/help/idea/junit.html.md) or [TestNG](https://www.jetbrains.com/help/idea/testng.html.md).
+
+8. (Optional) Modify the Group and Artifact parameters.
+
+9. From the JDK  list, select the [JDK](https://www.jetbrains.com/help/idea/sdk.html.md#jdk) that you want to use in your project.
+
+* If the JDK is installed on your computer, but not defined in the IDE, select ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.nodes.jdk.png) Add JDK from Disk… and specify the path to the JDK home directory.
+
+* If you don't have the necessary JDK on your computer, select ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.download.svg) Download JDK .
+
+10. (Optional) Enable the Add sample code  parameter.
+
+11. Click Next.
+
+12. Select the Selenium version that you want to use and add the required dependencies.
+
+![Adding dependencies](https://resources.jetbrains.com/help/img/idea/2026.3/selenium_new_project_dependencies.png)
+
+13. Click Create.
+
+Selenium with Pytest:
+
+<a id="create_selenium_with_pytest_project"></a>
+
+Procedure:
+
+> **Note:**
+> The Selenium with Pytest project can be created only if the [Python plugin](https://plugins.jetbrains.com/plugin/631-python) is [installed and enabled](https://www.jetbrains.com/help/idea/managing-plugins.html.md).
+
+1. Click `File | New | Project` from the main menu. Alternatively, on the Home screen, click `New | Project`.
+
+2. From the list on the left, select Selenium with Pytest.
+
+![Creating a new Selenium with Pytest project](https://resources.jetbrains.com/help/img/idea/2026.3/ij_selenium_pytest_virtualenv.png)
+
+3. Name the new project and change its location if necessary.
+
+4. (Optional) Enable the Create Git repository option to place the new project under version control. If you do not want to do it now, you can do it later at any time.
+
+5. Select whether you want to create a new or use an existing Environment and configure the corresponding settings.
+
+New:
+
+Virtualenv:
+
+![Creating a new Selenium with Pytest project](https://resources.jetbrains.com/help/img/idea/2026.3/ij_selenium_pytest_virtualenv.png)
+
+* Select the base interpreter from the list, or click ![Choose the base interpreter](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.inline.browse.svg) and find the Python executable in your file system.
+
+* Specify the location of the new virtual environment in the Location field, or click ![Virtual environment location](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.inline.browse.svg) and browse for the location in your file system. The directory for the new virtual environment should be empty.
+
+* Select the Inherit packages from base interpreter checkbox if you want all packages installed in the global Python on your machine to be added to the virtual environment you're going to create. This checkbox corresponds to the `--system-site-packages` option of the [virtualenv](http://www.virtualenv.org/en/latest/index.html) tool.
+
+For more information, refer to the [PyCharm documentation](https://www.jetbrains.com/help/pycharm/creating-virtual-environment.html).
+
+Conda:
+
+![Configure a new Conda environment](https://resources.jetbrains.com/help/img/idea/2026.3/ij_selenium_pytest_conda.png)
+
+* Specify the location of the new conda environment in the Location field, or click ![Browse...](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.inline.browse.svg) and browse for the location in your file system. The directory for the new conda environment should be empty.
+
+* Select the Python version from the list.
+
+* IntelliJ IDEA will detect a conda installation. If IntelliJ IDEA did not detect the installation automatically, specify the location of the conda executable, or click ![Conda executable location](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.inline.browse.svg) to browse for it.
+
+For more information, refer to the [PyCharm documentation](https://www.jetbrains.com/help/pycharm/conda-support-creating-conda-virtual-environment.html).
+
+Pipenv:
+
+![Configure a new Pipenv environment](https://resources.jetbrains.com/help/img/idea/2026.3/ij_selenium_pytest_pipenv.png)
+
+* Select the base interpreter from the list, or click ![Browse...](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.inline.browse.svg) and find the Python executable in your file system.
+
+* If you have added the base binary directory to your `PATH` environmental variable, you do not need to set any additional options: the path to the pipenv executable will be autodetected. If IntelliJ IDEA does not detect the pipenv executable, click Install Pipenv to allow IntelliJ IDEA to install it for you automatically. Alternatively, follow the pipenv installation procedure to discover the executable path and then specify it in the dialog.
+
+For more information, refer to the [PyCharm documentation](https://www.jetbrains.com/help/pycharm/pipenv.html).
+
+Poetry:
+
+![Configure a new Poetry environment](https://resources.jetbrains.com/help/img/idea/2026.3/ij_selenium_pytest_poetry.png)
+
+* Select the base interpreter from the list or click ![Browse...](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.inline.browse.svg) and find the Python executable in your file system.
+
+For more information, refer to the [PyCharm documentation](https://www.jetbrains.com/help/pycharm/poetry.html).
+
+Existing:
+
+![Configure an existing environment](https://resources.jetbrains.com/help/img/idea/2026.3/ij_selenium_pytest_existing_env.png)
+
+* Select the interpreter from the list. If there are no available interpreters, click Add Interpreter and configure one according to your needs.
+
+6. Click Create.
+
+A new project is created according to the options that you have selected.
+
+<a id="add_elements_to_code"></a>
+
+## Add elements to code
+
+Procedure:
+
+1. Open the file where you want to add an element.
+
+2. Click ![the Web Inspector button](https://resources.jetbrains.com/help/img/idea/2026.3/aqua-plugin.icons.webInspector%4020x20.svg) on the right-hand sidebar to open the Web Inspector toolbar window.
+
+3. Specify the URL of the page in the address bar.
+
+![Address bar controls](https://resources.jetbrains.com/help/img/idea/2026.3/aqua_address_bar_controls.png)
+
+4. Click ![The Select Element in Page button](https://resources.jetbrains.com/help/img/idea/2026.3/aqua-plugin.icons.browser.expui.selectWeb.svg) and select the element that you want to add in the Web Inspector.
+
+![Select element in page](https://resources.jetbrains.com/help/img/idea/2026.3/aqua_select_element_in_page.png)
+
+5. Once the element is selected, click ![Add Element to Code](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) to add the element to the code.
+
+![The Add Element to Code button](https://resources.jetbrains.com/help/img/idea/2026.3/aqua_add_element_to_code.png)
+
+To add a specific type of the selector (ID, Name, Tag with classes, and so on), click ![Add Element to Code By](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.chevronDownLarge.svg) and select the required option.
+
+![Add elements to code by](https://resources.jetbrains.com/help/img/idea/2026.3/aqua_add_elements_to_code_by.png)
+
+If you want to switch specifically between CSS and XPath locators, click ![](https://resources.jetbrains.com/help/img/idea/2026.3/aqua-plugin.icons.locators.expui.css.svg) and select the required locator type.
+
+![Select locator type](https://resources.jetbrains.com/help/img/idea/2026.3/aqua_locator_type_switcher.png)
+
+As a result, a piece of code is generated and added to the code editor.
+
+<a id="run_tests"></a>
+
+## Run tests
+
+Procedure:
+
+* To run your tests, click the ![the Run button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.gutter.run.svg) gutter icon next to the test class or test method, then select the Run option from the list.
+
+![Run tests](https://resources.jetbrains.com/help/img/idea/2026.3/aqua_run_tests.png)
+
+Alternatively, place the caret at the test class to run all tests in that class, or at the test method, and press [Run context configuration shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "RunClass").
+
+You can run tests in a more customizable way using the run/debug configurations. For more information, refer to [Run tests](https://www.jetbrains.com/help/idea/performing-tests.html.md).
+
+<a id="review_test_results"></a>
+
+## Review test results
+
+When the tests finish running, the results are displayed on the Test Runner tab of the Run tool window. On this tab, you can rerun tests, export and import test results, see how much time it took to run each test, and perform other actions.
+
+![Test results shown on the Test Runner tab of the Run tool window](https://resources.jetbrains.com/help/img/idea/2026.3/aqua_selenium_review_tests.png)
+
+For more information, refer to [Explore test results](https://www.jetbrains.com/help/idea/viewing-and-exploring-test-results.html.md).
+
+<a id="debug_tests"></a>
+
+## Debug tests
+
+In general, the debugging procedure includes the following steps:
+
+1.  Set breakpoints for the lines of code where the execution must be suspended.
+
+2.  Run your code in debug mode.
+
+3.  Use the Debug tool window to analyze the code and locate potential issues.
+
+4.  Fix the issues.
+
+To reproduce these steps in the IDE, do the following:
+
+Procedure:
+
+1. In the gutter, hover over the executable line of code where you want to suspend the execution and click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.breakpoints.breakpoint.svg).
+
+![Set a breakpoint](https://resources.jetbrains.com/help/img/idea/2026.3/aqua_selenium_set_breakpoints.png)
+
+2. Click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.run.run.svg) in the gutter and select Debug. This starts the debugger session and runs your code.
+
+![Start the debug session](https://resources.jetbrains.com/help/img/idea/2026.3/aqua_run_tests.png)
+
+3. Once the program hits the breakpoint, the execution becomes suspended, and you can review the results of the debugger session on the Debug tool window.
+
+![Debug tool window overview](https://resources.jetbrains.com/help/img/idea/2026.3/aqua_selenium_debug_tool_window.png)
+
+For more information on debugging, refer to [Debug code](https://www.jetbrains.com/help/idea/debugging-code.html.md).
+
+<a id="modify_run_debug_config"></a>
+
+## Modify a run/debug configuration
+
+If you want to modify the startup properties for your tests, edit the run/debug configuration:
+
+<a id="modify_run_debug_config_steps"></a>
+
+Procedure:
+
+1. Click the current configuration in the run/debug configuration switcher and select the Edit Configurations… option.
+
+![Select the run/debug configuration](https://resources.jetbrains.com/help/img/idea/2026.3/aqua_selenium_edit_run_debug_config.png)
+
+2. In the Run/Debug Configurations dialog, select the configuration that you want to edit.
+
+3. Configure the required startup properties.
+
+![Configure startup properties](https://resources.jetbrains.com/help/img/idea/2026.3/aqua_selenium_run_debug_config_1.png)
+
+4. Apply changes and click OK.
+
+For more information on run/debug configurations, refer to [Run/debug configurations](https://www.jetbrains.com/help/idea/run-debug-configuration.html.md).
+
+<a id="customize_template"></a>
+
+## Customize the locator template
+
+If you want to customize how selected elements are added to your code, you can modify the template:
+
+Procedure:
+
+1. Click the framework name on the Status bar. The UI Automation Framework menu opens.
+
+![Customize template](https://resources.jetbrains.com/help/img/idea/2026.3/aqua_customize_template.png)
+
+2. Select the Customize Template option.
+
+3. In the File and Code Templates dialog, select the required framework from the list.
+
+![The File and Code Templates dialog](https://resources.jetbrains.com/help/img/idea/2026.3/aqua_selenium_locator_template.png)
+
+4. Rewrite the code generation algorithms for the web element locator.
+
+> **Tip:**
+> [Apache Velocity](https://velocity.apache.org/) template language is used.
+
+5. Click OK to save changes.
+
+As a result, the locators will be added to the code according to the updated code generation algorithms.
+
+<a id="selenoid-cross-browser-testing"></a>
+
+## Use Selenoid for cross-browser testing
+
+![](https://resources.jetbrains.com/help/img/idea/2026.3/aqua-plugin.icons.selenoid.svg) [Selenoid](https://aerokube.com/selenoid/latest/) is an implementation of the Selenium hub for Docker, which allows you to execute automated tests on web browsers running in Docker containers. For each test, Selenoid creates a container with the specified web browser, environment, and settings.
+
+<a id="run-on-docker"></a>
+
+Procedure: Run Selenoid on Docker
+
+> **Note:**
+> For this feature to work, you have to configure Docker in your IDE first. For additional information, refer to [Docker](https://www.jetbrains.com/help/idea/docker.html.md).
+
+1. Open the `browsers.json` file in the editor.
+
+2. On the panel above the editor, click Launch.
+
+![Running Selenoid on Docker](https://resources.jetbrains.com/help/img/idea/2026.3/run-on-docker.png)
+
+The IDE will pull all the required containers with the browsers, and run the main Selenoid container to manage them.
+
+There are additional options available in the Selenoid [run configuration](https://www.jetbrains.com/help/idea/run-debug-configuration.html.md) settings, such as output destination folders for logs and videos. To access these options, click Configure on the pane above the editor when the `browsers.json` file is opened.
+
+For the detailed description of the options, refer to [Docker run configurations](https://www.jetbrains.com/help/idea/docker-run-configurations.html.md).
+
+## See also
+
+### Procedures
+
+[Docker](https://www.jetbrains.com/help/idea/docker.html.md)
+
+### External Links
+
+[Selenium](https://www.selenium.dev/) [Aerokube Selenoid](https://aerokube.com/selenoid/)
+

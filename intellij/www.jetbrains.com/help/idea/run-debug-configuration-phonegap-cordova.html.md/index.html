@@ -1,0 +1,83 @@
+# Run/Debug Configuration: Cordova
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> Required plugins:
+>
+>
+>
+> `JavaScript and TypeScript` -       the plugin is available only in IntelliJ IDEA with the Ultimate subscription, where it is enabled by default.
+>
+>
+>
+> `Cordova` -    install the plugin on the Settings | Plugins page.
+
+Create: `Run | Edit Configurations |` ![Add New Configuration](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) `| Cordova`
+
+Use this dialog to create configurations for running and debugging applications developed through integration with the help of [PhoneGap](http://phonegap.com/) and [Apache Cordova](http://cordova.apache.org/) frameworks and intended for running on various mobile platforms, including [Android](http://cordova.apache.org/).
+
+## Before you start
+
+Install the PhoneGap/Cordova plugin in `Settings | Plugins` as described in [Installing plugins from JetBrains Marketplace](https://www.jetbrains.com/help/idea/managing-plugins.html.md#install_plugin_from_repo).
+
+<a id="run_config_cordova_specific_config_settings"></a>
+
+## PhoneGap or Cordova-specific configuration settings
+
+| Item | Description |
+| --- | --- |
+|  Cordova executable  |    In this field,  specify the location of the executable file `phonegap`, `phonegap.cmd`, `cordova` or `cordova.cmd`, depending on your operating system and the selected framework.      |
+|  Cordova working directory  |    In this field,  specify the folder where the application files to run are stored.      |
+|  Command  |    From this drop-down list,  choose the command to run. The contents of the list, depend on the actually used framework, namely, on the executable file specified in the Cordova executable field. The available options are:     * For PhoneGap: * emulate * run * prepare * serve * remote build * remote run See [PhoneGap CLI](https://www.npmjs.org/package/phonegap) for a list of PhoneGap-specific commands with descriptions.    * For Cordova: * emulate * run * prepare * serve See [Cordova CLI](https://www.npmjs.org/package/cordova) for a list of Cordova-specific commands with descriptions.        |
+|  Platform  |    From this drop-down list, choose the platform for which the application is intended.      The available options are:       * Android    * iOS To emulate this platform, install the [ios-sim](https://github.com/ios-control/ios-sim) and [ios-deploy](https://github.com/ios-control/ios-deploy) command-line tools globally. Open your command-line shell or the embedded Terminal ([ActivateTerminalToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateTerminalToolWindow")) and type: `npm install -g ios-sim` `npm install -g ios-deploy`    * browser    * amazon-fireos    * firefoxos    * blackberry10    * ubuntu    * wp8    * windows    * windows8      Learn more about targeted platforms from the [Platform Guides](http://docs.phonegap.com/en/edge/guide_platforms_index.md.html#Platform%20Guides).      |
+|  Specify Target  |    Select this checkbox to appoint an Android physical or virtual device to run the application on and select the required device from the drop-down list.        The list shows all the virtual and physical devices that are currently configured on your machine. Learn more about setting up emulators from the [Cordova official website](https://cordova.apache.org/docs/en/8.x/guide/platforms/android/index.html#setting-up-an-emulator).       If IntelliJ IDEA displays the following error message: Cannot detect ios-sim in path, make sure you have installed the `ios-sim`, refer to [Before             you start](https://www.jetbrains.com/help/idea/using-phonegap-cordova.html.md#ws_cordova_before_you_start_install_ios-sim).      |
+
+<a id="common"></a>
+
+## Common settings
+
+When you edit a run configuration (but not a run configuration template), you can specify the following options:
+
+| Item | Description |
+| --- | --- |
+| Name | Specify a name for the run configuration to quickly identify it among others when editing or running. |
+|  Allow multiple instances |    Allow running multiple instances of this run configuration in parallel.                           By default, it is disabled, and when you start this configuration while another instance is still running, IntelliJ IDEA suggests stopping the running instance and starting another one. This is helpful when a run configuration consumes a lot of resources and there is no good reason to run multiple instances.     |
+| Store as project file |     Save the file with the run configuration settings to share it with other team members. The default location is `.idea/runConfigurations`. However, if you do not want to share the `.idea` directory, you can save the configuration to any other directory within the project.                           By default, it is disabled, and IntelliJ IDEA stores run configuration settings in `.idea/workspace.xml`.    |
+
+<a id="toolbar"></a>
+
+## Toolbar
+
+The tree view of run/debug configurations has a toolbar that helps you manage configurations available in your project as well as adjust default configurations templates.
+
+| Item | Shortcut | Description |
+| --- | --- | --- |
+| ![the Add button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) | [New… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "NewElement") | Create a run/debug configuration. |
+| ![the Remove button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.remove.svg) | [Safe Delete… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "SafeDelete") |  Delete the selected run/debug configuration. Note that you cannot delete default configurations.  |
+|  ![Copy](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.copy.svg)  |  [Duplicate Line or Selection shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorDuplicate")  |  Create a copy of the selected run/debug configuration. Note that you create copies of default configurations.  |
+| ![Save configuration](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.save.svg) |  | The button is displayed only when you select a temporary configuration. Click this button to save a temporary configuration as permanent.  |
+|  ![Move into new folder / Create new folder](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.actions.newFolder.svg)  |  |     Move into new folder / Create new folder. You can group run/debug configurations by [placing them into folders](https://www.jetbrains.com/help/idea/run-debug-configuration.html.md#config-folders).       To create a folder, select the configurations within a category, click ![Folder](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.nodes.folder.svg), and specify the folder name. If only a category is in focus, an empty folder is created.       Then, to move a configuration into a folder, between the folders or out of a folder, use drag or ![Move Up](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.moveUp.svg) and ![Move Down](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.moveDown.svg) buttons.       To remove grouping, select a folder and click ![Remove Configuration](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.remove.svg).     |
+|  ![Sort configurations](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.objectBrowser.sortAlphabetically.svg)  |  |   Click this button to sort configurations in the alphabetical order.  |
+
+<a id="run_config_before_launch"></a>
+
+## Before launch
+
+In this area, you can specify tasks to be performed before starting the selected run/debug configuration. The tasks are performed in the order they appear in the list.
+
+| Item | Shortcut | Description |
+| --- | --- | --- |
+| ![the Add button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) | [New… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "NewElement") |    Click this icon to add one of the following available tasks:       * Launch Web Browser: select this option to have a browser started. In the dialog that opens, select the type of the browser and provide the start URL. Also, specify if you want the browser be launched with JavaScript debugger.    * Run External tool: select to run an external application. In the dialog that opens, select one or multiple applications you want to run. If it is not defined in IntelliJ IDEA yet, add its definition. For more information, refer to [External tools](https://www.jetbrains.com/help/idea/configuring-third-party-tools.html.md) and [External tools settings](https://www.jetbrains.com/help/idea/settings-tools-external-tools.html.md).    * Run Another Configuration: select to execute another run/debug configuration and wait until it finishes before starting the current configuration. If you want to run several configurations in parallel, use a [compound run/debug configuration](https://www.jetbrains.com/help/idea/run-debug-multiple.html.md#compound-configs) .    * Build: select to compile the specified module. The [Build Module command](https://www.jetbrains.com/help/idea/compiling-applications.html.md#compile_module) will be executed. If an error occurs during compilation, IntelliJ IDEA won't attempt to start the run/debug configuration.    * Build Project: select to compile the entire project. The [Build Project command](https://www.jetbrains.com/help/idea/compiling-applications.html.md#compile_module) will be executed. If an error occurs during compilation, IntelliJ IDEA won't attempt to start the run/debug configuration.    * Build, no error check: the same as the Build option, but IntelliJ IDEA will try to start the run/debug configuration irrespective of the compilation results.    * Build Artifacts: select this option to build an [artifact](https://www.jetbrains.com/help/idea/working-with-artifacts.html.md) or artifacts. In the dialog that opens, select the artifact or artifacts that should be built.    * Run Remote External tool: adds a [remote SSH external tool](https://www.jetbrains.com/help/idea/settings-tools-remote-ssh-external-tools.html.md).    * Run Grunt task: select this option to run a Grunt task. In the Grunt task dialog that opens, specify the `Gruntfile.js` where the required task is defined, select the task to execute, and specify the arguments to pass to the Grunt tool. Specify the location of the Node.js runtime, the parameters to pass to it, and the path to the grunt-cli package.    * Run Gulp task: select this option to run a Gulp task. In the Gulp task dialog that opens, specify the `Gulpfile.js` where the required task is defined, select the task to execute, and specify the arguments to pass to the Gulp tool. Specify the location of the Node.js runtime, the parameters to pass to it, and the path to the gulp package.    * Run Maven Goal: select this option to [run a Maven goal](https://www.jetbrains.com/help/idea/work-with-maven-goals.html.md). In the dialog that opens, select the goal to be run.    * Run npm Script: select this option to execute an npm script. In the NPM Script dialog that opens, specify the npm run/debug configuration settings.    * Compile TypeScript: select to run the built-in TypeScript compiler and thus make sure that all the changes you made to your TypeScript code are reflected in the generated JavaScript files. In the TypeScript Compile Settings dialog that opens, select or clear the Check errors checkbox to configure the behaviour of the compiler in case any errors are detected: * If the Check errors checkbox is selected, the compiler will show all the errors and the run configuration will not start. * If the Check errors checkbox is cleared, the compiler will show all the detected errors but the run configuration still will be launched.    * Init Cordova Platform: select this option to [add the target platform](https://cordova.apache.org/docs/en/3.1.0/guide/cli/#add-platforms). By default, the task is already added.    * Generate CoffeeScript Source Maps: select this option to generate the source maps for your [CoffeeScript](https://www.jetbrains.com/help/idea/coffeescript.html.md) sources. In the dialog that opens, specify where your CoffeeScript source files are located.    * Run Rake task: add a Rake task to be executed prior to running or debugging. To choose a Rake task, click the browse button ![the Browse button](https://resources.jetbrains.com/help/img/idea/2026.3/app.general.ellipsis.svg), and select the desired task from the list of available tasks. Note that [code completion](https://www.jetbrains.com/help/idea/auto-completing-code.html.md) is available here. ![Code completion for the Rake tasks](https://resources.jetbrains.com/help/img/idea/2026.3/runConfigRakeTask.png)    * Run JRuby compiler: choose this option to execute JRuby compiler with the specified target path, compiler process heap size, and command line parameters (if any).    |
+| ![the Remove button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.remove.svg) | [Safe Delete… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "SafeDelete") |  Click this icon to remove the selected task from the list.  |
+|  ![Edit](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.edit.svg)  |  [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEnter")  | Click this icon to edit the selected task. Make the necessary changes in the dialog that opens.  |
+|     ![Method up](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.moveUp.svg)       ![Method down](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.moveDown.svg)     |     [Previous Method shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "MethodUp")       [Next Method shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "MethodDown")     | Click these icons to move the selected task one line up or down in the list. The tasks are performed in the order that they appear in the list.  |
+| Show this page |  | Select this checkbox to show the run/debug configuration settings prior to actually starting the run/debug configuration.  |
+| Activate tool window |  |      By default this checkbox is selected and the [Run](https://www.jetbrains.com/help/idea/run-tool-window.html.md) or the [Debug](https://www.jetbrains.com/help/idea/debug-tool-window.html.md) tool window opens when you start the run/debug configuration.       Otherwise, if the checkbox is cleared, the tool window is hidden. However, when the configuration is running, you can open the corresponding tool window for it yourself by pressing [Run shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateRunToolWindow") or [Debug shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateDebugToolWindow").       |
+
+## See also
+
+### Procedures
+
+[PhoneGap and Cordova](https://www.jetbrains.com/help/idea/using-phonegap-cordova.html.md)
+

@@ -1,0 +1,128 @@
+# File templates
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> Configure: open settings by pressing [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") and navigate to `Editor | File and Code Templates`.
+
+File templates are specifications of the default contents for new files that you create using the `File | New` menu or the New section of the context menu in the Project tree.
+
+Depending on the type of file you are creating, templates provide initial code and formatting expected in all files of that type (according to industry or language standards, your corporate policy, or for other reasons). For example, this can be boilerplate code, meta information about the author, and so on.
+
+IntelliJ IDEA provides predefined templates for all supported file types suggested when you create a new file.  The set of suggested file types depends on the module and configuration, as well as the properties of your current location in the Project tool window. For example, IntelliJ IDEA will not suggest creating    a Java class file outside of the Java source or test directories. For more information, refer to [Content roots](https://www.jetbrains.com/help/idea/content-roots.html.md).
+
+For example, if you right-click a directory in the Project tool window and select New (or press [New… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "NewElement")), you will see a list of files that you can create in this context. These files have corresponding file templates configured in the settings.
+
+![List of file templates when creating a new file](https://resources.jetbrains.com/help/img/idea/2026.3/file-templates-example.png)
+
+<a id="file-templates-settings"></a>
+
+Procedure: Manage and configure file templates
+
+* Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Editor | File and Code Templates`.
+
+For more information, refer to [File and Code Templates](https://www.jetbrains.com/help/idea/settings-file-and-code-templates.html.md).
+
+By default, the list of templates contains only predefined templates provided by IntelliJ IDEA. Some of them are internal, which means they cannot be deleted or renamed. IntelliJ IDEA shows the names of internal templates in bold. The names of templates that you modified, as well as custom templates that you created manually, are shown in blue.
+
+The following procedures describe how to create file templates. Similar procedures can be used for creating [include templates](https://www.jetbrains.com/help/idea/parse-directive.html.md).
+
+<a id="create-new-template"></a>
+
+Procedure: Create a new file template
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Editor | File and Code Templates`.
+
+2. Using the Scheme list, select the scope to which the file template applies:
+
+* Default: file templates created at the IDE level. These templates are available in all projects that you open with the current IDE instance. Use them as your personal templates that you prefer regardless of the specific project. IntelliJ IDEA stores global templates in the [IDE configuration directory](https://www.jetbrains.com/help/idea/directories-used-by-the-ide-to-store-settings-caches-plugins-and-logs.html.md#config-directory) under `fileTemplates`.
+
+* Project: file templates specific for the current project. These templates are available to everyone who works on this project. IntelliJ IDEA stores template bodies in `.idea/fileTemplates` and template settings in `.idea/file.template.settings.xml` in the project directory.
+
+3. On the Files tab, click ![the Create Template button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) and specify the template name, file extension, name of the resulting file, and body of the template.
+
+4. Apply the changes and close the dialog.
+
+<a id="copy-existing-template"></a>
+
+Procedure: Copy an existing file template
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Editor | File and Code Templates`.
+
+2. On the Files tab, click ![the Copy Template button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.copy.svg) and modify the name, file extension, and body of the template as necessary.
+
+3. Apply the changes and close the dialog.
+
+<a id="save-file-as-template"></a>
+
+Procedure: Save a file as a template
+
+1. Open a file in the editor.
+
+2. In the main menu, go to `File | Save File as Template`.
+
+3. In the Save File as Template dialog, specify the new template name, extension, and edit the body if necessary. For more information about the syntax used in file templates, see [Syntax](#syntax)
+
+* File name: If necessary, specify a name for the file created from this template. By default, IntelliJ IDEA prompts the user to enter a name when adding the file. You can hard-code a specific name to avoid the prompt entirely, or compose a template from available variables. For example, here is how you can use the specified name but put it one directory above the one that was selected during file creation: `../${NAME}`
+
+* Reformat according to style: Reformat the contents generated based on this template according to the [code style](https://www.jetbrains.com/help/idea/code-style.html.md) defined for this file type.
+
+* Enable Live Templates: Insert [live templates](https://www.jetbrains.com/help/idea/using-live-templates.html.md) inside the file template. Use the Velocity escape syntax to include [live template variables](https://www.jetbrains.com/help/idea/template-variables.html.md) in a file template, for example: `#[[ $MY_VARIABLE$ $END$ ]]#`
+
+4. Apply the changes and close the dialog.
+
+<a id="syntax"></a>
+
+## Syntax
+
+File templates use the [Velocity Template Language](https://velocity.apache.org/) (VTL), which includes the following constructs:
+
+* Plain text rendered as is.
+
+* [Variables](https://www.jetbrains.com/help/idea/file-template-variables.html.md) that are replaced by their values. For example, `${NAME}` inserts the name provided by the user when adding the file.
+
+* Various directives, including [#parse](https://www.jetbrains.com/help/idea/parse-directive.html.md), `#set`, `#if`, and others.
+
+Start typing `$` or `#` to refer to [completion](https://www.jetbrains.com/help/idea/auto-completing-code.html.md) suggestions for available variables and directives.
+
+For more information, refer to the [VTL reference guide](http://velocity.apache.org/engine/2.0/vtl-reference.html).
+
+The following example shows the default template for creating a Java class in IntelliJ IDEA:
+
+```VELOCITY
+#if (${PACKAGE_NAME} != "")package ${PACKAGE_NAME};#end
+#parse("File Header.java")
+public class ${NAME} {
+}
+```
+
+In this template:
+
+* The `#if` directive checks whether the package name is not empty, and if so, adds the name to the package statement passed as the `${PACKAGE_NAME}` variable.
+
+* The `#parse` directive [inserts the contents](https://www.jetbrains.com/help/idea/parse-directive.html.md) of another template named `File Header.java`, which is available in the Includes tab of the Editor | File and Code Templates settings page [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") .
+
+* Then the template declares a public class with the name passed as the `${NAME}` variable (name of the new file).
+
+When you create a new Java file, this template generates a file with contents similar to the following:
+
+```JAVA
+package demo;
+
+/**
+ * Created by IntelliJ IDEA.
+ * User: John.Smith
+ * Date: 6/1/11
+ * Time: 12:54 PM
+ * To change this template use File | Settings | File and Code Templates.
+ */
+public class Demo {
+}
+```
+
+## See also
+
+### Reference
+
+[File and Code Templates](https://www.jetbrains.com/help/idea/settings-file-and-code-templates.html.md)
+

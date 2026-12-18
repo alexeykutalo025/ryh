@@ -1,0 +1,483 @@
+# Database object editor
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **Note:**
+> The database object editor is in Beta and currently supported only for database tables.
+
+In new installations, IntelliJ IDEA opens database tables in the database object editor, a single editor tab with three subtabs at the bottom: Data, Structure, and DDL. The action that you use to open a table selects one of the subtabs. If you updated IntelliJ IDEA from an earlier version, the database object editor is turned off. To turn it on, refer to [Toggle the database object editor](#toggle_the_unified_editor).
+
+Data:
+
+![The Data subtab of the database object editor](https://resources.jetbrains.com/help/img/idea/2026.3/db_object_editor_subtab_data.png)
+
+Structure:
+
+![The Structure subtab of the database object editor](https://resources.jetbrains.com/help/img/idea/2026.3/db_object_editor_subtab_structure.png)
+
+DDL:
+
+![The DDL subtab of the database object editor](https://resources.jetbrains.com/help/img/idea/2026.3/db_object_editor_subtab_ddl.png)
+
+| Subtab | Content | Action in the   Database   tool window  |
+| --- | --- | --- |
+| Data | The [data editor](https://www.jetbrains.com/help/idea/data-editor-and-viewer.html.md), where you view and edit the data of the table. |  Double-click or Edit Data ([Jump to Source shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditSource"))  |
+| Structure |  The columns, keys, indexes, and other objects of the table, which you can add, change, and delete.  | Edit Structure… ([Change Signature… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "DatabaseView.Ddl.AlterObject")) |
+| DDL | The read-only DDL that IntelliJ IDEA generates for the table. |  `Navigation \| Go to DDL` ([Go to Declaration or Usages shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoDeclaration"))  |
+
+IntelliJ IDEA does not open a second editor tab for the same table.
+
+<a id="switch_between_the_subtabs"></a>
+
+Procedure: Switch between the subtabs
+
+* Click a subtab at the bottom of the database object editor.
+
+* Press [Select Next Tab in Multi-Editor File shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "NextEditorTab") to select the next subtab or [Select Previous Tab in Multi-Editor File shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "PreviousEditorTab") to select the previous subtab.
+
+Each subtab loads its content when you select it for the first time. For example, if you open a table only to view the data, IntelliJ IDEA does not generate the DDL.
+
+When you open the project again, the database object editor of each table shows the subtab that you selected last.
+
+<a id="toggle_the_unified_editor"></a>
+
+## Toggle the database object editor
+
+Procedure:
+
+1. In the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")), select `Tools | Tools | Database | Other`. Alternatively, type `single editor tab` in the search field of the dialog.
+
+2. In the Modify Object group, select or clear the Open Modify, DDL, and Data in a single editor tab checkbox to turn the database object editor on or off.
+
+3. Apply the changes and close the dialog.
+
+The setting applies to the tables that you open after the change. If a table is open, close its editor tab and open the table again.
+
+When the database object editor is off, IntelliJ IDEA opens the data of a table in the data editor, its structure in the [Modify dialog](https://www.jetbrains.com/help/idea/create-and-modify-dialogs.html.md), and its DDL in the DDL editor. In the   Database   tool window , the context menu shows Modify Table instead of Edit Structure.
+
+<a id="change_the_structure_of_a_table"></a>
+
+## Change the structure of a table
+
+The Structure subtab consists of the following parts:
+
+* The [structure tree](#table_structure_editor), where you add, edit, and remove the objects of the table, such as columns, keys, and indexes.
+
+* The [properties pane](#objects_editor), where you change the properties of the selected object.
+
+* The [Preview pane](#preview), which shows the script for all unapplied changes.
+
+Procedure:
+
+1. Open the table on the Structure subtab. For example, select the table in the   Database   tool window  and press [Change Signature… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "DatabaseView.Ddl.AlterObject").
+
+2. Make the changes in the structure tree and in the properties pane. The Preview pane shows the script for all unapplied changes.
+
+3. Examine the script in the Preview pane.
+
+4. Click ![the Apply Changes icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.submitDB.svg) Apply Changes. IntelliJ IDEA runs the script in the database.
+
+![Change structure of a database table in the database object editor](https://resources.jetbrains.com/help/img/idea/2026.3/db_object_editor_change_structure.png)
+
+To remove all unapplied changes, click ![the Revert Changes icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.reset.svg) Revert Changes. To load the current structure of the table from the database, click ![the Update icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.refresh.svg) Update.
+
+When you select the Structure subtab for the first time, IntelliJ IDEA checks the table in the database. If the table has changed, IntelliJ IDEA loads the new structure. If IntelliJ IDEA cannot connect to the database, a banner on the subtab warns you that the structure might be outdated.
+
+`New | Column`, `New | Index`, and the other New items for table objects also open the Structure subtab. The new object appears in the structure tree.
+
+<a id="close_a_table_with_unapplied_changes"></a>
+
+## Close a table with unapplied changes
+
+When you close an editor tab that has unapplied structure changes, the Unapplied Changes dialog opens. You can keep the changes for later or revert them.
+
+Procedure:
+
+1. Close the editor tab of the table. For example, press [Close Tab shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "CloseContent").
+
+2. In the Unapplied Changes dialog, click one of the following buttons:
+
+* Keep and Close: IntelliJ IDEA closes the editor tab and keeps the changes. This is the default button.
+
+* Revert and Close: IntelliJ IDEA removes the changes and closes the editor tab.
+
+* Keep Editing: the editor tab stays open.
+
+![The Unapplied Changes dialog](https://resources.jetbrains.com/help/img/idea/2026.3/db_object_editor_unapplied_changes.png)
+
+When you open the table again, the Structure subtab shows the kept changes, and the Preview pane shows their script. IntelliJ IDEA keeps new, deleted, and renamed objects, and the changed properties of objects.
+
+<a id="work_with_the_ddl_of_a_table"></a>
+
+## Work with the DDL of a table
+
+The DDL subtab shows the DDL that IntelliJ IDEA generates for the table. The text is read-only. To change the table, use the Structure subtab.
+
+On the DDL subtab, [Go to Declaration or Usages shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoDeclaration") moves the caret inside the same editor tab. For example, press [Go to Declaration or Usages shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoDeclaration") on a column name in a `create index` statement to move the caret to the column definition.
+
+<a id="copy_save_or_open_the_ddl"></a>
+
+Procedure: Copy, save, or open the DDL in a query console
+
+1. Open the table on the DDL subtab. For example, select the table in the   Database   tool window  and press [Go to Declaration or Usages shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoDeclaration").
+
+2. (Optional) Select a part of the DDL. The toolbar buttons use only the selected text.
+
+3. On the toolbar, click one of the following buttons:
+
+* ![the Copy to Clipboard icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.icons.expui.general.copy.svg) Copy to Clipboard: copy the DDL to the clipboard.
+
+* ![the Save into File icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.save.svg) Save into File: save the DDL to a file.
+
+* ![the Open in Console icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.database.icons.expui.consoleRun.svg) Open in Console: open the DDL in a query console.
+
+![Work with DDL in the database object editor](https://resources.jetbrains.com/help/img/idea/2026.3/db_object_editor_ddl.png)
+
+<a id="change_the_ddl_options"></a>
+
+Procedure: Change the DDL options
+
+The DDL options are the options of the [SQL Generator](https://www.jetbrains.com/help/idea/export-data.html.md#generate-ddl-definitions-for-dat) that apply to the table, for example, Use CREATE IF NOT EXISTS syntax. The list of options depends on the DBMS.
+
+1. On the DDL subtab, click ![the Show Options icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.settings.svg) Show Options at the right side of the toolbar. The DDL Options panel opens.
+
+2. Select or clear the options. After each change, IntelliJ IDEA generates the DDL again.
+
+![Change DDL options in the DDL options pane](https://resources.jetbrains.com/help/img/idea/2026.3/db_object_editor_ddl_options_panel.png)
+
+To restore the default options, click ![the Revert Changes icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.reset.svg) Revert Changes in the header of the DDL Options panel. To close the panel, click Hide Options.
+
+IntelliJ IDEA saves the options and the state of the panel for each table separately. The options do not change the Preview pane of the Structure subtab or the SQL Generator.
+
+<a id="examples"></a>
+
+## Examples
+
+The examples use the PostgreSQL version of the Sakila sample database.
+
+<a id="example_add_a_column_to_the_actor_table"></a>
+
+Procedure: Add a column to the actor table
+
+1. In the   Database   tool window ,  right-click the `actor` table and select `New | Column`. The Structure subtab opens with a new column in the structure tree.
+
+2. In the properties pane, enter `middle_name` as the name and `varchar(45)` as the type.
+
+3. Examine the Preview pane. For PostgreSQL, the script is similar to the following:
+
+```SQL
+alter table actor
+    add middle_name varchar(45);
+```
+
+4. Click Apply Changes.
+
+![Add column in the Structure subtab of the database object editor](https://resources.jetbrains.com/help/img/idea/2026.3/db_object_editor_example_add_column.png)
+
+<a id="example_change_the_ddl_options_of_the_film_table"></a>
+
+Procedure: Change the DDL options of the film table
+
+1. Open the `film` table and click the DDL subtab. The first statement is `CREATE TABLE film`.
+
+2. Click ![the Show Options icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.settings.svg) Show Options at the right side of the toolbar. The DDL Options panel opens.
+
+> **Note:**
+> The list of options depends on the DBMS.
+
+3. Select the Use CREATE IF NOT EXISTS syntax checkbox. IntelliJ IDEA generates the DDL again, and the first statement is now `CREATE TABLE IF NOT EXISTS film`.
+
+IntelliJ IDEA saves the options for the `film` table only. Other tables keep the default options.
+
+![Change DDL options of a table in the DDL Options panel](https://resources.jetbrains.com/help/img/idea/2026.3/db_object_editor_ddl_change_options.png)
+
+<a id="usage_notes"></a>
+
+## Usage notes
+
+* The database object editor is available only for database tables. Views, materialized views, virtual views, and routines open in the data editor and the DDL editor. For these objects, [Change Signature… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "DatabaseView.Ddl.AlterObject") opens the [Modify dialog](https://www.jetbrains.com/help/idea/create-and-modify-dialogs.html.md).
+
+* Triggers are not part of the database object editor of a table, because a trigger has its own source code.
+
+* Tables in [DDL data sources](https://www.jetbrains.com/help/idea/ddl-data-sources.html.md) do not open in the database object editor.
+
+* `New | Table` opens the [Create dialog](https://www.jetbrains.com/help/idea/create-and-modify-dialogs.html.md#tables). Only the objects of an existing table open on the Structure subtab.
+
+* You cannot edit the `CREATE TABLE` statement on the DDL subtab and submit it. To change a table, use the Structure subtab. Views and routines open in the DDL editor, where you can [edit and submit their source code](https://www.jetbrains.com/help/idea/modifying-source-code-of-database-objects.html.md#edit_source_code_of_an_object).
+
+* The Structure subtab loads the structure from the database only when you select the subtab for the first time. To load the current structure later, click Update.
+
+* The Unapplied Changes dialog opens every time that you close a table with unapplied changes. The Confirm cancellation for dialogs that modify schema setting does not control this dialog.
+
+* A change of the setting does not affect the tables that are open. Close their editor tabs and open the tables again.
+
+* Without the Ultimate subscription, the Structure subtab is not available.
+
+<a id="data_subtab"></a>
+
+## Data subtab
+
+The Data subtab is the data editor of the table. For its toolbar controls and context menu, refer to the [data editor reference](https://www.jetbrains.com/help/idea/data-editor-and-viewer.html.md#reference).
+
+![The Data subtab of the database object editor](https://resources.jetbrains.com/help/img/idea/2026.3/db_object_editor_subtab_data.png)
+
+<a id="structure_subtab"></a>
+
+## Structure subtab
+
+<a id="tables_and_table_objects"></a>
+
+### Tables and table objects
+
+The table structure editor on the upper-left side of the subtab lets you manage the objects within the table. In the properties pane on the upper-right side, you can edit the properties of the table's objects. The Preview pane on the lower part of the subtab shows the SQL script that IntelliJ IDEA runs when you click ![the Apply Changes icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.submitDB.svg) Apply Changes on the toolbar.
+
+![Structure subtab with the structure tree, the properties pane, and the Preview pane marked 1, 2, and 3](https://resources.jetbrains.com/help/img/idea/2026.3/db_object_editor_structure_panes.png)
+
+1. [Table structure editor.](#table_structure_editor)
+
+2. [Properties pane.](#objects_editor)
+
+3. [SQL script preview pane](#preview).
+
+<a id="table_structure_editor"></a>
+
+#### Table structure editor
+
+In the table editor section, you can edit the table's structure by adding and deleting the objects.
+
+* To add a new object, in the toolbar, click ![the Add icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.add.svg) Add and select the object. Alternatively, select the family node of the object that you want to add, or any other object of that type, and click ![the Add icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.add.svg) Add on the toolbar.
+
+* By default, to edit the object in the [Properties pane](#objects_editor), double-click it. Alternatively, select it and click the ![the Edit icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.edit.svg) Edit on the toolbar, or press [Jump to Source shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditSource"). To select the object for editing by clicking it in the tree, click ![the Edit On Selection icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.autoscrollToSource.svg) Edit On Selection on the toolbar.
+
+* To delete an object, select it in the tree and click ![the Remove icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.remove.svg) Remove on the toolbar.
+
+For more information about tables, refer to the   [Tables](https://www.jetbrains.com/help/idea/working-with-the-data-editor.html.md)          topic.
+
+![Table structure editor in the database object editor](https://resources.jetbrains.com/help/img/idea/2026.3/db_object_editor_table_structure_editor.png)
+
+| Icon | Item | Shortcut | Description |
+| --- | --- | --- | --- |
+| ![the Add icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.add.svg) | Add | [New… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "NewElement") | Create a new object. |
+| ![the Remove icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.remove.svg) | Remove | [Safe Delete… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "SafeDelete") | Delete the selected object. |
+| ![the Edit icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.edit.svg) | Edit | [Jump to Source shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditSource") | Open the selected object in the properties pane. |
+| ![the Edit On Selection icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.autoscrollToSource.svg) | Edit On Selection |  | Toggle between opening the object in the properties pane on selection and by double-clicking it. |
+| ![the Update button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.refresh.svg) | Update |  | Load the current structure of the table from the database. |
+| ![the Revert Changes button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.reset.svg) | Revert Changes |  | Remove all unapplied changes. |
+| ![the Apply Changes button](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.submitDB.svg) | Apply Changes |  | Run the script from the Preview pane to submit the changes to the database. |
+| ![the Back icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.left.svg) | Back | [Back shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Back") | Previous object. |
+| ![the Forward icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.right.svg) | Forward | [Forward shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Forward") | Next object. |
+
+<a id="objects_editor"></a>
+
+#### Properties pane
+
+In the upper-right pane of the subtab, you can edit properties of the object.
+
+The following table objects are available for editing in the properties pane:
+
+Tables:
+
+> **Note:**
+> The available fields and options depend on the DBMS. For further details, refer to the official documentation for your DBMS.
+
+For more information about tables, refer to the   [Tables](https://www.jetbrains.com/help/idea/working-with-the-data-editor.html.md)          topic.
+
+![Modify a table](https://resources.jetbrains.com/help/img/idea/2026.3/db_object_editor_modify_table.png)
+
+`New | Table` opens the [Create dialog](https://www.jetbrains.com/help/idea/create-and-modify-dialogs.html.md#tables). Only the objects of an existing table open on the Structure subtab.
+
+| Item | Description |
+| --- | --- |
+| Name |    Sets a name for the table.      If available, click ![the Auto Generate icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.textAutoGenerate.svg) Auto Generate for the name to be generated automatically.     |
+| Comment |    Adds a comment to the table.      For more information about how to view comments in   Database   tool window , refer to [View Options](https://www.jetbrains.com/help/idea/database-tool-window.html.md#view_options).     |
+| Owner | Defines the owner of the table. |
+|   Grants pane |  ![the Add icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg), ![the Remove icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.remove.svg), ![the Up icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.moveUp.svg), ![the Down icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.moveDown.svg)  |  Use these buttons to add items, remove them, and move them up and down the list.  |
+| Left part | Defines the grantee. |
+| Right part |    Defines the permissions.      For more information about granting permissions to users and roles, refer to the [Users and roles](https://www.jetbrains.com/help/idea/database-users-and-roles.html.md) topic.     |
+
+Columns:
+
+> **Note:**
+> Column properties depend on the database vendor. For example, the Auto Increment checkbox is only available for SQLite, MySQL, and other vendors that allow it for a primary key column of an integer data type.
+
+For more information about columns, refer to the    [Columns](https://www.jetbrains.com/help/idea/columns.html.md)         topic.
+
+![Add a column](https://resources.jetbrains.com/help/img/idea/2026.3/db_object_editor_add_new_column.png)
+
+| Item | Description |
+| --- | --- |
+| Name |    Sets a name for the column.      If available, click ![the Auto Generate icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.textAutoGenerate.svg) Auto Generate for the name to be generated automatically.     |
+| Comment |    Adds a comment to the column.      For more information about how to view comments in   Database   tool window , refer to [View Options](https://www.jetbrains.com/help/idea/database-tool-window.html.md#view_options).     |
+| Data Type | Sets a data type for the column. |
+| Not Null | Defines whether a cell value can be null. |
+| Default Expression | Sets a default expression for the column cell values. |
+
+<a id="auto_generated_values"></a>
+
+#### Auto-generated values
+
+Value generation is defined in the database, for example, by using default expressions, sequences, or auto-increment settings.
+
+The available options depend on the database vendor. For details, refer to the documentation for your DBMS.
+
+Keys:
+
+> **Note:**
+> The available fields and options depend on the DBMS. For further details, refer to the official documentation for your DBMS.
+
+For more information about keys, refer to the     [Primary keys](https://www.jetbrains.com/help/idea/primary-keys.html.md)        topic.
+
+![Create a primary key](https://resources.jetbrains.com/help/img/idea/2026.3/db_object_editor_create_primary_key.png)
+
+| Item | Description |
+| --- | --- |
+| Name |    Sets a name for the key.      If available, click ![the Auto Generate icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.textAutoGenerate.svg) Auto Generate for the name to be generated automatically.     |
+| Comment |    Adds a comment to the key.      For more information about how to view comments in   Database   tool window , refer to [View Options](https://www.jetbrains.com/help/idea/database-tool-window.html.md#view_options).     |
+| Primary | Makes the key a primary one. |
+|  Columns  pane |  ![the Add icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg), ![the Remove icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.remove.svg), ![the Up icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.moveUp.svg), ![the Down icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.moveDown.svg)  |  Use these buttons to add items, remove them, and move them up and down the list.  |
+| Column Name | Sets which column to use in current table. |
+| Target Name | Sets which column to use in target table. |
+
+Foreign keys:
+
+> **Note:**
+> The available fields and options depend on the DBMS. For further details, refer to the official documentation for your DBMS.
+
+For more information about foreign keys, refer to the      [Foreign keys](https://www.jetbrains.com/help/idea/foreign-keys.html.md)       topic.
+
+![Create a foreign key](https://resources.jetbrains.com/help/img/idea/2026.3/db_object_editor_create_foreign_key.png)
+
+| Item | Description |
+| --- | --- |
+| Name |    Sets a name for the key.      If available, click ![the Auto Generate icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.textAutoGenerate.svg) Auto Generate for the name to be generated automatically.     |
+| Comment |    Adds a comment to the key.      For more information about how to view comments in   Database   tool window , refer to [View Options](https://www.jetbrains.com/help/idea/database-tool-window.html.md#view_options).     |
+| Target Table | Sets the target table. |
+|  Columns  pane |  ![the Add icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg), ![the Remove icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.remove.svg), ![the Up icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.moveUp.svg), ![the Down icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.moveDown.svg)  |  Use these buttons to add items, remove them, and move them up and down the list.  |
+| Column Name | Sets which column to use in current table. |
+| Target Name | Sets which column to use in target table. |
+| Deferrable |  Defines whether a foreign key checking can be postponed until the end of the transaction. Otherwise, it will be checked after every statement.  |
+| Initially Deferred |  Sets a foreign key to be checked only at the end of the transaction. Otherwise, it will be checked after every statement.  |
+| On Delete | Sets a referential action to be performed once a referenced row is deleted. |
+| On Update | Sets a referential action to be performed once a referenced row is updated. |
+
+Indexes:
+
+> **Note:**
+> The available fields and options depend on the DBMS. For further details, refer to the official documentation for your DBMS.
+
+For more information about indexes, refer to the       [Indexes](https://www.jetbrains.com/help/idea/indexes.html.md)      topic.
+
+![Create an index](https://resources.jetbrains.com/help/img/idea/2026.3/db_object_editor_create_index.png)
+
+| Item | Description |
+| --- | --- |
+| Name |    Sets a name for the index.      If available, click ![the Auto Generate icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.textAutoGenerate.svg) Auto Generate for the name to be generated automatically.     |
+| Comment |    Adds a comment to the index.      For more information about how to view comments in   Database   tool window , refer to [View Options](https://www.jetbrains.com/help/idea/database-tool-window.html.md#view_options).     |
+| Unique | Defines whether the index is unique. |
+|  Columns  pane |  ![the Add icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg), ![the Remove icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.remove.svg), ![the Up icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.moveUp.svg), ![the Down icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.moveDown.svg)  |  Use these buttons to add items, remove them, and move them up and down the list.  |
+| Column Name | Sets which column to use in current table. |
+| Order | Defines in which order the data is stored. |
+| Collation | Defines how the data is sorted and compared. |
+
+Checks:
+
+> **Note:**
+> The available fields and options depend on the DBMS. For further details, refer to the official documentation for your DBMS.
+
+![Create a check](https://resources.jetbrains.com/help/img/idea/2026.3/db_object_editor_create_check.png)
+
+| Item | Description |
+| --- | --- |
+| Name |    Sets a name for the check.      If available, click ![the Auto Generate icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.textAutoGenerate.svg) Auto Generate for the name to be generated automatically.     |
+| Comment |    Adds a comment to the check.      For more information about how to view comments in   Database   tool window , refer to [View Options](https://www.jetbrains.com/help/idea/database-tool-window.html.md#view_options).     |
+| Predicate | Defines an expression used to specify the allowed cell values. |
+
+Virtual columns:
+
+For more information about virtual columns, refer to the         [Virtual columns](https://www.jetbrains.com/help/idea/virtual-columns.html.md)    topic.
+
+![Create a virtual column](https://resources.jetbrains.com/help/img/idea/2026.3/db_object_editor_create_virtual_column.png)
+
+| Item | Description |
+| --- | --- |
+| Name |    Sets a name for the virtual column.      If available, click ![the Auto Generate icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.textAutoGenerate.svg) Auto Generate for the name to be generated automatically.     |
+| Expression |    Defines the expression used to calculate values.       The expression used to calculate values for virtual column is stored in `external-data-<data_source_name>.xml`. You can select another name for the XML file and other place to store this file. To change or see the path to the XML document, open data source settings by pressing   [Data Source Properties shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "DatabaseView.PropertiesAction") , click the Options tab and see the Virtual objects and attributes field.      |
+
+Virtual foreign keys:
+
+The virtual foreign key relation is stored in `external-data-<data_source_name>.xml`. You can select another name for the XML file and other place to store this file. To change or see the path to the XML document, open data source settings by pressing   [Data Source Properties shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "DatabaseView.PropertiesAction") , click the Options tab and see the Virtual objects and attributes field.
+
+For more information about virtual foreign keys, refer to the        [Virtual foreign keys](https://www.jetbrains.com/help/idea/virtual-foreign-keys.html.md)     topic.
+
+![Create a virtual foreign key](https://resources.jetbrains.com/help/img/idea/2026.3/db_create_virtual_foreign_key.png)
+
+| Item | Description |
+| --- | --- |
+| Name |    Sets a name for the virtual key.      If available, click ![the Auto Generate icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.textAutoGenerate.svg) Auto Generate for the name to be generated automatically.     |
+| Target Table |    Sets the target table.    |
+|  Columns  pane |  ![the Add icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg), ![the Remove icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.remove.svg), ![the Up icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.moveUp.svg), ![the Down icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.moveDown.svg)  |  Use these buttons to add items, remove them, and move them up and down the list.  |
+| Column Name | Sets which column to use in current table. |
+| Target Name | Sets which column to use in target table. |
+
+<a id="preview"></a>
+
+#### Preview
+
+The pane under the Preview separator shows the statement or statements that IntelliJ IDEA will run to achieve the result you have specified using the GUI.
+
+You can both use this pane as a preview of the auto-generated SQL script, and to write and edit statements yourself.
+
+* To select the settings to run the script with, click ![the Settings icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.settings.svg) Settings.
+
+* To close the dialog and open your SQL script in a query console, click ![the Open query in query console icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.actions.MoveTo2.svg) Open query in console.
+
+![The Preview pane with a generated script](https://resources.jetbrains.com/help/img/idea/2026.3/db_modify_create_dialogs_preview_pane.png)
+
+<a id="productivity_tips_tables"></a>
+
+#### Productivity tips
+
+Pin the object tabs
+: To pin the tab with the current object, hover over the tab name and click the Pin Tab icon (![the Pin icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.pin.svg)). Alternatively, right-click the tab name and select Pin Tab.
+:
+:
+:
+: ![The context menu of an object tab in the properties pane, with the Pin Tab option](https://resources.jetbrains.com/help/img/idea/2026.3/db_modify_create_dialogs_context_menu_objects_editor.png)
+
+Use context menu of table objects
+: You can also manage the objects using their context menu.
+:
+:
+:
+: ![Manage objects using a context menu](https://resources.jetbrains.com/help/img/idea/2026.3/db_modify_create_dialogs_context_menu.png)
+
+View similar objects list
+: On the Structure subtab, you can display objects of the same kind in a list. To see that list, in the left pane of the subtab, double-click the family node.
+:
+:
+:
+: ![Table with similar database objects in a family node](https://resources.jetbrains.com/help/img/idea/2026.3/db_object_editor_similar_objects_in_family_nodes.png)
+
+<a id="ddl_subtab"></a>
+
+## DDL subtab
+
+The DDL subtab shows the read-only DDL that IntelliJ IDEA generates for the table.
+
+![The DDL subtab of the database object editor](https://resources.jetbrains.com/help/img/idea/2026.3/db_object_editor_subtab_ddl.png)
+
+| Icon | Item | Description |
+| --- | --- | --- |
+| ![the Copy to Clipboard icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.icons.expui.general.copy.svg) | Copy to Clipboard | Copy the DDL or the selected part of it to the clipboard. |
+| ![the Save into File icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.save.svg) | Save into File | Save the DDL or the selected part of it to a file. |
+| ![the Open in Console icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.database.icons.expui.consoleRun.svg) | Open in Console | Open the DDL or the selected part of it in a query console. |
+| ![the Show Options icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.settings.svg) | Show Options |  Open the DDL Options panel with the options that IntelliJ IDEA uses to generate the DDL. The list of options depends on the DBMS.  |
+| ![the Revert Changes icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.reset.svg) | Revert Changes | In the header of the DDL Options panel: restore the default options. |
+|  | Hide Options | In the header of the DDL Options panel: close the panel. |
+
+## See also
+
+### Related
+
+[Tables](https://www.jetbrains.com/help/idea/working-with-the-data-editor.html.md) [Data editor and viewer](https://www.jetbrains.com/help/idea/data-editor-and-viewer.html.md) [Create and Modify dialogs](https://www.jetbrains.com/help/idea/create-and-modify-dialogs.html.md) [Modify source code of database objects](https://www.jetbrains.com/help/idea/modifying-source-code-of-database-objects.html.md)
+

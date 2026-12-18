@@ -1,0 +1,532 @@
+# JavaScript
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+With IntelliJ IDEA, you can develop modern web, mobile, and desktop applications with JavaScript .
+
+The availability of features depends on the subscription type:
+
+IntelliJ IDEA:
+
+JavaScript-aware coding assistance includes [completion](https://www.jetbrains.com/help/idea/auto-completing-code.html.md) for keywords, labels, variables, parameters, and functions, [error and syntax highlighting](#ws_js_syntax_highlighting), formatting, [code inspections](https://www.jetbrains.com/help/idea/code-inspection.html.md) and quick-fixes, as well as [common and
+JavaScript-specific
+refactoring](https://www.jetbrains.com/help/idea/specific-javascript-refactorings.html.md). IntelliJ IDEA also integrates with [JavaScript linters](https://www.jetbrains.com/help/idea/linters.html.md).
+
+IntelliJ IDEA with the Ultimate subscription:
+
+JavaScript-aware coding assistance includes [completion](https://www.jetbrains.com/help/idea/auto-completing-code.html.md) for keywords, labels, variables, parameters, and functions, [error and syntax highlighting](#ws_js_syntax_highlighting), formatting, [code inspections](https://www.jetbrains.com/help/idea/code-inspection.html.md) and quick-fixes, as well as [common and
+JavaScript-specific
+refactoring](https://www.jetbrains.com/help/idea/specific-javascript-refactorings.html.md). IntelliJ IDEA also integrates with [JavaScript linters](https://www.jetbrains.com/help/idea/linters.html.md) and the [Flow type checker](https://www.jetbrains.com/help/idea/using-the-flow-type-checker.html.md).
+
+With the built-in debugger, you can debug both your client-side and server-side code and even run JavaScript code snippets in the [interactive debugger console](https://www.jetbrains.com/help/idea/interactive-debugger-console.html.md).  Note that IntelliJ IDEA supports debugging JavaScript only in Chrome or any other browser of the Chrome family. Learn more from [Debug JavaScript in Chrome](https://www.jetbrains.com/help/idea/debugging-javascript-in-chrome.html.md).
+
+IntelliJ IDEA integrates with [Jest](https://www.jetbrains.com/help/idea/running-unit-tests-on-jest.html.md), [Karma](https://www.jetbrains.com/help/idea/running-unit-tests-on-karma.html.md), [Protractor](https://www.jetbrains.com/help/idea/protractor.html.md), [Cucumber](https://www.jetbrains.com/help/idea/running-cucumber-js-unit-tests.html.md), and [Mocha](https://www.jetbrains.com/help/idea/running-unit-tests-on-mocha.html.md) testing frameworks. IntelliJ IDEA supports running and debugging tests as well as navigation between tests and subjects or between a failed test and the fragment of code that caused the problem.
+
+On this page you will find a short Getting Started Guide that will walk you step by step from creating a web application to debugging and testing it.
+
+<a id="ws_JavaScript_before_you_start"></a>
+
+## Before you start
+
+Procedure: Enable the JavaScript and TypeScript plugin
+
+This functionality relies on the  JavaScript and TypeScript plugin, which  is bundled and enabled in IntelliJ IDEA   by default. If the relevant features are not available, make sure that you did not disable the plugin.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Plugins`.
+
+2. Find the JavaScript and TypeScript plugin and click Enable.
+
+<a id="ws_creating_js_app"></a>
+
+## Create a new application
+
+Since IntelliJ IDEA version 2024.1, the New Project wizard has no longer an option to create a JavaScript project (or module) with a general static web page structure. Use one of the available options to create a more specific structure or create an empty project and populate it according to your preferences and needs.
+
+<a id="ij_creating_js_app_steps"></a>
+
+Procedure:
+
+1. Select `File | New | Project` from the main menu.
+
+2. In the New Project dialog that opens, select one of the following options to create a project with a framework-specific structure, then fill in the fields in the right-hand pane:
+
+* [HTML](https://www.jetbrains.com/help/idea/editing-html-files.html.md)
+
+* [React](https://www.jetbrains.com/help/idea/react.html.md)
+
+* [Express](https://www.jetbrains.com/help/idea/developing-node-js-applications.html.md)
+
+* [Angular CLI](https://www.jetbrains.com/help/idea/angular.html.md)
+
+* [Vue.js](https://www.jetbrains.com/help/idea/vue-js.html.md)
+
+* [Vite](https://www.jetbrains.com/help/idea/vite.html.md)
+
+* [Nuxt](https://www.jetbrains.com/help/idea/nuxt.html.md)
+
+Alternatively, select Empty Project and populate it as necessary.
+
+<a id="ws_js_start_existing_app"></a>
+
+## Start with an existing JavaScript application
+
+If you are going to continue developing an existing JavaScript application, open it in IntelliJ IDEA, [choose the JavaScript version to use](#ws_js_choose_language_version), and configure the libraries in it. Optionally [download the required npm dependencies](#ws_js_download_npm_dependencies).
+
+<a id="ws_js_start_existing_app_steps"></a>
+
+Procedure: Open the application sources that are already on your machine
+
+* Click Open on the  IntelliJ IDEA Home screen or select `File | Open`   from the main menu. In the dialog that opens, select the folder where your sources are stored.
+
+<a id="ws_js_start_existing_app_check_out_steps"></a>
+
+Procedure: Check out the application sources from your version control
+
+1. Click Clone Repository on the  IntelliJ IDEA Home screen.
+
+Alternatively, select  `File | New | Get from Version Control` or  `Git | Clone…` or `VCS | Get from Version Control` from the main menu.
+
+Instead of Git in the main menu, you may see any other Version Control System that is associated with your project. For example, Mercurial or Perforce.
+
+2. In the dialog that opens, select your version control system from the list and specify the repository to check out the application sources from. For more information, refer to [Check out a
+project (clone)](https://www.jetbrains.com/help/idea/manage-projects-hosted-on-github.html.md#clone-from-GitHub).
+
+<a id="starting_with_existing_javascript_app_project_security"></a>
+
+### Project security
+
+When you open a project that was created outside IntelliJ IDEA and was imported into it, IntelliJ IDEA displays a dialog where you can decide how to handle this project with unfamiliar source code.
+
+Select one of the following options:
+
+* Preview in Safe Mode: in this case, IntelliJ IDEA opens the project in a preview mode. It means that you can browse the project's sources but you cannot run tasks and script or run/debug your project. IntelliJ IDEA displays a notification on top of the editor area, and you can click the Trust project… link and load your project at any time.
+
+* Trust Project: in this case, IntelliJ IDEA opens and loads a project. That means the project is initialized, project's plugins are resolved, dependencies are added, and all IntelliJ IDEA features are available.
+
+* Don't Open: in this case, IntelliJ IDEA doesn't open the project.
+
+Learn more from [Project security](https://www.jetbrains.com/help/idea/project-security.html.md).
+
+> **Tip:**
+> Projects created from the IntelliJ IDEA Home screen or via `File | New | Project`  are automatically considered trusted.
+
+<a id="ws_js_choose_language_version"></a>
+
+## Choose the JavaScript language version
+
+To get reliable and efficient coding assistance, you need to specify the language version that will be used in all JavaScript files of your project by default.
+
+<a id="ws_js_choose_language_version_steps"></a>
+
+Procedure:
+
+1. In the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")), go to `Languages & Frameworks | JavaScript`. The [JavaScript page](https://www.jetbrains.com/help/idea/settings-languages-javascript.html.md) opens.
+
+2. From the list, choose one of the supported JavaScript language versions:
+
+* [ECMAScript 5.1](http://www.ecma-international.org/ecma-262/5.1/)
+
+* [ECMAScript 6+](http://www.ecma-international.org/ecma-262/6.0/): This version adds support for the features introduced in ECMAScript 2015-2020 and for JSX syntax as well as some current proposals to the standard.
+
+* [Flow](https://flow.org/): This version adds support for the Flow syntax.
+
+<a id="ws_js_choose_language_version_multiple_versions"></a>
+
+### Use multiple JavaScript versions
+
+If you are working on an application that uses both ECMAScript 5.1 and a newer version of ECMAScript, the easiest way is to choose the highest language version for the whole project from the list on the [JavaScript page](https://www.jetbrains.com/help/idea/settings-languages-javascript.html.md) (`Settings | Languages & Frameworks | JavaScript`).
+
+<a id="ws_js_choose_language_version_multiple_versions_steps"></a>
+
+Procedure:
+
+1. On the [JavaScript page](https://www.jetbrains.com/help/idea/settings-languages-javascript.html.md), click ![the Browse button](https://resources.jetbrains.com/help/img/idea/2026.3/app.general.ellipsis.svg) next to the JavaScript language version list. The JavaScript Language Versions dialog opens.
+
+2. Click ![Add](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) and in the dialog that opens select the folder where you need a custom language version. IntelliJ IDEA brings you back to the JavaScript Language Versions dialog where the selected folder is shown in the Path field.
+
+3. From the Language list, choose the language version for the files in the selected folder. In all the other JavaScript files in the project IntelliJ IDEA will use the version chosen on the [JavaScript page](https://www.jetbrains.com/help/idea/settings-languages-javascript.html.md).
+
+![Choose language versions for separate folders](https://resources.jetbrains.com/help/img/idea/2026.3/ws_js_choose_language_version.png)
+
+<a id="ws_choose_language_version_jsx"></a>
+
+### JSX syntax in JavaScript code
+
+If you are using JSX syntax in your JavaScript code, enable ECMAScript 6+.
+
+<a id="ws_choose_language_version_jsx_steps"></a>
+
+Procedure:
+
+* In the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")), go to `Languages & Frameworks | JavaScript`, and select ECMAScript 6+ from the JavaScript language version list.
+
+* To be warned when JSX syntax is used by mistake,   open the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")), go to `Editor | Inspections`, and enable the JSX syntax used inspection under JavaScript and TypeScript | General node. Use the search field to locate the inspection.
+
+![Enable the React JSX syntax inspection](https://resources.jetbrains.com/help/img/idea/2026.3/ws_choose_language_version_jsx.png)
+
+Optionally, configure the inspection severity and scope. Learn more from [Code inspections](https://www.jetbrains.com/help/idea/code-inspection.html.md).
+
+<a id="ws_js_download_npm_dependencies"></a>
+
+## Download project dependencies
+
+If your application uses some tools, libraries, or frameworks, download the required packages.   To manage your project dependencies, you can use [npm](https://docs.npmjs.com/), [Yarn 1](https://classic.yarnpkg.com/lang/en/), or [Yarn 2](https://yarnpkg.com/), refer to [npm and Yarn](https://www.jetbrains.com/help/idea/installing-and-removing-external-software-using-node-package-manager.html.md) for details.
+
+<a id="ws_js_install_package_in_empty_project_steps"></a>
+
+Procedure: Install a package in an empty project
+
+* In your command-line shell or in the embedded Terminal ([ActivateTerminalToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateTerminalToolWindow")) , type:
+
+`npm install <package name>`.
+
+<a id="ws_js_install_package_from_package_json_steps"></a>
+
+Procedure: If you already have a package.json file in your project
+
+* Right-click the `package.json` file in the editor or in the   Project tool window  ([ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow"))  and choose Run 'npm install' from the context menu.
+
+* Alternatively, run `npm install` in the Terminal [ActivateTerminalToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateTerminalToolWindow").
+
+> **Note:**
+> Before you start, make sure you have [Node.js](http://nodejs.org/) on your computer.
+
+<a id="ws_js_libraries"></a>
+
+## Configure code completion for project dependencies
+
+To provide code completion for project dependencies, IntelliJ IDEA automatically creates a node_modules library.  In context of the language and the IDE, a library is a file or a set of files. Functions and methods of these files are added to IntelliJ IDEA's internal knowledge in addition to the functions and methods that IntelliJ IDEA retrieves from the project code that you edit.  For more information, refer to [Configure JavaScript libraries](https://www.jetbrains.com/help/idea/configuring-javascript-libraries.html.md) and [Code completion](https://www.jetbrains.com/help/idea/auto-completing-code.html.md).
+
+<a id="ws_js_inlay_hints"></a>
+
+## View inlay hints
+
+Inlay hints appear in the editor and provide you with additional information about your code to make it easier to read and navigate.
+
+<a id="ws_js_parameter_hints"></a>
+
+### Parameter hints
+
+Parameter hints show the names of parameters in methods and functions to make your code easier to read.   By default, parameter hints are shown only for values that are literals or function expressions but not for named objects.
+
+![Parameter hints in JavaScript](https://resources.jetbrains.com/help/img/idea/2026.3/ws_javascript_parameter_hints.png)
+
+<a id="ws_js_parameter_hints_steps"></a>
+
+Procedure: Configure parameter hints
+
+1. Open the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")) and go to `Editor | Inlay Hints`.
+
+2. Expand JavaScript under Parameter names.
+
+3. Specify the context in which you want parameter hints shown by selecting the corresponding checkboxes.
+
+The preview shows how the changes you make in the settings affect the code appearance.
+
+4. For some methods and functions, IntelliJ IDEA does not show parameter hints in any context. Click Exclude list... to view these methods and functions, possibly enable parameter hints for them, or add new items to the list.
+
+5. To hide parameter hints for any value type in any context, clear the JavaScript checkbox under Parameter names.
+
+<a id="ws_js_return_type_hints"></a>
+
+### Return type hints
+
+IntelliJ IDEA can display function return types in function calls and call chains.
+
+* Function return type hints are inferred from a [JSDoc comment](https://www.jetbrains.com/help/idea/creating-jsdoc-comments.html.md) or based on the static analysis of your code.
+
+* Return type hints in method chains are displayed if the method calls are split between multiple lines and return at least 2 different types. Return type hints in method chains are provided by the internal IntelliJ IDEA evaluator.
+
+<a id="ws_js_return_type_hints_procedure"></a>
+
+Procedure: Configure method return type hints
+
+1. Open the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")) and go to `Editor | Inlay Hints`.
+
+2. Under Types, expand the JavaScript node, and then select the Function return types checkbox.
+
+3. To show return type hints in method chains, expand the Method chains node and select the JavaScript checkbox.
+
+The preview shows how the changes you make in the settings affect the code appearance.
+
+<a id="ws_js_type_hints"></a>
+
+### Type hints
+
+Type hints show the types of variables, fields, or parameters. The types of variables and fields are displayed next to their definition. Type hints for parameters are shown in function calls. Type hints are inferred from [JSDoc
+comments](https://www.jetbrains.com/help/idea/creating-jsdoc-comments.html.md) or static analysis of your code.
+
+![Type annotations in JavaScript](https://resources.jetbrains.com/help/img/idea/2026.3/ws_type_hints_annotations.png)
+
+<a id="ws_js_configure_type_annotations_steps"></a>
+
+Procedure: Configure type hints
+
+1. Open the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")) and go to `Editor | Inlay Hints`.
+
+2. In the tree of categories, expand `Types | JavaScript`.
+
+3. Specify the context where you want type hints to be shown.
+
+The preview shows how the changes you make in the settings affect the code appearance.
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/ws_type_annotations_javascript.mp4)
+
+4. To hide parameter parameter type and return type hints for any value type in any context, clear the JavaScript checkbox under Types.
+
+<a id="ws_js_auto_import"></a>
+
+## Add import statements
+
+IntelliJ IDEA can generate import statements for modules, classes, components, and any other symbols that are exported.    Import statements can be added on the fly, as you complete a symbol, or later, via an import tooltip or using a quick-fix or an intention action.   Learn more from [Auto import](https://www.jetbrains.com/help/idea/creating-and-optimizing-imports.html.md).
+
+IntelliJ IDEA can generate import statements in both [ES6](#ws_js_auto_import_es6_module) or [CommonJS](#ws_js_auto_import_common_js) style. IntelliJ IDEA either decides on the style of an import statement itself or displays a popup where you can choose the style you need.
+
+If IntelliJ IDEA cannot define automatically what syntax should be used in a file, it displays a popup where you can choose between using the ES6 and CommonJS syntax.
+
+![Quick fix: select import style](https://resources.jetbrains.com/help/img/idea/2026.3/ws_js_auto_import_select_style_popup.png)
+
+To always automatically add ES6 import statements on code completion,   open the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")), go to `Editor | General | Auto Import`, and select the Add JavaScript imports automatically checkbox in the  TypeScript / JavaScript area.
+
+<a id="ws_js_auto_import_es6_module"></a>
+
+### Add ES6 import statements
+
+Import statements can be added on the fly, as you complete a symbol, or later, via an import tooltip or using a quick-fix or an intention action.
+
+Auto-import on completion:
+
+<a id="ws_js_auto_import_es6_module_completion_steps"></a>
+
+Procedure:
+
+If you are importing a symbol from your project into a file that is a ES6 module or that already contains ES import statements, IntelliJ IDEA automatically inserts an ES6 import on symbol completion.
+
+![Add ES6 imports on code completion](https://resources.jetbrains.com/help/img/idea/2026.3/ws_es6_auto-import.animated.gif)
+
+Use auto-import tooltip:
+
+<a id="ws_js_auto_import_es6_module_tooltip_steps"></a>
+
+Procedure:
+
+An auto-import tooltip appears as you hover over an unresolved symbol and suggest to add an import statement.
+
+* To accept the suggestion, press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions").
+
+![Add ES6 imports via an auto-import tooltip](https://resources.jetbrains.com/help/img/idea/2026.3/ws_js_auto_import_es6_module_tooltip.png)
+
+* To disable the tooltip, hover over the inspection widget in the top-right corner of the editor, click ![More](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.more.svg), and clear the Show Auto-Import Tooltip option.
+
+![Disable auto-import tooltip](https://resources.jetbrains.com/help/img/idea/2026.3/ws_disable_import_pop_up.png)
+
+Use quick-fix or intention action:
+
+<a id="ws_js_auto_import_es6_module_quick_fix_steps"></a>
+
+Procedure:
+
+For earlier JavaScript versions or when [auto-import
+on completion is disabled](https://www.jetbrains.com/help/idea/creating-and-optimizing-imports.html.md#disable-imports), IntelliJ IDEA marks the symbol as unresolved and shows a popup with a description of the error and a suggested quick-fix:
+
+* Accept the suggestion.
+
+![Auto import with quick-fix: information tooltip](https://resources.jetbrains.com/help/img/idea/2026.3/ws_es6_autoimport_off_tooltip.png)
+
+* Alternatively, press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions"):
+
+![Auto import with quick-fix: suggestion list](https://resources.jetbrains.com/help/img/idea/2026.3/ws_es6_autoimport_off.png)
+
+* If there's more than one possible source of import, IntelliJ IDEA shows a list of suggestions:
+
+![Auto import with quick-fix: multiple choices](https://resources.jetbrains.com/help/img/idea/2026.3/ws_js_import_quick_fix_multiple_choices.png)
+
+IntelliJ IDEA can also generate import statements for symbols defined in the project’s dependencies. Auto-import works for symbols from packages that contain [TypeScript definition files](https://github.com/Microsoft/TypeScript/tree/master/lib) (like in [moment](https://www.npmjs.com/package/moment) or [redux](https://www.npmjs.com/package/redux)) or sources written as ES modules.
+
+If the current file already contains a ES6 import statement, IntelliJ IDEA inserts a new one also in the ES6 style.
+
+![Auto import from project dependencies](https://resources.jetbrains.com/help/img/idea/2026.3/ws_auto_import_from_node_modules.animated.gif)
+
+<a id="ws_js_auto_import_common_js"></a>
+
+### Add CommonJS (require) import statements
+
+If you are importing a symbol from your project into a file that already is a CommonJS module (with a `require` statement or `module.export`), IntelliJ IDEA automatically inserts a CommonJS import on symbol completion.
+
+![Auto import with CommonJS import statement](https://resources.jetbrains.com/help/img/idea/2026.3/ws_js_auto_import_common_js.animated.gif)
+
+Alternatively, place the caret at the symbol to import, press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions"), and select a quick-fix with the CommonJS (`require`) import style.
+
+![Quick fix: select import style](https://resources.jetbrains.com/help/img/idea/2026.3/ws_js_auto_import_quick_fix_select_import_style.png)
+
+<a id="ws_js_auto_import_defer"></a>
+
+### Add import defer statements
+
+IntelliJ IDEA supports the [import defer](https://github.com/tc39/proposal-defer-import-eval/) syntax in the JavaScript context, providing code completion, error highlighting, live templates for `import` statements, and search for usages.
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/ws_js_import_defer.mp4)
+
+The `import.defer` syntax is also supported:
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/ws_js_await_import_defer.mp4)
+
+> **Note:**
+> Named imports, default imports, and combination of `type` and `defer` are not supported by the `import defer` syntax.
+
+<a id="ws_js_auto_import_source"></a>
+
+### Add import source statements
+
+IntelliJ IDEA supports the [import source](https://github.com/tc39/proposal-source-phase-imports) syntax in the JavaScript context, providing code completion, error highlighting, live templates for `import` statements, and search for usages.
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/ws_js_import_source.mp4)
+
+The `import.source` syntax is also supported:
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/ws_js_await_import_source.mp4)
+
+> **Note:**
+> * Named imports, namespace imports, and combination of `type` and `source` are not supported by the `import source` syntax.
+>
+> * To use the `import source` syntax with babel, install the [@babel/plugin-syntax-import-source plugin](https://babeljs.io/docs/babel-plugin-syntax-import-source).
+
+<a id="ws_js_configure_auto_import"></a>
+
+### Configure auto import
+
+<a id="ws_js_configure_auto_import_steps"></a>
+
+Procedure:
+
+1. To always automatically add ES6 import statements on code completion,   open the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")), go to `Editor | General | Auto Import`, and select the Add JavaScript imports automatically checkbox in the  TypeScript / JavaScript area.
+
+2. To configure the appearance of `import` statements,   open the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")), go to `Editor | Code Style | JavaScript`, and use the controls in the Imports tab. For more information, refer to [Imports tab](https://www.jetbrains.com/help/idea/settings-code-style-javascript.html.md#ws_js_settings_editor_code_style_imports_tab).
+
+<a id="ws_js_syntax_highlighting"></a>
+
+## Configure syntax highlighting
+
+You can configure JavaScript-aware syntax highlighting according to your preferences and habits.
+
+<a id="ws_configure_syntax_highlighting_procedure"></a>
+
+Procedure:
+
+1. In the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")), go to `Editor | Color Scheme | JavaScript`.
+
+2. Select the color scheme, accept the highlighting settings inherited from the defaults or customize them as described in [Colors and fonts](https://www.jetbrains.com/help/idea/configuring-colors-and-fonts.html.md).
+
+<a id="ws_js_reformat_code"></a>
+
+## Reformat code
+
+IntelliJ IDEA lets you reformat your JavaScript code according to your current [code style scheme](https://www.jetbrains.com/help/idea/configuring-code-style.html.md#configure-code-style-schemes).
+
+You can also specify formatting settings in .editorconfig or use [Prettier.](https://www.jetbrains.com/help/idea/prettier.html.md)
+
+<a id="ws_js_reformat_code_decorators"></a>
+
+### Decorators
+
+For decorators, it may be important to suppress inserting line breaks after each of them during reformatting.
+
+The following formatting options are available for decorators:
+
+<a id="ws_js_reformat_code_decorators_do_not_wrap"></a>
+
+#### Do not wrap
+
+With this option selected, no wrapping is applied while reformatting lines with decorators.
+
+Class decorators:
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/ws_js_reformat_class_decorator_do_not_wrap.mp4)
+
+Method decorators:
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/ws_js_reformat_code_decorators_do_not_wrap_class_method_decorators.mp4)
+
+Field decorators:
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/ws_js_reformat_code_decorators_do_not_wrap_class_field_decorators.mp4)
+
+Function parameter decorators:
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/ws_js_reformat_code_decorators_do_not_wrap_function_parameter_decorators.mp4)
+
+<a id="ws_js_reformat_code_decorators_wrap_if_long"></a>
+
+#### Wrap if long
+
+With this option selected, lines are wrapped if they go beyond the right margin.
+
+The right margin is defined in the Hard wrap at field on the [Settings | Editor
+| Code Style | JavaScript | Wrapping and Braces](https://www.jetbrains.com/help/idea/settings-code-style-javascript.html.md#ws_js_settings_editor_code_style_wrapping_and_braces_tab). If the line goes beyond the specified number, then it will be wrapped.
+
+Class decorators:
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/ws_js_reformat_class_decorator_wrap_if_long.mp4)
+
+Method decorators:
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/ws_js_reformat_code_decorators_wrap_if_long_class_method_decorators.mp4)
+
+Field decorators:
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/ws_js_reformat_code_decorators_wrap_if_long_class_field_decorators.mp4)
+
+Function parameter decorators:
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/ws_js_reformat_code_decorators_wrap_if_long_function_parameter_decorators.mp4)
+
+<a id="ws_js_reformat_code_decorators_chop_down_if_long"></a>
+
+#### Chop down if long
+
+With this option selected, decorators will be formatted as one per line if they go beyond the right margin.
+
+<a id="ws_js_reformat_code_decorators_wrap_always"></a>
+
+#### Wrap always
+
+With this option selected, all decorators will be formatted as one per line.
+
+Class decorators:
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/ws_js_reformat_class_decorator_wrap_always.mp4)
+
+Method decorators:
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/ws_js_reformat_code_decorators_wrap_always_class_method_decorators.mp4)
+
+Field decorators:
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/ws_js_reformat_code_decorators_wrap_always_class_field_decorators.mp4)
+
+Function parameter decorators:
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/ws_js_reformat_code_decorators_wrap_always_function_parameter_decorators.mp4)
+
+<a id="open_html"></a>
+
+## Run JavaScript in browser
+
+<a id="open_html_steps"></a>
+
+Procedure:
+
+1. In the editor, open the HTML file with the JavaScript reference. This HTML file does not necessarily have to be the one that implements the starting page of the application.
+
+2. Do one of the following:
+
+* Choose `View | Open in Browser` from the main menu or press [Web Preview… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "WebOpenInAction"). Then select the desired browser from the list.
+
+* Hover over the code to show the browser icons bar: ![the IntelliJ IDEA icon](https://resources.jetbrains.com/help/img/idea/2026.3/product.idea.svg) ![Chrome](https://resources.jetbrains.com/help/img/idea/2026.3/app.xml.browsers.chrome.svg) ![Firefox](https://resources.jetbrains.com/help/img/idea/2026.3/app.xml.browsers.firefox.svg) ![Safari](https://resources.jetbrains.com/help/img/idea/2026.3/app.xml.browsers.safari.svg) ![Opera](https://resources.jetbrains.com/help/img/idea/2026.3/app.xml.browsers.opera.svg) ![Internet Explorer](https://resources.jetbrains.com/help/img/idea/2026.3/app.xml.browsers.explorer.svg) ![Edge](https://resources.jetbrains.com/help/img/idea/2026.3/app.xml.browsers.edge.svg) . Click the icon that indicates the desired browser.
+
+<a id="ws_js_debugging_overview"></a>
+
+## Debug JavaScript
+
+IntelliJ IDEA provides a built-in debugger for your client-side JavaScript code that works with Chrome or any other browser of the Chrome family. With IntelliJ IDEA, you can debug JavaScript applications running on the built-in server, on an external server, or on a remote server. For more information, refer to [Debug JavaScript in Chrome](https://www.jetbrains.com/help/idea/debugging-javascript-in-chrome.html.md).
+

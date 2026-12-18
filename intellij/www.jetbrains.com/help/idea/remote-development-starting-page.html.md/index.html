@@ -1,0 +1,116 @@
+# Connect to a remote server from IntelliJ IDEA
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> Make sure the [prerequisites](https://www.jetbrains.com/help/idea/prerequisites.html.md) are met.
+
+Since working remotely became a necessity, IntelliJ IDEA offers the Remote Development functionality to help you code, run, debug, and deploy your projects remotely.
+
+<a id="start_from_IDE"></a>
+
+## Connection via SSH
+
+The connection to a remote server is done by using SSH and can be started right from the IntelliJ IDEA home screen.
+
+![IntelliJ IDEA Home screen](https://resources.jetbrains.com/help/img/idea/2026.3/develop-remotely-welcome-screen.png)
+
+<a id="connect_to_rd_ij"></a>
+
+Procedure: Connect to a remote server and open the remote project
+
+1. Ensure you have the bundled JetBrains OS integration and Remote development plugins enabled.
+
+2. On the IntelliJ IDEA Home screen, click  Connect to Remote. Alternatively, go to `File | Connect to Remote` in the main menu.
+
+3. In the Connect to Remote window, click the SSH  tab.
+
+![Connect to Remote](https://resources.jetbrains.com/help/img/idea/2026.3/connect_ssh.png)
+
+If you have the IDE already running on the remote server, and you have a [connection link](https://www.jetbrains.com/help/idea/remote-development-a.html.md#use_idea), you can click Link and add the actual link to the field under the Connect to Running IDE section.
+
+4. Click the drop-down to see connections from the recent history, the Toolbox App, OpenSSH, and the IDE settings.
+
+![Recent Connections](https://resources.jetbrains.com/help/img/idea/2026.3/recent_connections.png)
+
+If you do not have any recent configurations, from the drop-down, select SSH Configuration to open the [SSH Configuration](https://www.jetbrains.com/help/idea/settings-tools-ssh-configurations.html.md) settings.
+
+5. Configure the remote server connection parameters, click Test Connection to ensure the connection to the remote server is successful, and click OK to save the changes.
+
+6. After the remote server configuration, add the SSH connection and click Connect.
+
+7. Specify a project directory and click Open Project to start working on the project right away in Light Mode while the backend IDE is being configured.
+
+![Open remote project](https://resources.jetbrains.com/help/img/idea/2026.3/select_project_for_remote.png)
+
+Alternatively, click Skip and Open IDE to finish the backend configuration first and then open your project.
+
+If you need to switch to other SSH connection, click the Change button to return to the previous page of the wizard.
+
+For the information on how to start working with a separate JetBrains Gateway installer, refer to [JetBrains Gateway](https://www.jetbrains.com/help/idea/remote-development-a.html.md#gateway).
+
+For more information about adding plugins or SDK, refer to the appropriate [Getting Started](https://www.jetbrains.com/help/idea/work-inside-remote-project.html.md#plugins) section.
+
+<a id="run_in_wsl_ij"></a>
+
+## Connect to a project running on WSL2
+
+> **Note:**
+> By default, projects in WSL2 will open locally without the Remote Development workflow. To switch back, disable the Open WSL projects natively as local projects (without Remote Development) option in the [Gateway WSL](https://www.jetbrains.com/help/idea/advanced-settings.html.md#gateway_wsl).
+>
+>
+>
+> For the information on how to launch projects in WSL, refer to [WSL](https://www.jetbrains.com/help/idea/how-to-use-wsl-development-environment-in-product.html.md).
+
+You can configure your IDE backend to launch directly in WSL2.
+
+Before you start connecting to WSL, check the [existing prerequisites](https://www.jetbrains.com/help/idea/prerequisites-for-dev-containers.html.md) and make sure the additional ones are met:
+
+* You have the Windows 10 or 11 version installed on your machine with the Ubuntu 20.04 version installed under WSL2.
+
+* You have WSL2 configured on your Windows machine. For more information, refer to the [WSL2 configuration](https://www.jetbrains.com/help/idea/how-to-use-wsl-development-environment-in-product.html#wsl-general) section.
+
+<a id="connect_to_wsl_home_screen"></a>
+
+Procedure: Connect to WSL
+
+1. [Install and run](https://www.jetbrains.com/help/idea/installation-guide.html.md) IntelliJ IDEA locally on Windows as you normally would.
+
+2. On the IntelliJ IDEA Home screen, click  Connect to Remote. Alternatively, go to `File | Connect to Remote` in the main menu.
+
+3. In the Connect to Remote window, click the WSL tab.
+
+![WSL tab](https://resources.jetbrains.com/help/img/idea/2026.3/wsl_start_page.png)
+
+Click New Project to create the new project in the WSL system.
+
+4. On the Choose WSL Instance page, in the Location field specify a directory where your project will reside.
+
+Alternatively, click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.actions.more.svg),in the dialog that opens select the location you need and click OK.
+
+![Path to WSL directory](https://resources.jetbrains.com/help/img/idea/2026.3/path_to_wsl_directory.png)
+
+Click Next.
+
+5. On the page that opens, select the following options:
+
+* Name: type the name of your project.
+
+* Create Git repository: select this checkbox if you want to add your project to Git.
+
+* Location: specify the location of your new project on WSL. The syntax of the path to a project is as follows: ``` \\wsl.localhost\DistributionName\home\UserName\ProjectName ``` `DistributionName` is the name of the Linux distribution, `UserName` is the name of your user directory. Check the following example: `\\wsl.localhost\Ubuntu\home\test\MyProject`.
+
+* Build system: specify a build tool for your project.
+
+* JDK: specify your project SDK located on WSL.
+
+* Add sample code: select this option for IntelliJ IDEA to add a simple, runnable code to your project.
+
+* Advanced settings: depending on your project, the settings contain additional options.
+
+![New Project: project sdk](https://resources.jetbrains.com/help/img/idea/2026.3/new_project_wsl.png)
+
+6. Click Create.
+
+IntelliJ IDEA creates a project located in WSL, and you can develop and build your project inside the WSL environment without leaving the IDE.
+

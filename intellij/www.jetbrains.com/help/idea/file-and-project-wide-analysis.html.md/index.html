@@ -1,0 +1,101 @@
+# File and project-wide analysis
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+IntelliJ IDEA analyzes your code in the file that is currently opened in the editor and highlights detected problems as you type.  It also automatically [checks your entire project
+for errors](#project-wide-analysis).
+
+Additionally, you can run an inspection or a group of inspections in the selected scope of files [manually](https://www.jetbrains.com/help/idea/running-inspections.html.md#run-inspections-manually). In this case, you will get a comprehensive report of all detected problems.
+
+<a id="analysis-current-file"></a>
+
+## Current file
+
+The IDE continuously checks your code and searches for problems. When IntelliJ IDEA analyzes your code, it uses the inspections defined in the currently selected [inspection profile](https://www.jetbrains.com/help/idea/customizing-profiles.html.md). The widget in the top-right corner of the editor displays the number of problems of each [severity](https://www.jetbrains.com/help/idea/configuring-inspection-severities.html.md) detected in the current file:
+
+![Inspection widget](https://resources.jetbrains.com/help/img/idea/2026.3/ws_inspection-widget.png)
+
+> **Tip:**
+> The widget has a simplified view. To enable it, hover over the widget, click ![the More button](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.more.svg), and select Compact View.
+
+Click the widget to open the list of problems in the File tab of the [Problems tool window](https://www.jetbrains.com/help/idea/problems-tool-window.html.md). You can also access the Problems tool window by selecting `View | Tool Windows | Problems` or by pressing [ActivateProblemsViewToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProblemsViewToolWindow").
+
+For each problem, you can see the suggested quick-fix by pressing [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions") or by clicking ![Show Quick Fixes](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.codeInsight.intentionBulb.svg).   To jump to the corresponding line in the editor, press [Jump to Source shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditSource") or double-click the problem in the tool window.
+
+Click ![Open Editor Preview](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.previewVertically.svg) to be able to view and fix problems right in the tool window.
+
+![File tab in Problems tool window](https://resources.jetbrains.com/help/img/idea/2026.3/problems-toolwindow-reference.png)
+
+The color stripe in the scrollbar also marks the detected code problems and helps you quickly access the corresponding lines without scrolling the file. Hover over a mark on the stripe to see the detected problem in a tooltip. Click a mark to jump to the corresponding line.
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/using-inspections.mp4)
+
+<a id="navigate-problems"></a>
+
+### Navigate to detected problems
+
+You can jump from one highlighted problem to another within a file by clicking ![the Next Highlighted Error button](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.findAndShowNextMatches.svg) ![the Next Highlighted Error button](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.findAndShowPrevMatches.svg) in the widget or by pressing [Next Highlighted Error shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoNextError") or [Previous Highlighted Error shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoPreviousError") accordingly. By default, the IDE will navigate you to problems according to their [severity](https://www.jetbrains.com/help/idea/configuring-inspection-severities.html.md): errors > warnings > weak warnings > server problems > typos.
+
+You can configure IntelliJ IDEA to take you through the problems one by one regardless of their severity. Hover over the widget in top-right corner of the editor, click ![the More button](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.more.svg), select 'Next Error' Action (F2) Goes Through, and enable All Problems.
+
+![Configuring navigation between highlighted lines](https://resources.jetbrains.com/help/img/idea/2026.3/navigate-inspection-lines.png)
+
+<a id="project-wide-analysis"></a>
+
+## Project errors (Java only)
+
+Apart from viewing all problems in a single file, you can take a look at all problems detected across your entire project by using the project-wide analysis.
+
+> **Note:**
+> Project-wide analysis is a different functionality than [project analysis](https://www.jetbrains.com/help/idea/project-analysis.html.md).
+
+Currently, the project-wide analysis works only in Java projects. It might work incorrectly in projects that combine Java with other languages, such as Kotlin or Scala.
+
+Procedure: Install the Project Wide Analysis plugin
+
+This functionality relies on the [Project Wide Analysis](https://plugins.jetbrains.com/plugin/26698-project-wide-analysis)  plugin, which   you need to install and enable.
+
+> **Note:**
+> The Project Wide Analysis plugin is not available in IntelliJ IDEA without the Ultimate subscription.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Plugins`.
+
+2. Find the Project Wide Analysis plugin, and click Install. Restart the IDE if prompted.
+
+<a id="enable-project-wide-analysis"></a>
+
+Procedure: Enable project-wide analysis
+
+By default, the analysis is disabled. To enable it:
+
+1. Open the Problems tool window by selecting `View | Tool Windows | Problems` from the main menu or by pressing [ActivateProblemsViewToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProblemsViewToolWindow").
+
+2. Switch to the Project Errors tab and click the ![Enable Project-Wide Analysis](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.projectWideAnalysisOff.svg) icon on the left toolbar.
+
+![Enabling the project-wide analysis](https://resources.jetbrains.com/help/img/idea/2026.3/project-wide-analysis-enable.png)
+
+The first time you run the analysis, it will take longer than normal. Once the analysis is finished, you will see a list of all problems detected in the project.
+
+> **Tip:**
+> IntelliJ IDEA automatically sets the number of threads that are used for the analysis. If you want to set the number yourself, press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings"), select Advanced Settings, and specify the required value in the Thread count used by Project-Wide analysis field. After that, restart the IDE.
+
+For each problem, you can see the suggested quick-fix by pressing [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions") or by clicking ![Show Quick Fixes](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.codeInsight.intentionBulb.svg).   To jump to the corresponding line in the editor, press [Jump to Source shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditSource") or double-click the problem in the tool window.
+
+Click ![Open Editor Preview](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.previewVertically.svg) to be able to view and fix problems right in the tool window.
+
+To disable the project-wide analysis, click ![Disable Project-Wide Analysis](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.projectWideAnalysisOn.svg) on the left toolbar of the Problems tool window.
+
+When the project-wide analysis is disabled, the Project Errors tab of the Problems tool window displays the results of the latest build.
+
+<a id="configure-project-wide-analysis"></a>
+
+Procedure: Configure the project-wide analysis
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Advanced Settings`.
+
+2. Configure the following options:
+
+* Thread count used by Project-Wide analysis: IntelliJ IDEA automatically sets the number of threads that are used for the analysis. If you want to set the number yourself, specify the required value. After that, restart the IDE.
+
+* Analysis delay after change: use this option to set a delay before the code analysis. The default delay is `1000` milliseconds.
+

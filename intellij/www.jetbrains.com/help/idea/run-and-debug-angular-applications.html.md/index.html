@@ -1,0 +1,254 @@
+# Run and debug Angular applications
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> Available in IntelliJ IDEA with the Ultimate subscription: [download](https://www.jetbrains.com/idea/download/) to try or [explore the features](https://www.jetbrains.com/products/compare/?product=idea&product=idea-ult).
+>
+>
+>
+>
+>
+> Required plugins:
+>
+>
+>
+> `JavaScript and TypeScript`, `JavaScript Debugger`, `Angular` -    the plugins are bundled with IntelliJ IDEA and enabled by default.
+>
+>
+>
+> The plugins are available only in IntelliJ IDEA with the Ultimate subscription.
+
+<a id="angular_cli_before_you_start"></a>
+
+## Before you start
+
+<a id="angular_cli_before_you_start_steps"></a>
+
+Procedure:
+
+1. Download and install [Node.js](http://nodejs.org/#download).
+
+2. Make sure the JavaScript and TypeScript, Angular, and JavaScript Debugger required plugins are enabled on the Settings | Plugins page. For more information, refer to [Managing plugins](https://www.jetbrains.com/help/idea/managing-plugins.html.md).
+
+<a id="angular_running_and_debugging_run"></a>
+
+## Run an Angular application
+
+<a id="angular_running_and_debugging_run_steps"></a>
+
+Procedure:
+
+1. Сlick ![the Run icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.run.run.svg) in the gutter next to the `start` script in `package.json`, or execute the `npm run start` command in the Terminal [ActivateTerminalToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateTerminalToolWindow"), or double-click the `start` task in the [npm tool window](https://www.jetbrains.com/help/idea/npm-tool-window.html.md) (`View | Tool Windows | npm`).
+
+![Run an Angular app in the development mode from package.json](https://resources.jetbrains.com/help/img/idea/2026.3/ws_angular_run_dev_mode_package_json.animated.gif)
+
+2. Wait till the application is compiled and the development server is ready.
+
+The Run tool window or the Terminal shows the URL at which your application is running. If your application was generated with @angular/cli, the default URL is `http://localhost:4200/`.  Click this link to view the application.
+
+![Running Angular CLI app: the Development server is ready](https://resources.jetbrains.com/help/img/idea/2026.3/ws_angular_run_dev_server_ready.png)
+
+<a id="angular_running_and_debugging_run_via_rc"></a>
+
+### Run an Angular application via a run/debug configuration
+
+For applications created with Angular CLI in the IntelliJ IDEA New Project wizard [as described above](https://www.jetbrains.com/help/idea/angular.html.md#create_new_angular_app), IntelliJ IDEA generates an [npm](https://www.jetbrains.com/help/idea/run-debug-configuration-npm.html.md) configuration  with the default name Angular CLI Server. This configuration runs the `ng serve` command that launches the development server and starts your application in the development mode.
+
+In other cases, you need to [create a
+run/debug configuration](#angular_running_and_debugging_run_via_rc_create_rc) with the actual settings, such as, host, port, etc., manually.
+
+<a id="angular_running_and_debugging_run_via_rc_create_rc"></a>
+
+Procedure: Create an npm run/debug configuration
+
+1. Go to `Run | Edit Configurations`. Alternatively, select Edit Configurations from the Run widget on the toolbar.
+
+![Open the Edit Configurations dialog](https://resources.jetbrains.com/help/img/idea/2026.3/angular_run_config_create.png)
+
+In the Edit Configurations dialog that opens,
+
+click the Add button (![the Add button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg)) on the toolbar and select npm from the list.
+
+2. In the Configuration tab of the Run/Debug Configurations: npm dialog that opens, specify the location of the `package.json`, the Node.js runtime, and the package manager to use.
+
+In the Command field, select run from the list and then select the script to run from the Scripts list. Most likely it will be the default `start` script but you can configure another one in your `package.json`, for example, to run the application on a custom port.
+
+![npm run/debug configuration](https://resources.jetbrains.com/help/img/idea/2026.3/angular_debug_npm_rc.png)
+
+3. Optionally:
+
+To open the application in the browser, update the configuration as follows: in the Browser / Live Edit tab, select the Launch Browser checkbox, select the browser to open the application in, and specify the URL address at which the application wil run.
+
+If you are going to debug the application, select [Google Chrome](http://www.google.com/chrome/) or another [Chromium-based browser](https://www.chromium.org/).
+
+![Browser / Live Edit tab: select browser](https://resources.jetbrains.com/help/img/idea/2026.3/angular_run_rc_browser_tab_select_browser.png)
+
+<a id="angular_running_and_debugging_run_via_rc_steps"></a>
+
+Procedure: Run an application
+
+1. From the list in the Run widget  on the toolbar, select a run configuration of the type npm. This can be the autogenerated Angular CLI Server configuration or a custom one that you created yourself [as described
+above](#angular_running_and_debugging_run_via_rc_create_rc).
+
+2. Click ![Run](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.execute.svg).
+
+![Run an Angular app in the development mode via a run/debug configuration](https://resources.jetbrains.com/help/img/idea/2026.3/ws_angular_run_dev_mode.png)
+
+3. Wait till the application is compiled and the development server is ready.
+
+The Run tool window or the Terminal shows the URL at which your application is running. If your application was generated with @angular/cli, the default URL is `http://localhost:4200/`.  Click this link to view the application.
+
+![Running Angular CLI app: the Development server is ready](https://resources.jetbrains.com/help/img/idea/2026.3/ws_angular_run_dev_server_ready.png)
+
+Alternatively, enable IntelliJ IDEA to open the application on start [as
+described above](#ws_angular_start_app_in_dev_mode_enable_opening_browser).
+
+> **Note:**
+> When the development server is running, your application is automatically reloaded as soon as you change any of the source files and save the updates.
+
+<a id="angular_running_and_debugging_debug"></a>
+
+## Debug an Angular application
+
+> **Note:**
+> Debugging of Angular applications is only supported in [Google Chrome](http://www.google.com/chrome/) and in other [Chromium-based browsers](https://www.chromium.org/).
+
+You can start a debugging session either by [launching a
+run/debug configuration](#angular_debug_with_rc) or [from the Run tool
+window](#angular_debug_from_tw) that shows the URL at which your application is running in the development mode.
+
+<a id="angular_debug_with_rc"></a>
+
+### Start debugging via a run/debug configuration
+
+To debug your Angular application, you need two run/debug configurations:
+
+* An npm configuration to start your application in the development mode, [as described above](#angular_running_and_debugging_run).
+
+* A JavaScript Debug configuration to attach the debugger to the application that is running in the development mode. > **Note:** > If you generated your application with Angular CLI, [as described above](https://www.jetbrains.com/help/idea/angular.html.md#create_new_angular_app), IntelliJ IDEA has already generated these two run/debug configurations.
+
+You can create a JavaScript Debug configuration within the npm configuration to launch them at once, as described in [Run and debug an
+Angular application with an npm run/debug configuration](#angular_debug_two_rc).
+
+Alternatively, launch an npm and a JavaScript Debug run/debug configurations separately, as described in [Start debugging with a JavaScript Debug run/debug configuration](#angular_debug_via_js_debug_rc).
+
+<a id="angular_debug_two_rc"></a>
+
+Procedure: Run and debug an Angular application with a single npm run/debug configuration
+
+1. Set the [breakpoints](https://www.jetbrains.com/help/idea/using-breakpoints.html.md) in your code.
+
+2. Create an npm configuration [as described
+above](#angular_running_and_debugging_run_via_rc_create_rc).
+
+> **Note:**
+> If you generated your application with `Angular CLI`, IntelliJ IDEA has already created an npm configuration with the default name Angular CLI Server. The configuration is available from the Run widget and in the Run/Debug Configurations dialog.
+
+3. In the Configuration tab of the Run/Debug Configurations: npm dialog that opens, specify the location of the `package.json`, the Node.js runtime, and the package manager to use.
+
+In the Command field, select run from the list and then select the script to run from the Scripts list. Most likely it will be the default `start` script but you can configure another one in your `package.json`, for example, to run the application on a custom port.
+
+![npm run/debug configuration](https://resources.jetbrains.com/help/img/idea/2026.3/angular_debug_npm_rc.png)
+
+4. In the Browser / Live Edit tab, select the Launch Browser checkbox, select [Google Chrome](http://www.google.com/chrome/) or another [Chromium-based browser](https://www.chromium.org/) from the list, select the Start JavaScript debugger after launch checkbox, and then specify the URL at which your application will run.
+
+![Browser / Live Edit tab: select browser](https://resources.jetbrains.com/help/img/idea/2026.3/angular_run_rc_browser_tab_select_browser.png)
+
+5. Click Run.
+
+To re-run the configuration, select it from the list in the  Run widget and click ![Run](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.execute.svg) next to it.
+
+IntelliJ IDEA runs the application in the development mode and at the same time launches a debugging session.
+
+![Debugging session](https://resources.jetbrains.com/help/img/idea/2026.3/angular_debug_npm_rc_debugging_session.png)
+
+6. When the first breakpoint is hit, switch to the [Debug tool window](https://www.jetbrains.com/help/idea/debug-tool-window.html.md) and   proceed as usual: [step through the program](https://www.jetbrains.com/help/idea/stepping-through-the-program.html.md),  [stop
+and resume](https://www.jetbrains.com/help/idea/starting-the-debugger-session.html.md#pause-resume)  program execution, [examine it when suspended](https://www.jetbrains.com/help/idea/examining-suspended-program.html.md), explore the call stack and variables, set watches, evaluate variables, [view actual HTML DOM](https://www.jetbrains.com/help/idea/viewing-actual-html-dom.html.md), and so on.
+
+To ignore source maps and step through the actually executed code, press ![the Disable Source Maps toggle button](https://resources.jetbrains.com/help/img/idea/2026.3/sourceMapDisable.png) on the toolbar of the Debug tool window.
+
+<a id="angular_debug_via_js_debug_rc"></a>
+
+Procedure: Start debugging with a JavaScript Debug run/debug configuration
+
+1. Set the [breakpoints](https://www.jetbrains.com/help/idea/using-breakpoints.html.md) in your code.
+
+2. Start the application in the development mode [as described above](#ws_angular_start_app_in_dev_mode) and wait till the application is compiled and the development server is ready.
+
+The Run tool window or the Terminal shows the URL at which your application is running. Copy this URL to [specify it later
+in the JavaScript Debug
+configuration](#angular_debug_specify_URL).
+
+![Angular app is running in the development mode](https://resources.jetbrains.com/help/img/idea/2026.3/angular_run_app_url.png)
+
+3. Create a JavaScript Debug configuration. To do that, go to `Run | Edit Configurations` in the main menu, click ![the Add icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg), and select JavaScript Debug from the list.
+
+If you generated your application with Angular CLI,  [as described above](https://www.jetbrains.com/help/idea/angular.html.md#create_new_angular_app),  IntelliJ IDEA has already created a JavaScript Debug run/debug configuration with the default name Debug Application and the default URL `http://localhost:4200`. Select this run/debug configuration from the list under the JavaScript Debug node.
+
+![Select the generated JavaScript debug run/debug configuration](https://resources.jetbrains.com/help/img/idea/2026.3/angular_debug_select_js_debug_rc.png)
+
+4. In the Run/Debug Configurations: JavaScript Debug dialog that opens, specify the name of the configuration and the URL address at which the application is running in the development mode. You can copy this URL in the Run tool window or in the Terminal, [as described above](#angular_debug_dev_mode_URL).
+
+![Create a JavaScript Debug configuration: specify the URL](https://resources.jetbrains.com/help/img/idea/2026.3/angular_debug_create_js_debug_rc.png)
+
+> **Note:**
+> If you are using the autogenerated configuration, make sure the specified URL address is the one at which your application is actually running.
+
+5. Click Debug.
+
+To re-run the configuration, select it from the list in the  Run widget and click ![Debug](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.debug.svg) next to it.
+
+![Run a JavaScript Debug configuration from the Run widget](https://resources.jetbrains.com/help/img/idea/2026.3/angular_debug_rerun_js_debug_rc.png)
+
+6. When the first breakpoint is hit, switch to the [Debug tool window](https://www.jetbrains.com/help/idea/debug-tool-window.html.md) and   proceed as usual: [step through the program](https://www.jetbrains.com/help/idea/stepping-through-the-program.html.md),  [stop
+and resume](https://www.jetbrains.com/help/idea/starting-the-debugger-session.html.md#pause-resume)  program execution, [examine it when suspended](https://www.jetbrains.com/help/idea/examining-suspended-program.html.md), explore the call stack and variables, set watches, evaluate variables, [view actual HTML DOM](https://www.jetbrains.com/help/idea/viewing-actual-html-dom.html.md), and so on.
+
+To ignore source maps and step through the actually executed code, press ![the Disable Source Maps toggle button](https://resources.jetbrains.com/help/img/idea/2026.3/sourceMapDisable.png) on the toolbar of the Debug tool window.
+
+<a id="angular_debug_from_tw"></a>
+
+### Start debugging from the Run tool window or from the built-in Terminal
+
+If your application is running in the development mode on `localhost`, in particular, if it was generated with Angular CLI, you can launch a debugging session right from the >Run tool window or from the built-in Terminal.
+
+<a id="ws_angular_debug_app_running_on_localhost_4200"></a>
+
+Procedure:
+
+1. Set the [breakpoints](https://www.jetbrains.com/help/idea/using-breakpoints.html.md) in your code.
+
+2. Start the application in the development mode [as described above](#angular_running_and_debugging_run) and wait till the application is compiled and the development server is ready.
+
+3. The Run tool window or the Terminal shows the URL at which your application is running. If your application was generated with @angular/cli, the default URL is `http://localhost:4200/`.    Hold `Ctrl+Shift` and click this URL link. IntelliJ IDEA starts a debugging session with an automatically generated Angular Application configuration of the type [JavaScript Debug](https://www.jetbrains.com/help/idea/run-debug-configuration-javascript-debug.html.md).
+
+![Starting a debugging session from the Run tool window](https://resources.jetbrains.com/help/img/idea/2026.3/ws_angular_start_debug_from_run_tw.animated.gif)
+
+Alternatively, select the autogenerated Angular Application configuration from the list and click the Debug button ![the Debug button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.debug.svg) next to the list.
+
+If you launched your application in the development mode from the [New Terminal](https://www.jetbrains.com/help/idea/terminal-emulator.html.md), you can just click the Start debugging in browser button next to the link.
+
+![New Terminal: the Start debugging Angular in browser button](https://resources.jetbrains.com/help/img/idea/2026.3/ws_angular_start_debugging_from_new_terminal_start_debugging_button.png)
+
+By default, the button is not shown. To have it displayed,   open the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")), go to `Advanced Settings`, and select the Show 'Start Debugging in Browser' button for localhost links in the Terminal checkbox in the JavaScript and TypeScript area.
+
+> **Note:**
+> The button is not available from the New Terminal in the WSL.
+
+When the first breakpoint is hit, switch to the [Debug tool window](https://www.jetbrains.com/help/idea/debug-tool-window.html.md) and   proceed as usual: [step through the program](https://www.jetbrains.com/help/idea/stepping-through-the-program.html.md),  [stop
+and resume](https://www.jetbrains.com/help/idea/starting-the-debugger-session.html.md#pause-resume)  program execution, [examine it when suspended](https://www.jetbrains.com/help/idea/examining-suspended-program.html.md), explore the call stack and variables, set watches, evaluate variables, [view actual HTML DOM](https://www.jetbrains.com/help/idea/viewing-actual-html-dom.html.md), and so on.
+
+To ignore source maps and step through the actually executed code, press ![the Disable Source Maps toggle button](https://resources.jetbrains.com/help/img/idea/2026.3/sourceMapDisable.png) on the toolbar of the Debug tool window.
+
+<a id="ws_angular_debug_app_troubleshooting"></a>
+
+### Troubleshooting for Node.js 17+
+
+If you are using Node.js version 17 or later, during a debugging session you may face network connectivity issues that result in problems with attaching the debugger or with loading sourcemaps.
+
+The workaround is to pass `--host 127.0.0.1` to the server by updating the `start` script in your `package.json` as follows:
+
+```JSON
+"start": "ng serve --host=127.0.0.1"
+```
+

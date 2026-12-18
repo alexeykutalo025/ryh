@@ -1,0 +1,452 @@
+# Breakpoints
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> Toggle line breakpoint: [Toggle Line Breakpoint shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ToggleLineBreakpoint")
+>
+>
+>
+> Edit breakpoint properties: [Edit Breakpoint shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditBreakpoint")
+
+Breakpoints are special markers that suspend program execution at a specific point. This lets you [examine the program state](https://www.jetbrains.com/help/idea/examining-suspended-program.html.md) and [step through it](https://www.jetbrains.com/help/idea/stepping-through-the-program.html.md).   Breakpoints can be simple, for example, suspending the program on reaching some line of code, or involve more complex logic, such as checking against [additional
+conditions](#breakpoint_condition), [writing to a log](#log), and so on).
+
+Once set, a breakpoint remains in your project until you remove it explicitly, except for [temporary breakpoints](#remove_once_hit).
+
+> **Note:**
+> If a file with breakpoints was modified externally, for example, updated through a VCS or changed in an external editor, and the line numbers have changed, breakpoints will be moved accordingly. Note that IntelliJ IDEA must be running when such changes are made, otherwise they will pass unnoticed.
+
+<a id="breakpoint-types"></a>
+
+## Types of breakpoints
+
+The following types of breakpoints are available in IntelliJ IDEA:
+
+* Line breakpoints: suspend the program upon reaching the line of code where the breakpoint was set. This type of breakpoints can be set on any executable line of code.
+
+* Method breakpoints: suspend the program upon entering or exiting the specified method or one of its implementations, allowing you to check the method's entry/exit conditions.
+
+* Field watchpoints: suspend the program when the specified field is read or written to. This allows you to react to interactions with specific instance variables. For example, if at the end of a complicated process you are ending up with an obviously wrong value on one of your fields, setting a field watchpoint may help determine the origin of the fault. > **Note:** > Field watchpoints do not work for field modifications made through reflection.
+
+* Exception breakpoints: suspend the program when `Throwable` or its subclasses are thrown. They apply globally to the exception condition and do not require a particular source code reference. Unlike stack traces, suspending an application on an exception allows you to examine the surrounding context or data while it is still available.
+
+<a id="set-breakpoints"></a>
+
+## Set breakpoints
+
+<a id="set-line-breakpoint"></a>
+
+Procedure: Set line breakpoints
+
+* Click  the gutter at the executable line of code where you want to	set	the breakpoint. Alternatively, place the caret at the line and press [Toggle Line Breakpoint shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ToggleLineBreakpoint").
+
+![A red circle in the gutter indicates a line breakpoint](https://resources.jetbrains.com/help/img/idea/2026.3/debug_line_breakpoint.png)
+
+* When breakpoints are displayed over line numbers, hovering over a line in the gutter shows a breakpoint icon, while hovering between lines shows a [logpoint](https://www.jetbrains.com/help/idea/logpoints.html.md) icon. To show only one type of icon, hold a modifier key:
+
+* `Ctrl`: Breakpoints only
+
+* `Shift`: Logpoints only
+
+With the key held, clicking an existing breakpoint or logpoint of that type removes it.
+
+* To target a specific lambda or an if-return statement within a line, use the breakpoint icons that appear near these statements.
+
+![Circles within the line let you set breakpoints on lambdas and if-returns](https://resources.jetbrains.com/help/img/idea/2026.3/lambda-breakpoint-in-java.png)
+
+In scenarios where the lambda is the only code on the line that is meaningful to debug, like in the case with Java Stream operations, then IntelliJ IDEA will automatically set the breakpoint for this lambda instead of the entire line.
+
+* To set a temporary line breakpoint, press [Toggle Temporary Line Breakpoint shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ToggleTemporaryLineBreakpoint"). Alternatively, hold `Alt` and click the gutter. This breakpoint will be removed from your project right after it is hit.
+
+<a id="method_breakpoint"></a>
+
+Procedure: Set method breakpoints
+
+* Click the gutter at the line where the method is declared. Alternatively, place the caret at the method declaration and press [Toggle Line Breakpoint shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ToggleLineBreakpoint").
+
+![Method breakpoint](https://resources.jetbrains.com/help/img/idea/2026.3/debug_method_breakpoint.png)
+
+* To suspend the program when the default constructor of a class is called, click the gutter at the line where the class is declared. Alternatively, place the caret at the class declaration and press [Toggle Line Breakpoint shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ToggleLineBreakpoint").
+
+![A breakpoint set on a default constructor](https://resources.jetbrains.com/help/img/idea/2026.3/debug_constructor_breakpoint.png)
+
+* To target multiple classes or methods, select `Run | View Breakpoints` from the main menu, then click Add [New… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "NewElement"), select Java Method Breakpoints, and specify the class and method. Use `*` to match the beginning, the ending, or the entire identifier.
+
+![Add method breakpoint dialog](https://resources.jetbrains.com/help/img/idea/2026.3/debug_method_breakpoint_menu.png)
+
+Syntax example:
+
+| Class | Method | Result |
+| --- | --- | --- |
+| `*` | `print` | `print()` methods in all classes (with any parameter list) |
+| `Printer` | `*` | any method in the `Printer` class |
+| `Printer` | `set*` | all setters in the `Printer` class |
+| `*` | `*` |  all methods (for example, if you want to suspend the application right after startup)  |
+
+<a id="field_watchpoint"></a>
+
+Procedure: Set field watchpoints
+
+* Click the gutter at the line where the field is declared. Alternatively, place the caret at the line and press [Toggle Line Breakpoint shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ToggleLineBreakpoint").
+
+![Field watchpoint](https://resources.jetbrains.com/help/img/idea/2026.3/debug_field_watchpoint.png)
+
+<a id="exception-breakpoints"></a>
+
+Procedure: Set exception breakpoints
+
+* Press [View Breakpoints… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ViewBreakpoints") or select `Run | View Breakpoints` from the main menu.  Then, depending on the type of the exception:
+
+* If you want to suspend the program when any instance of `Throwable` is thrown, check Any Exception under Java Exceptions.
+
+* If you want to suspend the program when a specific exception or its subclasses are thrown, click Add [New… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "NewElement") in the top-left corner of the dialog and enter the name of the exception.
+
+* If you have an exception's stack trace in the console, you can set a breakpoint for this exception using the Create breakpoint button near the exception's name.
+
+![Create breakpoint inlay near a stack trace in the console](https://resources.jetbrains.com/help/img/idea/2026.3/create-exception-breakpoint-from-console.png)
+
+* When at a declaration or usage of an exception in the editor, you can set a breakpoint for this exception using the context menu [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions").
+
+![Create exception breakpoint option in the context menu](https://resources.jetbrains.com/help/img/idea/2026.3/quick-fix-create-exception-breakpoint.png)
+
+<a id="conditional-and-logging-breakpoints"></a>
+
+Procedure: Set conditional and logging breakpoints
+
+To set a breakpoint that only suspends the application when a condition is met (conditional breakpoint) or logs a message (logging breakpoint or logpoint):
+
+1. Right-click  the line or declaration where you want to set the breakpoint.
+
+2. From the menu that appears, select Add Conditional Breakpoint or Add Logging Breakpoint respectively.
+
+3. In the popup that appears, specify the condition or the expression whose result you want to log.
+
+For more information, refer to [breakpoint conditions](#breakpoint_condition) and [logging breakpoints](#log).
+
+> **Tip:**
+> You can add in side effects within logging expressions and conditions to [change the program behavior](https://www.jetbrains.com/help/idea/altering-the-program-s-execution-flow.html.md).
+
+<a id="manage-breakpoints"></a>
+
+## Manage breakpoints
+
+<a id="remove"></a>
+
+Procedure: Remove breakpoints
+
+* For non-exception breakpoints: click  the breakpoint in the gutter.
+
+* For all breakpoints:   go to `Run | View Breakpoints` [View Breakpoints… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ViewBreakpoints") in the main menu, select the breakpoint, and click  Remove or press [Delete shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "$Delete").
+
+To avoid accidentally removing a breakpoint and losing its parameters, you can choose to remove breakpoints by dragging them to the editor or clicking the middle mouse button. To do this, go to `Settings | Build, Execution, Deployment | Debugger` and select Drag to the editor or click with the middle mouse button. Clicking a breakpoint will then [enable or disable](#disable) it.
+
+<a id="mute"></a>
+
+Procedure: Mute breakpoints
+
+If you don't need to stop at your breakpoints for some time, you can mute them. This allows you to resume normal program operation without leaving the debugger session. After that, you can unmute breakpoints and continue debugging.
+
+* Click the Mute Breakpoints button ![Mute Breakpoints button](https://resources.jetbrains.com/help/img/idea/2026.3/app.debugger.muteBreakpoints.svg) in the toolbar of the Debug tool window.
+
+<a id="disable"></a>
+
+Procedure: Enable/disable breakpoints
+
+When you remove a breakpoint, its [internal configuration](#breakpoint-properties) is lost. To temporarily turn an individual breakpoint off without losing its parameters, you can disable it:
+
+* For non-exception breakpoints: right-click it  and set the Enabled option as required. Alternatively, you can do this by clicking a breakpoint while holding `Alt` or clicking it with the middle mouse button. For the middle mouse button, check that removing breakpoints is not [assigned to it](#remove).
+
+* For all breakpoints: click Run | View Breakpoints [View Breakpoints… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ViewBreakpoints") and check/uncheck the breakpoint on the list.
+
+Procedure: Move/copy breakpoints
+
+* To move a breakpoint, drag it to another line.
+
+* To copy a breakpoint, hold `Ctrl` and drag a breakpoint to another line. This creates a breakpoint with the same parameters at the destination.
+
+<a id="view-set-breakpoints"></a>
+
+Procedure: View all set breakpoints
+
+You can view the list of all breakpoints in the [Bookmarks](https://www.jetbrains.com/help/idea/bookmarks.html.md) tool window. Breakpoints are automatically added to the dedicated list in the tool window once you place them in your code.
+
+* In the main menu, go to `View | Tool Windows | Bookmarks` and expand the Breakpoints list.
+
+![Bookmarks tool window](https://resources.jetbrains.com/help/img/idea/2026.3/bookmarks-tool-window.png)
+
+<a id="group_breakpoints"></a>
+
+Procedure: Group breakpoints
+
+You can organize breakpoints into groups, for example, if you need to mark out breakpoints for a specific problem.
+
+* In the Breakpoints dialog [Edit Breakpoint shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditBreakpoint"), select a breakpoint you want to place in a group and select `Move to group` from the menu.
+
+<a id="breakpoint-properties"></a>
+
+## Configure breakpoints' properties
+
+Depending on the breakpoint type, you can configure additional properties which allow you to tailor its operation for specific needs. The most used options are available via [intentions](#intentions).
+
+Procedure:
+
+* To access breakpoint intentions, place the caret at the line with the breakpoint and press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions"). Use this option when you need to quickly configure basic breakpoint properties.
+
+* To access the full list of properties, right-click the breakpoint and click More or press [View Breakpoints… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ViewBreakpoints").
+
+<a id="intentions"></a>
+
+### Intentions reference
+
+| Intention | Description |
+| --- | --- |
+|  Remove breakpoint  |  [Removes](#remove) the breakpoint at the selected line.  |
+|  Disable Breakpoint  |  [Disables](#disable) the breakpoint at the selected line.  |
+|  Edit Breakpoint  |  Opens a dialog with the most used breakpoint [properties](#properties). For more properties, click More or press [View Breakpoints… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ViewBreakpoints").  |
+|  Stop only in the class  |  Applies a [class filter](#filters) to exclude the classes derived from the current one.  |
+|  Do not stop in the class  |  Applies a [class filter](#filters) to exclude the current class.  |
+|  Stop only in the current object  |  Applies an [instance filter](#filters) to include only the current instance and exclude all others. This action is only available in non-static methods.  |
+|  Stop only if called from  |  Applies a [caller filter](#filters) to exclude all methods except for the one corresponding to the previous frame in the stack.  |
+|  Do not stop if called from  |  Applies a [caller filter](#filters) to exclude the method corresponding to the previous frame in the stack.  |
+
+<a id="properties"></a>
+
+### Breakpoints' properties reference
+
+In this chapter, you can find information on the features available for breakpoints.
+
+<a id="enabled"></a>
+
+#### Enabled
+
+Clear the checkbox to temporarily disable a breakpoint without removing it from the project. Disabled breakpoints are skipped during [stepping](https://www.jetbrains.com/help/idea/stepping-through-the-program.html.md).
+
+You can configure IntelliJ IDEA to enable/disable breakpoints on clicking rather than removing them altogether. To do this, go to `Settings | Build, Execution, Deployment | Debugger` and set the Remove breakpoint option to Drag to the editor or click with middle mouse button.
+
+<a id="suspend_policy"></a>
+
+#### Suspend
+
+Specifies whether to pause the program execution when the breakpoint is hit.
+
+Non-suspending breakpoints are useful when you need to log some expression without pausing the program (for example, when you need to know how many times a method was called) or if you need to create a trigger breakpoint that will enable [dependent breakpoints](#disable-until-hit) when hit.
+
+The following policies are available for the breakpoints that suspend program execution:
+
+* All: all threads are suspended when any of the threads hits the breakpoint.
+
+* Thread: only the thread which hits the breakpoint is suspended.
+
+If you want a policy to be used as the default one, click the Make default button.
+
+> **Tip:**
+> For more information about controlling multiple threads, refer to [Tutorial: Detect concurrency issues](https://www.jetbrains.com/help/idea/detect-concurrency-issues.html.md).
+
+<a id="breakpoint_condition"></a>
+
+#### Condition
+
+This option is used to specify a condition that is checked each time the breakpoint is hit.  If the condition evaluates to `true` , the selected actions are performed. Otherwise, the breakpoint is ignored.
+
+> **Note:**
+> The condition must be valid at the line where the breakpoint is set.
+
+The result of the expression is taken from the return statement. When there is no return statement, the result is taken from the last line of code.
+
+In the body of the condition, you can use:
+
+* Multiple statements, including declarations, loops, anonymous classes, and so on
+
+* `this` (in nonstatic context), for example, to refer to the current exception: `!(this.entries.isEmpty())`
+
+* [Labels](https://www.jetbrains.com/help/idea/examining-suspended-program.html.md#use-labels) to include tracked instances in your expressions or check their boolean fields: `trackedObject_DebugLabel.isComplete()`
+
+When evaluating expressions, make sure you are aware of their possible side effects as they may potentially affect the behavior and the result of the program.
+
+<a id="log"></a>
+
+#### Logging options
+
+When a breakpoint is hit, the following can be logged to the console:
+
+* "Breakpoint hit" message: a log message like `Breakpoint reached at ocean.Whale.main(Whale.java:5)`.
+
+* Stack trace: the stack trace for the current frame. This is useful if you want to check what paths have led to this point without interrupting the program execution. If the task was scheduled from another thread, the stack trace also includes [asynchronous frames](https://www.jetbrains.com/help/idea/debug-asynchronous-code.html.md) from that thread. To display these frames, make sure the Instrumenting agent option under `Settings | Build, Execution, Deployment | Debugger | Async Stack Traces` is enabled (enabled by default). To get asynchronous frames from a remote process, [add the debugger agent to the remote JVM](https://www.jetbrains.com/help/idea/debug-asynchronous-code.html.md#async_stack_traces_remote).
+
+* Evaluate and log: the result of an arbitrary expression, for example, `"Initializing"` or `users.size()`. The expression disregards any access modifiers and is evaluated in the context of the line where the breakpoint is set. The result of the expression is taken from the return statement. When there is no return statement, the result is taken from the last line of code, which doesn't have to be an expression: a literal works too. This can be used to produce a custom message or to keep track of some values as the program executes. When evaluating expressions, make sure you are aware of their possible side effects as they may potentially affect the behavior and the result of the program.
+
+<a id="set-logging-breakpoint"></a>
+
+Procedure: Set a logging breakpoint
+
+1. (optional) If the expression that you want to log is in front of you in the editor, select	it.
+
+2. Hold `Shift` and click the gutter.
+
+<a id="remove_once_hit"></a>
+
+#### Remove once hit
+
+Specifies whether the breakpoint should be removed from the project after it has been hit once.
+
+<a id="disable-until-hit"></a>
+
+#### Disable until hitting the following breakpoint
+
+When a breakpoint is selected in the Disable until hitting the following breakpoint box, it acts as a trigger for the current breakpoint. This [disables](#enabled) the current breakpoint until the specified breakpoint has been hit.
+
+You can also choose whether to disable it again after this has happened or leave it enabled.
+
+This option is useful when you only need to suspend the program under certain conditions or after certain actions. In this case, the trigger breakpoint usually isn't required to stop the program execution and is made [non-suspending](#suspend_policy).
+
+<a id="filters"></a>
+
+#### Filters
+
+IntelliJ IDEA debugger enables you to fine-tune the breakpoint operation by filtering out classes, instances, and caller methods and only suspend the program where needed.
+
+The following types of filters are available:
+
+* Catch class filters: allow you to only suspend the program when the exception is going to be caught in one of the specified classes. Available only for exception breakpoints.
+
+* Instance filters: suspend the program only when a method is called on particular object instances. This type of filter only takes effect in a nonstatic context.
+
+* Class filters: suspend the program only in particular classes. In the case of exceptions, this filter matches throw site classes.
+
+* Caller filters: suspend the program depending on the caller of the current method. Select if you need to stop at a breakpoint only when the current method is called (or not called) from a certain method. The filter applies only to the immediate caller; the rest of the call stack does not affect the breakpoint.
+
+To set up a filter, click the button near the text field and use a dialog or define it in text format. For text format, use the following syntax:
+
+* Classes and methods are specified using fully qualified names. If a filter is specified through a class name, it points at the class itself and all its subclasses which use its members via inheritance.
+
+* You can use patterns that begin or end with the `*` wildcard to define groups of classes or methods, for example `*.Foo` or `java.*`. A filter specified through a pattern points at classes/methods whose fully qualified names match this pattern.
+
+* Object instances are specified using instance IDs. You can find the object ID in the Variables tab when the object is in the scope or using the [Memory](https://www.jetbrains.com/help/idea/analyze-objects-in-the-jvm-heap.html.md) tab.
+
+* Class names, caller methods, patterns, and instance IDs are separated with spaces.
+
+* To exclude a class or a caller method, type `-` before its name.
+
+* In caller filters, use descriptors for parameters and return types, for example: `mypackage.MyObject.addString(Ljava/lang/String;)V`. For detailed information on descriptors, refer to the [official Oracle documentation](https://docs.oracle.com/javase/specs/jvms/se7/html/jvms-4.html#jvms-4.3) .
+
+Filter examples:
+
+|  `-java.* -sun.*`  |  A class/catch class filter that ignores the code inside the `java` and `sun` packages.  |
+|  `-package1.Class1.method1([Ljava/lang/String;)Ljava/util/List;`  |  A caller filter to exclude calls from `method1` in `package1.Class1`, which has the following signature: `List method1(String[] input)`.  |
+|  `package1.Class1 *s2 -package3.Class3`  |  A class/catch class filter that applies the breakpoint to code in `package1.Class1` and in classes whose fully qualified name ends in `s2` and ignores the code in the `package3.Class3` class.  |
+
+<a id="pass_count"></a>
+
+#### Pass count
+
+Specifies that the breakpoint should work only after it has been hit a certain number of times. This is useful for debugging scenarios that involve suspending the application in long-running loops or for selectively logging frequent events.
+
+Once the count completes, it resets and starts again. This means that if Pass count is set to `10`, the breakpoint will work every tenth time it is hit.
+
+If both Pass Count and Condition are set, IntelliJ IDEA first satisfies the condition and then checks for Pass Count.
+
+> **Note:**
+> When Pass Count is set, [instance and class filters](#filters) are unavailable.
+
+<a id="field-access"></a>
+
+#### Field access/modification
+
+|  Field access  |  Select to make the watchpoint work when the field is being read.  |
+|  Field modification  |  Select to make the watchpoint work when the field is being written to.  |
+
+> **Note:**
+> This property is only applicable for field watchpoints.
+
+<a id="emulated"></a>
+
+#### Emulated
+
+When this option is enabled, IntelliJ IDEA sets a combination of line breakpoints at the first and last statements of a method instead of using a slower "true" method breakpoint. Emulated method breakpoints improve debugging performance and thus are used by default.
+
+We only recommend disabling this option if you are debugging remote code, or if you need to set a breakpoint at native methods or classes without line number information.
+
+> **Note:**
+> This property is only applicable for method breakpoints.
+
+<a id="method-entry-exit"></a>
+
+#### Method entry/exit
+
+|  Method entry  |  Select to make the breakpoint work after the method or its descendants are entered.  |
+|  Method exit  |     Select to make the breakpoint work before the method or its descendants return.       When the program is suspended at a method exit, the Return Value node on the [Threads &amp; Variables](https://www.jetbrains.com/help/idea/examining-suspended-program.html.md#variables) tab shows the value returned by the method.     |
+
+> **Note:**
+> This property is only applicable for method breakpoints.
+
+<a id="caught-uncaught-exception"></a>
+
+#### Caught/uncaught exception
+
+|  Caught exception  |  Select to make the breakpoint work when the specified exception was caught.  |
+|  Uncaught exception  |  Select to make the breakpoint work when the specified exception was not caught. This allows you to examine the program state and detect the cause before the program or thread crashes due to unhandled exception.  |
+
+> **Note:**
+> This property is only applicable for exception breakpoints.
+
+<a id="breakpoint-statuses"></a>
+
+## Breakpoint statuses
+
+Breakpoints can have the following statuses:
+
+|  Status  |  Description  |
+| --- | --- |
+|  Verified  |  After you have started a debugger session, the debugger checks whether it is technically possible to suspend the program at the breakpoint. If yes, the debugger marks the breakpoint as verified.  |
+|  Warning  |  If it is technically possible to suspend the program at the breakpoint, however there are issues related to it, the debugger sets the breakpoint status to warning. This may happen, for example, when it is impossible to suspend the program at one of the method's implementations.  |
+|  Invalid  |  If it is technically impossible to suspend the program at the breakpoint, the debugger marks it as invalid. This often happens because there is no executable code on the line.  |
+|  Inactive/dependent  |  A breakpoint is marked as inactive/dependent when it is [configured 						to be disabled until another breakpoint is hit](#disable-until-hit), and this has not happened yet.  |
+|  Muted  |  All breakpoints are temporarily inactive because they have been [muted](#mute).  |
+|  Disabled  |  This breakpoint is temporarily inactive because it has been [disabled](#disable).  |
+|  Non-suspending  |  The [suspend policy](#suspend_policy) is set for this breakpoint so that it does not suspend the execution when hit.  |
+
+<a id="breakpoint-icons"></a>
+
+## Breakpoint icons
+
+Depending on their [type](#breakpoint-types) and [status](#breakpoint-statuses), breakpoints are marked with the following icons:
+
+|  | Line | Method | Field | Exception |
+| --- | --- | --- | --- | --- |
+|  Regular  |  ![line breakpoint](https://resources.jetbrains.com/help/img/idea/2026.3/app.debugger.db_set_breakpoint.svg)  |  ![method breakpoint](https://resources.jetbrains.com/help/img/idea/2026.3/app.debugger.db_method_breakpoint.svg)  |  ![field watchpoint](https://resources.jetbrains.com/help/img/idea/2026.3/app.debugger.db_field_breakpoint.svg)  |  ![exception breakpoint](https://resources.jetbrains.com/help/img/idea/2026.3/app.debugger.db_exception_breakpoint.svg)  |
+|  Disabled  |  ![disabled line breakpoint](https://resources.jetbrains.com/help/img/idea/2026.3/app.debugger.db_disabled_breakpoint.svg) |  ![disabled method breakpoint](https://resources.jetbrains.com/help/img/idea/2026.3/app.debugger.db_disabled_method_breakpoint.svg)  |  ![disabled field watchpoint](https://resources.jetbrains.com/help/img/idea/2026.3/app.debugger.db_disabled_field_breakpoint.svg)  |  ![disabled exception breakpoint](https://resources.jetbrains.com/help/img/idea/2026.3/app.debugger.db_disabled_exception_breakpoint.svg)  |
+|  Verified  |  ![verified line breakpoint](https://resources.jetbrains.com/help/img/idea/2026.3/app.debugger.db_verified_breakpoint.svg)  |  ![verified method breakpoint](https://resources.jetbrains.com/help/img/idea/2026.3/app.debugger.db_verified_method_breakpoint.svg)  |  ![verified field watchpoint](https://resources.jetbrains.com/help/img/idea/2026.3/app.debugger.db_verified_field_breakpoint.svg)  |  |
+|  Muted  |  ![muted line breakpoint](https://resources.jetbrains.com/help/img/idea/2026.3/app.debugger.db_muted_breakpoint.svg)  |  ![muted method breakpoint](https://resources.jetbrains.com/help/img/idea/2026.3/app.debugger.db_muted_method_breakpoint.svg)  |  ![muted field watchpoint](https://resources.jetbrains.com/help/img/idea/2026.3/app.debugger.db_muted_field_breakpoint.svg)  |   |
+|  Inactive/dependent  |  ![inactive/dependent line breakpoint](https://resources.jetbrains.com/help/img/idea/2026.3/app.debugger.db_dep_line_breakpoint.svg)  |  ![inactive/dependent method breakpoint](https://resources.jetbrains.com/help/img/idea/2026.3/app.debugger.db_dep_method_breakpoint.svg)  |  ![inactive/dependent field watchpoint](https://resources.jetbrains.com/help/img/idea/2026.3/app.debugger.db_dep_field_breakpoint.svg)  |  |
+|  Muted inactive/dependent  |  ![muted inactive/dependent line breakpoint](https://resources.jetbrains.com/help/img/idea/2026.3/app.debugger.db_muted_dep_line_breakpoint.svg)  |  ![muted inactive/dependent method breakpoint](https://resources.jetbrains.com/help/img/idea/2026.3/app.debugger.db_muted_dep_method_breakpoint.svg)  |  ![muted inactive/dependent field watchpoint](https://resources.jetbrains.com/help/img/idea/2026.3/app.debugger.db_muted_dep_field_breakpoint.svg)  |  |
+|  Muted disabled  |  ![muted disabled line breakpoint](https://resources.jetbrains.com/help/img/idea/2026.3/app.debugger.db_muted_disabled_breakpoint.svg)  |  ![muted disabled method breakpoint](https://resources.jetbrains.com/help/img/idea/2026.3/app.debugger.db_muted_disabled_method_breakpoint.svg)  |  ![muted disabled field watchpoint](https://resources.jetbrains.com/help/img/idea/2026.3/app.debugger.db_muted_disabled_field_breakpoint.svg)  |  |
+|  Non-suspending  |  ![non-suspending line breakpoint](https://resources.jetbrains.com/help/img/idea/2026.3/app.debugger.db_no_suspend_breakpoint.svg)  |  ![non-suspending method breakpoint](https://resources.jetbrains.com/help/img/idea/2026.3/app.debugger.db_no_suspend_method_breakpoint.svg)  |  ![non-suspending field watchpoint](https://resources.jetbrains.com/help/img/idea/2026.3/app.debugger.db_no_suspend_field_breakpoint.svg)  |  |
+|  Verified non-suspending  |  ![verified non-suspending line breakpoint](https://resources.jetbrains.com/help/img/idea/2026.3/app.debugger.db_verified_no_suspend_breakpoint.svg)  |  ![verified non-suspending method breakpoint](https://resources.jetbrains.com/help/img/idea/2026.3/app.debugger.db_verified_no_suspend_method_breakpoint.svg)  |  ![verified non-suspending field watchpoint](https://resources.jetbrains.com/help/img/idea/2026.3/app.debugger.db_verified_no_suspend_field_breakpoint.svg)  |  |
+|  Invalid  |  ![invalid breakpoint](https://resources.jetbrains.com/help/img/idea/2026.3/app.debugger.db_invalid_breakpoint.svg)  |
+
+> **Note:**
+> The provided icons correspond to the standard IDE themes. Custom themes may use different icons.
+
+<a id="productivity-tips"></a>
+
+## Productivity tips
+
+Use breakpoints for "printf" debugging
+: Use [non-suspending](#suspend_policy) [logging](#log) breakpoints (sometimes referred to as watchpoints in other debuggers) instead of inserting print statements in your code. This provides a more flexible and centralized way of handling debug log messages.
+
+Set logging breakpoints more quickly
+: To set a [non-suspending](#suspend_policy) [logging](#log) breakpoint, hold `Shift` and click the gutter. This will not suspend the program execution and instead log a message like `Breakpoint reached at ocean.Whale.main(Whale.java:5)`   . If you want to log some expression that is in front of you in the editor, select it before holding `Shift` and clicking the gutter.
+
+Add breakpoint descriptions
+: If you have many breakpoints in your project, you can add descriptions to breakpoints for ease of search. To do this, right-click a breakpoint in the Breakpoints dialog [Edit Breakpoint shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditBreakpoint") and select Edit description from the menu. Now when you start typing the breakpoint name, it gets the focus.
+
+Lambda expressions vs. method references
+: Due to JVM design, method references don't provide meaningful information in stack traces, as opposed to lambda expressions. Moreover, it is impossible to set a breakpoint on a method reference. If a method reference reduces traceability where it is critical, consider using a lambda instead.
+
+Diagnose the cause of fatal errors
+: As exception breakpoints work with `Throwable`, you can also use them to suspend the program when a subclass of `Error` is thrown. This is useful for investigating the causes of errors like `OutOfMemoryError` and `StackOverflowError`. With an exception breakpoint set up for them, you will be able to look into what happened in the program before it crashes.
+
+Test your program for concurrency issues
+: A good way to find out if a multi-threaded program is robust in terms of concurrency is to use breakpoints that only suspend one thread when hit. Stopping a single thread may reveal problems in the design of the application, which would not otherwise be evident.
+

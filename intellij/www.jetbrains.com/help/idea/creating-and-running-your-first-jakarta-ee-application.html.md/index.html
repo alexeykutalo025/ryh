@@ -1,0 +1,491 @@
+# Tutorial: Your first Jakarta EE application
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+This tutorial describes how to create a simple Jakarta Enterprise Edition (EE) web application in IntelliJ IDEA. The application will include a single JSP page that shows `Hello, World!` and a link to a Java servlet that also shows `Hello, World!`.
+
+You will create a new Jakarta EE project using the web application template, tell IntelliJ IDEA where your application server is located, then use a run configuration to build the artifact, start the server, and deploy the artifact to it.
+
+> **Note:**
+> Jakarta EE support is limited in IntelliJ IDEA without the Ultimate subscription.
+
+Here is what you will need:
+
+|  Relevant plugins  |     By default, the following necessary plugins are bundled and enabled in IntelliJ IDEA Ultimate. If something does not work, make sure that the following plugins are enabled:                             * Jakarta EE Platform    * Jakarta EE: Application Servers    * Jakarta EE: Web/Servlets    * Tomcat and TomEE     Install and enable the GlassFish plugin as described in [Plugins](https://www.jetbrains.com/help/idea/managing-plugins.html.md).     |
+|  Java SE Development Kit (JDK) version 1.8 or later  |  You can get the JDK directly from IntelliJ IDEA as described in [Java Development Kit (JDK)](https://www.jetbrains.com/help/idea/sdk.html.md#jdk) or download and install it manually, for example: [Oracle JDK](http://www.oracle.com/technetwork/java/javase/downloads/index.html) or [OpenJDK](https://openjdk.java.net/).  |
+|  Tomcat  |    The [Tomcat](http://tomcat.apache.org/) application server version 7 or later.                           > **Note:** > This tutorial uses JDK 21, Jakarta EE 11, and Tomcat 11. For more information about the compatibility between other Tomcat, Java, and Jakarta EE versions, refer to [https://tomcat.apache.org/whichversion.html](https://tomcat.apache.org/whichversion.html).    |
+|  GlassFish  |     The [GlassFish](https://projects.eclipse.org/projects/ee4j.glassfish) application server version 4.0 or later. You can get the latest release from the [official repository](https://github.com/eclipse-ee4j/glassfish). The Web Profile subset should be enough for the purposes of this tutorial.      > **Note:** > This tutorial uses Oracle OpenJDK 17, Jakarta EE 9.1, and GlassFish 6.2.5. For more information about the compatibility between other GlassFish, Java, and Jakarta EE versions, refer to [https://github.com/eclipse-ee4j/glassfish#compatibility](https://github.com/eclipse-ee4j/glassfish#compatibility).    |
+|  Web browser  |  You will need a web browser to view your web application.  |
+
+<a id="create-new-project"></a>
+
+Procedure: Create a new Jakarta EE project with the wizard
+
+IntelliJ IDEA includes a dedicated wizard for creating Jakarta EE projects based on various Jakarta EE implementations. In this tutorial, we will create a simple web application.
+
+1. Open the New Project wizard:
+
+* If you are on the Home screen, select `![Plus sign](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.icons.expui.general.add.svg) New | ![Folder icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.icons.expui.nodes.folder.svg) Project…`.
+
+* If you have another project open, go to `File | New | Project`.
+
+2. From the Generators list on the left, select ![Jakarta EE logo](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.java.ultimate.icons.icons.javaee.newui.jakartaEE.svg) Jakarta EE.
+
+![First step of the Jakarta EE project wizard](https://resources.jetbrains.com/help/img/idea/2026.3/jakarta_tutorial_step1_web.png)
+
+3. Set up the project settings as follows:
+
+* Name: `JakartaEEHelloWorld`
+
+* Location: leave as-is
+
+* Create Git repository: leave as-is
+
+* Template: Web application
+
+* Application server: <No application server>
+
+* Language: Java
+
+* Build system: Maven
+
+* Group: leave as-is
+
+* Artifact: leave as-is
+
+* JDK: Eclipse Temurin 17
+
+When you are ready, click Next.
+
+4. From the Version drop-down list, select
+
+Jakarta EE 11 because that's what Tomcat 11 used in this tutorial is compatible with.   Jakarta EE 9.1 because that's what GlassFish 6.2.5 used in this tutorial is compatible with.
+
+Because we chose the web application template in the previous step, Servlet is already selected in the Dependencies list. For the purposes of this tutorial, you do not need to select any other dependencies.
+
+![Second step of the Jakarta EE project wizard with Jakarta 11 selected](https://resources.jetbrains.com/help/img/idea/2026.3/jakarta_new_project_step_2_web_jakarta_11.png)
+
+![Second step of the Jakarta EE project wizard with Jakarta 9.1 selected](https://resources.jetbrains.com/help/img/idea/2026.3/jakarta_new_project_step_2_web_jakarta_9_1.png)
+
+5. Click Create.
+
+<a id="source_code"></a>
+
+Procedure: Explore the default project structure
+
+IntelliJ IDEA creates a project with some boilerplate code that you can build and deploy successfully.
+
+* `pom.xml` is the Project Object Model with Maven configuration information, including dependencies and plugins necessary for building the project.
+
+```XML
+
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>org.example</groupId>
+  <artifactId>JakartaEEHelloWorld</artifactId>
+  <version>1.0-SNAPSHOT</version>
+  <name>JakartaEEHelloWorld</name>
+  <packaging>war</packaging>
+
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <maven.compiler.target>21</maven.compiler.target>
+    <maven.compiler.source>21</maven.compiler.source>
+    <junit.version>5.11.0-M2</junit.version>
+  </properties>
+
+  <dependencies>
+<dependency>
+      <groupId>jakarta.servlet</groupId>
+      <artifactId>jakarta.servlet-api</artifactId>
+      <version>6.1.0</version>
+      <scope>provided</scope>
+    </dependency>
+<dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter-api</artifactId>
+      <version>${junit.version}</version>
+      <scope>test</scope>
+    </dependency>
+      <dependency>
+        <groupId>org.junit.jupiter</groupId>
+        <artifactId>junit-jupiter-engine</artifactId>
+        <version>${junit.version}</version>
+        <scope>test</scope>
+      </dependency>  </dependencies>
+
+  <build>
+    <plugins>
+        <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-war-plugin</artifactId>
+            <version>3.4.0</version>
+         </plugin>    
+    </plugins>
+  </build>
+</project>
+    
+```
+
+```XML
+               
+           <?xml version="1.0" encoding="UTF-8"?>
+           <project xmlns="http://maven.apache.org/POM/4.0.0"
+                    
+xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+             <modelVersion>4.0.0</modelVersion>
+
+             <groupId>org.example</groupId>
+             <artifactId>JakartaEEHelloWorld</artifactId>
+             <version>1.0-SNAPSHOT</version>
+             <name>JakartaEEHelloWorld</name>
+             <packaging>war</packaging>
+
+             <properties>
+               <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+               <maven.compiler.target>11</maven.compiler.target>
+               <maven.compiler.source>11</maven.compiler.source>
+               <junit.version>5.9.2</junit.version>
+             </properties>
+
+             <dependencies>
+           <dependency>
+                 <groupId>jakarta.servlet</groupId>
+                 <artifactId>jakarta.servlet-api</artifactId>
+                 <version>5.0.0</version>
+                 <scope>provided</scope>
+               </dependency>
+           <dependency>
+                 <groupId>org.junit.jupiter</groupId>
+                 <artifactId>junit-jupiter-api</artifactId>
+                 <version>${junit.version}</version>
+                 <scope>test</scope>
+               </dependency>
+                 <dependency>
+                   <groupId>org.junit.jupiter</groupId>
+                   <artifactId>junit-jupiter-engine</artifactId>
+                   <version>${junit.version}</version>
+                   <scope>test</scope>
+                 </dependency>
+           </dependencies>
+
+             <build>
+               <plugins>
+                   <plugin>
+                       <groupId>org.apache.maven.plugins</groupId>
+                       <artifactId>maven-war-plugin</artifactId>
+                       <version>3.3.2</version>
+                   </plugin>
+                </plugins>
+             </build>
+           </project>
+                   
+```
+
+* `index.jsp` is the starting page of your application that opens when you access the root directory URL. It renders `Hello World!` and a link to `/hello-servlet`.
+
+```JSP
+
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<!DOCTYPE html>
+<html>
+    <head><link rel="canonical" href="https://www.jetbrains.com/help/idea/creating-and-running-your-first-jakarta-ee-application.html.md/" data-react-helmet="true"/>
+        <title>JSP - Hello World</title>
+    </head>
+    <body>
+        <h1><%= "Hello World!" %>
+        </h1>
+        <p/>
+        <a href="hello-servlet">Hello Servlet</a>
+    </body>
+</html>
+
+```
+
+* The `HelloServlet` class extends `HttpServlet` and is annotated with `@WebServlet`. It processes requests to `/hello-servlet`: a GET request returns HTML code that renders `Hello World!`.
+
+```JAVA
+package com.example.demo;
+
+import java.io.*;
+import javax.servlet.http.*;
+import javax.servlet.annotation.*;
+
+@WebServlet(value = "/hello-servlet")
+public class HelloServlet extends HttpServlet {
+    private String message;
+
+    public void init() {
+        message = "Hello World!";
+    }
+
+    public void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException {
+        response.setContentType("text/html");
+
+        // Hello
+        PrintWriter out = response.getWriter();
+        out.println("<html><body>");
+        out.println("<h1>" + message + "</h1>");
+        out.println("</body></html>");
+    }
+
+    public void destroy() {
+    }
+}
+```
+
+Use the Project tool window to browse and open files in your project or press [Go to File… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoFile") and type the name of the file.
+
+<a id="app-server"></a>
+
+Procedure: Configure the application server
+
+Let IntelliJ IDEA know where the GlassFish Tomcat application server is located.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Build, Execution, Deployment | Application Servers`.
+
+2. Click ![the Add button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) and select Glassfish Server  Tomcat  .
+
+3. Specify the path to the GlassFish Tomcat server install location. IntelliJ IDEA detects and sets the name and version appropriately.
+
+![GlassFish application server configuration](https://resources.jetbrains.com/help/img/idea/2026.3/rest_ws_glassfish_configure.png)
+
+![Tomcat application server configuration](https://resources.jetbrains.com/help/img/idea/2026.3/rest_ws_tomcat_11_configure.png)
+
+<a id="run_config"></a>
+
+Procedure: Create a run configuration
+
+IntelliJ IDEA needs a run configuration to build the artifacts and deploy them to your application server.
+
+1. In the main menu, go to `Run | Edit Configurations` .
+
+2. In the  Run/Debug Configurations  dialog, click ![the Add button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg), expand the Glassfish Server Tomcat Server node, and select  Local  .
+
+3. Fix any warnings that appear at the bottom of the run configuration settings dialog.
+
+![Run configuration warning](https://resources.jetbrains.com/help/img/idea/2026.3/rest_ws_glassfish_run_config_warning.png)
+
+Most likely, you will need to fix the following:
+
+* On the Server tab, set the Server Domain to `domain1`.
+
+* On the Deployment tab, add the artifact that you want to deploy: `JakartaEEHelloWorld:war exploded`
+
+4. On the  Server  tab, set the URL to point to the [root resource](#source_code):
+
+```
+http://localhost:8080/JakartaEEHelloWorld_war_exploded/
+```
+
+```
+http://localhost:8080/JakartaEEHelloWorld-1.0-SNAPSHOT/
+```
+
+![GlassFish run configuration done](https://resources.jetbrains.com/help/img/idea/2026.3/first_javaee_glassfish_run_config_url.png)
+
+![Tomcat run configuration done](https://resources.jetbrains.com/help/img/idea/2026.3/first_javaee_tomcat_11_run_config_url.png)
+
+5. Click  OK  to save the run configuration.
+
+6. To run the configuration, press [Run… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ChooseRunConfiguration") and select the created application server configuration.
+
+Alternatively, if you have your run configuration selected in the main toolbar at the top, you can click ![The Run icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.run.svg) in the main toolbar or press [Run shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Run") to run it.
+
+This run configuration builds the artifacts, then starts the GlassFish Tomcat server, and deploys the artifacts to the server. You should see the corresponding output in the  Services  tool window.
+
+![Started GlassFish server and deployed application in the Services tool window](https://resources.jetbrains.com/help/img/idea/2026.3/first_javaee_glassfish_run_tool_window.png)
+
+![Started GlassFish server and deployed application in the Services tool window](https://resources.jetbrains.com/help/img/idea/2026.3/first_javaee_tomcat_run_tool_window.png)
+
+Once this is done, IntelliJ IDEA opens the specified URL in your web browser.
+
+![Deployed application output in the web browser](https://resources.jetbrains.com/help/img/idea/2026.3/javaee_all_web_browser_output.png)
+
+If not, try opening the URL yourself:  [http://localhost:8080/JakartaEEHelloWorld_war_exploded/](http://localhost:8080/JakartaEEHelloWorld_war_exploded/) [http://localhost:8080/JavaEEHelloWorld-1.0-SNAPSHOT/](http://localhost:8080/JavaEEHelloWorld-1.0-SNAPSHOT/)
+
+<a id="modify"></a>
+
+Procedure: Modify the application
+
+Whenever you change the source code of the application, you can restart the run configuration to see the changes. But this is not always necessary, especially when you can't restart the server. Most of the changes are minor and don't require rebuilding the artifacts, restarting the server, and so on. Let's change the JSP page of the application.
+
+1. Open `index.jsp` and change the greeting from `Hello World` to `A better greeting`.
+
+2. In the Services tool window, click ![The Update Application button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.javaee.updateRunningApplication.svg) or press [Update Running Application shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "UpdateRunningApplication").
+
+3. In the Update dialog, select Update resources because the JSP page is a static resource. Click OK.
+
+4. Refresh the application URL in your web browser to see the new string: `A better greeting.`
+
+You can configure the default update action in the run configuration settings: go to `Run | Edit Configurations` in the main menu. Change the On 'Update' action option under the Server tab of the GlassFish Tomcat run configuration settings.
+
+![Configure application update actions in the GlassFish run configuration](https://resources.jetbrains.com/help/img/idea/2026.3/java_ee_glassfish_run_config_update_actions.png)
+
+![Configure application update actions in the GlassFish run configuration](https://resources.jetbrains.com/help/img/idea/2026.3/java_ee_tomcat_11_run_config_update_actions.png)
+
+With the On frame deactivation option, you can configure to update your resources and classes without redeploying and restarting the server whenever you change focus from IntelliJ IDEA. In this case, you won't even have to use the Update Application action, just switch to your web browser and refresh the page.
+
+<a id="war"></a>
+
+Procedure: Package the application into a WAR and deploy it on a running server
+
+In the previous steps, we deployed the application using an exploded artifact, where all files are uncompressed. This is useful during the first stages of development because it allows you to update individual resources and classes without redeploying. When you are happy with your application and ready to share it with others by deploying to a remote server, it is better to use the compressed web archive (WAR) format.
+
+Let's add a Remote GlassFish Remote Tomcat run configuration to deploy the WAR artifact to a running server. This assumes that you did not terminate the running server from the previous steps.
+
+1. In the main menu, go to `Run | Edit Configurations`.
+
+2. In the  Run/Debug Configurations  dialog, click ![the Add button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg), expand the GlassFish Server Tomcat node, and select  Remote .
+
+3. Change the name of this run configuration to distinguish it, for example: `Remote GlassFish 6.2.5` `Remote Tomcat 10.1.5`.
+
+4. Open the Deployment tab, click ![the Add button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) above the table of artifacts to deploy, and select Artifact. Select the `JakartaEEHelloWorld:war` artifact and click OK.
+
+![Remote GlassFish run configuration artifacts to deploy](https://resources.jetbrains.com/help/img/idea/2026.3/java_ee_glassfish_remote_deployment.png)
+
+![Remote Tomcat run configuration artifacts to deploy](https://resources.jetbrains.com/help/img/idea/2026.3/java_ee_tomcat_remote_deployment.png)
+
+5. Click OK to save the remote run configuration.
+
+6. Open `index.jsp` and change the greeting to `Hello from WAR!`.
+
+7. Select the new run configuration in the main toolbar and click ![The Run icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.run.svg) or press [Run shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Run").
+
+![Remote GlassFish run configuration in the selector](https://resources.jetbrains.com/help/img/idea/2026.3/java_ee_glassfish_remote_config_selector.png)
+
+![Remote GlassFish run configuration in the selector](https://resources.jetbrains.com/help/img/idea/2026.3/java_ee_tomcat_remote_config_selector.png)
+
+The new configuration builds the WAR artifact and deploys it to the running server. Refresh the URL and see the new greeting: `Hello from WAR!`
+
+<a id="troubleshooting"></a>
+
+## Troubleshooting
+
+<a id="compatibility"></a>
+
+### Compatibility with Jakarta EE
+
+If you get a `404` error, make sure you have selected the Jakarta EE specification version that is compatible with your version of GlassFish when [creating the project](#create-new-project).
+
+For more information, refer to the [GlassFish version compatibility](https://github.com/eclipse-ee4j/glassfish#compatibility).
+
+<a id="unable-to-connect-to-tomcat"></a>
+
+### Unable to connect to Tomcat
+
+If you see an error message like `Unable to connect to the localhost:1099` when trying to deploy the application on a remote Tomcat server, try these steps:
+
+* Make sure the Tomcat server is running. For example, launch the local Tomcat run configuration [described above](#run_config).
+
+* Configure JMX authentication or (if it's not a production environment), disable it by passing the `-Dcom.sun.management.jmxremote.authenticate=false` VM option before running the server on which you want to deploy the application.
+
+<a id="older-versions"></a>
+
+### Older IntelliJ IDEA versions
+
+If you are using IntelliJ IDEA version 2020.2.2 or earlier, the New Project wizard will not add all of the necessary dependencies required for Tomcat. In this case, open `pom.xml` and add the following dependencies:
+
+```XML
+
+<dependency>
+    <groupId>org.glassfish.jersey.media</groupId>
+    <artifactId>jersey-media-json-jackson</artifactId>
+    <version>2.31</version>
+</dependency>
+<dependency>
+    <groupId>org.glassfish.jersey.inject</groupId>
+    <artifactId>jersey-hk2</artifactId>
+    <version>2.31</version>
+</dependency>
+
+```
+
+For example, in version 2020.2.3, the generated `pom.xml` looks like this:
+
+```XML
+               
+               <?xml version="1.0" encoding="UTF-8"?>
+               <project xmlns="http://maven.apache.org/POM/4.0.0"
+                        
+xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                        xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+                   <modelVersion>4.0.0</modelVersion>
+
+                   <groupId>com.example</groupId>
+                   <artifactId>RestTomcatHelloWorld</artifactId>
+                   <version>1.0-SNAPSHOT</version>
+                   <name>RestTomcatHelloWorld</name>
+                   <packaging>war</packaging>
+
+                   <properties>
+                       <maven.compiler.target>1.8</maven.compiler.target>
+                       <maven.compiler.source>1.8</maven.compiler.source>
+                       <junit.version>5.6.2</junit.version>
+                   </properties>
+
+                   <dependencies>
+                       <dependency>
+                           <groupId>javax.ws.rs</groupId>
+                           <artifactId>javax.ws.rs-api</artifactId>
+                           <version>2.1.1</version>
+                           <scope>provided</scope>
+                       </dependency>
+                       <dependency>
+                           <groupId>org.glassfish.jersey.containers</groupId>
+                           <artifactId>jersey-container-servlet</artifactId>
+                           <version>2.31</version>
+                       </dependency>
+                       <dependency>
+                           <groupId>org.glassfish.jersey.media</groupId>
+                           <artifactId>jersey-media-json-jackson</artifactId>
+                           <version>2.31</version>
+                       </dependency>
+                       <dependency>
+                           <groupId>org.glassfish.jersey.inject</groupId>
+                           <artifactId>jersey-hk2</artifactId>
+                           <version>2.31</version>
+                       </dependency>
+                       <dependency>
+                           <groupId>org.glassfish.jersey.core</groupId>
+                           <artifactId>jersey-client</artifactId>
+                           <version>2.31</version>
+                       </dependency>
+                       <dependency>
+                           <groupId>org.junit.jupiter</groupId>
+                           <artifactId>junit-jupiter-api</artifactId>
+                           <version>${junit.version}</version>
+                           <scope>test</scope>
+                       </dependency>
+                       <dependency>
+                           <groupId>org.junit.jupiter</groupId>
+                           <artifactId>junit-jupiter-engine</artifactId>
+                           <version>${junit.version}</version>
+                           <scope>test</scope>
+                       </dependency>
+                   </dependencies>
+
+                   <build>
+                       <plugins>
+                           <plugin>
+                               <groupId>org.apache.maven.plugins</groupId>
+                               <artifactId>maven-war-plugin</artifactId>
+                               <version>3.3.0</version>
+                           </plugin>
+                       </plugins>
+                   </build>
+               </project>
+               
+```
+
+<a id="what-next"></a>
+
+## What next?
+
+In this tutorial, we created and deployed a simple Jakarta EE application. To extend this knowledge, you can create a RESTful web service as described in [Tutorial: Your first RESTful web service](https://www.jetbrains.com/help/idea/creating-and-running-your-first-restful-web-service.html.md).
+

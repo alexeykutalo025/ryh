@@ -1,0 +1,229 @@
+# Cells
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+<a id="sql_expressions"></a>
+
+## SQL expressions
+
+You can use raw SQL in grid cells by switching a cell value to SQL expression mode. Enter your own expression or select one of the available expressions, then submit the change to the database. IntelliJ IDEA sends the expression as part of `UPDATE` or `INSERT` statements, and the expression is evaluated in the database.
+
+To turn a cell value into an SQL expression, right-click the cell and select one of the following actions:
+
+* Edit as SQL Expression: Converts the value to an SQL expression and allows you to edit it.
+
+* Set SQL Expression: Opens a submenu with available expressions. Select one to apply it to the cells.
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/db_sql_expressions_on_grid_cell.mp4)
+
+These actions can also be applied to multiple selected cells of the same type.
+
+In the [Value editor](https://www.jetbrains.com/help/idea/tables-view-data.html.md#value-editor), use the same context menu actions or click ![the SQL Expression Mode icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin-frontend.icons.fx.svg) SQL Expression Mode in the top right corner of the editor to toggle the mode.
+
+![SQL Expression Mode in the Value editor](https://resources.jetbrains.com/help/img/idea/2026.3/db_sql_expression_mode_value_editor.png)
+
+In this mode, you can:
+
+* Set timestamps or generated values. For example, `NOW()`, `CURRENT_TIMESTAMP`, or `uuid_generate_v4()`.
+
+* Use SQL keywords like `NULL` or `DEFAULT`.
+
+* Use SQL expressions, for example: 1. `EXISTS(SELECT 1 FROM sql_expressions_ WHERE id = 1)` 2. `(SELECT MAX(id) + 1 FROM test_sql_expressions)` 3. `nextval('seq')` 4. `jsonb_build_object('name', 'default_name', 'ts', NOW()::text)`
+
+The ![the SQL Expression Mode icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin-frontend.icons.fx.svg) SQL Expression Mode icon appears in the cell once you convert its value to an SQL expression. To convert an SQL expression grid cell back to literal, right-click it and select Convert to Literal.
+
+<a id="quick_documentation"></a>
+
+## Quick documentation
+
+The [quick
+documentation](https://www.jetbrains.com/help/idea/viewing-reference-information.html.md#inline-quick-documentation) provides details about values in the selected cell or cells. For example, if a cell contains a long text, you will see the whole text.  Also, you can see records that are referenced in the current record as well as the records that reference the current one.
+
+| Object | Quick documentation view |
+| --- | --- |
+| Long text |    If a cell contains a long text, you will see the whole text.     ![Quick documentation view for long texts](https://resources.jetbrains.com/help/img/idea/2026.3/db_quick_documentation_view_text.png)  |
+| Records |     The quick documentation view for records displays records that are referenced in the current record and records that reference the current one.       You can switch to a transposed mode. In the transposed view, rows and columns are interchanged.      To switch to the transposed mode, click Transposed mode.  For more information about the transposed view in tables, refer to  [Transpose a table](https://www.jetbrains.com/help/idea/tables-view-data.html.md#transposing_table).      Regular mode:    ![Quick documentation view for an image](https://resources.jetbrains.com/help/img/idea/2026.3/db_quick_documentation_view_records.png)   Transposed mode:    ![Transposed view for records](https://resources.jetbrains.com/help/img/idea/2026.3/db_quick_documentation_view_transposed_view.png)    |
+
+<a id="quick_actions_popup_toolbar"></a>
+
+## Quick actions popup toolbar
+
+When you select a grid cell, depending on the data type and contents, IntelliJ IDEA shows a popup toolbar with quick actions for working with cell contents.
+
+Consider the following example of default actions:
+
+* ![the Related Rows icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.goToTable.svg): navigate to [related rows](https://www.jetbrains.com/help/idea/rows.html.md#navigate-between-related-rows). ![Default action in floating toolbar for primary keys](https://resources.jetbrains.com/help/img/idea/2026.3/db_quick_actions_popup_toolbar_default_action_related_rows.png)
+
+* ![the Open URL icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.toolwindows.web.svg): open URLs in OS default web browser. ![Default action in floating toolbar for URLs](https://resources.jetbrains.com/help/img/idea/2026.3/db_quick_actions_popup_toolbar_default_action_open_url.png)
+
+* ![the Open File URI icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.inline.browse.svg): open file URIs in OS default file browser. ![Default action in floating toolbar for file URIs](https://resources.jetbrains.com/help/img/idea/2026.3/db_quick_actions_popup_toolbar_default_action_open_file_uri.png)
+
+<a id="toggle_quick_actions_popup_toolbar"></a>
+
+Procedure: Toggle the toolbar
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Tools | Database`.
+
+2. In the Data Editor and Viewer section, disable the  Show quick actions popup toolbar for grid cells option.
+
+3. Apply the changes and close the dialog.
+
+You can also disable the toolbar using the toolbar options: click ![More](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.moreVertical.svg) on the toolbar and select Disable This Toolbar.
+
+<a id="customize_quick_actions_popup_toolbar"></a>
+
+Procedure: Customize the toolbar
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Appearance & Behavior | Menus and Toolbars`.
+
+Alternatively, click ![More](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.moreVertical.svg) on the toolbar and select  Customize This Toolbar.
+
+2. Add or remove actions under Quick Actions Popup Toolbar.
+
+For more information, refer to [Menus and toolbars](https://www.jetbrains.com/help/idea/customize-actions-menus-and-toolbars.html.md).
+
+3. Apply the changes and close the dialog.
+
+<a id="productivity-tips"></a>
+
+## Productivity tips
+
+<a id="manage-default-values-for-a-cell"></a>
+
+Procedure: Manage default and NULL values for a cell
+
+When a new row is created and no values are specified for some cells, those cells are filled with their respective default [Set DEFAULT shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Console.TableResult.SetDefault") or NULL ([NULL shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Console.TableResult.SetNull")) values.
+
+When you set default values for a cell, you can use corresponding actions from the context menu (Set DEFAULT and NULL).
+
+1. In the   Database   tool window ,  expand a data source tree.
+
+2. Right-click the table and select Modify Table [Change Signature… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ChangeSignature").
+
+3. In the table structure tree, expand the columns node and double-click the column that you want to edit.
+
+4. In the Default Expression field, specify the default value of the cell in the column. To allow NULL values, clear the Not Null checkbox.
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/set_default_null_values.mp4)
+
+<a id="modifying_multiple_cells"></a>
+
+Procedure: Edit multiple cell values simultaneously
+
+1. Select a range of cells that you want to edit.
+
+2. Start typing a new value. The changes are applied to all the selected cells.
+
+3. To confirm the value, press [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEnter"). To cancel editing, press [Escape shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEscape").
+
+4. [(Optional) Submit and commit your changes to the database.](#submit_and_commit_your_changes_to_the_database)
+
+![Edit multiple cell values](https://resources.jetbrains.com/help/img/idea/2026.3/db_edit_multiple_cell_values.png)
+
+<a id="saving_a_lob_into_a_file"></a>
+
+Procedure: Saving an LOB into a file
+
+You can save a [binary large object](http://en.wikipedia.org/wiki/Binary_large_object) (BLOB or LOB) from a cell into a file.
+
+1. Right-click the cell that contains the LOB and select Save LOB.
+
+2. In the save dialog, specify the name and location of the file and click OK.
+
+![Saving an LOB into a file](https://resources.jetbrains.com/help/img/idea/2026.3/db_saving_a_lob_into_a_file.png)
+
+<a id="copying_pasting_converting"></a>
+
+Procedure: Copy and paste cells between tables
+
+You can copy and paste selected cells and ranges of cells – within the same table or from one table to another one.
+
+* Select the cells that you want to copy and press [Copy shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "$Copy").
+
+* Select the cells into which you want to paste the copied values and press [Paste shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "$Paste").
+
+When pasting, IntelliJ IDEA converts data types automatically if and as necessary.
+
+* [(Optional) Submit and commit your changes to the database.](#submit_and_commit_your_changes_to_the_database)
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/db_copy_paste_cells.mp4)
+
+<a id="use_value_completion"></a>
+
+Procedure: Use value completion
+
+You can use value completion to edit cells values.
+
+Note that the completion is local, so its options are based on other values in the current column which are already loaded.
+
+1. Double-click the cell to start editing its value.
+
+2. (Optional) Enter the first letter.
+
+3. Press [Basic shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "CodeCompletion") and select the value.
+
+4. [(Optional) Submit and commit your changes to the database.](#submit_and_commit_your_changes_to_the_database)
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/db_cell_value_completion.mp4)
+
+<a id="submit_and_commit_your_changes_to_the_database"></a>
+
+Procedure: Submit and commit your changes to the database
+
+Depending on the current [transaction mode](https://www.jetbrains.com/help/idea/configuring-database-connections.html.md#transaction-mode), you can submit and commit your changes to the database by doing one of the following:
+
+1. Tx:Auto mode: click ![The Submit button](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.submitDB.svg) Submit on the toolbar. The changes will be committed to the database automatically.
+
+2. Tx:Manual mode: click ![The Submit button](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.submitDB.svg) Submit to submit your changes and ![The Commit button](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.commit.svg) Submit and Commit to commit the submitted changes to the database.
+
+For more information about committing changes to the database, refer to  the [Submit changes to a database](https://www.jetbrains.com/help/idea/submitting-and-reverting-changes.html.md) topic.
+
+<a id="context_menu"></a>
+
+## Context menu
+
+You can find all basic actions for working with cells under the context menu. To call the context menu, right-click the cell that you want to modify. The following table lists all the actions.
+
+Database object:
+
+![Context menu of a cell in data editor](https://resources.jetbrains.com/help/img/idea/2026.3/db_cell_context_menu.png)
+
+Result set:
+
+![Context menu of a cell in data editor](https://resources.jetbrains.com/help/img/idea/2026.3/db_cell_context_menu_result_set.png)
+
+| Action | Shortcut | Description |
+| --- | --- | --- |
+|    Edit    |  [Edit shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Console.TableResult.EditValue")   |    Edit a value in the selected cell or cells. Alternatively, you can double-click the cell and start typing a value. The Edit command is unavailable for read-only values.       * To open the auto-completion list, press [Basic shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "CodeCompletion").    * To confirm your changes, press [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEnter").    * To cancel editing, press [Escape shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEscape").     |
+|   ![the Show Record View icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.grid.core.impl.icons.expui.singleRecordView.svg)  Show Record View  |  |     View and edit values of a certain record in a side panel.       For more information about the action, refer to  the [View data](https://www.jetbrains.com/help/idea/tables-view-data.html.md#single_record_view) topic.      |
+|  Open in Value Editor | [Show Value Editor shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Console.TableResult.EditValueMaximized") |    Open in a separate value editor where you can edit data that is stored in the cell.      For more information about the editor, refer to [Value editor](https://www.jetbrains.com/help/idea/tables-view-data.html.md#value-editor).    |
+|  Show Aggregate View |  |    Open the aggregate view where you can select values of multiple cells and get a single summary value.     For more information about the view, refer to Aggregate view.    |
+| ![the Revert Selected button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.reset.svg) Revert Selected | [Rollback… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ChangesView.Revert") |    Revert changes that you made to a cell value. You can select a scope of different cells and revert values in this scope.     For more information about reverting changes, refer to [Submit changes to a database](https://www.jetbrains.com/help/idea/submitting-and-reverting-changes.html.md).    |
+| Set Highlighting Language |  | Select a language that the IDE should use to highlight data in a cell. |
+| Change Display Type |  | Select how the IDE should display binary data in the column. 16-byte data is displayed as UUID by default. |
+| Set DEFAULT |  [Set DEFAULT shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Console.TableResult.SetDefault")   | Set the current cell value to the default value or the value that you specified for the column.     For more information about viewing or set a default value, refer to [Manage default and NULL values                             for a cell](#manage-default-values-for-a-cell).    |
+| NULL | [NULL shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Console.TableResult.SetNull") | Set the current cell value to NULL.     For more information about allowing a NULL value, refer to [Manage default and NULL values for a cell](#manage-default-values-for-a-cell).    |
+| Generate UUID |  | Generates the UUID for the selected cell.    |
+| Load File… |  | Load a file into the field.    |
+| Save LOB… |  | For the cells that contain a binary large object ([LOB](http://en.wikipedia.org/wiki/Binary_large_object)). Save content of a cell into a file. |
+| ![the Copy icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.copy.svg) Copy | [Copy shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "$Copy") | Copy selection to the clipboard. |
+| Change Data Extractor |  |  Change the [data extractor](https://www.jetbrains.com/help/idea/data-extractors.html.md) currently selected from the Data Extractors list on the toolbar.  |
+| ![the Copy Aggregation Result (SUM) icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.copy.svg) Copy Aggregation Result (SUM) |    | Copy a summary value for a range of cells. By default, IntelliJ IDEA copies the `SUM` aggregation result. To change the default, right-click the status bar and ensure that the Aggregator option is selected. Click the aggregator widget on the status bar and select the aggregator to use as default.     |
+| ![the Paste icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.paste.svg) Paste | [Paste shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "$Paste") | Paste the contents of clipboard into the table. |
+| ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) Add Row |    | Add a row to the end of a table. |
+| ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.remove.svg) Delete Row | `Alt+Delete`  | Delete selected rows. |
+| ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.copy.svg) Clone Row |    | Create a duplicate of the selected row and adds the duplicate to the end of a table. |
+| Go To | Navigation Bar | [Jump to Navigation Bar shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ServiceView.JumpToServices") | Jump to a navigation bar. |
+| Database | `Alt+Shift+B` | Open the selected object in the   Database   tool window . |
+| Related Symbol… | [Related Symbol… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoRelated") | Navigate to one of the related objects. |
+| DDL | [Related Symbol… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoRelated") | Open an object definition (DDL). |
+| Row… | [Go to Line:Column… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoLine") | Jump to a specified row.     In the Go to Row dialog, specify the column and row number (use the `column:row` pattern).   |
+| ![the Related Rows icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.goToTable.svg) Related Rows | [Jump to Source shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditSource") |    Navigates to the related records:       * Records that the current record references.    * Records that reference the current record.     If more than one record is referenced or referencing the current one, select the target record in the popup that appears.     The action is not available if there are no related records.       For more information about related data, refer to  [Navigate between related rows](https://www.jetbrains.com/help/idea/rows.html.md#navigate-between-related-rows).        For more information about action behavior options, refer to  [Advanced Settings](https://www.jetbrains.com/help/idea/advanced-settings.html.md#related_rows_action_behavior).     |
+| ![the Open URL icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.toolwindows.web.svg) Open URL | [Jump to Source shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditSource") |    Opens URL in OS default browser.      Requires the links opening URL Click Settings enabled in  the Tools \| Database \| Data Editor and Viewer settings page [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") .     |
+| ![the Open File icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.inline.browse.svg) Open File | [Jump to Source shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditSource") |    Open file URI in OS default file browser. For example, `file:///Users/Username/image.png`.      Requires the links opening URL Click Settings enabled in  the Tools \| Database \| Data Editor and Viewer settings page [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") .     |
+| Filter by |  |     > **Note:** > Server side  filtering is only available for the [database objects data](https://www.jetbrains.com/help/idea/data-editor-and-viewer.html.md#open_database_object_data), not for the [query results set](https://www.jetbrains.com/help/idea/data-editor-and-viewer.html.md#view_query_result_set).      Select a filter that you want to a column.    |
+| ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.search.svg) Full-Text Search… | `Ctrl+Alt+Shift+F` | Open a search window where you can search for data in your database or a group of databases. For more information about full-text search, refer to [Full-text search in databases](https://www.jetbrains.com/help/idea/full-text-search-for-databases.html.md).     |
+| ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.download.svg) Export Table to Clipboard |  | Copy the whole table to the clipboard. This action does not depend on Limit page size to setting. |
+| Switch Session |  | Open a window to select another session or create a new one. For more information about sessions, refer to [Sessions](https://www.jetbrains.com/help/idea/managing-connection-sessions.html.md). |
+| Quick Documentation | [Quick Documentation shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "QuickJavaDoc") | Show information about selected objects. For different database objects, Quick Documentation shows corresponding information. For example, for a group of cells, you will see a summary for the selection. You can preview it in a regular or in a transposed view and also see the related records by their foreign keys.     |
+

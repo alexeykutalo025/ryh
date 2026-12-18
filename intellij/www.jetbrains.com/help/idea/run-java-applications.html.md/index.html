@@ -1,0 +1,233 @@
+# Tutorial: Run a Java application
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+This tutorial explains how to run a Java application in IntelliJ IDEA.
+
+Along the way, you will learn how to use run/debug configurations to control how your application starts. You will also get familiar with key IntelliJ IDEA features for running applications, such as saving run configurations, saving program output to a file, and adding custom VM options.
+
+For this tutorial, you only need basic knowledge of Java. The tutorial uses [Java 25](https://openjdk.org/projects/jdk/25/) syntax.
+
+<a id="crate-java-project"></a>
+
+Procedure: Create a new project
+
+1. Launch IntelliJ IDEA.
+
+On the IntelliJ IDEA Home screen, click `New | Project`. If you already have a project open, select `File | New Project` from the main menu.
+
+2. In the New Project list on the left, select Java. Give the project a name (for example, `RunApplication`).
+
+3. Select Maven as the Build system and select the Add sample code checkbox.
+
+4. From the JDK list, select the latest available Oracle OpenJDK version.
+
+If the JDK is installed on your computer, but not defined in the IDE, select Add JDK and specify the path to the JDK home directory.
+
+If you do not have the necessary JDK on your computer, select Download JDK.
+
+5. Click Create.
+
+![Creating a new project](https://resources.jetbrains.com/help/img/idea/2026.3/run-java-app-project.png)
+
+After that, the IDE will create and load the new project for you.
+
+<a id="run_application"></a>
+
+Procedure: Run the application
+
+1. When the project is created, in the Project tool window ([ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow")), locate the `src | main | java | org.example | Main.java` file and open it in the editor.
+
+2. Replace the existing code with the following code sample:
+
+```JAVA
+package org.example;
+
+import java.util.stream.Stream;
+
+public class Main {
+    static void main(String[] args) {
+        Stream.iterate(1, i -> i + 1)
+                .limit(10)
+                .forEach(System.out::println);
+    }
+}
+```
+
+3. In the editor, click the ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.gutter.run.svg) gutter icon to run the application and select Run 'Main.main()'.
+
+![Run the application](https://resources.jetbrains.com/help/img/idea/2026.3/run-java-app-gutter-run.png)
+
+IntelliJ IDEA runs your code and shows its output in the [Run
+tool window](https://www.jetbrains.com/help/idea/run-tool-window.html.md). The application has run successfully, that is why you will see the `Process finished with exit code 0` message in the output.
+
+![Application has compiled](https://resources.jetbrains.com/help/img/idea/2026.3/run-java-app-successful.png)
+
+When you clicked Run, IntelliJ IDEA created a temporary [run configuration](https://www.jetbrains.com/help/idea/run-debug-configuration.html.md) named after the `Main` class. It defines the entry point and the parameters for running the application. So far, we have not used any startup parameters, but we will add them later.
+
+The number of temporary configurations is limited to 5 by default, so the older ones are automatically deleted when new ones are added. That is why it makes sense to save the temporary configurations that you want to keep.
+
+> **Tip:**
+> You can change the maximum number of temporary configurations in `Settings | Advanced Settings | Run/Debug | Temporary configurations limit`.
+
+<a id="save_run_configuration"></a>
+
+Procedure: Save the run configuration
+
+1. In the main menu, go to `Run | Edit Configurations`.
+
+2. In the Application list, select the Main configuration and click ![Save Configuration](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.save.svg) Save Configuration on the toolbar above. The IDE will save the created run configuration. Do not close the dialog yet.
+
+The icons of temporary configurations are transparent. After saving, Main's icon becomes solid.
+
+![Save the run configuration](https://resources.jetbrains.com/help/img/idea/2026.3/run-java-app-save.png)
+
+> **Tip:**
+> Enable the Store as project file option in the Run/Debug Configurations dialog to place the run configuration under [version control](https://www.jetbrains.com/help/idea/version-control-integration.html.md) and share it with other project contributors.
+
+<a id="save_console_output"></a>
+
+Procedure: Save console output to a file
+
+Now let's copy this configuration and modify it so that the IDE saves the console output to a file every time you run the configuration. This might be useful if you use console output for logging.
+
+1. In the Application list, select the Main configuration and click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.copy.svg) Copy Configuration on the toolbar. This will create a copy of the run configuration.
+
+2. In the Name field, rename the configuration to `SaveConsoleOutput`.
+
+3. Click Modify options and, in the Logs settings group, select Save console output to file. The new Save console output to file field appears in the dialog.
+
+4. Specify the path to the file to which the IDE will write the output. If the file does not exist, it will be created automatically.
+
+In our case, we will create a file in the project directory, so depending on your operating system and username, the path will look like this: `/Users/name/IdeaProjects/RunApplication/console.txt`.
+
+![Save console output to a file](https://resources.jetbrains.com/help/img/idea/2026.3/run-java-app-console-output.png)
+
+5. Apply the changes and close the dialog.
+
+From now on, the IDE will save the console output to a `console.txt` file every time you run this configuration.
+
+<a id="run_saved_configuration"></a>
+
+Procedure: Run the saved configuration
+
+1. Select `SaveConsoleOutput` in the [Run widget](https://www.jetbrains.com/help/idea/guided-tour-around-the-user-interface.html.md#toolbar) in the window header and click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.run.svg) Run 'SaveConsoleOutput' next to it or press [Run shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Run").
+
+![Running a configuration](https://resources.jetbrains.com/help/img/idea/2026.3/run-java-app_widget.png)
+
+2. When the IDE finishes running the configuration, locate the new file with the console output in the Project tool window and make sure the application's output is there.
+
+![Console output saved to a file](https://resources.jetbrains.com/help/img/idea/2026.3/run-java-app-output-saved.png)
+
+> **Tip:**
+> If you store logs in the project directory, add the logs folder to [.gitignore](https://www.jetbrains.com/help/idea/set-up-a-git-repository.html.md#ignore-files) to avoid sharing it through VCS. You can also mark the folder as [excluded](https://www.jetbrains.com/help/idea/content-roots.html.md#exclude-files-folders) to exclude it from project analysis and search.
+
+Run configurations allow you to run the same application with different parameters. Now that you have two configurations, you can choose between them according to your needs. For example, if you do not need to save the console output every single time you run the application, you can run the `Main` configuration that does not have this setting.
+
+Press [Run… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ChooseRunConfiguration") or use the Run widget in the window header to switch between configurations:
+
+![Run widget switcher](https://resources.jetbrains.com/help/img/idea/2026.3/run-java-app-run-switcher.png)
+
+Let's take a look at another scenario.
+
+<a id="change-code"></a>
+
+Procedure: Change the code
+
+Imagine that our code sample has a problem.
+
+1. In the `Main.java` file, remove:
+
+```JAVA
+Stream.iterate(1, i -> i + 1)
+    .limit(10)
+    .forEach(System.out::println);
+```
+
+Instead, paste the following code:
+
+```JAVA
+var list = Stream.iterate(1, i -> i + 1)
+  .toList();
+System.out.println(list.size());
+```
+
+2. In the editor, click the ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.gutter.run.svg) gutter icon to run the application and select Run 'Main.main()'.
+
+The application runs for several seconds and then fails with `OutOfMemoryError`. Our program creates an infinite stream of integers and then tries to collect it into a list using the `toList()` method. Since the stream is infinite, the `toList()` method will never return, and the program will keep consuming memory until it fails.
+
+![Application failed with OutOfMemoryError](https://resources.jetbrains.com/help/img/idea/2026.3/run-java-app-failed.png)
+
+If an application fails with `OutOfMemoryError`, we can add a VM option that will dump the memory to a `.hprof` file before crashing. Later on, we will be able to analyze this file in detail using the built-in [profiler](https://www.jetbrains.com/help/idea/profiler-intro.html.md).
+
+<a id="add_vm_options"></a>
+
+Procedure: Add the VM options
+
+1. In the main menu, go to `Run | Edit Configurations`.
+
+2. In the Application list, click the Main configuration and then click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.copy.svg) Copy Configuration on the toolbar to clone the configuration. Rename the new configuration to `OutOfMemory`.
+
+3. Open the Modify options list and click Add VM options.
+
+4. The VM Options field appears in the dialog. In this field, add the following options with a space between them:
+
+`-Xmx512m -XX:+HeapDumpOnOutOfMemoryError`
+
+![Application failed with OutOfMemoryError](https://resources.jetbrains.com/help/img/idea/2026.3/run-java-app-memory-configuration.png)
+
+`-XX:+HeapDumpOnOutOfMemoryError` specifies that a heap dump should be created in case the app crashes because of `OutOfMemoryError`, and `-Xmx512m` sets the size of the heap to 512 MB so that the heap dump will not be too large.
+
+5. Apply the changes and close the dialog.
+
+6. Select OutOfMemory in the [Run widget](https://www.jetbrains.com/help/idea/guided-tour-around-the-user-interface.html.md#toolbar) and click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.run.svg) Run 'OutOfMemory' next to it or press [Run shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Run").
+
+The Run tool window opens showing you that the `OutOfMemoryError` exception has been thrown. Since we have configured the corresponding VM option, the IDE has created an `.hprof` file in your project directory.
+
+![.hprof file has been created](https://resources.jetbrains.com/help/img/idea/2026.3/run-java-app-hprof.png)
+
+> **Tip:**
+> Double-click the created `.hprof` file to analyze it with the [profiler](https://www.jetbrains.com/help/idea/profiler-intro.html.md).
+
+<a id="summary"></a>
+
+## Summary
+
+In this tutorial, you have learned how to:
+
+* Run Java applications in IntelliJ IDEA
+
+* Create and manage run configurations
+
+* Save console output to a file
+
+* Add VM options in run configurations
+
+<a id="next-steps"></a>
+
+## Next steps
+
+Learn how to complete other tasks in IntelliJ IDEA from these tutorials:
+
+* [Tutorial: Get started with JUnit](https://www.jetbrains.com/help/idea/junit.html.md)
+
+* [Tutorial: Debug your first Java application](https://www.jetbrains.com/help/idea/debugging-your-first-java-application.html.md)
+
+* [Tutorial: Getting started with Git in IntelliJ IDEA](https://www.jetbrains.com/help/idea/working-with-git-tutorial.html.md)
+
+For a full list of available tutorials, refer to [IntelliJ IDEA tutorials](https://www.jetbrains.com/help/idea/instance-tutorials.html.md).
+
+## See also
+
+### External Links
+
+[Java HotSpot VM Command-Line Options](https://docs.oracle.com/javase/8/docs/technotes/guides/troubleshoot/clopts001.html)
+
+### Related
+
+[Run/debug configurations](https://www.jetbrains.com/help/idea/run-debug-configuration.html.md) [Logs](https://www.jetbrains.com/help/idea/setting-log-options.html.md) [Java Development Kit (JDK)](https://www.jetbrains.com/help/idea/sdk.html.md#jdk) [Introduction to profiling](https://www.jetbrains.com/help/idea/profiler-intro.html.md)
+
+### Reference
+
+[Run/debug configuration: Application](https://www.jetbrains.com/help/idea/run-debug-configuration-java-application.html.md)
+

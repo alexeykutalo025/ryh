@@ -1,0 +1,401 @@
+# Shared indexes
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+Shared indexes let you reduce the time it takes for IntelliJ IDEA to [analyze
+your project](https://www.jetbrains.com/help/idea/project-analysis.html.md). Unlike regular indexes that are built locally each time the project is analyzed, shared indexes are generated once and are later reused on other computers whenever needed.
+
+> **Tip:**
+> Using shared indexes is one of several ways to [reduce the project analysis time](https://www.jetbrains.com/help/idea/project-analysis.html.md#reducing_time).
+
+IntelliJ IDEA can build and use shared indexes for your JDK and your project's code. Whenever the IDE needs to reanalyze your project, it will use the available shared indexes and build local indexes for the rest of the project. Usually, this is faster than analyzing the entire project locally from scratch.
+
+<a id="install-shared-indexes-plugin"></a>
+
+Procedure: Install the plugin
+
+To be able to use shared project indexes, the [Shared Indexes](https://plugins.jetbrains.com/plugin/14437-shared-indexes/) plugin must be installed:
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Plugins`.
+
+2. Find the `Shared Indexes` plugin and click Install.
+
+3. Apply the changes and close the dialog. Restart the IDE if prompted.
+
+<a id="shared-jdk-indexes"></a>
+
+## Shared indexes for JDKs
+
+To speed up the project analysis process, IntelliJ IDEA will use any pre-built shared [JDK](https://www.jetbrains.com/help/idea/sdk.html.md#jdk) indexes it can and analyze the rest of the JDK locally. The IDE comes bundled with pre-built shared indexes for the three latest long-term support JDKs.
+
+<a id="project-shared-indexes"></a>
+
+## Shared project indexes
+
+Shared project indexes are built for project sources and their dependencies. By generating indexes on a single computer and distributing them to other computers, you can avoid repeating the project analysis process on each machine. This way, each computer can benefit from the precomputed indexes without having to perform the expensive project analysis operations individually. This is the main advantage of shared indexes over regular indexes.
+
+> **Tip:**
+> Using shared indexes is reasonable for large projects, where project analysis might take a lot of time, creating inconveniences for the teams involved. For smaller projects, we recommend [other ways of reducing the project
+> analysis time](https://www.jetbrains.com/help/idea/project-analysis.html.md#reducing_time).
+
+<a id="limitations"></a>
+
+### Before you begin
+
+The computer that builds shared project indexes and any computers that use these shared indexes:
+
+* Should use the same IDE version to ensure index compatibility.
+
+* Can have different operating systems. However, in previous IntelliJ IDEA versions, shared project indexes were OS-specific. Refer to the documentation that corresponds to your IDE version by using the version switcher in the top-left corner of this page.
+
+Before incorporating shared project indexes into your infrastructure, you can [evaluate
+how much time they can save](#evaluate_saved_time_boost) on project analysis by running the command-line tool.
+
+If you are satisfied with the results, you can keep using shared indexes. In more complex scenarios, you can customize sample scripts from the [IntelliJ Shared Indexes Tool Example](https://github.com/JetBrains/intellij-shared-indexes-tool-example) repository. For example, you can use a JSON configuration file to disable xz compression or use gzip compression when generating shared indexes.
+
+<a id="evaluate_saved_time_boost"></a>
+
+Procedure: Evaluate project analysis time with shared indexes
+
+Before using shared project indexes in your workflow, you can check how much time they can save you. During the evaluation, the tool will generate some files in the directory that you have specified.
+
+1. Download the latest version of the [command-line tool](https://packages.jetbrains.team/maven/p/ij/intellij-shared-indexes/com/jetbrains/intellij/indexing/shared/ij-shared-indexes-tool-cli/) and unzip the archive.
+
+2. In the command line, navigate to the directory of the command-line tool and execute the binary file by running:
+
+Windows:
+
+```CONSOLE
+.\bin\ij-shared-indexes-tool-cli.bat boost
+```
+
+macOS:
+
+```CONSOLE
+./bin/ij-shared-indexes-tool-cli boost
+```
+
+Linux:
+
+```CONSOLE
+./bin/ij-shared-indexes-tool-cli boost
+```
+
+with the following options:
+
+* `--ij`: (mandatory) path to a locally installed IDE. > **Note:** > The path to the locally installed IDE may differ depending on how it was installed. Refer to [Installation Guide](https://www.jetbrains.com/help/idea/installation-guide.html.md).
+
+* `--project`: (mandatory) path to the project for which you want to build shared indexes.
+
+* `--port`: port for running a local server. The default port is 25561.
+
+* `--data-directory`: directory for storing generated indexes and server data. The default directory is `./ij-shared-indexes-tool-data`.
+
+For example:
+
+Windows:
+
+```GENERIC
+.\bin\ij-shared-indexes-tool-cli.bat boost --ij "C:\Users\jetbrains\AppData\Local\Programs\IntelliJ IDEA Ultimate" --project "C:\Users\jetbrains\IdeaProjects\spring-petclinic"
+```
+
+macOS:
+
+```GENERIC
+./bin/ij-shared-indexes-tool-cli boost --ij "/Users/jetbrains/Applications/IntelliJ IDEA Ultimate.app" --project "/Users/jetbrains/IdeaProjects/spring-petclinic"
+```
+
+Linux:
+
+```GENERIC
+./bin/ij-shared-indexes-tool-cli boost --ij "/home/jetbrains/.local/share/JetBrains/Toolbox/apps/intellij-idea-ultimate/" --project "/home/jetbrains/IdeaProjects/spring-petclinic"
+```
+
+3. Wait for some time. After that, the project analysis time with shared indexes and without them will appear.
+
+![Estimated project analysis time](https://resources.jetbrains.com/help/img/idea/2026.3/new_shared_indexes_cmd.png)
+
+By comparing the difference in time, you can decide whether you want to use shared project indexes in your workflow or not.
+
+<a id="shared-project-indexes-usage-overview"></a>
+
+### Shared project indexes usage overview
+
+In order to be able to work with shared project indexes, you must:
+
+* [Generate the shared project indexes](#generate-project-indexes)
+
+* [Upload the shared project indexes files to storage](#upload-files)
+
+* [Configure access to the shared project indexes](#configure-index-update)
+
+<a id="generate-project-indexes"></a>
+
+Procedure: Generate project indexes
+
+Use these steps to generate index files. After the indexes have been generated, you will need to [upload the files to a file server or S3-compatible storage](#upload-files).
+
+1. Download the latest version of the [command-line tool](https://packages.jetbrains.team/maven/p/ij/intellij-shared-indexes/com/jetbrains/intellij/indexing/shared/ij-shared-indexes-tool-cli/) and unzip the archive.
+
+2. In the command line, navigate to the directory of the command-line tool and execute the binary file via the command line by running:
+
+Windows:
+
+```GENERIC
+.\bin\ij-shared-indexes-tool-cli.bat indexes
+```
+
+macOS:
+
+```GENERIC
+./bin/ij-shared-indexes-tool-cli indexes
+```
+
+Linux:
+
+```GENERIC
+./bin/ij-shared-indexes-tool-cli indexes
+```
+
+with the following options:
+
+* `--ij`: (mandatory) [path to a locally installed IDE.](#ide_installation_note)
+
+* `--project`: (mandatory) path to the project for which you want to build shared indexes.
+
+* `--base-url`: (mandatory) Indexes server URL. The base URL that will be used to define the full URL where shared indexes are hosted.
+
+* `--data-directory`: directory for storing generated indexes and server data. The default directory is `./ij-shared-indexes-tool-data`. You should upload files from this directory to the server specified in the `base-url` parameter.
+
+Example for production: If you are generating shared indexes for a production use case, you can create indexes that you will upload to your file server or S3-compatible storage. For example:
+
+Windows:
+
+```GENERIC
+.\bin\ij-shared-indexes-tool-cli.bat indexes --ij "C:\Users\jetbrains\AppData\Local\Programs\IntelliJ IDEA Ultimate" --project "C:\Users\jetbrains\IdeaProjects\spring-petclinic" --base-url "http://your-aws-bucket.s3-website.eu-north-1.amazonaws.com"
+```
+
+macOS:
+
+```CONSOLE
+./bin/ij-shared-indexes-tool-cli indexes --ij "/Users/jetbrains/Library/Application Support/JetBrains/Toolbox/apps/IDEA-U/ch-1/232.8453.116/IntelliJ IDEA 2023.2 EAP.app" --project "/Users/jetbrains/IdeaProjects/spring-petclinic" --base-url "http://your-aws-bucket.s3-website.eu-north-1.amazonaws.com"
+```
+
+Linux:
+
+```GENERIC
+./bin/ij-shared-indexes-tool-cli indexes --ij "/home/jetbrains/.local/share/JetBrains/Toolbox/apps/intellij-idea-ultimate/" --project "/home/jetbrains/IdeaProjects/spring-petclinic" --base-url "http://your-aws-bucket.s3-website.eu-north-1.amazonaws.com"
+```
+
+Example for testing: If you are testing shared indexes locally, you can create indexes that you can upload to a local server. For example:
+
+Windows:
+
+```CONSOLE
+.\bin\ij-shared-indexes-tool-cli.bat indexes --ij "C:\Users\jetbrains\AppData\Local\Programs\IntelliJ IDEA Ultimate" --project "/Users/jetbrains/IdeaProjects/spring_example_project" --base-url "http://127.0.0.1:8080" --data-directory "C:\Users\jetbrains\ij-shared-indexes-tool-data"
+```
+
+macOS:
+
+```CONSOLE
+./bin/ij-shared-indexes-tool-cli indexes --ij "/Users/jetbrains/Library/Application Support/JetBrains/Toolbox/apps/IDEA-U/ch-1/232.8453.116/IntelliJ IDEA 2023.2 EAP.app" --project "/Users/jetbrains/IdeaProjects/spring_example_project" --base-url "http://127.0.0.1:8080"
+```
+
+Linux:
+
+```CONSOLE
+./bin/ij-shared-indexes-tool-cli indexes --ij "/home/jetbrains/.local/share/JetBrains/Toolbox/apps/intellij-idea-ultimate/" --project "/Users/jetbrains/IdeaProjects/spring_example_project" --base-url "http://127.0.0.1:8080"  --data-directory "/home/jetbrains/ij-shared-indexes-tool-data"
+```
+
+3. Once the project indexes have been generated, a message with the information required to [configure shared indexes in your project](#configure-index-update) will appear.
+
+Example for production:
+
+![Shared indexes are generated](https://resources.jetbrains.com/help/img/idea/2026.3/new_shared_indexes_cmd_generated_without_server.png)
+
+Example for testing:
+
+![Shared indexes are generated](https://resources.jetbrains.com/help/img/idea/2026.3/shared_indexes_generated_local_testing.png)
+
+After you have generated indexes, two folders appear in the [directory you
+have specified](#data-dir-no-server) when executing the `indexes` command: `server` and `temp`. The index files are stored within the `server` directory.
+
+<a id="upload-files"></a>
+
+### Upload files to the storage
+
+After you have [generated indexes](#generate-project-indexes), two folders appear in the [directory you
+have specified](#data-dir-no-server) when executing the `indexes` command: `server` and `temp`. The index files are stored within the `server` directory.
+
+<a id="uploading-shared-indexes-to-remote-storage"></a>
+
+Procedure: Uploading shared indexes to a remote storage
+
+* Upload the `data` and the `project` folders from the `server` directory to your file server or S3-compatible storage. The storage location should have the same base URL as the URL that was defined using the [base-url](#base-url-parameter) parameter when generating the indexes.
+
+<a id="publishing-shared-indexes-when-testing-locally"></a>
+
+Procedure: Publishing shared indexes when testing locally
+
+When testing shared indexes, you can use the `server` command to start a server on the generated files.
+
+* In the command line, navigate to the directory of the command-line tool and execute the binary file by running:
+
+Windows:
+
+```CONSOLE
+.\bin\ij-shared-indexes-tool-cli.bat server
+```
+
+macOS:
+
+```GENERIC
+./bin/ij-shared-indexes-tool-cli server
+```
+
+Linux:
+
+```GENERIC
+./bin/ij-shared-indexes-tool-cli server
+```
+
+with the following options:
+
+* `--port`: port for running a local server.
+
+* `--server-directory`: directory for server data. The default directory is `./ij-shared-indexes-tool-data/server`.
+
+For example:
+
+Windows:
+
+```CONSOLE
+.\bin\ij-shared-indexes-tool-cli.bat server --port 8080 --server-directory "C:\Users\jetbrains\ij-shared-indexes-tool-data\server"
+```
+
+macOS:
+
+```
+./bin/ij-shared-indexes-tool-cli server --port 8080 --server-directory "/Users/jetbrains/ij-shared-indexes-tool-data/server"
+```
+
+Linux:
+
+```CONSOLE
+./bin/ij-shared-indexes-tool-cli server --port 8080 --server-directory "/home/jetbrains/ij-shared-indexes-tool-data/server" 
+```
+
+![Shared indexes are uploaded locally](https://resources.jetbrains.com/help/img/idea/2026.3/server_command_shared_indexes.png)
+
+<a id="configure-index-update"></a>
+
+### Configure access to shared indexes
+
+Once the project indexes are [uploaded to the file storage](#upload-files), they can be downloaded and applied on another computer.
+
+Procedure:
+
+* In the project directory, create a new file `intellij.yaml` and copy the information from the terminal to the new file, for example:
+
+![YAML file with shared indexes](https://resources.jetbrains.com/help/img/idea/2026.3/shared_indexes_yaml.png)
+
+If the project has not been analyzed yet or you have [cleared the system cache](https://www.jetbrains.com/help/idea/invalidate-caches.html.md#clear-system-cache), the IDE will download the shared indexes and use them.
+
+In the default configuration, the IDE will download the shared indexes automatically. You may choose to change this and [confirm every download](#download_with_confirmation) manually.
+
+Project indexes will be downloaded to `index/shared_indexes` in the IDE [system directory](https://www.jetbrains.com/help/idea/directories-used-by-the-ide-to-store-settings-caches-plugins-and-logs.html.md#system-directory).
+
+> **Tip:**
+> Place the `<project home>/intellij.yaml` file under VCS so that other developers in your team can get access to the project shared indexes.
+
+When the indexes are being downloaded, the progress is displayed in the status bar.
+
+![Downloading shared indexes](https://resources.jetbrains.com/help/img/idea/2026.3/shared_indexes_download_progress.png)
+
+When everything is ready, a corresponding notification will appear in the Notifications  tool window.
+
+![Shared indexes are downloaded](https://resources.jetbrains.com/help/img/idea/2026.3/shared_indexes_are_downloaded.png)
+
+<a id="download_with_confirmation"></a>
+
+Procedure: Change the way indexes are downloaded
+
+In the default configuration, the IDE will be downloading shared indexes automatically. You can confirm every download manually.
+
+1. From the `intellij.yaml` file, remove the `consents` section and restart your project.
+
+2. In the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")), select `Tools | Shared Indexes` and in the Project Shared Indexes area, select Ask before download.
+
+![Configuring options for downloading shared indexes](https://resources.jetbrains.com/help/img/idea/2026.3/shared-indexes-project.png)
+
+3. Apply the changes and close the dialog.
+
+<a id="invalidate_shared_indexes"></a>
+
+## Invalidate downloaded shared indexes
+
+After invalidation, IntelliJ IDEA will download and use new shared indexes if they are available. Otherwise, new indexes will be built locally during [project
+analysis](https://www.jetbrains.com/help/idea/project-analysis.html.md).
+
+Procedure:
+
+1. From the main menu, select `File | Invalidate Caches…`.
+
+2. Select Invalidate downloaded shared indexes and click Invalidate and Restart.
+
+![Invalidate downloaded shared indexes](https://resources.jetbrains.com/help/img/idea/2026.3/rm_invalidate_shared_indexes.png)
+
+<a id="shared-indexes-cli-command-reference"></a>
+
+## Shared indexes CLI command reference
+
+boost
+: Measures the project analysis speed up with project shared indexes. Options:
+:
+:
+:
+: * `--project`: (mandatory) Path to a project.
+:
+: * `--ij`: (mandatory) [Path to a locally installed IDE.](#ide_installation_note)
+:
+: * `--port`: Port for running a local server. The default port is 25561.
+:
+: * `--data-directory`: Directory to use for generation and server data.
+
+indexes
+: Generates project shared indexes and makes them ready to be uploaded. Options:
+:
+:
+:
+: * `--project`: (mandatory) Path to a project.
+:
+: * `--ij`: (mandatory) [Path to a locally installed IDE.](#ide_installation_note)
+:
+: * `--base-url`: (mandatory) Indexes server URL.
+:
+: * `--data-directory`: Directory to use for generation and server data.
+
+server
+: Starts a server on local indexes. Options:
+:
+:
+:
+: * `--port`: port for running a local server. The default port is 25561.
+:
+: * `--server-directory`: directory for server data. The default directory is `./ij-shared-indexes-tool-data/server`.
+
+version
+: Displays shared indexes version information. Options:
+:
+:
+:
+: * `--ij`: (mandatory) [path to a locally installed IDE.](#ide_installation_note).
+
+You can keep using shared indexes from the command line. In more complex scenarios, you can customize sample scripts from the [IntelliJ Shared Indexes Tool Example](https://github.com/JetBrains/intellij-shared-indexes-tool-example) repository.
+
+## See also
+
+### Procedures
+
+[IntelliJ Shared Indexes Tool Example](https://github.com/JetBrains/intellij-shared-indexes-tool-example) [Project analysis](https://www.jetbrains.com/help/idea/project-analysis.html.md) [Invalidate caches](https://www.jetbrains.com/help/idea/invalidate-caches.html.md)
+

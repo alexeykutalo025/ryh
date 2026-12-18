@@ -1,0 +1,81 @@
+# Live Templates
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> `File | Settings | Editor | Live Templates` for Windows and Linux
+>
+>
+>
+> `IntelliJ IDEA | Settings | Editor | Live Templates` for macOS
+>
+>
+>
+> [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") ![the Settings icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.settings.svg)
+
+Use this page to create, manage, and edit [live templates](https://www.jetbrains.com/help/idea/using-live-templates.html.md) .
+
+<a id="main_settings"></a>
+
+## Main settings
+
+| Item | Description |
+| --- | --- |
+| By default expand with |    Specifies the default invocation key for all templates. Individual expansion keys for the particular templates are defined in the [editing area](#templateTextArea).      If the standard expansion keys ([Tab shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorTab"), [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEnter"), or `Space`) are not desirable, select the Custom option from this list.      When Custom is selected, the Change link appears next to the drop-down, leading you to the [Keymap](https://www.jetbrains.com/help/idea/settings-keymap.html.md) page.    |
+| Live Templates |    Displays all currently available template abbreviations with their descriptions. The abbreviations are grouped below nodes and sorted alphabetically within each group. To activate a template or an entire group, select the checkbox near the template or the group.      > **Note:** > * Only active templates are displayed in the editor. > > * If a template is active, the editor is sensitive to its abbreviation. Otherwise, the abbreviation is considered a set of characters.    |
+|  ![The Add icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg)  | Add [New… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "NewElement")  | Adds a new template item to the current group of templates. You can define the template abbreviation, description, text, variables, expansion key, and context in the editing area [below](#templateTextArea). |
+|  ![The Remove icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.remove.svg)  | Remove [Delete shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "$Delete")  | Removes the selected live template from the list. |
+|  ![The Duplicate icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.copy.svg)  | Duplicate | Click this button to create a new template based on the selected template. A new template item is added to the current node, and the fields in the Template Text area show the definition of the selected template.  |
+| ![The Restore deleted defaults icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.rollback.svg) | Restore deleted default templates | Click this button to restore the deleted live templates. This button is only enabled when the changes are applied. |
+
+<a id="context_menu"></a>
+
+## Context menu of a live template
+
+| Item | Description |
+| --- | --- |
+| Move | Moves the selected template to a specified group. |
+| Change context |    Changes context or contexts where the current template is enabled. When you select this command, a list of supported language contexts is displayed. To make IntelliJ IDEA consider a context-sensitive to the template, select a checkbox next to the context name.      The available context types depend on the enabled plugins.    |
+| Copy | Creates a [serialized template XML](https://www.jetbrains.com/help/idea/sharing-live-templates.html.md) in the system clipboard.  |
+| Paste | Pastes an XML representation of the [copied templates](https://www.jetbrains.com/help/idea/sharing-live-templates.html.md) to the selected group of templates.  |
+| Restore defaults | This command only appears on the context menus of the modified templates, marked blue. Choose this command to restore the default template settings. |
+
+<a id="templateTextArea"></a>
+
+## Template editing area
+
+> **Tip:**
+> The Edit Variables button is enabled only if the template body contains at least one user-defined variable, that is, a variable different from `$END$` or `$SELECTION$`.
+
+The focus is moved to this area in the following cases:
+
+* When you click the Add ![The Add icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) or Copy ![The Copy icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.copy.svg) button.
+
+* When you select a live template in the list.
+
+* When you select a fragment of code in the editor and choose `Code | Save as Live Template`.
+
+Use controls of this area to create new [live templates](https://www.jetbrains.com/help/idea/using-live-templates.html.md) and edit the settings for the existing ones.
+
+You can navigate through the Template Text Area using the hot keys that are marked in the field labels.
+
+| Item | Description |
+| --- | --- |
+| Abbreviation |  In this field, specify the template abbreviation. For example, a sequence of characters that identify the template in the editor.  |
+| Description | In this field, provide optional description of a template or an example of its usage. |
+| Template Text | In this field, type the template body that may contain plain text and variables in the format `$<variable name>$`. If necessary, click Edit Variables and   configure the variables as required.  To escape a dollar sign `$` in the template text, just duplicate it `$$`.                             |
+| Applicable in | This read-only field shows the languages and pieces of code where the editor should be sensitive to the template. Upon pressing [Insert Live Template… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "InsertLiveTemplate") in such context, IntelliJ IDEA displays a list of templates that are valid for this context. |
+| Change |     Click this link to modify the set of contexts where the current template is enabled. Upon clicking the link, a list of supported language contexts is displayed. To make IntelliJ IDEA consider a context-sensitive to the template, select a checkbox next to the context name.     The available context types depend on the enabled plugins.    |
+| Edit Variables |  Open the [Edit Template Variables](https://www.jetbrains.com/help/idea/edit-template-variables-dialog.html.md) dialog, where you can define how IntelliJ IDEA should process template variables upon template expansion.  For more information, refer to [Live template variables](https://www.jetbrains.com/help/idea/template-variables.html.md).   |
+| Options |    In this area, define the behavior of the editor when a template is expanded.        * Expand with - from this list, choose the key to invoke the template.    * Reformat according to style: select this checkbox to have IntelliJ IDEA automatically reformat the expanded text according to the current style settings, defined on the [Code Style page](https://www.jetbrains.com/help/idea/settings-code-style.html.md).    * Use static import if possible: select this checkbox to have IntelliJ IDEA add static import statements instead of inserting `MyUtils.methodName()`.    * Shorten FQ names: select this checkbox to have IntelliJ IDEA truncate fully qualified names in the expanded template and add the corresponding import statements.    |
+
+<a id="how-it-works"></a>
+
+## How it works
+
+* [Live templates](https://www.jetbrains.com/help/idea/using-live-templates.html.md)
+
+* [Create live templates](https://www.jetbrains.com/help/idea/creating-and-editing-live-templates.html.md)
+
+* [Live template variables](https://www.jetbrains.com/help/idea/template-variables.html.md)
+

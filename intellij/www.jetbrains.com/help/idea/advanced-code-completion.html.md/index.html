@@ -1,0 +1,198 @@
+# Advanced completion
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+<a id="smart_type_matching_completion"></a>
+
+## Type-matching completion
+
+Smart type-matching code completion filters the suggestion list and shows only the types applicable to the current context.
+
+Type-matching completion is useful in situations when it is possible to determine the appropriate type:
+
+* In the right part of assignment statements
+
+* In variable initializers
+
+* In `return` statements
+
+* In the list of arguments of a method call
+
+* After the `new` keyword in an object declaration
+
+* In chained expressions
+
+<a id="invoke_smart_completion"></a>
+
+Procedure: Invoke type-matching completion
+
+1. To invoke type-matching completion, start typing and press [Type-Matching shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "SmartTypeCompletion") or  select `Code | Code Completion | Type-Matching` from the main menu.
+
+![Smart code completion](https://resources.jetbrains.com/help/img/idea/2026.3/smartTypeCompletion.png)
+
+2. If necessary, press [Type-Matching shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "SmartTypeCompletion") once again.  This lets you complete:
+
+* Collections, lists and arrays. IntelliJ IDEA searches for symbols with the same component type and suggests converting them.
+
+* Static method calls or constant references. IntelliJ IDEA scans for static methods and fields and suggests the ones suitable in the current context.
+
+![smart type completion second call](https://resources.jetbrains.com/help/img/idea/2026.3/SmartTypeCompletionSecondCall.png)
+
+> **Note:**
+> Completion for chained expressions is only available for Java and requires the project to be built with the IntelliJ IDEA compiler (not the Gradle compiler).
+
+<a id="statements_completion"></a>
+
+## Statement completion
+
+You can create syntactically correct code constructs by using statement completion. It inserts the necessary syntax elements (parentheses, braces, and semicolons) and gets you in a position where you can start typing the next statement.
+
+To invoke statement completion, start typing a code construct and press [Complete Current Statement shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorCompleteStatement").
+
+<a id="complete-method-declaration"></a>
+
+Procedure: Complete a method declaration
+
+* Start typing a method declaration and press [Complete Current Statement shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorCompleteStatement") after the parenthesis.
+
+Before:
+
+```JAVA
+                        public class Converter{
+    int a = 0;
+
+    static boolean RepeatConversion(//caret)
+}
+```
+
+After:
+
+```JAVA
+public class Converter{
+    int a = 0;
+
+    static boolean RepeatConversion(){
+        //caret
+    }
+}
+```
+
+<a id="complete-code-construct"></a>
+
+Procedure: Complete a code construct
+
+* Start typing a code construct and press [Complete Current Statement shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorCompleteStatement").
+
+IntelliJ IDEA automatically completes the construct and adds `end`. The caret is placed at the next editing position.
+
+Before:
+
+```JAVA
+} catch (ArithmeticException e) {
+     if(//caret)
+}
+```
+
+After:
+
+```JAVA
+} catch (ArithmeticException e) {
+    if(//caret){
+    }
+}
+```
+
+<a id="wrap-method-call-argument"></a>
+
+Procedure: Wrap a method call argument
+
+* Type an expression. Then type a method call. When `println`  gets the focus in the suggestion list, select it with [Complete Current Statement shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorCompleteStatement"):
+
+Before:
+
+```JAVA
+System.out.println"Hello, world!"
+```
+
+After:
+
+```JAVA
+System.out.println("Hello, world!");
+```
+
+<a id="hippie_completion"></a>
+
+## Hippie completion
+
+Hippie completion is a completion engine that analyses your text in the visible scope and generates suggestions from the current context. It helps you complete any word from any of the currently opened files.
+
+<a id="expand-a-string-at-caret-to-an-existing-word"></a>
+
+Procedure: Expand a string at caret to an existing word
+
+1. Type the initial string and do one of the following:
+
+* Press [Cyclic Expand Word shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "HippieCompletion") or choose `Code | Code Completion | Cyclic Expand Word` to search for matching words before the caret.
+
+* Press [Cyclic Expand Word (Backward) shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "HippieBackwardCompletion") or choose `Code | Code Completion | Cyclic Expand Word (Backward)` to search for matching words after the caret and in other open files.
+
+The first suggested value appears, and the prototype is highlighted in the source code.
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/ij_hippie_completion.mp4)
+
+2. Accept the suggestion or hold the `Alt` key and keep pressing `\` until you find the word you need.
+
+<a id="tag_names_completion"></a>
+
+## Completion of tags and attributes
+
+IntelliJ IDEA automatically completes names and values of tags and attributes in many file types:
+
+* HTML/XHTML, including [completion for CSS classes](https://www.jetbrains.com/help/idea/css.html.md#ws_css_complete_class_in_html_tags) and for [HTML tags inside JSX](https://www.jetbrains.com/help/idea/react.html.md#react_code_completion_html_tags_and_components). > **Tip:** > If [Emmet support is enabled](https://www.jetbrains.com/help/idea/using-zen-coding-support.html.md#ws_emmet_enable), Emmet templates are also completed automatically in the HTML and XML contexts.
+
+* XML/XSL > **Note:** > Available only in IntelliJ IDEA with the Ultimate subscription.
+
+* JSP/JSPX > **Note:** > Available only in IntelliJ IDEA with the Ultimate subscription.
+
+* GSP
+
+* JSON. For more information, refer to [Editing package.json](https://www.jetbrains.com/help/idea/installing-and-removing-external-software-using-node-package-manager.html.md#ws_npm_yarn_edit_package_json).
+
+Completion of tags and attribute names is based on the [DTD or Schema](https://www.jetbrains.com/help/idea/referencing-xml-schemas-and-dtds.html.md) the file is associated with. If there is no schema association, IntelliJ IDEA will use the file content (tag and attribute names and their values) to complete your input.
+
+In XML/XSL and JSP/JSPX files, completion for taglibs and namespaces is available.
+
+<a id="complete-tag-names"></a>
+
+Procedure: Complete tag names
+
+1. Type the opening `<` and then start typing the tag name. IntelliJ IDEA displays the list of tag names appropriate in the current context.
+
+![Tags completion](https://resources.jetbrains.com/help/img/idea/2026.3/tags_completion.png)
+
+Use the [Up shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorUp") and [Down shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorDown") keys to scroll through the list.
+
+2. Press [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEnter") to accept a selection from the list. If your file is associated with a schema or a DTD, IntelliJ IDEA automatically inserts the mandatory attributes according to it.
+
+<a id="import-taglib-declaration"></a>
+
+Procedure: Import a taglib declaration
+
+If you need to use tags declared in a tag library, you need to import this taglib before any custom tag from it can be used.
+
+1. Start typing a taglib prefix and press [Generate… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Generate").
+
+2. Select a taglib from the list and press [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEnter").
+
+IntelliJ IDEA imports the selected taglib and adds the import statement automatically.
+
+<a id="insert-tag-declared-in-taglib"></a>
+
+Procedure: Insert a tag declared in a taglib
+
+1. Start typing a tag and press [Second Basic Completion shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ClassNameCompletion").
+
+2. Select a tag from the list. The `uri` of the taglib it belongs to is displayed in brackets.
+
+3. Select a taglib and press [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEnter"). IntelliJ IDEA adds the declaration of the selected taglib.
+

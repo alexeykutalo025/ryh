@@ -1,0 +1,160 @@
+# Emmet
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+The [Emmet](https://emmet.io/) toolkit enhances coding with HTML, CSS, and JSX. You can use Emmet code templates without leaving IntelliJ IDEA. To expand a template into the correct markup, type its [abbreviation](http://docs.emmet.io/abbreviations/) and press [Tab shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorTab"). To replace [Tab shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorTab") with another key, refer to [Configure the abbreviation expansion key](#emmet_configure_expansion_key).
+
+For example, in an HTML file, type `table>tr*3>td*2` and press [Tab shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorTab") to get a stub of a 3 × 2 table:
+
+```HTML
+
+<table>
+    <tr>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td></td>
+        <td></td>
+    </tr>
+</table>
+```
+
+As a more complex example, let's type `table#myid>tr.row$*3>td*2` and press [Tab shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorTab") to get the same table but with the `id` attribute and a custom class for each table row:
+
+```HTML
+        
+<table id="myid">
+    <tr class="row1">
+        <td></td>
+        <td></td>
+    </tr>
+    <tr class="row2">
+        <td></td>
+        <td></td>
+    </tr>
+    <tr class="row3">
+        <td></td>
+        <td></td>
+    </tr>
+</table>
+```
+
+For more information, refer to [Emmet Cheat Sheet](https://docs.emmet.io/cheat-sheet/).
+
+IntelliJ IDEA supports such features as new syntax for writing RGBA colors, implied, default, and boolean attributes, the Update Tag action, and more.
+
+<a id="ws_emmet_enable"></a>
+
+## Enable and configure Emmet
+
+With IntelliJ IDEA, you can use native Emmet templates plus more than 200 additional HTML, CSS, and XSL live templates that are listed under the Zen CSS, Zen HTML, and Zen XSL nodes on  the Editor | Live Templates settings page [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") .
+
+Procedure:
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Editor | Emmet`.
+
+2. On the [Emmet page](https://www.jetbrains.com/help/idea/settings-emmet.html.md) that opens, choose the key to expand Emmet abbreviations with, by default [Tab shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorTab") is selected.
+
+3. To enable or disable Emmet in a specific language (HTML, CSS, or JSX), go to `Editor | Emmet | <Language>` and toggle the Enable <Language> Emmet checkbox. Use the controls on the [Emmet](https://www.jetbrains.com/help/idea/settings-emmet.html.md) page to configure Emmet in various language contexts.
+
+IntelliJ IDEA lets you use and customize Emmet live templates, or you can add your custom templates. Suppose you have a template entry with the following template text:
+
+```
+<entry type="$TYPES$">$END$ <entry>
+```
+
+To generate a list of entries, you just need to type `“entry-list<entry[number=$]*5″` and press [Tab shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorTab"). By default, the `number` attribute will be generated before `type`. To customize the position where it is generated, you need to add the `ATTRS` variable to your template, for example:
+
+```
+<entry type="$TYPES$" $ATTRS$>$END$ <entry>
+```
+
+The `ATTRS` variable must have an empty string as the default value and should be skipped.
+
+<a id="user_defined_templates_zen_coding"></a>
+
+Procedure: Use live templates with Emmet
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Editor | Live Templates`.
+
+2. On the [Live Templates](https://www.jetbrains.com/help/idea/settings-live-templates.html.md)  page that opens, expand the Zen HTML, Zen CSS, or Zen XSL template group and select the checkboxes next to the templates you want to use.
+
+3. When you select a template in the list, the focus moves to the [Template
+Text](https://www.jetbrains.com/help/idea/settings-live-templates.html.md#templateTextArea)  area where the fields show the settings of the selected template.
+
+4. In the Template Text field, add the required text and variables to the template body.
+
+5. Click the Edit Variables button. In the [Edit Template Variables](https://www.jetbrains.com/help/idea/edit-template-variables-dialog.html.md) dialog that opens, specify the default variable values in the Default value field and select the Skip if defined checkbox where necessary.
+
+<a id="emmet_configure_expansion_key"></a>
+
+## Configure the abbreviation expansion key
+
+By default, Emmet native abbreviations and additional live templates are expanded by pressing [Tab shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorTab"). For additional live templates, IntelliJ IDEA lets you re-define the default expansion key. Note that this custom setting does not override the default setting for native Emmet support; you will just get the ability to expand the template using either of these keys.
+
+Procedure: Configure the expansion key for native Emmet abbreviations
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Editor | Emmet`.
+
+2. On the [Emmet page](https://www.jetbrains.com/help/idea/settings-emmet.html.md) that opens, choose the new expansion key instead of the default [Tab shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorTab") from the Expand abbreviation with  list.
+
+Procedure: Configure expansion keys for Emmet live templates
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Editor | Live Templates`.
+
+2. On the [Live Templates](https://www.jetbrains.com/help/idea/settings-live-templates.html.md)  page that opens, expand the Zen HTML, Zen CSS, or Zen XSL template group and select the desired template. The focus moves to the [Template
+Text](https://www.jetbrains.com/help/idea/settings-live-templates.html.md#templateTextArea)  area.
+
+3. From the Expand with list, choose the key to expand the template with.
+
+<a id="emmet_surround_code_block_with_emmet_template"></a>
+
+## Surround a block of code with an Emmet template
+
+Procedure:
+
+1. In the editor, select a block of code to surround and press [Surround with Live Template… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "SurroundWithLiveTemplate")  or select `Code | Surround with | Live Template` from the main menu.
+
+2. From the `Select Template` list, select Emmet:
+
+![Select Template context menu](https://resources.jetbrains.com/help/img/idea/2026.3/select_template.png)
+
+3. Type the Emmet abbreviation to use and press [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEnter").
+
+![Emmet: type abbreviation](https://resources.jetbrains.com/help/img/idea/2026.3/ws_emmet_type_abbreviation.png)
+
+Note the list to the right. Click the down arrow to view the history of recently applied Emmet live templates:
+
+![History of recently applied Emmet live templates](https://resources.jetbrains.com/help/img/idea/2026.3/emmet_history.png)
+
+Also mind the color indication. If you type a valid Emmet abbreviation, the background is green. However, when a non-existent abbreviation is entered, the background turns red:
+
+![The abbreviation you entered does not exist, the background turns red](https://resources.jetbrains.com/help/img/idea/2026.3/emmet_abbreviation.png)
+
+<a id="emmet_navigation_between_edit_points"></a>
+
+## Navigate between edit points
+
+In HTML and XML, you can navigate between edit points, that is, between those points of code where Emmet templates are applicable.
+
+Procedure:
+
+* To move the caret to the previous edit point, choose `Navigate | Previous Emmet Edit Point`, or press [Previous Emmet Edit Point shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EmmetPreviousEditPoint").
+
+* To move the caret to the next edit point, choose `Navigate | Next Emmet Edit Point`, or press [Next Emmet Edit Point shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EmmetNextEditPoint").
+
+## See also
+
+### Reference
+
+[Emmet](https://www.jetbrains.com/help/idea/settings-emmet.html.md) [Live Templates](https://www.jetbrains.com/help/idea/settings-live-templates.html.md)
+
+### External Links
+
+[Emmet documentation](https://emmet.io/)
+

@@ -1,0 +1,184 @@
+# Explore test results
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> Open the Run tool window: `View | Tool Windows | Run` ( [Run shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateRunToolWindow") )
+
+While the tests are running in IntelliJ IDEA, the test execution is shown in the Run tool window on a tab for that run configuration. When the test execution is finished, you can look at the test results in that tab.
+
+The console on the right shows the output of the current test session. It allows you to see the detailed information on the test execution and why your tests failed or were ignored. You may also [save the
+console output to a file](https://www.jetbrains.com/help/idea/setting-log-options.html.md#save-console-output-to-a-file).
+
+![Test results shown on the run configuration tab of the Run tool window](https://resources.jetbrains.com/help/img/idea/2026.3/ij_tests-finished.png)
+
+The test results toolbar located above the list of test results allows you to [show and hide](#sort-test-results) successful and ignored tests, [display how much time](#stats) it took to run each test, [export](#export), [import](#import-test-results), and [sort](#sort-test-results) test results.
+
+![the test results toolbar](https://resources.jetbrains.com/help/img/idea/2026.3/ij_testResultsToolbar.png)
+
+Next to each test on the run configuration tab, the IDE shows the test status icon:
+
+| Icon | Description |
+| --- | --- |
+|  ![Test error](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.testError.svg)  | Test error. This status is assigned to tests that caused an exception from the tested source code.  |
+|  ![Test failed](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.testFailed.svg)   | Test failed. If at least one child test fails, all its parent tests are marked as failed.  |
+|  ![Test ignored](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.testIgnored.svg)  | Test ignored.      |
+|  ![Test in progress](https://resources.jetbrains.com/help/img/idea/2026.3/app.process.step_1.svg)  | Test in progress. |
+|  ![Test passed](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.testPassed.svg)  | Test passed successfully. |
+|  ![Terminated](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.testTerminated.svg)  | Test terminated. This status is assigned to tests that were stopped.     If at least one test receives this status, then all unfinished tests and their parent tests are marked as terminated.   |
+
+<a id="sort-test-results"></a>
+
+Procedure: Sort and filter test results
+
+Use the following options on the test results toolbar if you want to focus only on the failed tests or if you want to reorganize test results.
+
+![Filter test results options in the tests results toolbar](https://resources.jetbrains.com/help/img/idea/2026.3/ij_filter_test_results_options.png)
+
+* Disable the ![the Show Passed button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.showPassed.svg) Show Passed option to hide successful tests.
+
+* Disable the ![the Show Ignored button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.showIgnored.svg) Show Ignored option to hide ignored tests.
+
+* Click ![the Sorting Options button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.runConfigurations.sortByDuration.svg) and select how you want to sort the test results:
+
+* Suites Always on Top: display suites on top.
+
+* Sort Alphabetically: sort test results alphabetically.
+
+* By Declaration Order: sort test results in the order in which the tests are declared in the code.
+
+* Sort By Duration: place test nodes on top of the list.
+
+<a id="manage-test-results"></a>
+
+Procedure: Manage test results
+
+* Click ![the More button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.moreVertical.svg) on the test results toolbar and select Test Runner Settings and enable the following options:
+
+![Options for managing test results](https://resources.jetbrains.com/help/img/idea/2026.3/ij_manage-test-results.png)
+
+* [Track Running Test](https://www.jetbrains.com/help/idea/performing-tests.html.md#track-test-execution): during test runs, keep the test tree and the output pane focused on the test that is currently being executed.
+
+* [Show Inline Statistics](#stats) : view the execution time for tests.
+
+* Scroll To * Scroll to Stack Trace: if a test produced a lot of output (for example, logging) before failing, this option automatically scrolls the output console to the assertion failure once you select the test in the run configuration tab. * Top: scroll to the top of the console output. * Bottom: scroll to the bottom of the console output.
+
+* Open Source at Exception : if you double-click a failed test method on the run configuration tab with this option on, the editor will scroll to the line on which the exception was thrown (instead of scrolling to the test method declaration).
+
+* Navigate with Single Click : open the code for the selected test automatically in the editor.
+
+* Set Auto-Test Delay : point to this node to reveal the list of available delays between file saving and rerunning tests. The selected value gets the check mark.
+
+* Show Auto-Test Status in the Editor: display the [auto-test status indicator](https://www.jetbrains.com/help/idea/performing-tests.html.md#autotest_indicator) in the editor.
+
+* Select First Failed Test When Finished : automatically select the first failed test in the list upon completing the test session.
+
+* Use Wall Time: when displaying the duration of test classes, test suites, test factories, parameterized tests, and repeated tests, use the total time they took to run from start to finish. This includes the time spent in lifecycle methods, the time spent generating tests, and so on. If you clear this option, the duration reflects only how long the tests themselves took, including the test-level lifecycle methods.
+
+* Include Non-Started Tests in Rerun Failed : if some tests were not started during the previous test run, this option executes them together with the failed tests when you click ![Rerun Failed Tests icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.ide.expui.run.restartFailedTests.svg) [Rerun Failed Tests](https://www.jetbrains.com/help/idea/performing-tests.html.md#rerun-failed-tests).
+
+<a id="stats"></a>
+
+Procedure: View statistics
+
+Whenever you run tests in IntelliJ IDEA, their execution time is measured and displayed in the Run tool window, on the right side of the test tree.
+
+> **Note:**
+> The execution time is not displayed for tests that either ran too fast to measure or did not run at all. If the execution time is not displayed for any tests, it is possible that the [Show Inline Statistics](#show-inline-statistics) option is cleared.
+
+![Test statistics shown on the run configuration tab](https://resources.jetbrains.com/help/img/idea/2026.3/ij_junitToolWindow-stats.png)
+
+By default, each value reflects the total time that a row (with all its child rows) took from start to finish. This includes the time spent generating tests with test factories, running lifecycle methods such as `@BeforeAll` or `@BeforeClass`, and so on.
+
+* To display only the time that the tests themselves took, click ![Three vertical dots icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.ide.expui.general.moreVertical.svg) More in the toolbar, select ![Gear wheel icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.ide.expui.general.settings.svg) Test Runner Settings, and clear the Use Wall Time option.
+
+* To view both the total execution time of a row and the summed execution time of the tests inside it, hover over the displayed time.
+
+* To hide the execution time statistics, click ![Three vertical dots icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.ide.expui.general.moreVertical.svg) More in the toolbar, select ![Gear wheel icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.ide.expui.general.settings.svg) Test Runner Settings, and clear the Show Inline Statistics option.
+
+<a id="jump-to-test-declaration"></a>
+
+Procedure: Jump to test declaration
+
+* Select the necessary test from the list on the Test Runner tab and press [Jump to Source shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditSource").
+
+> **Tip:**
+> To make navigation even faster, use the [Navigate
+> with Single Click](#manage-test-results) option.
+
+<a id="assert-equals"></a>
+
+Procedure: View assertEquals difference
+
+If a unit test contains string `assertEquals` failures, the IDE allows you to compare the strings and view the differences.
+
+1. Right-click the necessary test and select `View assertEquals Difference` from the context menu.
+
+![Option to view assertEquals difference](https://resources.jetbrains.com/help/img/idea/2026.3/ij_viewAssertEqualsOption.png)
+
+2. Compare strings in the dedicated [Diff Viewer](https://www.jetbrains.com/help/idea/differences-viewer.html.md).
+
+![Viewing assertEquals difference](https://resources.jetbrains.com/help/img/idea/2026.3/ij_testFailStringAssertEquals.png)
+
+<a id="view-previous"></a>
+
+Procedure: View results of previous tests
+
+IntelliJ IDEA automatically saves results of the last 10 test sessions. To open the list of recent test sessions:
+
+* Click the ![Test History](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.history.svg) icon on the test results toolbar and select the necessary test session from the list.
+
+For each test session, the list displays the [run
+configuration](https://www.jetbrains.com/help/idea/run-debug-configuration.html.md) name and a timestamp:
+
+![Viewing results of previous tests](https://resources.jetbrains.com/help/img/idea/2026.3/ij_view-test-results.png)
+
+You can also [export](#export) test results to a file if you want to keep them or share with your team.
+
+<a id="export-and-import-test-results"></a>
+
+## Export and import test results
+
+<a id="export"></a>
+
+Procedure: Export test results to a file
+
+1. Click ![The More button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.moreVertical.svg) on the test results toolbar, then click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.export.svg) Export Test Results .
+
+![Using the test results toolbar to export test results](https://resources.jetbrains.com/help/img/idea/2026.3/ij_export-tests-button.png)
+
+2. Select the format in which you want to save the file:
+
+* HTML : generate an HTML file from a pre-defined template.
+
+* XML : use this format if you want to import this file later to IntelliJ IDEA.
+
+* Custom, apply XSL template : use your custom [XSL](https://www.w3schools.com/xml/xsl_intro.asp) template to generate an HTML file from the raw XML output. Click ![Browse button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.inline.browse.svg) next to this option and select the `*.xsl` code style definition file.
+
+3. Specify the name of the output file and its location.
+
+4. If you want to open the file in your browser after you export it, select the Open exported file in browser checkbox. Click OK.
+
+![Exporting test results to a file](https://resources.jetbrains.com/help/img/idea/2026.3/ij_export-test-results.png)
+
+<a id="import-test-results"></a>
+
+Procedure: Import test results
+
+1. To load a previously exported file, click ![Import Tests from File](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.import.svg) on the test results toolbar.
+
+![Importing test results](https://resources.jetbrains.com/help/img/idea/2026.3/ij_import-tests.png)
+
+If you have not run any tests yet, and the tool window with the test results toolbar is not available, press [Find Action… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoAction") and type `Import Tests from File`.
+
+2. In the file system dialog that opens, select the `.xml` file with test results and click Open.
+
+> **Note:**
+> Import only works for the test results in `.xml` format.
+
+## See also
+
+### Procedures
+
+[Testing in Maven projects](https://www.jetbrains.com/help/idea/work-with-tests-in-maven.html.md) [Testing in Gradle projects](https://www.jetbrains.com/help/idea/work-with-tests-in-gradle.html.md)
+

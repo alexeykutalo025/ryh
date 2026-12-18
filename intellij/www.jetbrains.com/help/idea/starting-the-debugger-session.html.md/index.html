@@ -1,0 +1,102 @@
+# Start the debugger session
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+Starting a debugger session is very similar to running the program in normal mode. The debugger is attached behind the scenes, so you don't have to configure anything specific to start a debugger session. If you are able to run your program from IntelliJ IDEA, you will also be able to debug it using the same configuration.
+
+> **Note:**
+> While IntelliJ IDEA provides a way to debug simple applications without any extra setup, some tasks require working with [run/debug
+> configurations](https://www.jetbrains.com/help/idea/run-debug-configuration.html.md), just like with regular running of the program.
+
+Each time you debug a program, the debugger session is based on a [run/debug configuration](https://www.jetbrains.com/help/idea/run-debug-configuration.html.md).   It allows you to configure parameters and actions for launching the application. For example, you can specify to build the application every time you start a debugger session or use the previously compiled code.  You can also use any VM options, custom classpath values, and so on (as long as the selected run/debug configuration supports this).
+
+Procedure:
+
+* To run the program from an entry point, such as the main() method or a test, click Run  ![Run icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.runConfigurations.testState.run.svg)   icon in the gutter near it and select Debug.
+
+![A menu appears on clicking the run button in the gutter](https://resources.jetbrains.com/help/img/idea/2026.3/debug_run_menu.png)
+
+This will create a temporary run/debug configuration for you. After that, you can customize and save this temporary configuration if needed.  This is the quickest way to debug your program without configuring the startup parameters.
+
+* If you already have a run/debug configuration, select it in the [run
+widget](https://www.jetbrains.com/help/idea/guided-tour-around-the-user-interface.html.md#toolbar), then click Debug or press [Debug shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Debug").
+
+![Run widget on the main toolbar](https://resources.jetbrains.com/help/img/idea/2026.3/debug_configurations_menu.png)
+
+* To launch a debug session for an existing run/debug configuration from the editor, press [Debug… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ChooseDebugConfiguration") and select it from the menu.
+
+![Debug menu lets you select a configuration to debug or edit configurations](https://resources.jetbrains.com/help/img/idea/2026.3/debug_select_configuration.png)
+
+If you are debugging code that is based on a framework or runs on an application server, it is recommended to use the run/debug configuration type intended for this type of application. When you launch a debug session, IntelliJ IDEA adds a VM option that allows the debugger to attach. Given that a particular framework may fork the process, there is no guarantee that the target process will get the required VM option if an improper run/debug configuration type is used.
+
+<a id="pause-resume"></a>
+
+Procedure: Pause/Resume a debugger session
+
+When the debugger session is running, you can pause/resume it using the buttons on the toolbar of the Debug tool window:
+
+* To pause a debugger session, click ![the Pause button](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.pause.svg).
+
+* To resume a debugger session, click ![the Resume button](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.resume.svg) [Resume Program shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Resume").
+
+> **Note:**
+> Pausing the program is not an alternative to using [breakpoints](https://www.jetbrains.com/help/idea/using-breakpoints.html.md) as this method doesn't let you use the full range of debugger functionality. For example, you cannot evaluate expressions after pausing the program.
+
+<a id="restart"></a>
+
+Procedure: Restart a debugger session
+
+* Click the  Rerun button in the Debug tool window or press [Rerun shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Rerun").
+
+![the Rerun button](https://resources.jetbrains.com/help/img/idea/2026.3/debug_rerun.png)
+
+<a id="pid"></a>
+
+Procedure: Locate the process ID (PID) of the debug session
+
+* To view the PID of the application you are currently debugging, hover over the corresponding session tab in the Debug tool window.
+
+![A tooltip with process ID is shown on hovering a session tab in the Debug tool window](https://resources.jetbrains.com/help/img/idea/2026.3/ij_debug_show_pid.png)
+
+A tooltip appears that displays the PID of the debug session.
+
+<a id="terminate"></a>
+
+Procedure: Terminate a debugger session
+
+* Click ![the Stop button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.run.stop.svg) in the Debug tool window.
+
+Alternatively, press [Stop shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Stop") and select the process to terminate (if there are two or more of them).
+
+![the Stop button on the debugger toolbar](https://resources.jetbrains.com/help/img/idea/2026.3/debug_stop_button.png)
+
+<a id="run_multiple_tasks_at_once"></a>
+
+## Debug multiple tasks
+
+<a id="run_multiple_tasks_steps"></a>
+
+Procedure:
+
+* To run or debug multiple tasks simultaneously, open the run widget menu in the toolbar and select the corresponding run/debug configurations while holding down the `Ctrl` key.
+
+![%alt](https://resources.jetbrains.com/help/img/idea/2026.3/debug-multiple-rc.png)
+
+For launching multiple tasks using a single run/debug configuration, refer to [Run multiple configurations](https://www.jetbrains.com/help/idea/run-debug-multiple.html.md).
+
+<a id="productivity-tips"></a>
+
+## Productivity tips
+
+Debug non-responding applications
+: In case [your
+: application hangs](https://blog.jetbrains.com/idea/2021/10/unfreeze-your-apps/), it may help to pause the session and let the debugger get the information about the application's current state. You can then use this information to locate the cause of the problem.
+:
+:
+:
+: [Video](https://www.youtube.com/v/J1xLWRsnEf0)
+
+Run before-launch tasks
+: You can configure external tools or custom actions to run before a debugging session. Examples of before-launch actions are running a [Gulp](https://www.jetbrains.com/help/idea/using-gulp-task-runner.html.md#ws_gulp_task_before_launch), [Grunt](https://www.jetbrains.com/help/idea/using-grunt-task-runner.html.md#ws_grunt_task_before_launch), or [NPM](https://www.jetbrains.com/help/idea/installing-and-removing-external-software-using-node-package-manager.html.md#ws_npm_run_as_before_launch_task) script, [compiling your TypeScript code into
+: JavaScript](https://www.jetbrains.com/help/idea/running-and-debugging-typescript.html.md#ws_ts_compile), or running all the currently active [File Watchers](https://www.jetbrains.com/help/idea/using-file-watchers.html.md) to compile or compress your code, [uploading your sources](https://www.jetbrains.com/help/idea/uploading-and-downloading-files.html.md) to a remote server, and many more, depending on the language and frameworks you are using.
+

@@ -1,0 +1,144 @@
+# Analyze duplicates
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+IntelliJ IDEA helps you find repetitive blocks of code in a certain set of files by means of the Duplicated code fragment [inspection](https://www.jetbrains.com/help/idea/code-inspection.html.md). If you create a duplicate by writing or pasting code, IntelliJ IDEA highlights it right away and suggests quick-fixes.
+
+The inspection works out of the box and has [a number of settings](#configure-inspection) that you can change to adjust its behavior.
+
+To see all duplicates in the selected set of files at once, [run the inspection by name](https://www.jetbrains.com/help/idea/running-inspections.html.md#run-one-inspection).
+
+![Detecting duplicates on-fly](https://resources.jetbrains.com/help/img/idea/2026.3/ij_duplicated_code_inspection.png)
+
+<a id="configure-inspection"></a>
+
+Procedure: Configure the inspection
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Editor | Inspections`.
+
+2. Make sure that the necessary [inspection profile](https://www.jetbrains.com/help/idea/customizing-profiles.html.md) is selected in the Profile list.
+
+3. In the search field of the Inspections dialog, type `duplicated code fragment` to locate the inspection in the list.
+
+Once you click the inspection, its settings appear on the right.
+
+* Severity: select a [severity level](https://www.jetbrains.com/help/idea/configuring-inspection-severities.html.md) from the list or [create a new one](https://www.jetbrains.com/help/idea/configuring-inspection-severities.html.md#new_severity).
+
+* Scope: select the scope of files that the inspection will run on (the code to be analyzed).
+
+* Show duplicates from: select the set of files from which duplicates are going to be shown. To minimize false positives, restrict the analysis to detect duplicates only within the same module or file.
+
+* Skip duplicates simpler than: configure the size of the code fragment that is compared against the rest of the code in the selected set of files in units. The default value is a compromise between accuracy and the number of found duplicates. Increase the value to get more accurate results. Decrease the value to find more duplicates. The exact value of units can be calculated as follows: `units = 2 * number of statements + number of expressions`.
+
+* Minimum occurrences: select the minimum number of occurrences for a code fragment to be considered a duplicate.
+
+* Select the languages for which this inspection is going to work.
+
+4. Apply the changes and close the dialog.
+
+![Configuring the inspection](https://resources.jetbrains.com/help/img/idea/2026.3/duplicates-settings.png)
+
+<a id="anonymize-constructs"></a>
+
+Procedure: Ignore names and values while searching for duplicates
+
+For each file type, you can define whether identical entities that only differ by names or values should be treated as duplicates.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Editor | Duplicates`.
+
+2. Select file types to which the analysis should apply and select the checkboxes next to the constructs that you want to anonymize.
+
+3. Apply the changes and close the dialog.
+
+The dialog also allows you to completely exclude a language from both the duplicate analysis and the project analysis. If you disable a language on this page, this language will be hidden in the [inspection settings](#settings).
+
+![Anonymize constructs](https://resources.jetbrains.com/help/img/idea/2026.3/duplicates-constructs.png)
+
+<a id="suppress"></a>
+
+Procedure: Suppress the inspection
+
+When you suppress the inspection, the code analysis engine doesn't highlight the problem found by this inspection in the specific piece of code (class, method, field, or statement).
+
+1. Place the caret at the code element for which you want to suppress the inspection and press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions").
+
+2. Click the arrow ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.actions.more.svg) next to the Show all duplicates action and select the necessary suppress action.
+
+![Suppressing the inspection](https://resources.jetbrains.com/help/img/idea/2026.3/duplicates-inspection-suppress.png)
+
+For more information, refer to [Suppress inspections](https://www.jetbrains.com/help/idea/disabling-and-enabling-inspections.html.md#suppress-inspections).
+
+<a id="disable"></a>
+
+Procedure: Disable the inspection
+
+When you disable the inspection, you turn it off. It means that the code analysis engine stops searching project files for the problem that this inspection is designed to detect.
+
+1. Place the caret at the code element for which you want to disable the inspection and press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions").
+
+2. Click the arrow ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.actions.more.svg) next to the Show all duplicates  action and select Disable inspection.
+
+To re-enable the inspection, go to `Settings | Editor | Inspections` and select the checkbox next to Duplicated code fragment.
+
+For more information, refer to [Disable inspections](https://www.jetbrains.com/help/idea/disabling-and-enabling-inspections.html.md#disable-inspections).
+
+<a id="search-duplicates"></a>
+
+## Locate duplicates manually (deprecated)
+
+<a id="search_duplicates_manually_steps"></a>
+
+Procedure:
+
+1. In the main menu, go to `Code | Analyze Code | Locate Duplicates`.
+
+2. In the [Specify Code Duplication
+Analysis Scope](#specify-code-duplication-analysis-scope) dialog, choose the analysis [scope](https://www.jetbrains.com/help/idea/configuring-scopes-and-file-colors.html.md): the whole project, the current file, uncommitted files (for projects under version control), or a custom scope. You can also choose to include test sources in the analysis.
+
+3. In the [Code Duplication Analysis
+Settings](#code-duplication-analysis-settings) dialog, select the languages that you want to analyze.
+
+For each language, check the options to define the analysis preferences. For example, you can opt to request identical match for code fragments to be considered duplicates, or specify a certain limit below which the code constructs are not considered duplicates (for example, to avoid reporting each `if` construct in the source code).
+
+![Code Duplication Analysis Settings](https://resources.jetbrains.com/help/img/idea/2026.3/code-duplication-analysis-settings.png)
+
+4. In the [Duplicates tool
+window](https://www.jetbrains.com/help/idea/duplicates-tool-window.html.md) , explore the analysis results.
+
+![Duplicates tool window](https://resources.jetbrains.com/help/img/idea/2026.3/duplicates.png)
+
+<a id="specify-code-duplication-analysis-scope"></a>
+
+### Specify Code Duplication Analysis Scope
+
+|  Item  | Description |
+| --- | --- |
+|  Whole project  |  Inspect the whole project.  |
+|  Module <name>  |  Inspect the module that is currently selected in the   Project tool window  ([ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow")) .  |
+|  File <name>  |  Inspect the file that is currently selected in the Project tool window or opened in the editor.  |
+|  Selected files |  Inspect the files that are currently selected in the Project tool window.  |
+|  Uncommitted files  |     This scope is only available for the projects under version control.       Inspect only the files that have not been committed to the version control system.     |
+| Directory | Inspect the directory that is currently selected in the Project tool window. |
+|  Custom scope  |     Inspect a custom scope of files. Select a pre-defined scope from the list, or click ![the Browse button](https://resources.jetbrains.com/help/img/idea/2026.3/app.general.ellipsis.svg) and define the scope in the [Scopes dialog](https://www.jetbrains.com/help/idea/settings-scopes.html.md) that opens.      > **Tip:** > Use a special [language](https://www.jetbrains.com/help/idea/scope-language-syntax-reference.html.md) to define a scope.    |
+| Include test sources | Inspect the test sources included in the analysis scope. |
+| Inspect injected code | Inspect [pieces of code in other languages](https://www.jetbrains.com/help/idea/using-language-injections.html.md) embedded in your code. |
+
+<a id="code-duplication-analysis-settings"></a>
+
+### Code Duplication Analysis Settings
+
+Use this dialog to define the sensitivity of search and set the limitation that will help you avoid reporting every similar code construct. Your preferences are specified in a language-specific context.
+
+| Item | Description |
+| --- | --- |
+| Java |     To anonymize an element means to define whether identical entities that only differ by names or values should be treated as duplicates. Select elements to anonymize:       * Anonymize Literals    * Anonymize Local Variables    * Anonymize Fields    * Anonymize Methods    * Anonymize Types      Configure duplicate parameters:        * Do not show duplicates simpler than: Set the size of duplicated language constructs that are shown in the result window. By default, the constructs less than 10 units are not included (and this limitation cannot be changed).    * Visible from outside of the scope only: If this checkbox is selected, verify that the discarded subelement is valid outside the current construct. If the subelement is senseless, it cannot be discarded and should not be considered duplicated.    * Anonymize uncommon subexpressions simpler than: Set the value of the subelements within language constructs that can be considered similar, to show the construct as duplicate in the result window. The larger is the number, the larger constructs are taken as similar by IntelliJ IDEA. The values are set as arbitrary weights based on the element size calculated with additive algorithm. The larger the element, the higher is the calculated value.     |
+|    ActionScript     ECMAScript 6     Flow JS     Groovy     JavaScript     TypeScript     TypeScript JSX                         |     To anonymize an element means to define whether identical entities that only differ by names or values should be treated as duplicates. Select elements to anonymize:       * Anonymize Variables    * Anonymize Literals    * Anonymize Functions      Configure duplicate parameters:        * Do not show duplicates simpler than: Set the size of duplicated language constructs that are shown in the result window. By default, the constructs less than 10 units are not included (and this limitation cannot be changed).    * Anonymize uncommon subexpressions simpler than: Set the value of the subelements within language constructs that can be considered similar, to show the construct as duplicate in the result window. The larger is the number, the larger constructs are taken as similar by IntelliJ IDEA. The values are set as arbitrary weights based on the element size calculated with additive algorithm. The larger the element, the higher is the calculated value.     |
+| CSS |       * Do not show duplicates containing less than <number> CSS properties: Set the size of duplicated language constructs that are shown in the results window.     |
+|    XHTML     XML     HTML    |       * Do not show duplicates containing less than <number> tags: Set the size of duplicated language constructs that are shown in the results window.    * Anonymize values of tags and attributes     |
+
+## See also
+
+### Procedures
+
+[Extract method](https://www.jetbrains.com/help/idea/extract-method.html.md)   [Code inspections](https://www.jetbrains.com/help/idea/code-inspection.html.md)
+

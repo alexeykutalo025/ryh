@@ -1,0 +1,178 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="soft" data-primary-color="#307FFF" data-link-color="#4F86EA">
+<!-- Mirrored from www.jetbrains.com/help/idea/setting-up-jni-development-in-gradle-project.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 16 Dec 2026 09:48:09 GMT -->
+<head><link rel="canonical" href="setting-up-jni-development-in-gradle-project.html" data-react-helmet="true"/><meta charset="UTF-8"></meta><meta name="built-on" content="2026-12-07T14:54:48.99441711"><meta name="build-number" content="3089"><link rel="describedby" href="llms.txt/index.html"><link rel="alternate" type="text/markdown" href="setting-up-jni-development-in-gradle-project.html.md/index.html"><title>Set up JNI development in Gradle project | IntelliJ&nbsp;IDEA Documentation</title><script type="application/json" id="virtual-toc-data">[{"id":"adding_jni_support","level":0,"title":"To add JNI support","anchor":"#adding_jni_support"},{"id":"run_app","level":0,"title":"Run your application","anchor":"#run_app"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="../../../resources.jetbrains.com/writerside/apidoc/6.32/app.css" rel="stylesheet"><link rel="manifest" href="https://www.jetbrains.com/site.webmanifest"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="../../favicon-32x32.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content="https://resources.jetbrains.com/storage/products/intellij-idea/img/meta/preview.png"><!-- Open Graph --><meta property="og:title" content="Set up JNI development in Gradle project | IntelliJ&nbsp;IDEA"><meta property="og:description" content=""><meta property="og:image" content="https://resources.jetbrains.com/storage/products/intellij-idea/img/meta/preview.png"><meta property="og:site_name" content="IntelliJ&nbsp;IDEA Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="https://www.jetbrains.com/help/idea/setting-up-jni-development-in-gradle-project.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@IntelliJIDEA"><meta name="twitter:title" content="Set up JNI development in Gradle project | IntelliJ&nbsp;IDEA"><meta name="twitter:description" content=""><meta name="twitter:creator" content="@IntelliJIDEA"><meta name="twitter:image:src" content="https://resources.jetbrains.com/storage/products/intellij-idea/img/meta/preview.png"><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "https://www.jetbrains.com/help/idea/setting-up-jni-development-in-gradle-project.html#webpage",
+    "url": "https://www.jetbrains.com/help/idea/setting-up-jni-development-in-gradle-project.html",
+    "name": "Set up JNI development in Gradle project | IntelliJ IDEA",
+    "description": "",
+    "image": "https://resources.jetbrains.com/storage/products/intellij-idea/img/meta/preview.png",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "https://www.jetbrains.com/help/idea/#website",
+    "url": "https://www.jetbrains.com/help/idea/",
+    "name": "IntelliJ IDEA Help"
+}</script><!-- End Schema.org --><script>
+    (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        var f = d.getElementsByTagName(s)[0], j = d.createElement(s), dl = l != 'dataLayer' ? '&amp;l=' + l : '';
+        j.async = true;
+        j.src = '../../../www.googletagmanager.com/gtm5445.html?id=' + i + dl;
+        f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-5P98');
+</script>
+<script src="../../../resources.jetbrains.com/storage/help-app/v6/analytics.js"></script>
+</head><body data-id="Setting_up_JNI_development_in_Gradle_project" data-main-title="Set up JNI development in Gradle project" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="Build_Tools.topic|Build tools///Gradle.topic|Gradle///Gradle tutorials"><div style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0"><a href="llms.txt/index.html">llms.txt</a>: machine-readable documentation index. <a href="setting-up-jni-development-in-gradle-project.html.md/index.html">Markdown version of this page</a> is also available.</div><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>IntelliJ&nbsp;IDEA 2026.3 Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="Setting_up_JNI_development_in_Gradle_project" id="Setting_up_JNI_development_in_Gradle_project.topic">Set up JNI development in Gradle project</h1><p id="-x246d1_3">IntelliJ&nbsp;IDEA supports <a href="https://docs.gradle.org/current/userguide/native_software.html" id="-x246d1_10" data-external="true" rel="noopener noreferrer" target="_blank">JNI development in Gradle</a> projects.</p><p id="-x246d1_4">This tutorial uses on the Java 1.8 and Gradle 7.4 versions. The tutorial uses the <a href="https://blog.gradle.org/state-and-future-of-the-gradle-software-model" id="-x246d1_11" data-external="true" rel="noopener noreferrer" target="_blank">software model</a>. </p><p id="-x246d1_5">If you want to use the <a href="https://docs.gradle.org/current/userguide/building_cpp_projects.html#cpp_plugin" id="-x246d1_12" data-external="true" rel="noopener noreferrer" target="_blank">replacement plugins</a>, you can check the <a href="https://github.com/vladsoroka/GradleJniSample" id="-x246d1_13" data-external="true" rel="noopener noreferrer" target="_blank">JNI Sample</a> project.</p><aside class="prompt" data-type="note" data-title="" id="-x246d1_6"><p id="-x246d1_14">If you use Kotlin in your project, check out the <a href="https://kotlinlang.org/docs/get-started-with-jvm-gradle-project.html" id="-x246d1_15" data-external="true" rel="noopener noreferrer" target="_blank">Kotlin tutorial</a>.</p></aside><section class="procedure-steps"><h3 id="adding_jni_support" data-toc="adding_jni_support">To add JNI support</h3><ol class="list _decimal"><li class="list__item" id="-x246d1_16"><p>Create a <a href="gradle.html#project_create_gradle" id="-x246d1_24">new</a> or open an <a href="gradle.html#gradle_import" id="-x246d1_25">existing</a> Gradle project.</p></li><li class="list__item" id="-x246d1_17"><p>Open the <span class="filepath" id="-x246d1_26">build.gradle</span> file.</p></li><li class="list__item" id="-x246d1_18"><p id="-x246d1_27">Add the following code to the <span class="filepath" id="-x246d1_31">build.gradle</span>:</p><div class="tabs" id="-x246d1_28" data-anchors="[-x246d1_32,-x246d1_33]"><div class="tabs__content" data-gtm="tab" id="-x246d1_32" data-title="To run on Windows"><div class="code-block" data-lang="groovy" data-title="Groovy">
+                import org.gradle.internal.jvm.Jvm
+
+                plugins {
+                    id 'java'
+                    id 'application'
+                    id 'c'
+                }
+
+                mainClassName = 'HelloWorld'
+
+                repositories {
+                    mavenCentral()
+                }
+
+                dependencies {
+                    testImplementation 'junit:junit:4.12'
+                }
+
+                sourceCompatibility = 1.8
+                targetCompatibility = 1.8
+
+                application {
+                    applicationDefaultJvmArgs = ["-Djava.library.path=" + file("${buildDir}/libs/hello/shared").absolutePath]
+                }
+
+                model {
+                    platforms {
+                        x64 {
+                            architecture "x86_64"
+                        }
+                    }
+
+                    components {
+                        hello(NativeLibrarySpec) {
+                            targetPlatform "x64"
+                            binaries.all {
+                                def jvmHome = Jvm.current().javaHome
+                                if (targetPlatform.operatingSystem.macOsX) {
+                                    cCompiler.args '-I', "${jvmHome}/include"
+                                    cCompiler.args '-I', "${jvmHome}/include/darwin"
+                                    cCompiler.args '-mmacosx-version-min=10.4'
+                                    linker.args '-mmacosx-version-min=10.4'
+                                } else if (targetPlatform.operatingSystem.linux) {
+                                    cCompiler.args '-I', "${jvmHome}/include"
+                                    cCompiler.args '-I', "${jvmHome}/include/linux"
+                                    cCompiler.args '-D_FILE_OFFSET_BITS=64'
+                                } else if (targetPlatform.operatingSystem.windows) {
+                                    cCompiler.args "-I${jvmHome}/include"
+                                    cCompiler.args "-I${jvmHome}/include/win32"
+                                } else if (targetPlatform.operatingSystem.freeBSD) {
+                                    cCompiler.args '-I', "${jvmHome}/include"
+                                    cCompiler.args '-I', "${jvmHome}/include/freebsd"
+                                }
+                            }
+                        }
+                    }
+                }
+
+                classes.dependsOn 'helloSharedLibrary'
+            </div></div><div class="tabs__content" data-gtm="tab" id="-x246d1_33" data-title="To run on macOS"><div class="code-block" data-lang="groovy" data-title="Groovy">
+                      import org.gradle.internal.jvm.Jvm
+
+                      plugins {
+                          id 'java'
+                          id 'application'
+                          id 'c'
+                      }
+
+                      mainClassName = 'HelloWorld'
+
+                      repositories {
+                          mavenCentral()
+                      }
+
+                      dependencies {
+                          testImplementation 'junit:junit:4.12'
+                      }
+
+                      sourceCompatibility = 1.8
+                      targetCompatibility = 1.8
+
+                      application {
+                          applicationDefaultJvmArgs = ["-Djava.library.path=" + file("${buildDir}/libs/hello/shared").absolutePath]
+                      }
+
+                      model {
+                          platforms {
+                              x64 {
+                                  architecture "x86_64"
+                              }
+                          }
+
+                          components {
+                              hello(NativeLibrarySpec) {
+                                  targetPlatform "x64"
+                                  binaries.all {
+                                      def jvmHome = Jvm.current().javaHome
+                                      if (targetPlatform.operatingSystem.macOsX) {
+                                          cCompiler.args '-I', "${jvmHome}/include"
+                                          cCompiler.args '-I', "${jvmHome}/include/darwin"
+                                          cCompiler.args '-mmacosx-version-min=10.9'
+                                          linker.args '-mmacosx-version-min=10.9'
+                                          linker.args '-stdlib=libc++'
+                                      } else if (targetPlatform.operatingSystem.linux) {
+                                          cCompiler.args '-I', "${jvmHome}/include"
+                                          cCompiler.args '-I', "${jvmHome}/include/linux"
+                                          cCompiler.args '-D_FILE_OFFSET_BITS=64'
+                                      } else if (targetPlatform.operatingSystem.windows) {
+                                          cCompiler.args "-I${jvmHome}/include"
+                                          cCompiler.args "-I${jvmHome}/include/win32"
+                                      } else if (targetPlatform.operatingSystem.freeBSD) {
+                                          cCompiler.args '-I', "${jvmHome}/include"
+                                          cCompiler.args '-I', "${jvmHome}/include/freebsd"
+                                      }
+                                  }
+                              }
+                          }
+                      }
+
+                      classes.dependsOn 'helloSharedLibrary'
+                  </div></div></div><p id="-x246d1_29">To make your setup work smoothly, keep in mind the following details :</p><ul class="list _bullet" id="-x246d1_30"><li class="list__item" id="-x246d1_36"><p>IntelliJ&nbsp;IDEA uses the version of Gradle JVM located in the <a href="gradle-settings.html#gradle_jvm" id="-x246d1_39">Gradle settings</a>.</p></li><li class="list__item" id="-x246d1_37"><p>Depending on your OS, compiler parameters may vary, keep that in mind when you change <code class="code" id="-x246d1_40">cCompiler.args</code> and <code class="code" id="-x246d1_41">linker.args</code> in your <span class="filepath" id="-x246d1_42">build.gradle</span>.</p></li><li class="list__item" id="library_binary"><p id="-x246d1_43">When the application is run with the following existing system property:</p><div class="code-block" data-lang="groovy">
+                        application {
+                        applicationDefaultJvmArgs = ["-Djava.library.path=" + file("${buildDir}/libs/hello/shared").absolutePath]
+                        }
+                    </div><p id="-x246d1_45">and this application depends on <code class="code" id="-x246d1_48">classes.dependsOn 'helloSharedLibrary'</code>, IntelliJ&nbsp;IDEA generates the binary <span class="filepath" id="-x246d1_49">libhello.dylib</span> file for the shared library in the <span class="control" id="-x246d1_50">Project</span> tool window.</p><figure id="-x246d1_46"><img alt="binary for shared library" src="../../../resources.jetbrains.com/help/img/idea/2026.3/binary_for_shared_library.png" title="binary for shared library" width="296" height="555"></figure><aside class="prompt" data-type="note" data-title="" id="-x246d1_47"><p id="-x246d1_51">Note that <span class="filepath" id="-x246d1_52">libhello.dylib</span> depends on the OS you have. For example, for Windows the name of the binary will be <span class="filepath" id="-x246d1_53">hello.dll</span>.</p></aside></li></ul></li><li class="list__item" id="-x246d1_19"><p>In the <span class="control" id="-x246d1_54">Project</span> tool window, select the <span class="filepath" id="-x246d1_55">src | java</span> directory.</p></li><li class="list__item" id="-x246d1_20"><p>Right-click the <span class="filepath" id="-x246d1_56">java</span> directory and select <span class="menupath" id="-x246d1_57">New | Java Class</span> to create a Java class <code class="code" id="-x246d1_58">HelloWorld</code> that will use <code class="code" id="-x246d1_59">C</code> code.</p></li><li class="list__item" id="-x246d1_21"><p>Open the created <code class="code" id="-x246d1_60">HelloWorld</code> class in the editor and enter the following code: </p><div class="code-block" data-lang="java">
+            class HelloWorld {
+                public native void print();
+
+                static {
+                    System.loadLibrary("hello");
+                }
+
+                public static void main(String[] args) {
+                    new HelloWorld().print();
+                }
+            }
+        </div><p id="-x246d1_62">Code specified in the file will load the generated <a href="#library_binary" id="-x246d1_63">system library</a>.</p></li><li class="list__item" id="-x246d1_22"><p>In the <span class="control" id="-x246d1_64">Project</span> tool window, in the <span class="filepath" id="-x246d1_65">src</span> directory, create the <span class="filepath" id="-x246d1_66">hello/c/hello.c</span> file, which is a file for your <code class="code" id="-x246d1_67">C</code> programs.</p></li><li class="list__item" id="-x246d1_23"><p>Open the <span class="filepath" id="-x246d1_68">hello.c</span> file in the editor and specify the following code: </p><div class="code-block" data-lang="csharp">
+            #include &lt;jni.h&gt;
+            #include &lt;stdio.h&gt;
+
+            JNIEXPORT void JNICALL
+            Java_HelloWorld_print(JNIEnv *env, jobject obj)
+            {
+            printf("Hello From C++ World!\n");
+            return;
+            }
+        </div></li></ol></section><p id="-x246d1_8">At this point you can start developing your application further using native codes as needed.</p><section class="procedure-steps"><h3 id="run_app" data-toc="run_app">Run your application</h3><ol class="list _decimal"><li class="list__item" id="-x246d1_70"><p>Open your run configuration dialog.</p></li><li class="list__item" id="-x246d1_71"><p id="-x246d1_73">If you use macOS as your operating system, then add the following code to the <span class="control" id="-x246d1_77">VM options</span> field.</p><figure id="-x246d1_74"><img alt="Run configuration" src="../../../resources.jetbrains.com/help/img/idea/2026.3/run_config_vm_options.png" class="article__bordered-element" title="Run configuration" width="706" height="502"></figure><p id="-x246d1_75">The VM options field can be added from the <span class="control" id="-x246d1_78">Modify options</span> list.</p><p id="-x246d1_76">Click <span class="control" id="-x246d1_79">OK</span> to save the changes.</p></li><li class="list__item" id="-x246d1_72"><p>Click <img src="https://resources.jetbrains.com/help/img/idea/2026.3/app.runConfigurations.testState.run.svg" class="inline-icon-" data-dark-src="https://resources.jetbrains.com/help/img/idea/2026.3/app.runConfigurations.testState.run_dark.svg" id="-x246d1_80" title="the Run button" alt="the Run button" width="16" height="16"> on the main toolbar.</p></li></ol></section><div class="last-modified">28 June 2024</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="add-a-gradle-library-to-the-maven-repository.html" class="navigation-links__prev">Publish a Java library to a Maven repository</a><a href="migrate-gradle-build-scripts-to-kotlin-dsl.html" class="navigation-links__next">Migrate Gradle build scripts to Kotlin DSL</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="../../../resources.jetbrains.com/writerside/apidoc/6.32/app.js"></script></body>
+<!-- Mirrored from www.jetbrains.com/help/idea/setting-up-jni-development-in-gradle-project.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 16 Dec 2026 09:48:10 GMT -->
+</html>

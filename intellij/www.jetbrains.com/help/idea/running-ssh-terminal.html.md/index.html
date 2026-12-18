@@ -1,0 +1,88 @@
+# Run SSH terminal
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> Add SSH configurations: `Settings | Tools | SSH Configurations`
+>
+>
+>
+> Start an SSH session from the main menu: `Tools | Start SSH Session`
+>
+>
+>
+> Configure SSH terminal: `Settings | Tools | SSH Terminal`
+
+You can launch an SSH Session right from IntelliJ IDEA. By running commands in a dedicated SSH terminal, you can access data on a remote Web server or a Vagrant instance (virtual machine) via an SSH tunnel, mainly upload and download files.
+
+Procedure: Enable the FTP/SFTP/WebDAV Connectivity plugin
+
+This functionality relies on the [FTP/SFTP/WebDAV Connectivity](https://plugins.jetbrains.com/plugin/13125-ftp-sftp-webdav-connectivity)  plugin, which  is bundled and enabled in IntelliJ IDEA   by default. If the relevant features are not available, make sure that you did not disable the plugin.
+
+> **Note:**
+> The FTP/SFTP/WebDAV Connectivity plugin is not available in IntelliJ IDEA without the Ultimate subscription.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Plugins`.
+
+2. Find the FTP/SFTP/WebDAV Connectivity plugin and click Enable.
+
+<a id="prepare"></a>
+
+Procedure: Set up the SSH terminal
+
+1. Make sure the remote computer has an SSH server and that you have an account with access to it.
+
+2. Register an account on the SSH server in the destination environment and generate a pair of SSH keys or a password, depending on the server policy.
+
+3. Select the remote environment and configure the SSH terminal:
+
+1.
+
+In the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")), go to `Tools | SSH Terminal`.
+
+2.
+
+In the Connection settings area, select the remote environment:
+
+* Current Vagrant: select this option to have the commands in the SSH Terminal executed on the currently running [Vagrant virtual machine](https://www.jetbrains.com/help/idea/vagrant-support.html.md).
+
+* SSH configuration: select this option to have the commands in the SSH Terminal executed on the local or remote Web server accessible through one of the [SSH configurations](https://www.jetbrains.com/help/idea/create-ssh-configurations.html.md). * Select SSH configuration on every run: if this option is selected, you will have to choose the desired configuration from the popup, every time you choose `Tools | Start SSH Session` from the main menu. * If the desired SSH configuration does not appear in the list, click the Set up configurations link, and define one in the [SSH Configurations](https://www.jetbrains.com/help/idea/settings-tools-ssh-configurations.html.md) page.
+
+To use the same SSH connection each time, select an SSH configuration. To choose a connection whenever you start a session, select Select SSH configuration on every run.
+
+3. From the Default encoding list, select the encoding to use in the SSH terminal.
+
+<a id="launch-ssh-terminal"></a>
+
+Procedure: Launch the SSH terminal
+
+1. In the main menu, go to `Tools | Start SSH Session…`. Alternatively, invoke the Help | Find Action [Find Action… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoAction") dialog, search for start ssh.., and select Start SSH Session.
+
+2. Depending on the connection settings defined on the `Tools | SSH Terminal` page   of the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")), the following types of behavior are possible:
+
+* If the Current Vagrant option has been selected, the SSH Terminal will provide access to the currently running Vagrant virtual machine. For more information, refer to [Vagrant](https://www.jetbrains.com/help/idea/vagrant-support.html.md).
+
+* If the SSH configuration option has been selected, the SSH Terminal will provide control over the data on the server accessible through the SSH configuration selected from the list. For more information, refer to [Create SSH configurations](https://www.jetbrains.com/help/idea/create-ssh-configurations.html.md).
+
+* If the Select SSH configuration on every run option has been selected, IntelliJ IDEA will show a list to choose the desired SSH configuration from.
+
+If no Vagrant virtual machine or SSH connection has been previously set up in IntelliJ IDEA, an SSH Session dialog opens prompting you to [create an SSH configuration](https://www.jetbrains.com/help/idea/create-ssh-configurations.html.md).
+
+<a id="view-ssh-logs"></a>
+
+Procedure: View SSH logs
+
+To troubleshoot an SSH connection, check the [IDE logs](https://www.jetbrains.com/help/idea/directories-used-by-the-ide-to-store-settings-caches-plugins-and-logs.html.md#logs-directory). For authentication errors, also check the SSH server logs or ask the server administrator. Their location depends on the server operating system and configuration.
+
+For example, on a Fedora server, run `sudo journalctl -u sshd.service` to view the SSH server logs. These logs can help identify authentication failures and rejected connections.
+
+## See also
+
+### Procedures
+
+[Deploy files to a server](https://www.jetbrains.com/help/idea/deploying-applications.html.md)
+
+### Reference
+
+[SSH Terminal](https://www.jetbrains.com/help/idea/settings-tools-ssh-terminal.html.md) [Deployment](https://www.jetbrains.com/help/idea/settings-deployment.html.md)
+

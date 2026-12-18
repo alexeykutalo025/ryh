@@ -1,0 +1,211 @@
+# Format files from the command line
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+IntelliJ IDEA can [format your code](https://www.jetbrains.com/help/idea/reformat-and-rearrange-code.html.md) according to the configured code style settings. You can also apply your code style formatting to the specified files from the command line.
+
+The command-line formatter launches an instance of IntelliJ IDEA in the background and applies the formatting. It will not work if another instance of IntelliJ IDEA is already running. In this case, you can perform code style formatting from the running instance. Use the command-line formatter for automated regular maintenance of a large codebase with many contributors to ensure a consistent coding style.
+
+To be able to format files, install and enable plugins with support for the corresponding file types in IntelliJ IDEA (for example, the Shell Script plugin to format shell script files).
+
+Windows:
+
+You can find the executable for running IntelliJ IDEA in the [installation directory](https://www.jetbrains.com/help/idea/directories-used-by-the-ide-to-store-settings-caches-plugins-and-logs.html.md) under `bin`. To use this executable as the command-line launcher, add it to your system `PATH` as described in [Command-line interface](https://www.jetbrains.com/help/idea/working-with-the-ide-features-from-command-line.html.md).
+
+Syntax
+: ```PLAINTEXT
+: idea64.exe format [<options>] <path ...>
+: ```
+
+Examples
+: Format two specific files from the `C:\Data\src` directory using the default code style settings:
+:
+:
+:
+:
+:
+:
+: ```SHELL
+: idea64.exe format -allowDefaults C:\Data\src\hello.html C:\Data\src\world.html
+: ```
+:
+:
+:
+:
+:
+:
+:
+:
+:
+: Recursively format all files in the `C:\Data\src` directory including all subdirectories using the default code style settings:
+:
+:
+:
+:
+:
+:
+: ```SHELL
+: idea64.exe format -allowDefaults -r C:\Data\src
+: ```
+:
+:
+:
+:
+:
+:
+:
+:
+:
+: Non-recursively format all the `.xml` and `.html` files in the `C:\Data\src` directory using code style settings from `C:\Data\settings.xml`:
+:
+:
+:
+:
+:
+:
+: ```SHELL
+: idea64.exe format -s C:\Data\settings.xml -m *.xml,*.html C:\Data\src
+: ```
+
+macOS:
+
+IntelliJ IDEA includes a script for running the command-line code formatter. By default, it is located in the application package: `IntelliJ IDEA.app/Contents/bin/format.sh`
+
+Syntax
+: ```PLAINTEXT
+:
+: ./format.sh [<options>] <path ...>
+: ```
+
+Examples
+: Format two specific files from the `~/Data/src` directory using the default code style settings:
+:
+:
+:
+:
+:
+:
+:
+:
+: ```SHELL
+:
+: ./format.sh -allowDefaults ~/Data/src/hello.html ~/Data/src/world.html
+: ```
+:
+:
+:
+:
+:
+:
+:
+: Recursively format all files in the `~/Data/src` directory including all subdirectories using the default code style settings:
+:
+:
+:
+:
+:
+:
+:
+:
+: ```SHELL
+:
+: ./format.sh -allowDefaults -r ~/Data/src
+: ```
+:
+:
+:
+:
+:
+:
+:
+: Non-recursively format all the `.xml` and `.html` files in the `~/Data/src` directory using code style settings from `~/Data/settings.xml`:
+:
+:
+:
+:
+:
+:
+:
+:
+: ```SHELL
+:
+: ./format.sh -s ~/Data/settings.xml -m *.xml,*.html ~/Data/src
+: ```
+
+Linux:
+
+You can find the script for running IntelliJ IDEA in the [installation directory](https://www.jetbrains.com/help/idea/directories-used-by-the-ide-to-store-settings-caches-plugins-and-logs.html.md) under `bin`. To use this script as the command-line launcher, add it to your system `PATH` as described in [Command-line interface](https://www.jetbrains.com/help/idea/working-with-the-ide-features-from-command-line.html.md).
+
+Syntax
+: ```PLAINTEXT
+: idea.sh format [<options>] <path ...>
+: ```
+
+Examples
+: Format two specific files from the `~/Data/src` directory using the default code style settings:
+:
+:
+:
+:
+:
+:
+:
+:
+:
+:
+: ```SHELL
+: idea.sh format -allowDefaults ~/Data/src/hello.html ~/Data/src/world.html
+: ```
+:
+:
+:
+:
+:
+: Recursively format all files in the `~/Data/src` directory including all subdirectories using the default code style settings:
+:
+:
+:
+:
+:
+:
+:
+:
+:
+:
+: ```SHELL
+: idea.sh format -allowDefaults -r ~/Data/src
+: ```
+:
+:
+:
+:
+:
+: Non-recursively format all the `.xml` and `.html` files in the `~/Data/src` directory using code style settings from `~/Data/settings.xml`:
+:
+:
+:
+:
+:
+:
+:
+:
+:
+:
+: ```SHELL
+: idea.sh format -s ~/Data/settings.xml -m *.xml,*.html ~/Data/src
+: ```
+
+<a id="options"></a>
+
+## Options
+
+| Option | Description |
+| --- | --- |
+| `-h` | Show the help message and quit. |
+|  `-m\|-mask`  |  Specify a comma-separated list of file masks that define the files to be processed. You can use the `*` (any string) and `?` (any single character) wildcards.  |
+|  `-r\|-R`  |  Process specified directories recursively.  |
+|  `-s\|-settings`  |     Specify the code style settings file to use for formatting. This can be one of the following:                             * A file with the exported code style settings: open the Editor \| Code Style settings page [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") , click ![The Show Scheme Actions button](https://resources.jetbrains.com/help/img/idea/2026.3/Project.xml` file stored in your project directory (for IntelliJ IDEA version 2017.3 and later).                           The formatter also looks for `.editorconfig` files in the parent directories and applies them for formatting on top of the IntelliJ IDEA code style settings. In this case, if formatting settings from EditorConfig overlap with the settings from your code style scheme, IntelliJ IDEA will use the settings from EditorConfig. The remaining settings will be taken from your code style scheme. For more information, refer to  [EditorConfig](https://www.jetbrains.com/help/idea/editorconfig.html.md).                           If this option is not specified, the file will be skipped. If there is a project in one of the parent folders, its settings will be used implicitly as well as EditorConfig.    |
+|  `-allowDefaults`  |  Use the default code style settings when the code style is not defined for a file or a group of files: when `-s` is not set and the file does not belong to any project. Otherwise, the file or files will be ignored.  |
+|  `-charset`  |    Preserve encoding and enforce the charset for reading and writing source files, for example: `-charset ISO-8859-15`.     This option is useful if the command-line formatter cannot correctly process special letters in a source file.    |
+|  `-d\|-dry`  |  Run the formatter in the validation mode. The formatter will perform the same formatting operations in memory and will exit with a non-zero status in case any of the formatted files differs from the original one.  |
+

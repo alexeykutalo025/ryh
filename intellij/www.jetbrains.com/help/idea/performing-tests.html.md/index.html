@@ -1,0 +1,283 @@
+# Run tests
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> Run the selected test or test folder: [Run context configuration shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "RunClass")
+>
+>
+>
+> Stop the current test session: [Stop shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Stop")
+
+IntelliJ IDEA provides actions that let you run, rerun, and debug your tests. You can invoke these actions from different places in the IDE depending on the scope you want to test:
+
+* [Editor](#run-tests): a single test or test class.
+
+* [Structure tool window](#run_tests_from_structure): one or more tests from a single test class.
+
+* [Project tool window](#run-tests): all tests under a directory or package.
+
+* [Run widget](#run-with-options): tests that match the criteria specified in the run configuration.
+
+* [Commit tool window](#run_tests_from_commit_tw): test classes that have uncommitted changes.
+
+> **Note:**
+> This topic explains how to run tests using dedicated actions in IntelliJ IDEA. If you are looking for information on how to run tests using a specific build tool, refer to the following topics:
+>
+>
+>
+> * [Testing in Maven projects](https://www.jetbrains.com/help/idea/work-with-tests-in-maven.html.md)
+>
+> * [Testing in Gradle projects](https://www.jetbrains.com/help/idea/work-with-tests-in-gradle.html.md)
+
+<a id="run-tests"></a>
+
+Procedure: Run tests directly in a file or folder
+
+If your tests do not require any specific actions before start, and you do not want to configure additional options,  such as [code coverage](https://www.jetbrains.com/help/idea/code-coverage.html.md) ,  you can run them by using the following options:
+
+* Place the caret at the test class to run all tests in that class, or at the test method, and press [Run context configuration shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "RunClass"). Alternatively, click the ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.run.run.svg) gutter icon next to the test class or test method and select Run '<test name>' from the list.
+
+The gutter icon changes depending on the state of your test:
+
+* The ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.actions.runAll.svg) gutter icon marks a set of tests.
+
+* The ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.run.run.svg) gutter icon marks new tests.
+
+* The ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.gutter.runSuccess.svg) gutter icon marks successful tests.
+
+* The ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.gutter.runError.svg) gutter icon marks failed tests.
+
+![Running a test using the gutter icon](https://resources.jetbrains.com/help/img/idea/2026.3/run-test.png)
+
+* To run all tests in a folder, select this folder in the Project tool window and press [Run context configuration shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "RunClass") or select Run Tests in 'folder' from the context menu.
+
+> **Tip:**
+> In [Gradle](https://www.jetbrains.com/help/idea/gradle.html.md) projects, IntelliJ IDEA runs tests with the [Gradle run configuration](https://www.jetbrains.com/help/idea/run-debug-gradle.html.md) by default, but you can also use the dedicated one for your test framework ([JUnit](https://www.jetbrains.com/help/idea/run-debug-configuration-junit.html.md) or [TestNG](https://www.jetbrains.com/help/idea/run-debug-configuration-testng.html.md)). Learn more from [Configure a test runner](https://www.jetbrains.com/help/idea/work-with-tests-in-gradle.html.md#configure_gradle_test_runner).
+
+<a id="run-with-options"></a>
+
+Procedure: Run tests using the Run widget
+
+When you run a test, IntelliJ IDEA creates a temporary run configuration. You can save temporary run configurations, change their settings, share them with other members of your team. For more information, refer to [Run/debug configurations](https://www.jetbrains.com/help/idea/run-debug-configuration.html.md).
+
+1. Create a new [run configuration](https://www.jetbrains.com/help/idea/run-debug-configuration.html.md) or save a temporary one.
+
+2. Use the Run widget on the main toolbar to select the configuration you want to run.
+
+3. Click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.run.run.svg) or press [Run shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Run").
+
+![Running a run/debug configuration for tests](https://resources.jetbrains.com/help/img/idea/2026.3/run-run-config-tests.png)
+
+<a id="run_tests_from_structure"></a>
+
+Procedure: Run tests from Structure
+
+In the [Structure](https://www.jetbrains.com/help/idea/viewing-structure-of-a-source-file.html.md#structure-tool-window) tool window, you can select one or several test methods in a class to run. In this case, the IDE also creates a temporary run configuration with these methods that you can [save](https://www.jetbrains.com/help/idea/run-debug-configuration.html.md#save-as-permanent) and edit.
+
+> **Tip:**
+> In [Gradle](https://www.jetbrains.com/help/idea/gradle.html.md) projects, IntelliJ IDEA runs tests with the [Gradle run configuration](https://www.jetbrains.com/help/idea/run-debug-gradle.html.md) by default, but you can also use the dedicated one for your test framework ([JUnit](https://www.jetbrains.com/help/idea/run-debug-configuration-junit.html.md) or [TestNG](https://www.jetbrains.com/help/idea/run-debug-configuration-testng.html.md)). Learn more from [Configure a test runner](https://www.jetbrains.com/help/idea/work-with-tests-in-gradle.html.md#configure_gradle_test_runner).
+
+1. In the Structure tool window, right-click one or several test methods and select ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.gutter.run.svg) Run 'method name' ([Run context configuration shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "RunClass")).
+
+![Run code from the tool window](https://resources.jetbrains.com/help/img/idea/2026.3/run-from-structure2.png)
+
+The tool window allows you to add test methods to an existing run configuration (for JUnit and TestNG tests) in which the test scope is specified by means of a [pattern](https://www.jetbrains.com/help/idea/run-debug-configuration-junit.html.md#testKind). You can add methods from several different classes creating a test suite.
+
+2. Right-click a method in the Structure tool window and select:
+
+* Add to temp suite: <Configuration_name> if there is only one configuration with the Pattern test scope.
+
+* Add to JUnit Pattern Suite (JUnit) / Add to Temp Suite (TestNG) if there are several configurations with the Pattern test scope. In this case, a popup appears in which you can select the target configuration.
+
+![Run code from the tool window](https://resources.jetbrains.com/help/img/idea/2026.3/run-from-structure.png)
+
+<a id="run_tests_from_commit_tw"></a>
+
+Procedure: Run tests from the Commit tool window
+
+If you made changes to your test classes and want to run them before committing, you can do it from the [Commit](https://www.jetbrains.com/help/idea/commit-and-push-changes.html.md#commit) tool window. You can choose whether to run a single test class, multiple classes, or all uncommitted test classes under a directory, module, or changelist.
+
+> **Tip:**
+> In [Gradle](https://www.jetbrains.com/help/idea/gradle.html.md) projects, IntelliJ IDEA runs tests with the [Gradle run configuration](https://www.jetbrains.com/help/idea/run-debug-gradle.html.md) by default, but you can also use the dedicated one for your test framework ([JUnit](https://www.jetbrains.com/help/idea/run-debug-configuration-junit.html.md) or [TestNG](https://www.jetbrains.com/help/idea/run-debug-configuration-testng.html.md)). Learn more from [Configure a test runner](https://www.jetbrains.com/help/idea/work-with-tests-in-gradle.html.md#configure_gradle_test_runner).
+
+1. Go to the Commit tool window ([Commit shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateCommitToolWindow")).
+
+2. Right-click a test class, directory, module, or changelist, and select ![Run icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.run.run.svg) Run '<Test Class Name>'.
+
+> **Tip:**
+> To select multiple items, hold `Ctrl` while clicking each item.
+
+![Run action in the context menu of the Commit tool window](https://resources.jetbrains.com/help/img/idea/2026.3/run-test-from-commit-tw.png)
+
+As a result, IntelliJ IDEA creates and launches a temporary run configuration for your test selection. If you want to rerun the same tests in the future, you can [save this
+configuration](https://www.jetbrains.com/help/idea/run-debug-configuration.html.md#save-as-permanent) in the run widget and then [customize
+its settings](https://www.jetbrains.com/help/idea/list-of-run-debug-configurations.html.md).
+
+> **Tip:**
+> To preserve the tab of a run configuration, even if you execute another run configuration, [you may pin it](https://www.jetbrains.com/help/idea/run-tool-window.html.md#pin_tabs).
+
+After IntelliJ IDEA finishes running your tests, it shows the results in the Run tool window on the tab for that run configuration. For more information about analyzing test results, refer to [Explore test results](https://www.jetbrains.com/help/idea/viewing-and-exploring-test-results.html.md).
+
+![Tests shows in run configuration tab](https://resources.jetbrains.com/help/img/idea/2026.3/tests-in-run-configuration-tab.png)
+
+The console on the right shows the output of the current test session. The test results toolbar located above the list of test results provides you with several helpful options.
+
+![the test results toolbar](https://resources.jetbrains.com/help/img/idea/2026.3/ij_testResultsToolbar.png)
+
+<a id="run-tests-after-commit"></a>
+
+## Run tests after commit
+
+When you want to check that your changes would not break the code before pushing them, you can do that by running tests as commit checks.
+
+> **Note:**
+> This feature is only available for [Git](https://www.jetbrains.com/help/idea/using-git-integration.html.md) and [Mercurial](https://www.jetbrains.com/help/idea/using-mercurial-integration.html.md).
+
+<a id="run-tests-after-commit_steps"></a>
+
+Procedure: Set up test configuration
+
+1. Press [Commit shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateCommitToolWindow") to open the Commit tool window and click Show Commit Options ![the Settings button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.settings.svg).
+
+2. Under the Advanced Commit Checks menu, next to the Run Configuration option, click  Choose configuration  and select which configuration  you want to run. This can be a test configuration provided by your build tool, for example, `gradle test` or a single test class from the project.
+
+![Pre-commit checks menu](https://resources.jetbrains.com/help/img/idea/2026.3/run-tests-before-commit-0.png)
+
+After you have set up the test configuration, the specified tests will run every time you make a commit.
+
+<a id="track-test-execution"></a>
+
+## Track test execution
+
+In large projects, test suites can include hundreds of tests and take a long time to run. To help you follow the progress of your test runs, IntelliJ IDEA keeps the test tree and the output pane focused on the test that is currently being executed. This is useful, for example, when your test run seems stuck and you want to check where it is being held up.
+
+Test execution tracking enabled:
+
+![Track Running Test enabled](https://resources.jetbrains.com/help/img/idea/2026.3/ij_track-test-on.gif)
+
+Test execution tracking disabled:
+
+![Track Running Test disabled](https://resources.jetbrains.com/help/img/idea/2026.3/ij_track-test-off.gif)
+
+Test execution tracking is enabled by default.
+
+<a id="scroll-to-running-test"></a>
+
+Procedure: Show the currently running test in the tree
+
+If you select a test in the tree while your test run is in progress, IntelliJ IDEA stops focusing on the currently running test and stays on your selection. This lets you review the selected test's output while the other tests are still running.
+
+* To focus back on the currently running test, go to the tool window toolbar and click ![Reticle icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.icons.expui.general.locate.svg) Scroll to Running Test.
+
+<a id="stop-tracking-test-execution"></a>
+
+Procedure: Turn off test execution tracking
+
+1. In the tool window toolbar, select `![Three vertical dots icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.ide.expui.general.moreVertical.svg)  More  | ![Gear wheel icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.ide.expui.general.settings.svg) Test Runner Settings` .
+
+2. Clear the Track Running Test option.
+
+Turning the tracking off applies to all test runs that use the same test framework, in all projects. You can turn it back on at any time by selecting Track Running Test again.
+
+<a id="stop-testing-session"></a>
+
+## Stop tests
+
+Procedure:
+
+Use the following options on the test results toolbar  of the tab for the run configuration:
+
+* Click ![the Stop button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.run.stop.svg) or press [Stop shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Stop") to terminate the process immediately.
+
+![Stop running tests](https://resources.jetbrains.com/help/img/idea/2026.3/ij_stop_running_tests.png)
+
+* Click ![the Exit button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.exit.svg) to terminate the process gracefully, allowing shutdown hooks to run.
+
+![Terminate running tests gracefully](https://resources.jetbrains.com/help/img/idea/2026.3/ij_terminate_tests_gracefully.png)
+
+<a id="rerun"></a>
+
+## Rerun tests
+
+<a id="rerun-one-test"></a>
+
+Procedure: Rerun a single test
+
+* Right-click a test on the tab for the run configuration in the Run tool window and select Run 'test name'.
+
+![Rerun a single test](https://resources.jetbrains.com/help/img/idea/2026.3/ij_rerun_one_test.png)
+
+<a id="rerun-test-session"></a>
+
+Procedure: Rerun all tests in a session
+
+* Click ![the Rerun button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.rerun.svg) on the test results toolbar  or press [Refresh shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Refresh") to rerun all tests in a session.
+
+![Rerun all session tests](https://resources.jetbrains.com/help/img/idea/2026.3/ij_rerun_all_tests.png)
+
+<a id="rerun-failed-tests"></a>
+
+Procedure: Rerun failed tests
+
+You can rerun and debug  tests that failed in your last test run without having to rerun the tests that passed.
+
+* To rerun failed tests, go to the Run tool window's toolbar and click ![Rerun Failed Tests icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.ide.expui.run.restartFailedTests.svg) Rerun Failed Tests.
+
+![Rerun failed tests](https://resources.jetbrains.com/help/img/idea/2026.3/ij_rerun_failed_tests.png)
+
+* Hold `Shift` and click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.run.restartFailedTests.svg) to choose whether you want to Run the failed tests again or Debug  them.
+
+You can configure the IDE to trigger tests that were ignored or not started during the previous test run together with failed tests. Click ![the Settings button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.settings.svg) on the test results toolbar   and enable the  Include Non-Started Tests into Rerun Failed  option.
+
+By default, IntelliJ IDEA reruns both the tests that failed and the ones that were intended to run but did not start (for example,  because the test run was stopped prematurely).
+
+> **Tip:**
+> If you run tests using dedicated [JUnit](https://www.jetbrains.com/help/idea/run-debug-configuration-junit.html.md) or [TestNG](https://www.jetbrains.com/help/idea/run-debug-configuration-testng.html.md) run configurations, you can configure these actions to rerun only the failed tests. To do so, go to the Run tool window's toolbar, select `![Three vertical dots icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.ide.expui.general.moreVertical.svg) More | ![Gear wheel icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.ide.expui.general.settings.svg) Test Runner Settings`, and clear the Include Non-Started Tests in Rerun Failed option.
+
+<a id="run-tests-automatically"></a>
+
+Procedure: Rerun tests automatically
+
+In IntelliJ IDEA, you can enable the autotest-like runner: any test in the current run configuration restarts automatically after you change the related source code.
+
+1. Click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.actions.rerunAutomatically.svg) Rerun Automatically on the test results toolbar to enable the autotest-like runner.
+
+![Rerun Automatically option](https://resources.jetbrains.com/help/img/idea/2026.3/ij_rerun_test_automatically.png)
+
+2. Additionally, you can enable the auto-test popup in the editor. It indicates that the autotest-like runner is on. Click the ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.actions.more.svg) More icon on the toolbar and enable Show Auto-Test Status in the Editor.
+
+The Auto-test on ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.actions.rerunAutomatically.svg) popup shows up in the editor if the autotest-like runner is enabled. Click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.actions.rerunAutomatically.svg) in the popup to disable the automatic rerunning of tests.
+
+![Auto-test popup in editor](https://resources.jetbrains.com/help/img/idea/2026.3/ij_autotest_popup.png)
+
+<a id="RedebugFailedTests"></a>
+
+## Debug failed tests
+
+If you do not know why a test fails, you can debug it.
+
+Procedure:
+
+1. In the editor, click the gutter on the line where you want to set a   breakpoint .
+
+There are different types of breakpoints that you can use depending on where you want to suspend the program. For more information, refer to [Breakpoints](https://www.jetbrains.com/help/idea/using-breakpoints.html.md).
+
+2. Right-click the ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.gutter.runError.svg) gutter icon next to the failed test and select Debug 'test name'.
+
+The test will rerun in debug mode. After that, the test will be suspended, allowing you to [examine its current state](https://www.jetbrains.com/help/idea/examining-suspended-program.html.md).
+
+You can [step through the test](https://www.jetbrains.com/help/idea/stepping-through-the-program.html.md) to analyze its execution in detail.
+
+![Debugging a test using the gutter icon](https://resources.jetbrains.com/help/img/idea/2026.3/debug-test.png)
+
+## See also
+
+### Procedures
+
+[Testing in Maven projects](https://www.jetbrains.com/help/idea/work-with-tests-in-maven.html.md) [Testing in Gradle projects](https://www.jetbrains.com/help/idea/work-with-tests-in-gradle.html.md) [Debugging code in IntelliJ IDEA](https://www.jetbrains.com/help/idea/debugging-code.html.md)
+
+### Reference
+
+[Run tool window](https://www.jetbrains.com/help/idea/run-tool-window.html.md)
+

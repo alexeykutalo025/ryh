@@ -1,0 +1,594 @@
+# Migrate from Eclipse to IntelliJ IDEA
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+Switching from Eclipse to IntelliJ IDEA, especially if you've been using Eclipse for a long time, requires understanding some fundamental differences between the two IDEs, including their [user interfaces](#user_interface), [compilation methods](#RunningReloadingChanges), [shortcuts](#Shortcuts), project configuration and other aspects.
+
+<a id="migratingEclipseProject"></a>
+
+## Import an Eclipse project to IntelliJ IDEA
+
+You can import either an Eclipse workspace or a single Eclipse project. To do this, click Open on the IntelliJ IDEA Home screen or select `File | Open` in the main menu.
+
+![Home screen](https://resources.jetbrains.com/help/img/idea/2026.3/ij_welcome_window.png)
+
+If your project uses a build tool such as [Maven](https://maven.apache.org/) or [Gradle](https://gradle.org/), we recommend selecting the associated build file `pom.xml` or `build.gradle` when importing the project. For more information about importing a project, refer to [Import a project from Eclipse](https://www.jetbrains.com/help/idea/import-project-from-eclipse-page-1.html.md).
+
+If you'd like to import your existing run configurations from Eclipse, consider using this [third-party plugin](https://plugins.jetbrains.com/plugin/7153-eclipser).
+
+<a id="user_interface"></a>
+
+## Differences in user interfaces
+
+<a id="no-workspace"></a>
+
+### No workspace
+
+The first thing you will notice when launching IntelliJ IDEA is that it has no workspace concept. This means that you can work with only one project at a time. While in Eclipse you normally have a set of projects that may depend on each other, in IntelliJ IDEA you have a single project that consists of a set of modules.
+
+If you have several unrelated projects, you can open them in separate windows.
+
+If you still want to have several unrelated projects opened in one window, as a workaround you can [configure
+them as modules](https://www.jetbrains.com/help/idea/creating-and-managing-modules.html.md#import-module).
+
+<a id="term"></a>
+
+### IntelliJ IDEA vs Eclipse terminology
+
+The table below compares the terms in Eclipse and IntelliJ IDEA:
+
+| Eclipse | IntelliJ IDEA |
+| --- | --- |
+| Workspace | Project |
+| Project | Module |
+| Facet | Facet |
+| Library | Library |
+| JRE | SDK |
+| Classpath variable | Path variable |
+
+<a id="no-perspectives"></a>
+
+### No perspectives
+
+The second big surprise when you switch to IntelliJ IDEA is that it has no perspectives.
+
+It means that you don't need to switch between different workspace layouts manually to perform different tasks. The IDE follows your context and brings up the relevant tools automatically.
+
+![IntelliJ IDEA project overview](https://resources.jetbrains.com/help/img/idea/2026.3/ij-migration-guide-overview.png)
+
+<a id="tool-windows"></a>
+
+### Tool windows
+
+Just like in Eclipse, in IntelliJ IDEA you also have tool windows. You can find a full list of all available tool windows at `View | Tool Windows`. Selecting a tool window will open it. Tool windows are also accessible from the tool window buttons on the tool window bars.
+
+![Tool windows bars](https://resources.jetbrains.com/help/img/idea/2026.3/migration_guide_tool_window_bar_2.png)
+
+If you do not want to use the mouse, you can always switch to any toolbar by pressing the shortcut assigned to it. The most important shortcuts to remember are:
+
+* Project: [ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow")
+
+* Commit: [Commit shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateCommitToolWindow")
+
+* Terminal: [ActivateTerminalToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateTerminalToolWindow")
+
+Another thing about tool windows is that you can drag, pin, unpin, attach and detach them:
+
+![Moving tool windows](https://resources.jetbrains.com/help/img/idea/2026.3/migration_guide_tool_windows.png)
+
+For more information, refer to [Arrange tool windows](https://www.jetbrains.com/help/idea/manipulating-the-tool-windows.html.md) and [Tool window view modes](https://www.jetbrains.com/help/idea/viewing-modes.html.md).
+
+To help store/restore the tool windows layout, there are several useful commands:
+
+* `Window | Layouts | Save Current Layout as New`: save the arrangement as a new layout.
+
+* `Window | Layouts | Restore Current Layout`: reset changes in your current layout. (also available via [Restore Current Layout shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "RestoreDefaultLayout"))
+
+For more information, refer to [Layouts](https://www.jetbrains.com/help/idea/tool-window-layouts.html.md).
+
+<a id="multiple-windows"></a>
+
+### Multiple windows
+
+Windows management in IntelliJ IDEA is slightly different from Eclipse. You cannot open several windows with one project, but you can detach any number of editor tabs into separate windows. To move the tab to a separate window, right-click the tab and select Move Tab to New Window (or press [Open Tab in New Window shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditSourceInNewWindow")).
+
+<a id="always-select-opened-files"></a>
+
+### Always select opened files
+
+By default, IntelliJ IDEA does not navigate to the file in [Project tool window](https://www.jetbrains.com/help/idea/project-tool-window.html.md) when you switch between editor tabs. However, you can enable it in the Project tool window settings:
+
+![Enabling the 'Always select opened file' option](https://resources.jetbrains.com/help/img/idea/2026.3/migration_guide_auto_scroll_from_source.png)
+
+<a id="workflows"></a>
+
+## General workflows
+
+<a id="no-save-button"></a>
+
+### No 'save' button
+
+IntelliJ IDEA has no Save button. Since in IntelliJ IDEA you can undo refactorings and revert changes from [Local History](https://www.jetbrains.com/help/idea/local-history.html.md), it makes no sense to ask you to save your changes every time.
+
+Still, it is worth knowing that physical saving to disk is triggered by certain events, including compilation, closing a file, switching focus out of the IDE, and so on. To change the autosave behavior, open settings by pressing [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") and navigate to `Appearance & Behavior | System Settings`.  On the System Settings page, find the Autosave section.
+
+![Configuring the system settings](https://resources.jetbrains.com/help/img/idea/2026.3/migration_guide_save_settings.png)
+
+<a id="on-save-actions"></a>
+
+### Save actions
+
+If you are an experienced Eclipse user, you are familiar with save actions: the actions triggered automatically on save, such as reformatting code, organizing imports, and so on.
+
+IntelliJ IDEA also features [save actions](https://www.jetbrains.com/help/idea/saving-and-reverting-changes.html.md#actions-on-save) that you can find and enable in `Settings | Tools | Actions on Save`.
+
+![Settings: Actions on save](https://resources.jetbrains.com/help/img/idea/2026.3/actions-on-save.png)
+
+<a id="actions-on-commit"></a>
+
+### Actions on commit
+
+When you commit your changes, you can run various actions automatically. For example, you can automatically run tests, reformat your code, optimize imports, and so on.
+
+![Committing changes to VCS](https://resources.jetbrains.com/help/img/idea/2026.3/migration_guide_commit.png)
+
+<a id="compilation"></a>
+
+### Compilation
+
+The way IntelliJ IDEA compiles projects is different from Eclipse in a number of ways.
+
+<a id="auto-compilation"></a>
+
+#### Auto-compilation
+
+By default, IntelliJ IDEA doesn't automatically compile projects on saving because normally we don't invoke the save action explicitly in IntelliJ IDEA.
+
+If you want to mimic the Eclipse behavior, you can invoke the Build Project action [Build Project shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "CompileDirty") - it will save the changed files and compile them.
+
+You can also enable the Build project save action in `Settings/ | Tools | Actions on Save`.
+
+Note that automatic compilation in IntelliJ IDEA differs from that in Eclipse. In Eclipse it's not fully automatic, as it is triggered by the save action invoked by the user explicitly, whereas in IntelliJ IDEA it is invoked implicitly when you type in the editor.
+
+This is why, even if the Build project option is enabled, IntelliJ IDEA doesn't perform automatic compilation if at least one application is running: it will reload classes in the application implicitly. In this case you can call `Build | Build Project` [Build Project shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "CompileDirty").
+
+<a id="eclipse-compiler"></a>
+
+#### Eclipse compiler
+
+While Eclipse uses its own compiler, IntelliJ IDEA uses the javac compiler bundled with the project JDK. If you must use the Eclipse compiler, navigate to `Settings | Build, Execution, Deployment | Compiler | Java Compiler` and select it as shown below:
+
+![Configuring the Eclipse compiler](https://resources.jetbrains.com/help/img/idea/2026.3/ij-migration_guide_eclipse_compiler.png)
+
+The biggest difference between the Eclipse and javac compilers is that the Eclipse compiler is more tolerant to errors, and sometimes lets you run code that doesn't compile.
+
+In situations when you need to run code with compilation errors in IntelliJ IDEA, replace the Build option in your [run configuration](https://www.jetbrains.com/help/idea/run-debug-configurations-dialog.html.md) with Build, no error check by editing the run configuration and selecting `Modify Options | Add before launch task | Build, no error check`:
+
+![Running code with compilation errors](https://resources.jetbrains.com/help/img/idea/2026.3/ij-migration_guide_make_no_error_check.png)
+
+<a id="Shortcuts"></a>
+
+## Shortcuts
+
+IntelliJ IDEA shortcuts are completely different from those in Eclipse.
+
+The table below shows how the top Eclipse actions (and their shortcuts) are mapped to IntelliJ IDEA (you may want to print it out to always have it handy).
+
+> **Note:**
+> If you choose a keymap specific to your operating system (Default for Windows/Linux or macOS for macOS), there may be conflicts between shortcuts used in IntelliJ IDEA and your OS. To avoid such conflicts, we recommend tweaking your OS shortcut settings (refer to [Keymap](https://www.jetbrains.com/help/idea/configuring-keyboard-and-mouse-shortcuts.html.md) for more details).
+
+| Eclipse | IntelliJ IDEA |
+| --- | --- |
+|  Action  |  Shortcut  |  Action  |  Shortcut  |
+|  Code completion  |  [Basic shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "CodeCompletion")  |  Basic completion  |  [Basic shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "CodeCompletion")  |
+| - | - |  Type-matching completion  |  [Type-Matching shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "SmartTypeCompletion")  |
+| - | - |  Statement completion  |  [Complete Current Statement shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorCompleteStatement")  |
+|  Quick access  |  `Ctrl+3`  |  Search everywhere  |  Double `Shift`  |
+|  Maximize active view or editor  |  `Ctrl+M`  |  Hide all tool windows  |  [Hide All Tool Windows shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "HideAllWindows")  |
+|  Open type  |  `Ctrl+Shift+T`  |  Navigate to class  |  [Go to Class... shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoClass")  |
+|  Open resource  |  `Ctrl+Shift+R`  |  Navigate to file  |  [Go to File… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoFile")  |
+| - | - |  Navigate to symbol  |  [Go to Symbol… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoSymbol")  |
+|  Next view  |  `Ctrl+F7`  | - | - |
+| - | - |  Recent files  |  [Recent Files shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "RecentFiles")  |
+|  Quick outline  |  `Ctrl+O`  |  File structure  |  [File Structure shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "FileStructurePopup")  |
+|  Move lines  |  `Alt+Up/Down`  |  Move lines  |  [Move Line Up shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "MoveLineUp")/[Move Line Down shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "MoveLineDown")  |
+|  Delete lines  |  `Ctrl+D`  |  Delete lines  |  [Delete Line shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorDeleteLine")  |
+|  Quick fix  |  `Ctrl+1`  |  Show intention action  |  [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions")  |
+|  Quick switch editor  |  `Ctrl+E`  |  Switcher  |  [Select Opposite Diff Pane shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Diff.FocusOppositePane")  |
+| - | - |  Recent files  |  [Recent Files shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "RecentFiles")  |
+|  Quick hierarchy  |  `Ctrl+T`  |  Navigate to type hierarchy  |  [Type Hierarchy shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "TypeHierarchy")  |
+| - | - |  Navigate to method hierarchy  |  [Method Hierarchy shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "MethodHierarchy")  |
+| - | - |  Show UML popup  |  [ShowUmlDiagramPopup shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowUmlDiagramPopup")  |
+|  Last edit location  |  `Ctrl+Q`  |  Last edit location  |  [Last Edit Location shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "JumpToLastChange")  |
+|  Next editor  |  `Ctrl+F6`  |  Select next tab  |  [Select Next Tab shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "NextTab")  |
+|  Run  |  `Ctrl+Shift+F11`  |  Run  |  [Run shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Run")  |
+|  Debug  |  `Ctrl+F11`  |  Debug  |  [Debug shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Debug")  |
+|  Correct indentation  |  `Ctrl+I`  |  Auto-indent lines  |  [Auto-Indent Lines shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "AutoIndentLines")  |
+|  Format  |  `Ctrl+Shift+F`  |  Reformat code  |  [Reformat Code shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ReformatCode")  |
+|  Surround with  |  `Ctrl+Alt+Z`  |  Surround with  |  [Surround With… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "SurroundWith")  |
+| - | - |  Surround with live template  |  [Surround with Live Template… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "SurroundWithLiveTemplate")  |
+|  Open declaration  |  `F3`  |  Navigate to declaration  |  [Go to Declaration or Usages shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoDeclaration")  |
+| - | - |  Quick definition  |  [Quick Definition shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "QuickImplementations")  |
+|  Open type hierarchy  |  `F4`  |  Navigate to type hierarchy  |  [Type Hierarchy shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "TypeHierarchy")  |
+| - | - |  Show UML popup  |  [ShowUmlDiagramPopup shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowUmlDiagramPopup")  |
+|  References in workspace  |  `Ctrl+Shift+G`  |  Find usages  |  [Find Usages shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "FindUsages")  |
+| - | - |  Show usages  |  [Show Usages shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowUsages")  |
+| - | - |  Find usages settings  |  [Find Usages Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettingsAndFindUsages")  |
+|  Open search dialog  |  `Ctrl+H`  |  Find in Files  |  [Find in Files… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "FindInPath")  |
+|  Occurrences in file  |  `Alt+Ctrl+U`  |  Highlight usages in file  |  [Highlight Usages in File shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "HighlightUsagesInFile")  |
+|  Copy lines  |  `Ctrl+Alt+Down`  |  Duplicate lines  |  [Duplicate Line or Selection shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorDuplicate")  |
+|  Extract local variable  |  `Ctrl+Alt+L`  |  Extract variable  |  [Introduce Variable… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "IntroduceVariable")  |
+|  Assign to field  |  `Ctrl+2`/`Ctrl+F`  |  Extract field  |  [Introduce Field… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "IntroduceField")  |
+|  Show refactor quick menu  |  `Ctrl+Alt+T`  |  Refactor this  |  [Refactor This… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Refactorings.QuickListPopupAction")  |
+|  Rename  |  `Ctrl+Alt+R`  |  Rename  |  [Rename… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "RenameElement")  |
+|  Go to line  |  `Ctrl+L`  |  Navigate to line  |  [Go to Line:Column… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoLine")  |
+|  Structured selection  |  `Alt+Shift+Up`/`Alt+Shift+Down`  |  Select word at caret  |  [Extend Selection shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorSelectWord")/[Shrink Selection shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorUnSelectWord")  |
+|  Find next  |  `Ctrl+K`  |  Find next  |  [Find Next / Move to Next Occurrence shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "FindNext")  |
+|  Show in  |  `Ctrl+Alt+W`  |  Select in  |  [Select In… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "SelectIn")  |
+|  Back  |  `Ctrl+[`  |  Back  |  [Back shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Back")  |
+|  Forward  |  `Ctrl+]`  |  Forward  |  [Forward shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Forward")  |
+
+<a id="eclipse-keymap"></a>
+
+### Eclipse keymap
+
+In `Settings | Keymap`, you can choose to use the Eclipse keymap which closely mimics Eclipse shortcuts, in case you don't want to learn new shortcuts:
+
+![Eclipse keymap](https://resources.jetbrains.com/help/img/idea/2026.3/migration_guide_eclipse_keymap.png)
+
+<a id="guide-find-action"></a>
+
+### Find action
+
+When you don't know the shortcut for some action, try using the Find action feature available via [Find Action… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoAction"). Start typing to find an action by its name, see its shortcut, or call it:
+
+![The Find Action dialog](https://resources.jetbrains.com/help/img/idea/2026.3/migration_guide_find_action.png)
+
+<a id="CodingAssistance"></a>
+
+## Coding assistance
+
+Both Eclipse and IntelliJ IDEA provide coding assistance features, such as code completion, code generation, quick-fixes, live templates, and so on.
+
+### Quick-fixes
+
+To apply a quick-fix in IntelliJ IDEA, press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions"):
+
+![Applying quick-fixes](https://resources.jetbrains.com/help/img/idea/2026.3/migration_guide_quick_fix.png)
+
+All quick-fixes are based on inspections configured in `Settings/ | Editor | Inspections`:
+
+![the Inspections dialog](https://resources.jetbrains.com/help/img/idea/2026.3/migration_guide_inspection_settings.png)
+
+Apart from outright problems, IntelliJ IDEA also recognizes code constructs that can be improved or optimized via the so-called intentions (also available with [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions")):
+
+![Applying intention actions](https://resources.jetbrains.com/help/img/idea/2026.3/migration_guide_intention.png)
+
+| Eclipse | IntelliJ IDEA |
+| --- | --- |
+| Action | Shortcut | Action | Shortcut |
+| Quick fix | `Ctrl+1` | Show intention action | [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions") |
+
+<a id="code-completion"></a>
+
+### Code completion
+
+IntelliJ IDEA provides different types of code completion, which include:
+
+* Basic completion
+
+* Second basic completion
+
+* Type-matching completion
+
+* Second type-matching completion
+
+* Statement completion
+
+For more information about the differences between these completion types, refer to the [Code Completion](https://blog.jetbrains.com/idea/2020/05/code-completion/) blog post.
+
+![Code completion](https://resources.jetbrains.com/help/img/idea/2026.3/migration_guide_code_completion_settings.png)
+
+| Eclipse | IntelliJ IDEA |
+| --- | --- |
+| Action | Shortcut | Action | Shortcut |
+| Code completion | `Ctrl+Space` | Basic completion | [Basic shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "CodeCompletion") |
+| - | - | Type-matching completion | [Type-Matching shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "SmartTypeCompletion") |
+| - | - | Statement completion | [Complete Current Statement shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorCompleteStatement") |
+
+<a id="templates"></a>
+
+### Templates
+
+You may be used to typing `main` in the editor and then calling code completion to have it transformed into a main method definition. However, IntelliJ IDEA templates are a little different:
+
+| Template | Eclipse | IntelliJ IDEA |
+| --- | --- | --- |
+| Define a main method | `main` | `psvm` |
+| Iterate over an array | `for` | `itar` |
+| Iterate over a collection | `for` | `itco` |
+| Iterate over a list | `for` | `itli` |
+| Iterate over an iterable using foreach syntax | `foreach` | `iter` |
+| Print to System.out | `sysout` | `sout` |
+| Print to System.err | `syserr` | `serr` |
+| Define a static field | `static_final` | `psf` |
+
+The list of available templates can be found in `Settings | Editor | Live Templates`. There you can also add your own templates or modify any existing ones.
+
+<a id="postfix-templates"></a>
+
+### Postfix templates
+
+In addition to 'regular' templates, IntelliJ IDEA offers the so-called postfix templates. They are useful when you want to apply a template to an expression you've already typed. For instance, type a variable name, add `.ifn` and press `Tab`. IntelliJ IDEA will turn your expression into a `if (...==null){...}` statement.
+
+To see a complete list of available postfix templates, go to `Settings | Editor | General | Postfix Completion`.
+
+<a id="surround-with-live-template"></a>
+
+### Surround with live template
+
+The surround with templates is another addition that works similarly to live templates but can be applied to the selected code with [Surround with Live Template… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "SurroundWithLiveTemplate").
+
+To define your own surround with template, go to `Settings | Editor | Live Templates` and use `$SELECTION$` within the template text:
+
+```JAVA
+$LOCK$.readLock().lock();
+try {
+   $SELECTION$
+       } finally {
+   $LOCK$.readLock().unlock();
+}
+```
+
+<a id="refactorings"></a>
+
+### Refactorings
+
+The following table maps the shortcuts for the most common refactorings in Eclipse with those in IntelliJ IDEA:
+
+| Eclipse | IntelliJ IDEA |
+| --- | --- |
+| Action | Shortcut | Action | Shortcut |
+| Extract local variable | `Ctrl+Alt+L` | Extract variable | [Introduce Variable… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "IntroduceVariable") |
+| Assign to field | `Ctrl+2` | Extract field | [Introduce Field… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "IntroduceField") |
+| Show refactor quick menu | `Alt+Shift+T` | Refactor this | [Refactor This… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Refactorings.QuickListPopupAction")  |
+| Rename | `Ctrl+Alt+R` | Rename | [Rename… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "RenameElement") |
+
+For more information about many additional refactorings that IntelliJ IDEA offers, refer to [Top 20 Refactoring Features in IntelliJ IDEA](http://jetbrains.dzone.com/articles/top-20-refactoring-features)
+
+### Undo
+
+Sometimes, refactorings may affect a lot of files in a project. IntelliJ IDEA not only takes care of applying changes safely, but also lets you revert them. To undo the last refactoring, switch the focus to the [Project tool window](https://www.jetbrains.com/help/idea/project-tool-window.html.md) and press [Undo shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "$Undo").
+
+<a id="search"></a>
+
+### Search
+
+Below is a map of the most common search actions and shortcuts:
+
+| Eclipse | IntelliJ IDEA |
+| --- | --- |
+| Action | Shortcut | Action | Shortcut |
+| Open search dialog | `Ctrl+H` | Find in Files | [Find in Files… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "FindInPath") |
+| References in workspace | `Ctrl+Shift+G` | Find usages | [Find Usages shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "FindUsages") |
+| - | - | Show usages | [Show Usages shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowUsages") |
+| - | - | Find usages settings | [Find Usages Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettingsAndFindUsages") |
+| Occurrences in file | `Alt+Ctrl+U` | Highlight usages in file | [Find Usages in File shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "FindUsagesInFile") |
+
+<a id="navigation"></a>
+
+## Navigation
+
+The table below maps the navigation actions available in Eclipse with those in IntelliJ IDEA:
+
+| Eclipse | IntelliJ IDEA |
+| --- | --- |
+| Action | Shortcut | Action | Shortcut |
+| Quick access | `Ctrl+3` | Search everywhere | Double `Shift` |
+| Open type | `Ctrl+Shift+T` | Navigate to class | [Go to Class... shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoClass") |
+| Open resource | `Ctrl+Shift+R` | Navigate to file | [Go to File… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoFile") |
+| - | - | Navigate to symbol | [Go to Symbol… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoSymbol") |
+| Quick switch editor | `Ctrl+E` | Switcher | [Switcher shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Switcher") |
+| - | - | Recent files | [Recent Files shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "RecentFiles") |
+| Open declaration | `F3` | Navigate to declaration | [Go to Declaration or Usages shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoDeclaration") |
+| Open type hierarchy | `F4` | Navigate to type hierarchy | [Type Hierarchy shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "TypeHierarchy") |
+| - | - | Show UML popup | [ShowUmlDiagramPopup shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowUmlDiagramPopup") |
+| Quick outline | `Ctrl+O` | File structure popup | [File Structure shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "FileStructurePopup") |
+| Outline view | `Alt+Shift+Q`, `O` | File structure tool window | [ActivateStructureToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateStructureToolWindow") |
+| Back | `Ctrl+[` | Back | [Back shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Back") |
+| Forward | `Ctrl+]` | Forward | [Forward shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Forward") |
+
+Later, when you get used to these navigation options and need more, refer to [Top 5 Navigation Keyboard Shortcuts in IntelliJ IDEA Shortcuts](https://blog.jetbrains.com/idea/2020/09/top-5-navigation-keyboard-shortcuts-in-intellij-idea-shortcuts/).
+
+<a id="call-hierarchy"></a>
+
+### Call hierarchy
+
+Both IntelliJ IDEA and Eclipse provide features that allow you to examine the hierarchy and explore the structure of source files. For example, the Call Hierarchy feature shows you all the callers and callees of the selected method.
+
+In Eclipse, you access it by pressing `Ctrl+Alt+H`. In IntelliJ IDEA, use the [Call Hierarchy shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "CallHierarchy") shortcut.
+
+![Call hierarchy in IntelliJ IDEA](https://resources.jetbrains.com/help/img/idea/2026.3/call-hierarchy-for-eclipse-guide.png)
+
+Apart from call hierarchies, IntelliJ IDEA can also build method hierarchies ([Method Hierarchy shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "MethodHierarchy")) and type hierarchies ([Type Hierarchy shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "TypeHierarchy")). You can find more information in [Source code hierarchy](https://www.jetbrains.com/help/idea/viewing-structure-and-hierarchy-of-the-source-code.html.md).
+
+<a id="CodeFormatting"></a>
+
+## Code formatting
+
+IntelliJ IDEA code formatting rules (available via `Settings | Editor | Code Style`) are similar to those in Eclipse, with some minor differences. You may want to take note of the fact that the Use tab character option is disabled by default, the Indent size may be different, etc.
+
+![Code formatting](https://resources.jetbrains.com/help/img/idea/2026.3/migration_guide_code_style_java.png)
+
+If you would like to import your Eclipse formatter settings, go to `Settings | Editor | Code Style | Java` , click ![the Show Scheme Actions button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.settings.svg), click Import Scheme and select the exported Eclipse formatter settings (an XML file).
+
+Note that there may be some discrepancies between the code style settings in IntelliJ IDEA and Eclipse. For example, you cannot tell IntelliJ IDEA to put space after (but not before). If you want IntelliJ IDEA to use the Eclipse formatter, consider installing the [Eclipse code formatter plugin](https://plugins.jetbrains.com/plugin/6546).
+
+| Eclipse | IntelliJ IDEA |
+| --- | --- |
+| Action | Shortcut | Action | Shortcut |
+| Format | `Ctrl+Shift+F` | Reformat code | [Reformat Code shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ReformatCode") |
+
+<a id="RunningReloadingChanges"></a>
+
+## Run and reload changes
+
+Similarly to Eclipse, IntelliJ IDEA also has [Run/debug configurations dialog](https://www.jetbrains.com/help/idea/run-debug-configurations-dialog.html.md) that you can access either from the main toolbar, or the main menu. Compare the related shortcuts:
+
+| Eclipse | IntelliJ IDEA |
+| --- | --- |
+| Action | Shortcut | Action | Shortcut |
+| Run | `Ctrl+Shift+F11` | Run | [Run shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Run") |
+| Debug | `Ctrl+F11` | Debug | [Debug shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Debug") |
+| - | - | Make | [Build Project shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "CompileDirty") |
+| - | - | Update application | [Update Running Application shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "UpdateRunningApplication") |
+
+As mentioned before, by default IntelliJ IDEA doesn't compile changed files automatically (unless you configure it to do so). That means the IDE doesn't reload changes automatically. To reload changed classes, call the Build action explicitly via [Build Project shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "CompileDirty"). If your application is running on a server, in addition to reloading you can use the Update application action via [Update Running Application shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "UpdateRunningApplication"):
+
+<a id="Debugging"></a>
+
+## Debug
+
+The debuggers in Eclipse and IntelliJ IDEA are similar but use different shortcuts:
+
+| Eclipse | IntelliJ IDEA |
+| --- | --- |
+| Action | Shortcut | Action | Shortcut |
+| Step into | `F5` | Step into | [Step Into shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "StepInto") |
+| - | - | Smart step into | [Smart Step Into shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "SmartStepInto") |
+| Step over | `F6` | Step over | [Step Over shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "StepOver") |
+| Step out | `F7` | Step out | [Step Out shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "StepOut") |
+| Resume | `F8` | Resume | [Resume Program shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Resume") |
+| Toggle breakpoint | `Ctrl+Shift+B` | Toggle breakpoint | [Toggle Line Breakpoint shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ToggleLineBreakpoint") |
+| Evaluate expression | `Ctrl+Shift+I` | Evaluate expression | [Evaluate Expression… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EvaluateExpression") |
+
+<a id="ApplicationServers"></a>
+
+## Application servers
+
+Deploying to application servers in IntelliJ IDEA is more or less similar to what you are probably used to in Eclipse.
+
+Procedure: Deploy your application to a server
+
+1. Configure your [artifacts](https://www.jetbrains.com/help/idea/working-with-artifacts.html.md) via Project Structure | Artifacts (done automatically for Maven and Gradle projects).
+
+2. Configure an application server via Settings | Application Servers.
+
+3. Create a [run configuration](https://www.jetbrains.com/help/idea/run-debug-configuration.html.md) and then specify the artifacts to deploy and the server to deploy to.
+
+For more information, refer to [Application servers](https://www.jetbrains.com/help/idea/application-servers-support.html.md).
+
+Build and rebuild your artifacts via `Build | Build Artifacts`.
+
+<a id="BuildTools"></a>
+
+## Build tools
+
+IntelliJ IDEA doesn't provide visual forms for editing Maven and Gradle configuration files. Once you've imported or created your Maven or Gradle project, you can edit its `pom.xml` or `build.gradle` files directly in the editor. Later, you can [synchronize the project model](https://www.jetbrains.com/help/idea/maven-support.html.md) with the changed files on demand, or [automatically import changes](https://www.jetbrains.com/help/idea/work-with-gradle-projects.html.md#gradle_refresh_project) to the new build files. Any changes to the underlying build configuration will eventually need to be synced with the project model in IntelliJ IDEA.
+
+For operations specific to Maven or Gradle, IntelliJ IDEA provides the [Maven Project tool window](https://www.jetbrains.com/help/idea/maven-projects-tool-window.html.md) and the [Gradle tool window](https://www.jetbrains.com/help/idea/jetgradle-tool-window.html.md). Apart from your project structure, these tool windows provide a list of goals or tasks plus a toolbar with the relevant actions.
+
+![Working with Maven](https://resources.jetbrains.com/help/img/idea/2026.3/migration_guide_gradle.png)
+
+For manual synchronization, use the corresponding action on the Maven or Gradle tool window toolbar: ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.refresh.svg).
+
+<a id="running-goals-tasks"></a>
+
+### Run goals/tasks
+
+Use the Maven or Gradle tool window to run any project goal or task. When you do, IntelliJ IDEA creates the corresponding run configuration, which you can reuse later to run the goal or task quickly.
+
+It's worth mentioning that any goal or task can be attached to a run configuration. This may be useful when your goal or task generates specific files needed by the application.
+
+![Running Maven goals](https://resources.jetbrains.com/help/img/idea/2026.3/migration_guide_run_before.png)
+
+Both the Maven and Gradle tool windows provide the Run Task action. It runs a Maven or Gradle command similarly to how you'd run it using the console.
+
+<a id="configure-artifacts"></a>
+
+### Configure artifacts
+
+If you have a WAR artifacts configured in your `pom.xml` or `build.gradle` file, IntelliJ IDEA automatically configures the corresponding artifacts in `Project Structure | Artifacts`.
+
+Note that when you compile your project or build an artifact, IntelliJ IDEA uses its own build process which may be faster but is not guaranteed to be 100% accurate. If you notice inconsistent results when compiling your project with Build in IntelliJ IDEA, try using a Maven goal or a Gradle task instead.
+
+<a id="VCS"></a>
+
+## Version control systems
+
+IntelliJ IDEA supports Git, Mercurial, Subversion, Perforce and other version control systems (VCS).
+
+<a id="configure-vcs-roots"></a>
+
+Procedure: Configure VCS roots
+
+When you open a project located under a VCS root, IntelliJ IDEA automatically detects this root and suggests adding it to the project settings.
+
+* To change version control-related project settings (or manually add a VCS root), go to Settings | Version Control.
+
+![Working with VCS](https://resources.jetbrains.com/help/img/idea/2026.3/migration_guide_vcs_settings.png)
+
+IntelliJ IDEA works perfectly with multi-repository projects. Just map your project directories to VCS, and the IDE will take care of the rest. For [Git](https://www.jetbrains.com/help/idea/using-git-integration.html.md), the IDE will even offer you synchronized branch control, so that you can perform branch operations on multiple repositories simultaneously. For more information, refer to [Manage Git branches](https://www.jetbrains.com/help/idea/manage-branches.html.md).
+
+<a id="edit_vcs_settings"></a>
+
+### Edit VCS settings
+
+Every VCS may require specific settings, for example, Path to Git executable, GitHub/Perforce credentials, and so on:
+
+![Editing VCS settings](https://resources.jetbrains.com/help/img/idea/2026.3/migration_guide_git_settings.png)
+
+Once you've configured the VCS settings, you'll see the   Version Control tool window  [ActivateVersionControlToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateVersionControlToolWindow") .
+
+<a id="project_checkout"></a>
+
+### Checking projects out
+
+To check out a project from a VCS, click Get from Version Control on the IntelliJ IDEA Home screen, or click VCS in the main menu.
+
+<a id="local_changes"></a>
+
+### Working with local changes
+
+The  Commit window  shows your local changes: both staged and unstaged. To simplify managing changes, all changes are organized into changelists. Any changes made to source files are automatically included in the active changelist. You can create new changelists, delete the existing ones (except for the Changes one), and move files between changelists.
+
+![Committing new changes to VCS](https://resources.jetbrains.com/help/img/idea/2026.3/migration_guide_commit.png)
+
+Right-click the unversioned file or folder you want to ignore in the Local Changes tab of the Version Control tool window [ActivateVersionControlToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateVersionControlToolWindow") or in Project tool window and select `Git | Add to .gitignore` or `Git | Add to .git/info/exclude`.
+
+If you want ignored files to be also displayed in the Local Changes view, click ![the View Options button](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.show.svg) on the toolbar and select Ignored Files.
+
+![Showing ignored files](https://resources.jetbrains.com/help/img/idea/2026.3/migration_guide_ignored_files.png)
+
+<a id="vcs_history"></a>
+
+### Working with history
+
+The Log tab of the Git tool window lets you see and search through the history of commits. You can sort and filter commits by the repository, branch, user, date, folder, or even a phrase in the description. You can find a particular commit, or just browse through the history and the branch tree:
+
+![The Log tab of the Git tool window](https://resources.jetbrains.com/help/img/idea/2026.3/migration_guide_log.png)
+
+<a id="vcs_branches"></a>
+
+### Working with branches
+
+IntelliJ IDEA lets you create, switch, merge, compare and delete branches. To access these operations, you can click the Git widget with the name of the branch that is currently checked out:
+
+![Git widget](https://resources.jetbrains.com/help/img/idea/2026.3/git_widget.png)
+
+All VCS operations are available from the VCS main menu:
+
+| Action | Shortcut |
+| --- | --- |
+|  Version Control tool window  |  [ActivateVersionControlToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateVersionControlToolWindow")  |
+|  VCS operations popup  |  [VCS Operations Popup… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Vcs.QuickListPopupAction")  |
+|  Commit changes  |  [Commit… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "CheckinProject")  |
+|  Update project  |  [Update Project shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Vcs.UpdateProject")  |
+|  Push commits  |  [Push… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Vcs.Push")  |
+
+## See also
+
+### How tos
+
+[Export an IntelliJ IDEA project to Eclipse](https://www.jetbrains.com/help/idea/exporting-an-intellij-idea-project-to-eclipse.html.md)  [IntelliJ IDEA overview](https://www.jetbrains.com/help/idea/discover-intellij-idea.html.md)
+

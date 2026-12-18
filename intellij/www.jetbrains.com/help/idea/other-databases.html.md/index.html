@@ -1,0 +1,225 @@
+# Databases with basic support
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+Procedure: Enable the Database Tools and SQL plugin
+
+This functionality relies on the  Database Tools and SQL plugin, which  is bundled and enabled in IntelliJ IDEA   by default. If the relevant features are not available, make sure that you did not disable the plugin.
+
+> **Note:**
+> Database Tools and SQL functionality support is limited in IntelliJ IDEA without the Ultimate subscription.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Plugins`.
+
+2. Find the Database Tools and SQL plugin and click Enable.
+
+To create a data source, you need a JDBC driver. There are two types of drivers in IntelliJ IDEA: with Complete Support and with Basic Support. You can see a list of database vendors with complete and basic support on the Drivers tab in the Data Sources and Drivers dialog. Also, note that [user-created drivers](#using-user-driver-files) are considered as drivers with basic support.
+
+* Complete Support includes such features as enhanced code completion and better retrieval of database objects (introspection). For example, with complete support, you will see the following objects in the corresponding databases: user-defined types in Apache Cassandra, macros in Apache Hive, extensions in PostgreSQL. Also, all inspections, quick-fixes, and other coding assistance features are available for databases with the complete support.
+
+* Basic Support provides a code highlighting, and it also displays the objects retrieved by the JDBC driver. IntelliJ IDEA uses JDBC metadata for database introspection and the SQL 2016 dialect for code highlighting. No errors are detected and highlighted. The introspection with JDBC metadata means that some specific database objects will not appear in the database tree view. Code completion will not include objects that were not retrieved during introspection.
+
+![Drivers with complete and basic support](https://resources.jetbrains.com/help/img/idea/2026.3/db_drivers_with_complete_and_basic_support.png)
+
+Basic support is provided for the following database vendors:
+
+* Amazon Athena
+
+* Apache Ignite
+
+* Apache Phoenix
+
+* Apache Spark
+
+* Databricks
+
+* Denodo
+
+* Elasticsearch
+
+* Firebird
+
+* Google Cloud Spanner
+
+* IBM Informix
+
+* InterSystems IRIS
+
+* Mimer SQL
+
+* OpenEdge
+
+* Presto
+
+* SAP HANA
+
+* SingleStore
+
+* Tarantool
+
+* Teradata Vantage
+
+* TiDB
+
+* TmaxTibero
+
+* Trino
+
+* YugabyteDB
+
+<a id="creating-data-sources-from-drivers-with-basic-support"></a>
+
+## Creating data sources from drivers with basic support
+
+There are two ways to create data sources from drivers with basic support.
+
+* Using the Other submenu
+
+* Using user driver files
+
+<a id="using-the-other-submenu"></a>
+
+Procedure: Using the Other submenu
+
+1. Open data source properties by doing one of the following:
+
+* On the Database tool window toolbar, click ![The Data Sources icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.manageDataSources.svg) Data Sources.
+
+* Press [Data Source Properties shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "DatabaseView.PropertiesAction") .
+
+![Open the Data Source and Drivers dialog](https://resources.jetbrains.com/help/img/idea/2026.3/open_data_sources_and_drivers_dialog.png)
+
+2. In the Data Sources and Drivers dialog, you can use Data Sources and Drivers tabs to create a data source.
+
+* Data Sources: click the Add icon (![The Add icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg)) and navigate to Other. In this submenu, select the driver that you want to use for the data source creation.
+
+* Drivers: click the Drivers tab and select the necessary driver. In the settings of this driver, click Create Data Source.
+
+3. Specify the database connection details. Alternatively, paste the JDBC URL in the URL field.
+
+To delete a password, right-click the Password field and select Set Empty.
+
+![General tab of the Data Sources and Drivers dialog](https://resources.jetbrains.com/help/img/idea/2026.3/db_connection_general_tab.png)
+
+For the reference information about  connection settings (for example, Host, Port, and so on) on the General and other tabs of   Data Sources and Drivers  dialog (  [Data Source Properties shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "DatabaseView.PropertiesAction") ) , see  [Data Sources](https://www.jetbrains.com/help/idea/data-sources-and-drivers-dialog.html.md#db).
+
+4. If the Driver field says Not downloaded , click Download next to it to download drivers that are required to interact with a database. For a direct download link, refer to the [JetBrains JDBC drivers](https://www.jetbrains.com/datagrip/jdbc-drivers/) page.
+
+Location for the downloaded JDBC drivers is the [IntelliJ IDEA configuration directory](https://www.jetbrains.com/help/idea/directories-used-by-the-ide-to-store-settings-caches-plugins-and-logs.html.md#config-directory).
+
+You can also use your drivers for the database instead of the provided ones. For more information about connecting to a database with your driver, refer to [Add a user driver to an existing connection](https://www.jetbrains.com/help/idea/jdbc-drivers.html.md#configure_a_jdbc_driver_for_an_existing_data_source).
+
+5. Ensure that the database connection can be established using the provided details. To do this, click the Test Connection  link at the bottom of the connection details section.
+
+![Test Connection link](https://resources.jetbrains.com/help/img/idea/2026.3/db_test_connection_link.png)
+
+If you encounter any connection issues, refer to the [Cannot connect to a database](https://www.jetbrains.com/help/idea/connectivity-problems.html.md) page.
+
+6. Click OK to create the data source.
+
+![Drivers that have basic support](https://resources.jetbrains.com/help/img/idea/2026.3/db_drivers_with_basic_support.png)
+
+<a id="using-user-driver-files"></a>
+
+Procedure: Using user driver files
+
+1. Open data source properties by doing one of the following:
+
+* On the Database tool window toolbar, click ![The Data Sources icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.manageDataSources.svg) Data Sources.
+
+* Press [Data Source Properties shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "DatabaseView.PropertiesAction") .
+
+![Open the Data Source and Drivers dialog](https://resources.jetbrains.com/help/img/idea/2026.3/open_data_sources_and_drivers_dialog.png)
+
+2. In the Data Sources and Drivers dialog, ensure that you are on the Drivers tab.
+
+3. In the Data Sources and Drivers dialog, click the Add icon (![The Add icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg)).
+
+4. In the Name field, type the name of the driver.
+
+5. In the Driver Files pane, click the Add icon (![The Add icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg)) and select Custom JARs… .
+
+6. Navigate to the JAR file of the JDBC driver, select it, and click OK.
+
+7. In the Class field, specify the value that you want to use for the driver.
+
+8. Click Apply.
+
+9. To create a data source from the driver's dialog, click Create Data Source.
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/db_create_user_driver_connection.mp4)
+
+<a id="library-paths-for-user-drivers"></a>
+
+## Library paths for user drivers
+
+To work properly, some JDBC drivers require a path to library files along with the driver.
+
+For example, to determine if the application should operate in the Instant Client mode, Oracle Instant Client (OCI) applications look for library files in the runtime library search path (`LD_LIBRARY_PATH` on Linux or `PATH` on Windows). You can set these paths in the  Data Sources and Drivers  dialog.
+
+<a id="adding-library-paths"></a>
+
+Procedure: Adding library paths
+
+1. Open data source properties by doing one of the following:
+
+* On the Database tool window toolbar, click ![The Data Sources icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.manageDataSources.svg) Data Sources.
+
+* Press [Data Source Properties shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "DatabaseView.PropertiesAction") .
+
+![Open the Data Source and Drivers dialog](https://resources.jetbrains.com/help/img/idea/2026.3/open_data_sources_and_drivers_dialog.png)
+
+2. In the  Data Sources and Drivers  dialog, click the driver entry to which you want to add a path to library files.
+
+3. (Optional) Add a driver for which you want to add library files. If the existing driver does not meet the requirements, replace the existing driver. To delete the existing driver entry, select the driver and click Remove.
+
+For more information about adding a driver, refer to  [create a connection to a database with a JDBC driver](#using-user-driver-files).
+
+4. In the Driver files pane, click the Add icon (![The Add icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg)) and select  Native Library Path….
+
+5. Navigate to the folder with library files. Ensure that the driver version corresponds to the version of these library files. For example, if you use the driver version 19.6, the attached library files must also have the 19.6 version.
+
+![Working with the Native Library Path](https://resources.jetbrains.com/help/img/idea/2026.3/db_library_path_for_a_driver.png)
+
+<a id="productivity-tips"></a>
+
+## Productivity tips
+
+<a id="create-a-data-source-from-the-jdbc-url"></a>
+
+Procedure: Create a data source from the JDBC URL
+
+To connect to a database, create a data source that will store your connection details.
+
+1. Select the data source you want to create. You can do this using one of the following ways:
+
+* In the main menu, go to `File | New | Data Source from URL` .
+
+* In the Database tool window , click ![the New icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) New on the toolbar. Navigate to Data Source from URL .
+
+2. In the URL field, paste the JDBC URL.
+
+3. From the Driver list, select the necessary driver for the data source.
+
+![Create a data source from the JDBC URL](https://resources.jetbrains.com/help/img/idea/2026.3/db_create_data_source_from_URL.png)
+
+4. In the Data Sources and Drivers dialog, enter credentials.
+
+5. Ensure that the database connection can be established using the provided details. To do this, click the Test Connection  link at the bottom of the connection details section.
+
+![Test Connection link](https://resources.jetbrains.com/help/img/idea/2026.3/db_test_connection_link.png)
+
+If you encounter any connection issues, refer to the [Cannot connect to a database](https://www.jetbrains.com/help/idea/connectivity-problems.html.md) page.
+
+6. Click OK to create the data source.
+
+## See also
+
+### Reference
+
+[Data sources and their elements](https://www.jetbrains.com/help/idea/database-tool-window.html.md#icons-for-data-sources-and-their-elements) [Data Sources and Drivers dialog](https://www.jetbrains.com/help/idea/data-sources-and-drivers-dialog.html.md)
+
+### Tool Windows
+
+[Database tool window](https://www.jetbrains.com/help/idea/database-tool-window.html.md)
+

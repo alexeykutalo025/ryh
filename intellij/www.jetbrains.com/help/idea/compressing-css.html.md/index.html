@@ -1,0 +1,103 @@
+# Minifying CSS
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> Required plugins:
+>
+>
+>
+> `CSS` -    the plugin is bundled with IntelliJ IDEA and enabled by default.
+>
+>
+>
+> `File Watchers` -    install the plugin on the Settings | Plugins page.     The plugin is available only in IntelliJ IDEA with the Ultimate subscription.
+
+Minification or compression means removing all unnecessary characters, such as spaces, new lines, comments, without changing the functionality of the source code.   During development and debugging, these characters make code easier to read. At the production stage, they only increase the size of code to be transferred.
+
+Most often compression is done as a step in your build process, with tools like [webpack](https://webpack.js.org/guides/production/#minimize-css). If you are not using build tools, you can use stand-alone tools, such as [CSSO](https://github.com/css/csso) or [cssnano](https://github.com/cssnano/cssnano).
+
+To minify your code automatically, you need to install a minification tool and configure a [File Watcher](https://www.jetbrains.com/help/idea/using-file-watchers.html.md#ws_creating_file_watchers) which will track changes to your files and run the minification tool.
+
+By default, minification starts as soon as a CSS file in the File Watcher's scope is changed and saved. You can specify other [events that invoke the tool](https://www.jetbrains.com/help/idea/using-file-watchers.html.md#launchFileWatcher). Learn more from [File Watchers](https://www.jetbrains.com/help/idea/using-file-watchers.html.md).
+
+The generated minified code is stored in a separate file with the name of the source CSS file and the extension `min.css`. The location of this generated file is defined in the Output paths to refresh field of the [New Watcher dialog](https://www.jetbrains.com/help/idea/new-watcher-dialog.html.md). However, in the Project Tree, the file with the minified code is shown under the source CSS file which is displayed as a node. To change this default presentation, [configure file nesting](https://www.jetbrains.com/help/idea/file-nesting-dialog.html.md) in the   Project tool window  ([ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow")) .
+
+The example below shows how you can use CSSO to minify your CSS code right from IntelliJ IDEA.
+
+> **Note:**
+> The example only illustrates the workflow. You can install another minification tool and configure it following the suggested steps.
+
+<a id="ws_css_minify_example_csso"></a>
+
+## Example: Compressing CSS with CSSO
+
+To minify your code automatically, you need to install CSSO and configure a [CSSO File Watcher](#ws_css_compress_create_file_watcher) which will track changes to your files and run the tool.
+
+By default, minification starts as soon as a CSS file in the File Watcher's scope is changed and saved. You can specify other [events that invoke CSSO](https://www.jetbrains.com/help/idea/using-file-watchers.html.md#launchFileWatcher). Learn more from [File Watchers](https://www.jetbrains.com/help/idea/using-file-watchers.html.md).
+
+The generated minified code is stored in a separate file with the name of the source CSS file and the extension `min.css`. The location of this generated file is defined in the Output paths to refresh field of the [New Watcher dialog](https://www.jetbrains.com/help/idea/new-watcher-dialog.html.md). However, in the Project Tree, the file with the minified code is shown under the source CSS file which is displayed as a node. To change this default presentation, [configure file nesting](https://www.jetbrains.com/help/idea/file-nesting-dialog.html.md) in the   Project tool window  ([ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow")) .
+
+<a id="css_before_you_start"></a>
+
+Procedure: Before you start
+
+1. Make sure you have [Node.js](http://nodejs.org/)  on your computer.
+
+2. Make sure the  CSS plugin are enabled in the settings.   Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Plugins`.  In the search field, type CSS. For more information about plugins, refer to [Managing plugins](https://www.jetbrains.com/help/idea/managing-plugins.html.md).
+
+3. Install and enable the File Watchers plugin on the Settings | Plugins page, as described in [Installing plugins from
+JetBrains Marketplace](https://www.jetbrains.com/help/idea/managing-plugins.html.md#install_plugin_from_repo).
+
+<a id="ws_install_csso"></a>
+
+Procedure: Install csso-cli globally
+
+* In your command-line shell or in the embedded Terminal ([ActivateTerminalToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateTerminalToolWindow")) , type:
+
+`npm install -g csso-cli`
+
+<a id="ws_css_compress_create_file_watcher"></a>
+
+Procedure: Create a CSSO File Watcher
+
+1. In the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")), click File Watchers under Tools. The [File Watchers page](https://www.jetbrains.com/help/idea/settings-tools-file-watchers.html.md) that opens shows the list of already configured File Watchers.
+
+2. Click ![Add button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) or press [New… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "NewElement") and select the CSSO CSS Optimizer predefined template from the list.
+
+![Create CSSO watcher: Click Add and select template](https://resources.jetbrains.com/help/img/idea/2026.3/ws_css_minification_create_csso_file_watcher_add_watcher.png)
+
+The New Watcher dialog opens.
+
+3. In the Program field, specify the location of the `csso` executable file.
+
+If you installed `csso-cli` through the Node Package Manager, IntelliJ IDEA locates the package itself and fills in the field automatically with the `csso` alias Otherwise, type the path manually or click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.general.openDiskHover.svg) and select the file location in the dialog that opens.
+
+4. Accept the default File Watcher settings or reconfigure them, if necessary, as described in [File Watchers](https://www.jetbrains.com/help/idea/using-file-watchers.html.md).
+
+In this example, the default values are as follows:
+
+* `-i $FileName$ -o $FileNameWithoutExtension$.min.css` in the Arguments field.
+
+* `$FileNameWithoutExtension$.min.css` in the Output paths to refresh field.
+
+* `$FileDir$` in the Working directory field.
+
+![Create CSSO watcher: New Watcher dialog with default settings](https://resources.jetbrains.com/help/img/idea/2026.3/ws_css_minification_create_csso_file_watcher_new_watcher_dialog.png)
+
+Click OK to get back to the File Watchers page where the new File Watcher is added to the list:
+
+![Create CSSO watcher: New Watcher added to the list](https://resources.jetbrains.com/help/img/idea/2026.3/ws_css_minification_create_csso_file_watcher_new_watcher_added.png)
+
+5. Make sure the Enabled checkbox is selected.
+
+By default, the File Watcher will be available in the current project. To use it in other projects, select Global from the Level list.
+
+## See also
+
+### Procedures
+
+[Style Sheets](https://www.jetbrains.com/help/idea/style-sheets.html.md)
+
+[File Watchers](https://www.jetbrains.com/help/idea/using-file-watchers.html.md)
+

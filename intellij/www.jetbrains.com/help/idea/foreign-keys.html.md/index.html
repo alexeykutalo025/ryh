@@ -1,0 +1,123 @@
+# Foreign keys
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+Foreign key relationships specify how tables relate to each other and indicate relationships between tables. IntelliJ IDEA recognizes foreign key relationships in your database schema and uses them to construct `JOIN` clauses. You can see these relationships in the auto-completion list, data navigation, and diagrams.
+
+In IntelliJ IDEA, you can use explicit foreign keys or create [virtual foreign keys](https://www.jetbrains.com/help/idea/virtual-foreign-keys.html.md).
+
+Foreign keys (      ![Foreign Key](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.blueKey.svg)       ) can be found in the   Database   tool window   .
+
+* For the reference on other node and object icons, refer to the [Data sources and their elements](https://www.jetbrains.com/help/idea/database-tool-window.html.md#icons-for-data-sources-and-their-elements) chapter of [Database tool window](https://www.jetbrains.com/help/idea/database-tool-window.html.md) topic.
+
+* For the table column icons, refer to the [Possible icon combinations for columns](https://www.jetbrains.com/help/idea/database-tool-window.html.md#possible-icon-combinations-for-columns) chapter.
+
+* Hide, sort, filter, and group tree objects using the tree objects view options in the [View Options](https://www.jetbrains.com/help/idea/database-tool-window.html.md#view_options) menu.
+
+![Foreign keys in Database](https://resources.jetbrains.com/help/img/idea/2026.3/database_object_foreign_key.png)
+
+A foreign key is a field or a collection of fields in one table that refers to the primary key in another table. When you create or modify a table, you can clearly define those keys:
+
+```SQL
+CREATE TABLE visitor (
+        id int NOT NULL,
+        activity_id int NOT NULL,
+        PRIMARY KEY (id),
+        FOREIGN KEY (activity_id) REFERENCES activity(activity_id)
+        );
+```
+
+The table that contains a foreign key is a child table. The table that contains a candidate key is a referenced or target table. If your database contains explicit foreign key relationships, IntelliJ IDEA automatically uses them in auto-completion, data navigation, and diagrams.
+
+In the following example, `activity.activity_id` is a primary key, while `visitor.activity_id` is a foreign key.
+
+![Explicit foreign keys](https://resources.jetbrains.com/help/img/idea/2026.3/db_explicit_foreign_key.svg)
+
+<a id="create-a-foreign-key-in-a-database"></a>
+
+Procedure: Create a foreign key
+
+1. In the   Database   tool window ,    expand the data source tree until the nodes of    tables .
+
+2. Right-click the        table  node and select `New |       Foreign Key` .
+
+3. In the Modify  dialog that opens, enter the name of your foreign key in the Name field.
+
+4. In the Target Table pane, specify the name of the target table.
+
+5. In the Columns pane, click the Add button (![the Add button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg)).
+
+6. In the Column Name field, specify the name of the column in the child table.
+
+7. In the Target Name field, specify the name of the column in the target table.
+
+8. In the Preview pane, you can view and change the generated SQL code.
+
+9. Click OK to  add your foreign key    .
+
+> **Note:**
+> The available fields and options depend on the DBMS. For further details, refer to the official documentation for your DBMS.
+
+![Create a foreign key](https://resources.jetbrains.com/help/img/idea/2026.3/db_create_foreign_key.png)
+
+<a id="productivity-tips"></a>
+
+## Productivity tips
+
+<a id="modify_name_generation_templates"></a>
+
+Procedure: Modify templates for generated index and key names
+
+When you create indexes, and primary and foreign key constraints, their default names are generated according to corresponding templates. For a primary key, for example, the template is `{table}_{columns}_pk`.
+
+* To view and modify these templates, open the settings [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") and navigate to `Editor | Code Style | SQL | General`. Click the Code Generation tab.
+
+The templates can contain variables and text. When you generate a name, the specified text is reproduced literally. For example, when you apply the `{table}_pk` template in the `actor` table, the generated name of the primary key will be `actor_pk`.
+
+To see information about variables and their usage, click a field and press [Quick Documentation shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "QuickJavaDoc").
+
+`{unique?u:}` checks if the index is unique and inserts the corresponding sequence of characters. If the index is unique, the template generates a name with the sequence of characters specified between `?` and `:`. For the `{unique?u:}` template, it is `u`. If the index is not unique, the sequence between `:` and `}` is inserted. For the `{unique?u:}` template, it is nothing.
+
+Example
+
+You have the `persons` table with columns `FirstName` and `LastName`. The `{table}_{columns}_{unique?u:}index` template generates the following name for the not unique index: `persons_FirstName_LastName_index`.
+
+![Modify templates          for generated index and key names](https://resources.jetbrains.com/help/img/idea/2026.3/db_modify_templates_for_indexes_and_keys.png)
+
+<a id="navigate-between-related-rows"></a>
+
+Procedure: Navigate between related rows
+
+* Right-click a row or cell in a table and select `Go To | Related Rows`.
+
+Alternatively, select a cell and click ![the Related Rows icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.goToTable.svg) Related Rows on the quick actions popup toolbar that appears.
+
+![Referenced and referencing data](https://resources.jetbrains.com/help/img/idea/2026.3/db_referencing_referenced_data.png)
+
+In the data editor, you can select several values and navigate to the related data.
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/db_navigate_between_referenced_referencing.mp4)
+
+For more information about the action behavior options, refer to  [Advanced Settings](https://www.jetbrains.com/help/idea/advanced-settings.html.md#related_rows_action_behavior).
+
+> **Tip:**
+> Also, you can watch [the Navigate by foreign keys video at youtube.com](https://www.youtube.com/watch?v=U5SOD-eeK50&t=1052s) for another example.
+
+### Reference
+
+[Create and Modify dialog](https://www.jetbrains.com/help/idea/create-and-modify-dialogs.html.md#objects_editor)    [Possible icon combinations for columns](https://www.jetbrains.com/help/idea/database-tool-window.html.md#possible-icon-combinations-for-columns) [Data sources and their elements](https://www.jetbrains.com/help/idea/database-tool-window.html.md#icons-for-data-sources-and-their-elements)
+
+### Related
+
+[Database diagrams](https://www.jetbrains.com/help/idea/creating-diagrams.html.md)
+
+### Tool Windows
+
+[Database tool window](https://www.jetbrains.com/help/idea/database-tool-window.html.md)
+
+### Navigation
+
+### Language and Framework-Specific Guidelines
+
+[Database Tools and SQL](https://www.jetbrains.com/help/idea/relational-databases.html.md)
+

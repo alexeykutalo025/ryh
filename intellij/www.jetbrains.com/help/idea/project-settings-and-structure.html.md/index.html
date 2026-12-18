@@ -1,0 +1,74 @@
+# Project structure settings
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+Project structure settings include the SDK, project compiler output paths, and project libraries. These settings are stored together with other project configuration files in the `.idea` directory.
+
+To change the project structure settings, click ![the IDE and Project Settings button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.settings.svg) on the toolbar and select Project Structure ![the Project Structure button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.projectStructure.svg). Alternatively, go to `File | Project Structure` or press [Project Structure… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowProjectStructureSettings").
+
+![Project page of the Project Structure dialog](https://resources.jetbrains.com/help/img/idea/2026.3/project_structure_project.png)
+
+<a id="project-sdk"></a>
+
+## Project SDK
+
+An SDK is a collection of tools that you need to develop an application for a specific software framework. If the necessary SDK is installed on your computer, but not defined in the IDE, select `Add SDK | 'SDK name'`, and specify the path to the SDK home directory.
+
+To develop Java-based applications, you need a JDK (Java Development Kit). For more information about setting up the project JDK, refer to [Set up the project JDK](https://www.jetbrains.com/help/idea/sdk.html.md#set-up-jdk).
+
+To view or edit the name and contents of the selected SDK, click Edit. For more information about SDK and how to work with them, refer to [SDKs](https://www.jetbrains.com/help/idea/sdk.html.md).
+
+> **Note:**
+> For Gradle projects, refer to [Gradle JVM selection](https://www.jetbrains.com/help/idea/gradle-jvm-selection.html.md)  and for Maven projects, refer to [Change the JDK version in a Maven project](https://www.jetbrains.com/help/idea/maven-support.html.md#change_jdk)
+
+<a id="language-level"></a>
+
+## Project language level
+
+Language level defines coding assistance features that the editor provides. Language level can differ from your project SDK. For example, you can use the JDK 9 and set the language level to 8. This makes the bytecode compatible with Java 8, while inspections make sure you don't use constructs from Java 9.
+
+Language level also affects compilation. If you don't manually configure the target bytecode version for your compiler (`Settings | Build, Execution, Deployment | Compiler | Java Compiler`), it will be the same as the project language level.
+
+For each module, you can [configure its own
+language level](https://www.jetbrains.com/help/idea/configure-modules.html.md#module-lang-level).
+
+In some cases, you can select the Preview language level that allows you to use preview features as described in [Java Language Specification](https://docs.oracle.com/javase/specs/jls/se13/html/jls-1.html#jls-1.5). For more information about support for preview features, refer to [Preview features policy](#preview-policy).
+
+The X – Experimental features option lets you use early Java versions before they are officially released. You will be able to compile and run your code correctly. This language level may also include experimental features, but they can change at any time and are not officially documented.
+
+<a id="preview-policy"></a>
+
+### Preview features policy
+
+The purpose of preview features is to gather feedback from users, library developers, and tool developers. They are not designed to be used in production, as features may change or disappear.
+
+The IDE normally supports two or three preview levels back and, if possible, the preview features of whatever release is coming next. For example, IntelliJ IDEA 2023.3 supports Java 20-preview and 21-preview. IntelliJ IDEA 2024.1 supports Java 21-preview and 22-preview.
+
+Preview language levels that are no longer supported are listed separately and written in red in the Language level drop-down list in the Project Structure dialog ([Project Structure… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowProjectStructureSettings") or `File | Project Structure`)
+
+![selecting preview features in Language level](https://resources.jetbrains.com/help/img/idea/2026.3/preview-features.png)
+
+When you open a project with modules configured to use an unsupported language preview version, you will see the `Unsupported Java preview features` notification. In this case, you will still be able to run and compile the code. However, if you also have preview features in your code, coding assistance functionality, such as completion, inspections, intentions, and refactorings, might work incorrectly with these code fragments.
+
+We recommend that you update your JDK or remove preview features from your code.
+
+![Notification about unsupported Java preview features](https://resources.jetbrains.com/help/img/idea/2026.3/unsupported_preview_features.png)
+
+<a id="compiler-output"></a>
+
+## Project compiler output
+
+Compiler output path is the path to the directory in which IntelliJ IDEA stores the compilation results. Click the ![Browse](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.open.svg) icon to select the output directory. In this directory, the IDE creates two sub-directories:
+
+* `production` for production code.
+
+* `test` for test sources.
+
+In these subdirectories, individual output directories will be created for each of your modules. The output paths may be [redefined at the module level](https://www.jetbrains.com/help/idea/configure-modules.html.md#module-compiler-output).
+
+<a id="libraries"></a>
+
+## Project libraries
+
+Project-level libraries are available for all modules with a project. To configure a project library, in the Project Structure dialog, click Libraries. For more information, refer to [Libraries](https://www.jetbrains.com/help/idea/library.html.md).
+

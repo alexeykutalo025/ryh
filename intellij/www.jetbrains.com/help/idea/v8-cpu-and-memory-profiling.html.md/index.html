@@ -1,0 +1,322 @@
+# V8 CPU and Memory Profiling
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> Required plugins:
+>
+>
+>
+> `JavaScript and TypeScript` -    the plugin is bundled with IntelliJ IDEA and enabled by default.
+>
+>
+>
+> `Node.js` (only for developing Node.js applications) -    install the plugin on the Settings | Plugins page.     The plugin is available only in IntelliJ IDEA with the Ultimate subscription.
+
+With IntelliJ IDEA, you can capture and analyze CPU profiles and heap snapshots for your Node.js applications using [V8’s sample-based
+profiler](https://v8.dev/docs/profile).
+
+You can also open and explore snapshots captured in Google Chrome DevTools for your client-side code.
+
+<a id="node_profiling_before_you_start"></a>
+
+## Before you start
+
+<a id="node_profiling_before_you_start_steps"></a>
+
+Procedure:
+
+1. Download and install [Node.js](http://nodejs.org/#download).
+
+2. Make sure the  JavaScript and TypeScript plugin is enabled in the settings.   Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Plugins`.  In the search field, type JavaScript and TypeScript. For more information about plugins, refer to [Managing plugins](https://www.jetbrains.com/help/idea/managing-plugins.html.md).
+
+3. Install and enable the Node.js plugin on the Settings | Plugins page, as described in [Installing plugins from
+JetBrains Marketplace](https://www.jetbrains.com/help/idea/managing-plugins.html.md#install_plugin_from_repo).     The plugin is available only in IntelliJ IDEA with the Ultimate subscription.
+
+<a id="ws_node_cpu_profiling"></a>
+
+## CPU profiling
+
+CPU profiling helps you get a better understanding of which parts of your code take up the most CPU time, and how your code is executed and optimized by the V8 JavaScript engine.
+
+Node.js CPU profiling in IntelliJ IDEA is based on the V8 built-in CPU profiler, which provides information about the execution of your code and the behavior of the JavaScript engine itself including garbage collection cycles, compilation and re-compilation, and code optimization.
+
+The profiler takes snapshots at certain intervals that are called ticks. Measurements are made not only for the work of your code, but also for the activities performed by the engine itself, such as compilation, calls of system libraries, optimization, and garbage collection.
+
+<a id="ws_node_configuring_cpu_profiling"></a>
+
+Procedure: Enable CPU profiling
+
+To invoke V8 CPU profiling on application start, you need to specify additional settings in the Node.js run configuration.
+
+1. Go to `Run | Edit Configurations`. Alternatively, select Edit Configurations from the Run widget on the toolbar.
+
+![Open the Edit Configurations dialog](https://resources.jetbrains.com/help/img/idea/2026.3/ws_node_run_config_create.png)
+
+In the Edit Configurations dialog that opens,
+
+click the Add button (![the Add button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg)) on the toolbar and select Node.js from the list.
+
+2. From the list, select the Node.js run configuration to activate CPU Profiling in or create a new configuration as described in [Running and debugging Node.js](https://www.jetbrains.com/help/idea/running-and-debugging-node-js.html.md).
+
+3. Switch to the V8 Profiling tab and select the Record CPU profiling info checkbox. In the Log folder field, specify the path to the folder where the recorded logs will be stored, log files are named `isolate-<session number>`.
+
+![V8 profiler tab](https://resources.jetbrains.com/help/img/idea/2026.3/ws_v8_profiler_tab.png)
+
+<a id="ws_node_collecting_cpu_profiling_data"></a>
+
+Procedure: Collect CPU profiling information
+
+1. Select the run configuration from the list on the main toolbar and click ![the Run button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.run.svg) or select `Run | Run <configuration name>` from the main menu.
+
+2. When the scenario that you need to profile is executed, stop the process by clicking ![the Stop button](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.suspend.svg) on the toolbar.
+
+<a id="ws_node_analyzing_cpu_profiling_data"></a>
+
+### Analyzing CPU profiling logs
+
+When you stop your application, IntelliJ IDEA automatically opens the V8 Profiling tool window and shows the collected profiling data in it.  If the window is already open and shows the collected data for another session, IntelliJ IDEA opens a new tab.  Tabs that were opened automatically are named after the run configurations that control execution of the applications and collecting the profiling data.
+
+To open and analyze some previously saved profiling data, go to `Help | Find Action` (or press [Find Action… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoAction")), start typing `V8`, and select Analyze V8 Profiling Log from the list.
+
+![Open previously saved profiling log](https://resources.jetbrains.com/help/img/idea/2026.3/ws_v8_open_saved_profiling_data.png)
+
+Then select the relevant V8 log file `isolate-<session number>`. IntelliJ IDEA creates a separate tab with the name of the selected log file.
+
+Based on the collected profiling data, IntelliJ IDEA builds three call trees and displays each of them in a separate pane. With these call trees you can analyze the application execution from two different points of view: on the one hand, which calls were time-consuming ("heavy"), and on the other hand, "who called whom".
+
+<a id="ws_v8_spu_profiling_call_trees_metrics"></a>
+
+#### Understanding the metrics in the call trees
+
+The call trees use the Total and Self metrics that present the number of ticks in a function or its ratio to the total execution time:
+
+* Total shows how much time was spent inside a function and the functions it called.
+
+* Self shows how much time was spent only inside a function itself without taking into account its child nodes.
+
+The Of Parent metric shows the ratio of the pure execution time of a function to the execution time of the function that called it (Parent).
+
+<a id="ws_v8_spu_profiling_call_trees_optimization"></a>
+
+#### V8 optimiser
+
+In some cases, V8 can optimize your code. For more information, refer to [Optimizing for V8](http://floitsch.blogspot.de/2012/03/optimizing-for-v8-introduction.html).
+
+* An asterisk `*` before the name of a function indicates that the function has been optimized.
+
+* A tilde `~` indicates that the function possibly requires optimization but has not been optimized. The engine may postpone optimization or skip it if the code is short-running, however a tilde points at the place where the code can be rewritten to achieve better performance.
+
+<a id="ws_v8_spu_profiling_call_trees_top_calls"></a>
+
+#### Top Calls tree
+
+The Top Calls pane lists the performed activities in the descending order sorted by the Self metrics. For each activity, its Total, Total%, and Self% metrics are shown.  For each function call, IntelliJ IDEA displays the name of the file, the line, and the  column where the function is defined.
+
+![V8 CPU profiling: Top Calls tree](https://resources.jetbrains.com/help/img/idea/2026.3/v8ProfilerCPUTopCalls.png)
+
+The diagram in the Overview pane shows distribution of Self time for calls with the Self% metrics above 1%.
+
+<a id="ws_v8_spu_profiling_call_trees_bottom_up"></a>
+
+#### Bottom-up tree
+
+> **Tip:**
+> The Bottom-up tree is helpful if you encounter a heavy function and want to find out where it was called from.
+
+The Bottom-up pane also lists the performed activities sorted in the descending order by the Self metrics. Unlike the Top Calls pane, the Bottom-up pane shows only the activities with the Total% metrics above 2 and the functions that called them.
+
+* For each activity, its execution time in ticks and the Of Parent metrics are shown.
+
+* For each function call, IntelliJ IDEA displays the name of the file, the line, and the column where the function is defined.
+
+![V8 CPU profiling: Bottom-up tree](https://resources.jetbrains.com/help/img/idea/2026.3/v8ProfilerCPUBottomUp.png)
+
+<a id="ws_v8_spu_profiling_call_trees_top_down"></a>
+
+#### Top-down tree
+
+The Top-down pane shows the entire call hierarchy with the functions that are execution entry points shown at the top. For each activity, its Total, Total%, Self, and Self% metrics are shown.  For each function call, IntelliJ IDEA displays the name of the file, the line, and the  column where the function is defined.
+
+![V8 profiling: Top-down tree](https://resources.jetbrains.com/help/img/idea/2026.3/v8ProfilerCPUTopDown.png)
+
+Procedure: Navigate through the call trees
+
+* To navigate to the source code of a function, select this function and press [Jump to Source shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditSource") or ![the Edit button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.edit.svg) on the toolbar or select Jump to source from the context menu.
+
+* To switch to another pane and examine a call from another perspective, select the call and select Navigate To from the context menu of the call, and then select the destination. IntelliJ IDEA switches to the selected pane and moves the focus to the call.
+
+Procedure: Expand or collapse nodes
+
+When IntelliJ IDEA opens a tab for a profiling session, by default it expands the nodes with the heaviest calls. While exploring the trees, you may like to fold some of these nodes or expand other ones.
+
+* To expand or collapse a node, select Expand Node or Collapse Node from its context menu.
+
+* To collapse all the nodes in the active pane, click ![the Collapse All button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.collapseAll.svg) on the toolbar.
+
+* To restore the original tree presentation, click ![the Expand Heavy Traces button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.expandAll.svg).
+
+Procedure: Filter out light calls
+
+Do this to see only the calls that actually cause performance problems.
+
+* Click ![the Filter button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.filter.svg) on the toolbar, then, using the slider, specify the minimum Total% or Parent% value for a call to be displayed, and click Done.
+
+Procedure: Save and compare profiling data
+
+* To save a line with a function and its metrics, select Copy from the context menu of the function. This may be helpful if you want to compare the measurements for a function from two sessions, for example, after you make some improvements to the code.
+
+* To save only the function name and the name of the file where it is defined, select Copy Call from the context menu of the function.
+
+* To compare an item with the contents of the Clipboard, select Compare With Clipboard from the context menu of the item. IntelliJ IDEA opens the Diff Viewer.
+
+* To compare the current log with another isolate, click ![the Compare with button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.vcs.diff.svg) on the toolbar. In the dialog that opens, select the isolate to compare the current one with. To narrow down the search, specify whether the target isolate was taken before or after the current one.
+
+Procedure: Export call trees
+
+* To save the call tree in the current pane to a text file, click ![the Export button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.export.svg) on the toolbar and specify the target file in the dialog that opens.
+
+<a id="ws_node_profiling_analyzing_flame_chart"></a>
+
+#### Analyzing the Flame Chart
+
+Use the multicolor Flame Chart to find where the application paused and explore the calls that provoked these pauses.
+
+![Flame Chart](https://resources.jetbrains.com/help/img/idea/2026.3/ws_v8_profiler_flame_chart.png)
+
+The chart consists of four areas:
+
+* The upper area shows a timeline with two sliders to limit the beginning and the end of a fragment to investigate.
+
+* The bottom area shows a stack of calls in the form of a multicolor chart. When called for the first time, each function is assigned a random color, whereupon every call of this function within the current session is shown in this color.
+
+* The middle area shows a summary of calls from the Garbage Collector, the engine, the external calls, and the execution itself. The colors reserved for these activities are listed on top of the area.
+
+* The right-hand pane lists the calls within a selected fragment, for each call the list shows its duration, the name of the called function, and file where the function is defined.
+
+The bottom and the right-hand areas are synchronized: as you drag the slider in the bottom area through the timeline, the focus in the right-hand pane moves to the call that was performed at each moment.
+
+Moreover, if you click a call in the bottom area, the slider moves to it automatically and the focus in the right-hand pane switches to the corresponding function, if necessary the list scrolls automatically. And vice versa, if you click an item in the list, IntelliJ IDEA selects the corresponding call in the bottom area and drags the slider to it automatically:
+
+Procedure: Select fragments in the Timeline
+
+* To explore the processes within a certain period of time, you need to select the corresponding fragment in the timeline. To do that, drag the sliders or click the window between two sliders and drag it to the required fragment.
+
+In either case, the multicolor chart below shows the stack of calls within the selected fragment.
+
+* To enlarge the chart, click the selected fragment and then click ![the Zoom button](https://resources.jetbrains.com/help/img/idea/2026.3/app.general.zoomIn.svg) on the toolbar. IntelliJ IDEA opens a new tab and shows the selected fragment enlarged to fit the tab width, so you can examine the fragment with more details.
+
+Procedure: Navigate through the Flame Chart
+
+From the calls in the right-hand area, you can jump to the source code of called functions, to the other panes of the tool window, and to the areas in the flame chart with specific metrics.
+
+* To jump to the source code of a called function, select Jump to Source from the context menu of the call.
+
+* To have the flame chart zoomed at the fragments with specific metrics of a call, select the call and select Navigate To from the context menu of the call, and then select the metrics.
+
+* You can also navigate to the stack trace of a call to view and analyze exceptions. To do that, select Show As Stack Trace from the context menu of the call. IntelliJ IDEA opens the stack trace in a separate tab, to return to the Flame Chart pane, click the V8 CPU Profiling  tool window button in the bottom.
+
+<a id="ws_node_memory_profiling"></a>
+
+## Memory profiling
+
+Memory profiling lets you detect memory leaks and dynamic memory problems and locate the fragments of code that caused them.
+
+<a id="ws_node_configuring_memory_profiling"></a>
+
+Procedure: Enable memory profiling
+
+To invoke taking memory snapshots on application start, you need to specify additional settings in the Node.js run configuration.
+
+1. Go to `Run | Edit Configurations`. Alternatively, select Edit Configurations from the Run widget on the toolbar.
+
+![Open the Edit Configurations dialog](https://resources.jetbrains.com/help/img/idea/2026.3/ws_node_run_config_create.png)
+
+In the Edit Configurations dialog that opens,
+
+click the Add button (![the Add button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg)) on the toolbar and select Node.js from the list.
+
+2. From the list, choose the Node.js run configuration to activate CPU Profiling in or create a new configuration as described in [Create a Node.js run/debug configuration](https://www.jetbrains.com/help/idea/running-and-debugging-node-js.html.md#Node.js_run).
+
+3. Switch to the V8 Profiling tab and select the Allow taking heap snapshots checkbox.
+
+<a id="ws_node_collecting_memory_profiling_data"></a>
+
+Procedure: Collect memory profiling information
+
+1. Select the run configuration from the list on the main toolbar and click ![the Run button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.run.svg) or select `Run | Run <configuration name>` from the main menu.
+
+2. At any time during the application execution, click ![the Take Heap Snapshot button](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.startMemoryProfile.svg) on the toolbar of the Run tool window.
+
+3. In the dialog that opens, specify the name for the snapshot and the path to the folder where it will be stored. To start analyzing the snapshot immediately, select the Open snapshot checkbox.
+
+<a id="ws_node_analyzing_memory_profiling_data"></a>
+
+### Analyzing memory snapshots
+
+When you take a snapshot and choose to analyze it, IntelliJ IDEA opens the V8 Heap tool window with the collected data.  If the window is already open and shows the collected data for another session, IntelliJ IDEA opens a new tab.
+
+To open and analyze some previously saved memory profiling data, go to `Help | Find Action` (or press [Find Action… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoAction"), start typing `V8`, and select Analyze V8 Heap Snapshot from the list.
+
+![Open previously saved heap snapshot](https://resources.jetbrains.com/help/img/idea/2026.3/ws_v8_open_saved_heap_snapshot.png)
+
+Then select the relevant `.heapsnapshot` file. IntelliJ IDEA creates a separate tab with the name of the selected file.
+
+The tool window has three tabs that present the collected information from different points of views.
+
+* The Containment tab shows the objects in your application grouped under several top-level entries: DOMWindow objects, Native browser objects, and GC Roots, which are roots the Garbage Collector actually uses. For more information, refer to [Containment View](https://developer.chrome.com/devtools/docs/javascript-memory-profiling#containment-view). For each object, the tab shows its distance from the GC root, that is the shortest simple path of nodes between the object and the GC root, the [shallow size](https://developer.chrome.com/devtools/docs/javascript-memory-profiling#shallow-size) of the object, and the [retained size](https://developer.chrome.com/devtools/docs/javascript-memory-profiling#retained-size) of the object. Besides the absolute values of the object's size, IntelliJ IDEA shows the percentage of memory the object occupies.
+
+* The Biggest Objects tab shows the most memory-consuming objects sorted by their [retained sizes](https://developer.chrome.com/devtools/docs/javascript-memory-profiling#retained-size). In this tab, you can spot memory leaks provoked by accumulating data in some global object.
+
+* The Summary tab shows the objects in your application grouped by their types. The tab shows the number of objects of each type, their size, and the percentage of memory that they occupy. This information may be a clue to the memory state.
+
+Each tab has a Details pane, which shows the path to the currently selected object from GC roots and the list of object’s retainers, that is, the objects that keep links to the selected object. Every heap snapshot has many “back” references and loops, so there are always many retainers for each object.
+
+Procedure: Mark objects with text labels
+
+Labels help you differentiate objects and move from one to another without losing the context.
+
+* To set a label to an object, select the object and click ![the Mark button](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.checked.svg) on the toolbar or select Mark from the context menu. Then specify the text label in the dialog that opens.
+
+Procedure: Navigate through snapshots
+
+* To navigate to the function or variable that corresponds to an object, select this object and click ![the Editor button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.edit.svg) on the toolbar or select Edit Source from the context menu. If the button and the menu option are disabled, this means that IntelliJ IDEA has not found any functions or variables that correspond to the selected object.
+
+If several functions or variables are found, IntelliJ IDEA shows them in a suggestion list.
+
+* To help you investigate objects from the containment point of view and concentrate on the links between objects, IntelliJ IDEA lets you jump from an object in the Biggest Objects or Summary tab or in the Occurrences view to the same object in the Containment tab.
+
+To do that, select the object and select Navigate in Main Tree from the context menu.
+
+Procedure: Search through snapshots
+
+1. In the Containment tab, click ![the Find button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.toolwindow.find.svg) on the toolbar.
+
+2. In the V8 Heap Search dialog that opens, specify the search pattern and the scope to search in. The available scopes are:
+
+* Everywhere: select this checkbox to search in all the scopes. When this checkbox is selected, all the other search types are disabled.
+
+* Link Names: select this checkbox to search among the object names that V8 creates when calling the C++ runtime. In the V8 Heap tool window, link names are marked with the `%` character `%<link name>`.
+
+* Class Names: select this checkbox to search among functions-constructors.
+
+* Text Strings: select this checkbox to perform a textual search in the contents of the objects.
+
+* Snapshot Object IDs: select this checkbox to search among the unique identifiers of objects. V8 assigns such a unique identifier in the format to each object when the object is created and preserves it until the object is destroyed. This means that you can find and compare the same objects in several snapshots taken within the same session. In the V8 Heap tool window, object IDs are marked with the `@` character `@<object id>`.
+
+* Marks: select this checkbox to search among the labels you set to objects manually by clicking ![the Mark button](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.checked.svg) on the toolbar of the Containment tab.
+
+The search results are displayed in the Details pane, in a separate Occurrences of '<search pattern>' view. To have the search results shown grouped by the search scopes you specified, press the Group by Type toggle button on the toolbar.
+
+When you open the dialog next time, it will show the settings from the previous search.
+
+## See also
+
+### Procedures
+
+[Running and debugging Node.js](https://www.jetbrains.com/help/idea/running-and-debugging-node-js.html.md) [Node.js](https://www.jetbrains.com/help/idea/developing-node-js-applications.html.md)
+
+### Reference
+
+[Run/Debug Configuration: Node.js](https://www.jetbrains.com/help/idea/run-debug-configuration-node-js.html.md)
+

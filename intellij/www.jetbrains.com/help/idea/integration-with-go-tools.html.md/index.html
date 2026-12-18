@@ -1,0 +1,99 @@
+# Go tools
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+IntelliJ IDEA integrates essential Go tools to help you write, format, analyze, and generate code more efficiently. This topic shows you how to use the most popular Go tools inside the IDE.
+
+<a id="gofmt"></a>
+
+## gofmt
+
+IntelliJ IDEA includes built-in import management and a code formatter. Imports are handled on the fly. To customize how imports are processed, open settings by pressing [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") and navigate to `Languages & Frameworks | Go | Imports`.
+
+To reformat code, press [Reformat Code shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ReformatCode"). Unlike `gofmt`, the IntelliJ IDEA formatter works with incomplete or syntactically incorrect code and can be applied to selected blocks. It also supports advanced formatting options such as inserting semicolons automatically, wrapping parameters, and more.
+
+To run both formatters at once, enable the On Reformat Code action option under `Editor | Code Style | Go` on the Other tab.
+
+You can also enable Reformat code in Actions on Save. This option is enabled by default. When you press [Save All shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "SaveAll"), the IDE runs both the built-in formatter and `gofmt`.
+
+Use `gofmt` to format Go source code in the current file or across the whole project.
+
+<a id="gofmt_procedure"></a>
+
+Procedure:
+
+* To format code in the currently opened file, navigate to `Tools | Go Tools | Go Fmt File`.
+
+* To format all code in the project, navigate to `Tools | Go Tools | Go Fmt Project`.
+
+* To format code before committing changes to VCS, select the Go fmt checkbox in the Commit dialog. For more information, refer to [Commit and push changes to Git repository](https://www.jetbrains.com/help/idea/commit-and-push-changes.html.md).
+
+> **Tip:**
+> To learn more, refer to [Command gofmt at pkg.go.dev](https://pkg.go.dev/cmd/gofmt).
+
+<a id="goimports"></a>
+
+## goimports
+
+IntelliJ IDEA includes built-in import management and a code formatter. Imports are handled on the fly. To customize how imports are processed, open settings by pressing [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") and navigate to `Languages & Frameworks | Go | Imports`.
+
+Use `goimports` to automatically add missing and remove unused imports.
+
+<a id="goimports_procedure"></a>
+
+Procedure:
+
+* To apply `goimports`, navigate to `Tools | Go Tools | Goimports File`.
+
+If `goimports` is not available in your project, click the `go install goimports` link in the notification. Alternatively, open the Terminal tool window (`View | Tool Windows | Terminal`) and run:
+
+```
+go install golang.org/x/tools/cmd/goimports@latest
+```
+
+> **Tip:**
+> `goimports` also formats code in the same way as `gofmt`. For more details, see [Command goimports at pkg.go.dev](https://pkg.go.dev/golang.org/x/tools/cmd/goimports).
+
+<a id="go-generate"></a>
+
+## go generate
+
+Use the `go generate` command and the `//go:generate` directive to run code generation tools.
+
+<a id="go-generate_procedure"></a>
+
+Procedure:
+
+1. Add a directive to your code:
+
+```
+//go:generate command arguments
+```
+
+For example: `//go:generate stringer -type=Pill`
+
+2. Run `go generate` from the IDE:
+
+* `Tools | Go Tools | Go Generate File`
+
+* Or use the gutter icon ![Run icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.execute.svg) and select Go Generate
+
+> **Tip:**
+> For more details, refer to [Generate Go files by
+> processing source at pkg.go.dev](https://pkg.go.dev/cmd/go#hdr-Generate_Go_files_by_processing_source) and [Generating code at go.dev](https://go.dev/blog/generate).
+
+<a id="go-vet"></a>
+
+## go vet
+
+Use `go vet` to identify possible bugs and suspicious constructs in Go source files.
+
+<a id="go-vet_procedure"></a>
+
+Procedure:
+
+* To run `go vet`, navigate to `Tools | Go Tools | Go Vet File`. The output will appear in the Terminal tool window.
+
+> **Tip:**
+> To learn more, refer to [Command vet at pkg.go.dev](https://pkg.go.dev/cmd/vet).
+

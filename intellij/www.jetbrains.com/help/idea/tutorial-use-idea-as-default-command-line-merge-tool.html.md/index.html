@@ -1,0 +1,147 @@
+# Tutorial: Use IntellJ IDEA as default command-line merge tool
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+IntelliJ IDEA can be a powerful command-line merge tool, improving your version control workflow.
+
+This tutorial will guide you through configuring IntelliJ IDEA as the default command-line merge tool, ensuring seamless integration into your development workflow. We will also cover how to resolve conflicts directly within your IDE.
+
+For more information about merging files from the command line, refer to [Merge files from the command line](https://www.jetbrains.com/help/idea/command-line-merge-tool.html.md).
+
+<a id="prerequisites"></a>
+
+## Prerequisites
+
+To follow this tutorial, ensure that you have installed the latest [Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git) version
+
+<a id="configure-gitconfig-file-in-your-project"></a>
+
+## Configure .gitconfig file in your project
+
+Before using IntelliJ IDEA as your default merge tool, you must edit your `.gitconfig` .
+
+This is where you specify which tool your Git should use by default to resolve merge conflicts. The path to the executable you are using and that the merge tool should exit, indicating that a conflict has been successfully resolved.
+
+Learn more about customizing your `.gitconfig` from the [Git documentation](https://git-scm.com/docs/git-config#FILES).
+
+Procedure:
+
+1. Locate the `.gitconfig` and add the following configuration, based on your operating system:
+
+Windows:
+
+If you installed IntelliJ IDEA to `C:\Program Files\JetBrains\IntelliJ IDEA` , you can use the following configuration:
+
+```SHELL
+[merge]
+tool = intellij
+[mergetool "intellij"]
+cmd = 'C:/Program Files/JetBrains/IntelliJ IDEA/bin/idea64.exe' merge "$LOCAL" "$REMOTE"
+"$BASE" "$MERGED"
+trustExitCode = true
+[mergetool]
+keepBackup = false
+```
+
+macOS:
+
+For macOS use this configuration:
+
+```SHELL
+[merge]
+tool = intellij
+[mergetool "intellij"]
+cmd = '/Applications/IntelliJ IDEA.app/Contents/macOS/idea' merge "$LOCAL" "$REMOTE" "$BASE"
+"$MERGED"
+trustExitCode = true
+[mergetool]
+keepBackup = false
+```
+
+Linux:
+
+If you installed IntelliJ IDEA to /opt/idea use this configuration:
+
+```SHELL
+[merge]
+tool = intellij
+[mergetool "intellij"]
+cmd = '/opt/idea/bin/idea.sh' merge "$LOCAL" "$REMOTE" "$BASE" "$MERGED"
+trustExitCode = true
+[mergetool]
+keepBackup = false
+```
+
+By default, Git keeps a copy of the file's contents before resolving conflicts. After a merge, Git saves the original file with the conflict tags with a `.orig` extension. This file will not be preserved if you set the variable `keepBackup` to `false`.
+
+2. Quit editing the `.gitconfig` .
+
+<a id="trigger-a-merge-conflict"></a>
+
+## Trigger a merge conflict
+
+To test if IntelliJ IDEA is the default merge tool now, we will cause a merge conflict. We will create a new project with a simple Java class to do this.
+
+<a id="trigger-a-merge-conflict_steps"></a>
+
+Procedure:
+
+1. Create a simple Java class.
+
+You can use the following sample code:
+
+```JAVA
+public class MyClass {
+    public static void main(String[] args) {
+        System.out.println("one");
+        System.out.println("two");
+    }
+}
+```
+
+2. Commit your changes to the `master` branch.
+
+![First commit in Master branch.](https://resources.jetbrains.com/help/img/idea/2026.3/first_master_commit_ij_default_merge_tool.png)
+
+3. [Check out a new branch](https://www.jetbrains.com/help/idea/manage-branches.html.md#create-branch-from-current) from `master`. We will call the new branch `feature1`.
+
+4. Change `MyClass.java` and commit the changes.
+
+![Commit in feature branch.](https://resources.jetbrains.com/help/img/idea/2026.3/feature1_commit_ij_default_merge_tool.png)
+
+5. Check out `master` again, change `MyClass.java` one more time, and commit the changes.
+
+6. Try merging `feature1` into `master` from the command line:
+
+```CONSOLE
+git merge feature1
+```
+
+You will get a conflict stating that you have unmerged files.
+
+7. Run `git mergetool`.
+
+IntelliJ IDEA will automatically start and open the merge tool to resolve the conflicts.
+
+<a id="resolve-merge-conflicts-in-ide"></a>
+
+## Resolve merge conflicts in IntelliJ IDEA
+
+The IDE now opens with a visual representation of the merge conflicts.
+
+<a id="resolve-merge-conflicts-in-ide_steps"></a>
+
+Procedure:
+
+1. In the three-way merge dialog, select the pane from which you want to apply changes and press Accept Left ![The left diff arrow.](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.diff.arrow%4014x14.svg) or Accept Right  ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.diff.arrowRight%4014x14.svg) in the gutter.
+
+In our case, we choose the changes from our `feature1` branch on the right.
+
+![Use IntelliJ IDEA as a default merge tool](https://resources.jetbrains.com/help/img/idea/2026.3/ij_default_merge_tool.png)
+
+2. Click Apply .
+
+3. Run the `cat` command in the file where you resolved the merge conflict in the terminal, and look at the merge result.
+
+You have successfully configured IntelliJ IDEA as your default command-line merge tool and learned how to resolve conflicts within the IDE.
+

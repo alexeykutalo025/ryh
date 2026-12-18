@@ -1,0 +1,204 @@
+# Tables
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+A database table is a structure that organizes data into rows and columns. Data in a table is stored in a cell that is an intersection of a vertical column and horizontal row. The table has a specified number of columns, but can have any number of rows. With IntelliJ IDEA, you can perform data manipulation and data definition operations with tables.
+
+[Video](https://www.youtube.com/v/hEg40WdXsDg)
+
+In IntelliJ IDEA, you can work with a table in [data editor](https://www.jetbrains.com/help/idea/data-editor-and-viewer.html.md). When you double-click a table in the    Database   tool window  ( `View  | Tool Windows |  Database` ) , the table is opened in the Table [viewing mode](https://www.jetbrains.com/help/idea/data-editor-and-viewer.html.md#data_view_modes_list) of data editor.
+
+> **Note:**
+> Database table  data is   available only with the Ultimate subscription.  Without the subscription, double-click opens the table  DDL definition.
+
+Tables (   ![Table](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.table.svg)          ) can be found in the   Database   tool window   .
+
+* For the reference on other node and object icons, refer to the [Data sources and their elements](https://www.jetbrains.com/help/idea/database-tool-window.html.md#icons-for-data-sources-and-their-elements) chapter of [Database tool window](https://www.jetbrains.com/help/idea/database-tool-window.html.md) topic.
+
+* For the table column icons, refer to the [Possible icon combinations for columns](https://www.jetbrains.com/help/idea/database-tool-window.html.md#possible-icon-combinations-for-columns) chapter.
+
+* Hide, sort, filter, and group tree objects using the tree objects view options in the [View Options](https://www.jetbrains.com/help/idea/database-tool-window.html.md#view_options) menu.
+
+![Tables in Database](https://resources.jetbrains.com/help/img/idea/2026.3/database_object_table.png)
+
+In IntelliJ IDEA, each table opens in a separate tab. The following rules are applied to long tab titles:
+
+* The Always show qualified names for database objects option is now turned off by default. Tab names for objects are qualified if you open two tabs of objects with the same name. For example, if you open two `actor` tables from different schemas, the schema name is added in the tab name.
+
+* If the data source has a name that is longer than 20 symbols, the name is truncated.
+
+* If you have only one data source, IntelliJ IDEA does not display the data source name in the tab name.
+
+* If a qualified object name has more than 36 symbols, it is truncated.
+
+![Working with tables](https://resources.jetbrains.com/help/img/idea/2026.3/working_with_tables.png)
+
+<a id="create"></a>
+
+## Create
+
+Procedure:
+
+1. In the   Database   tool window ,    expand the data source tree until the nodes of   databases or schemas  .
+
+2. Right-click the      database or schema    node and select `New |   Table` .
+
+3. In the  Create dialog that opens, enter the name of your table in the Name field.
+
+4. Specify table settings (columns, keys, indexes, foreign keys, grants).
+
+5. In the Preview pane, you can view and change the generated SQL code.
+
+6. Click OK to  add your table    .
+
+> **Note:**
+> The available fields and options depend on the DBMS. For further details, refer to the official documentation for your DBMS.
+
+![Create a new table](https://resources.jetbrains.com/help/img/idea/2026.3/db_create_new_table.png)
+
+<a id="delete"></a>
+
+## Delete
+
+Procedure:
+
+1. Right-click a table and select `Object Actions | Drop…`. Alternatively, press [Delete shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorDelete").
+
+2. Click OK to    save your changes and close the dialog  .
+
+For more information about the dialog options, refer to [Confirm Drop dialog](https://www.jetbrains.com/help/idea/confirm-drop-dialog.html.md).
+
+![Drop a table](https://resources.jetbrains.com/help/img/idea/2026.3/db_confirm_drop_dialog.png)
+
+> **Tip:**
+> Use the Qualify objects with schema names option if you want to compose the `DROP` statement and use it later. If you plan to execute the `DROP` statement right away, ignore this option as the table has already been identified.
+
+<a id="modify"></a>
+
+## Modify
+
+<a id="modify-a-table"></a>
+
+Procedure: Modify a table
+
+Starting with IntelliJ IDEA 2022.1, you can change database-specific parameters of a table. The IDE generates fields for the Modify dialog automatically according to the properties received during the introspection. For example, by using this dialog in PostgreSQL, you can add and edit column check constraints.
+
+1. In the   Database   tool window ,  right-click a table and select Modify Table.
+
+2. In the Modify dialog, specify object settings that you need.
+
+> **Note:**
+> Column settings depend on the database vendor. For example, the Auto Increment checkbox is only available for SQLite, MySQL, and other vendors that allow it for a primary key column of an integer data type.
+
+3. Click OK to   save your changes   .
+
+![Modify a table](https://resources.jetbrains.com/help/img/idea/2026.3/db_modify_table.png)
+
+<a id="inspect_same_family_objects_in_a_table"></a>
+
+Procedure: Inspect same family objects in a table
+
+1. In the   Database   tool window ,  right-click a table and select Modify Table.
+
+2. In the Modify dialog, double-click the family node.
+
+![Table with similar database objects in a family node of a Modify dialog](https://resources.jetbrains.com/help/img/idea/2026.3/similar_objects_table_in_family_nodes.png)
+
+<a id="making_table_readonly"></a>
+
+Procedure: Enable read-only mode for a table
+
+To protect a table from accidental modifications in the data editor, you can make the table read-only.
+
+* To enable read-only mode, click the Click to toggle the read-only attribute icon (![The Click to toggle the read-only attribute icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.locked.svg)) in the lower-right corner of the editor.
+
+To turn off read-only mode, click the Click to toggle the read-only attribute icon again.
+
+![Enable the read-only mode for a table](https://resources.jetbrains.com/help/img/idea/2026.3/db_enable_read_only_mode_for_table.png)
+
+> **Note:**
+> Tables with the read-only status in the data editor can still be modified when using the query consoles or in the   Database   tool window .
+
+<a id="productivity-tips-modify-table"></a>
+
+### Productivity tips
+
+<a id="modify-a-table-from-the-data-editor"></a>
+
+Procedure: Modify a table from the data editor
+
+You can modify a table while you edit table data.
+
+1. Double-click a table to open it in the data editor.
+
+2. Press [Change Signature… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ChangeSignature").
+
+3. Modify data and click OK.
+
+4. Press [Refresh shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Refresh") to reload the page.
+
+<a id="copy"></a>
+
+## Copy
+
+You can duplicate the table data in the current schema or copy it to another schema or data source.
+
+<a id="copy_table_data"></a>
+
+Procedure: Copy table data
+
+* Drag a table to the node in which you want to create a copy. In the Import <table_name> Table dialog, ensure that mappings are correct and click Import.
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/create_table_copy_by_dragging.mp4)
+
+* Right-click a table and select `Import/Export | Copy Table to…` ([Copy… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "CopyElement")). In the Import <table_name> Table dialog, select the schema in which you want to create a copy, ensure that mappings are correct, and click Import.
+
+![Create a table copy using context menu](https://resources.jetbrains.com/help/img/idea/2026.3/create_table_copy_context_menu.png)
+
+* In the [data editor](https://www.jetbrains.com/help/idea/data-editor-and-viewer.html.md), click the Copy to Database… icon (![Copy to Database](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.upload.svg)) and select a schema to which you want to copy the table.
+
+Check [the video at
+youtube.com](https://www.youtube.com/watch?v=U5SOD-eeK50&t=1374s) to see the live example.
+
+![Create a table copy using data editor toolbar](https://resources.jetbrains.com/help/img/idea/2026.3/db_create_table_copy_toolbar_copy_to_database.png)
+
+<a id="copy_table_structure"></a>
+
+Procedure: Copy table structure
+
+* You can copy the table structure using SQL Generator. To do that, in the   Database   tool window  ( `View  | Tool Windows |  Database` ), right-click the table and select `SQL Scripts | SQL Generator…`. Alternatively, press .
+
+For more information about the SQL Generator… controls, refer to [Generate DDL definitions for database objects](https://www.jetbrains.com/help/idea/export-data.html.md#generate-ddl-definitions-for-dat).
+
+![Copy table structure](https://resources.jetbrains.com/help/img/idea/2026.3/copy_table_structure.png)
+
+<a id="quick-documentation"></a>
+
+## Quick documentation
+
+[Quick documentation](https://www.jetbrains.com/help/idea/viewing-reference-information.html.md#inline-quick-documentation)   ([Quick Documentation shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "QuickJavaDoc")) displays information about a table: data source, database, schema, name, auto-generated definition, and table preview. To see the table preview, click Show table preview.
+
+* In the editor: ![Table information in Quick Documentation popup in the editor](https://resources.jetbrains.com/help/img/idea/2026.3/db_quick_doc_table_preview_in_editor.png)
+
+* In Database tool window : ![Table information in Quick Documentation popup in the Database tool window](https://resources.jetbrains.com/help/img/idea/2026.3/quick_doc_table_preview.png)
+
+For PostgreSQL and MySQL databases, table preview also contains information about the table size.
+
+### Reference
+
+[Data editor and viewer](https://www.jetbrains.com/help/idea/data-editor-and-viewer.html.md#reference)  [Create and Modify dialog](https://www.jetbrains.com/help/idea/create-and-modify-dialogs.html.md#table_structure_editor)     [Possible icon combinations for columns](https://www.jetbrains.com/help/idea/database-tool-window.html.md#possible-icon-combinations-for-columns) [Data sources and their elements](https://www.jetbrains.com/help/idea/database-tool-window.html.md#icons-for-data-sources-and-their-elements) [Import Table dialog](https://www.jetbrains.com/help/idea/import-data.html.md#import_dialogs)
+
+### Related
+
+[View data](https://www.jetbrains.com/help/idea/tables-view-data.html.md)
+
+### Tool Windows
+
+[Database tool window](https://www.jetbrains.com/help/idea/database-tool-window.html.md)
+
+### Navigation
+
+### Language and Framework-Specific Guidelines
+
+[Database Tools and SQL](https://www.jetbrains.com/help/idea/relational-databases.html.md)
+

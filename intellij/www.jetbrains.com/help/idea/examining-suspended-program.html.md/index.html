@@ -1,0 +1,609 @@
+# Examine suspended program
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> Debug tool window: `View | Tool Windows | Debug` or [Debug shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateDebugToolWindow")
+
+After the debugger session has [started](https://www.jetbrains.com/help/idea/starting-the-debugger-session.html.md)  , the [Debug](https://www.jetbrains.com/help/idea/debug-tool-window.html.md) tool window appears, and the program runs normally until one of the following happens:
+
+* a [breakpoint](https://www.jetbrains.com/help/idea/using-breakpoints.html.md) is hit
+
+* you manually [pause](https://www.jetbrains.com/help/idea/starting-the-debugger-session.html.md#pause-resume) the program
+
+After that, the program is suspended, allowing you to examine its current state, control its further execution, and test various scenarios at runtime.
+
+<a id="examine-frames"></a>
+
+## Examine frames
+
+The state of the program is represented by frames. When the program is suspended, the current frame stack is displayed on the Frames tab of the Debug tool window.
+
+![Frames tab in the Debug tool window](https://resources.jetbrains.com/help/img/idea/2026.3/debug_examining_frames_tab.png)
+
+A frame corresponds to an active method or function call. It stores the local variables of the called method or function, its arguments, and the code context that enables expression evaluation.
+
+![Frames and threads are selected in the Frames tab](https://resources.jetbrains.com/help/img/idea/2026.3/debug_examining_frames_threads.png)
+
+To better understand the concept of frames, let's look into what happens when a program is run. The execution of the program starts from the `main` method, which in turn calls other methods. Each of these methods may make additional method calls. The set of local variables and parameters for each method call is represented by a frame.
+
+Each time a method is called, a new frame is added to the top of the stack. When the execution of a method is complete, the corresponding frame is removed from the stack (in the last in, first out fashion).
+
+> **Tip:**
+> When you select a frame, the corresponding file will open in a preview tab, which means that it will close when you navigate away from this frame. To open the file in a regular tab, double-click the frame.
+>
+>
+>
+> To change this behavior, click Show Options Menu ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.settings.svg) on the toolbar of the Debug tool window, then select Open Files in Preview Tab.
+
+Examining frames helps you understand why particular parameters were passed to a method  and what the state of the caller was at the time of calling.
+
+<a id="status"></a>
+
+### Thread Statuses
+
+Thread statuses are provided by Java to reflect what is currently happening to the thread:
+
+| Thread status | Description |
+| --- | --- |
+| MONITOR | The thread is waiting on a Java monitor. |
+| NOT_STARTED | The thread has not yet been started. |
+| RUNNING | The thread is active and running. |
+| SLEEPING | The thread is sleeping because `Thread.sleep()` or `JVM_Sleep()` was called.  |
+| UNKNOWN | The thread status is unknown. |
+| WAIT | The thread is waiting after `Object.wait()` or `JVM_MonitorWait()` was called.  |
+| ZOMBIE | The thread has completed execution. |
+
+<a id="threadicons"></a>
+
+### Thread Icons
+
+Icons near each thread indicate the status of the thread:
+
+| Icon | Description |
+| --- | --- |
+|  ![Current thread](https://resources.jetbrains.com/help/img/idea/2026.3/app.debugger.threadCurrent.svg)  | The current thread in suspended state. |
+|  ![Running thread](https://resources.jetbrains.com/help/img/idea/2026.3/app.debugger.threadRunning.svg)  | An active thread. |
+|  ![Thread at breakpoint](https://resources.jetbrains.com/help/img/idea/2026.3/app.debugger.threadAtBreakpoint.svg)  | The thread that has hit the current breakpoint. |
+|  ![Suspended thread](https://resources.jetbrains.com/help/img/idea/2026.3/app.debugger.threadSuspended.svg)  | A suspended thread. Threads are marked as suspended when they were paused by the debugger. |
+|  ![Frozen thread](https://resources.jetbrains.com/help/img/idea/2026.3/app.debugger.threadFrozen.svg)  | A frozen thread. Threads are marked as frozen when they were [manually paused](https://www.jetbrains.com/help/idea/starting-the-debugger-session.html.md#pause-resume).  |
+
+> **Tip:**
+> For capturing threads, virtual threads, and Kotlin coroutines in text format, refer to [Thread dumps](https://www.jetbrains.com/help/idea/thread-dumps.html.md).
+
+By default, IntelliJ IDEA hides the frames that correspond to framework and library calls.
+
+<a id="show-frames-from-libraries"></a>
+
+Procedure: Show frames from libraries
+
+* To reveal the hidden frames, press the Show All Frames toggle button ![show Frames from Libraries button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.filter.svg) located in the top-right corner of the Frames pane.
+
+![Frames pane with 57 collapsed framework calls and Show All Frames button in the top-right corner](https://resources.jetbrains.com/help/img/idea/2026.3/show-frames-ij.png)
+
+Procedure: Configure packages to hide
+
+1. Go to `Settings [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") | Build, Execution, Deployment | Debugger | Stepping`.
+
+2. Specify the packages that you want to hide under `Do not step into classes`.
+
+3. Make sure the `Hide stack frames using stepping filters` is enabled.
+
+<a id="copy-stack-to-clipboard"></a>
+
+Procedure: Copy stack to clipboard
+
+* To copy the call stack for the current thread, right-click anywhere on the  Frames tab and select Copy Stack.
+
+<a id="export-threads"></a>
+
+Procedure: Export threads
+
+If you need to get a report containing the state of each thread and its stack trace, use the Export Threads option. This is useful when you need to share the information about the threads in text format.
+
+1. Right-click anywhere on the Frames pane and select Export Threads from the menu.
+
+![Export Threads menu item](https://resources.jetbrains.com/help/img/idea/2026.3/debug_examining_export_threads_1.png)
+
+2. To save a report as a text file, specify the path to the file in the Export Threads dialog and click Save, or click Copy to copy it to the clipboard.
+
+![Export Preview dialog](https://resources.jetbrains.com/help/img/idea/2026.3/debug_examining_export_threads_2.png)
+
+<a id="variables"></a>
+
+## Examine/update variables
+
+The Threads & Variables  tab shows the list of the variables in the selected [frame/thread](#examine-frames). Examining the variables can help you understand why the program operates in a certain way.
+
+![The Variables tab shows you the variables visible from the current execution point](https://resources.jetbrains.com/help/img/idea/2026.3/debug_examining_variables_panel.png)
+
+> **Tip:**
+> Be mindful of variable scope and lifetime. If a variable is not present on the list, this means the variable is out of scope for the current [frame](#examine-frames) at the current execution point.
+
+The icon on the left of each variable indicates its type.
+
+<a id="variable-types"></a>
+
+### Variable types
+
+| Icon | Description |
+| --- | --- |
+|  ![Static members](https://resources.jetbrains.com/help/img/idea/2026.3/app.nodes.static.svg)  | Static members of the enclosing class |
+|  ![A field](https://resources.jetbrains.com/help/img/idea/2026.3/app.nodes.field.svg)  | Fields of an object (both static and nonstatic) |
+|  ![A field containing a self-reference](https://resources.jetbrains.com/help/img/idea/2026.3/app.debugger.selfreference.svg)  |  Fields containing a self-referencing object (for example, `cause` in `Throwable` before the field gets initialized)  |
+|  ![A final field](https://resources.jetbrains.com/help/img/idea/2026.3/app.nodes.finalMark.svg)  | Final fields |
+|  ![A static field](https://resources.jetbrains.com/help/img/idea/2026.3/app.nodes.staticMark.svg)  | Static fields |
+|  ![A thrown exception](https://resources.jetbrains.com/help/img/idea/2026.3/app.nodes.exceptionClass.svg)  | A thrown exception (only displayed when an [exception breakpoint](https://www.jetbrains.com/help/idea/using-breakpoints.html.md) was hit)  |
+|  ![A method return value](https://resources.jetbrains.com/help/img/idea/2026.3/app.debugger.watchLastReturnValue.svg)  |  A method return value (only displayed when the Show Method Return Values option is enabled, or when the program is suspended at a [method exit breakpoint](https://www.jetbrains.com/help/idea/using-breakpoints.html.md#method-entry-exit))  |
+|  ![A parameter](https://resources.jetbrains.com/help/img/idea/2026.3/app.nodes.parameter.svg)  |  Method parameters   |
+|  ![An enum constant](https://resources.jetbrains.com/help/img/idea/2026.3/app.nodes.enum.svg)  | Enum constants |
+|  ![An array](https://resources.jetbrains.com/help/img/idea/2026.3/app.debugger.db_array.svg)  | Local arrays |
+|  ![A primitive](https://resources.jetbrains.com/help/img/idea/2026.3/app.debugger.db_primitive.svg)   | Local primitive types |
+|  ![A watch](https://resources.jetbrains.com/help/img/idea/2026.3/app.debugger.db_watch.svg)   |  [Watches](#watches) and auto-variables.  |
+|  ![A primitive](https://resources.jetbrains.com/help/img/idea/2026.3/app.debugger.value.svg)   | Local reference variables |
+
+<a id="pin-fields"></a>
+
+Procedure: Pin fields
+
+If an object has numerous fields, you can pin some of them, so that they are always displayed at the top of the list. This priority will apply to all instances of the corresponding class.
+
+* In the Variables pane, click the icon that indicates the variable type.
+
+![Two fields are pinned and have blue flags against them](https://resources.jetbrains.com/help/img/idea/2026.3/debug_pinned_fields.png)
+
+When a field is pinned, a blue flag ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.icons.pinToTop.pinnedItem.svg) replaces the original icon. To unpin the field, click this flag.
+
+<a id="copy-variables"></a>
+
+Procedure: Copy variables
+
+When examining variables, you may need to copy a variable name or value to paste it somewhere else or [compare](#compare) it with another variable.
+
+* To copy the name of a variable, right-click the variable and select Copy Name.
+
+* To copy the value that a variable holds, right-click the variable and select Copy Value [Copy shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "$Copy"). For types other than `String`, the `toString` representation is copied.
+
+<a id="compare"></a>
+
+Procedure: Compare variables with clipboard
+
+To compare a variable value with some other value, use the Compare Value with Clipboard option. This is helpful, for example, when a variable holds a long string, and you need to compare it with another long string.
+
+1. Copy the content you want to compare, for example, from a text file.
+
+2. In the Variables  tab, right-click a variable and select Compare Value with Clipboard.
+
+3. Examine the differences in the Diff Viewer that opens.  For more information about Diff Viewer, refer to [Comparing Files and Folders](https://www.jetbrains.com/help/idea/comparing-files-and-folders.html.md).
+
+![Clipboard vs Selected dialog](https://resources.jetbrains.com/help/img/idea/2026.3/debug_examining_compare_2.png)
+
+<a id="view-in-a-dialog"></a>
+
+Procedure: View variables in a dedicated dialog
+
+IntelliJ IDEA allows you to inspect variables in a dedicated dialog. This is useful when you need to keep track of some variable (or the object whose reference it holds) and at the same time be able to navigate between frames and threads.
+
+* Right-click a variable or a watch and select Inspect.
+
+![Inspect dialog](https://resources.jetbrains.com/help/img/idea/2026.3/debug_examining_inspect_dialog.png)
+
+<a id="setting-variable-values"></a>
+
+Procedure: Set variable values
+
+If you want to test how the program would behave with certain data or change its flow at runtime, you can achieve that by changing the variable values.
+
+1. Select a variable and press [Set Value… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "XDebugger.SetValue"). Alternatively, select Set Value from the context menu.
+
+2. Enter the value for the variable and press [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEnter").
+
+![Enter new value for the variable in the field right next to its name](https://resources.jetbrains.com/help/img/idea/2026.3/debug_examining_update_variables.png)
+
+instance="rm"/>
+
+<a id="navigate-to-source"></a>
+
+Procedure: Navigate to source code
+
+You can navigate to declarations from the Variables pane.
+
+* To navigate to the code where the variable is declared, right-click the variable and select Jump to Source [Jump to Source shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditSource").
+
+![Jump to Source takes you to the place where the variable is declared](https://resources.jetbrains.com/help/img/idea/2026.3/debug_examining_jump_to_source.png)
+
+* To navigate to the class declaration of the variable type, right-click the variable and select Jump to Type Source [Jump To Type Source shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "XDebugger.JumpToTypeSource").
+
+![Jump to Type Source takes you to the place where the type of the variable is defined](https://resources.jetbrains.com/help/img/idea/2026.3/debug_examining_jump_to_type.png)
+
+* To navigate to a method body from a stack trace element, click Navigate near the stack trace element on the Variables pane.
+
+![Clicking Navigate takes you to the code of the corresponding method](https://resources.jetbrains.com/help/img/idea/2026.3/debug_examining_navigate_to_method_from_stack_trace_element.png)
+
+<a id="examine-object-references"></a>
+
+Procedure: Examine incoming references
+
+IntelliJ IDEA provides you with the information on the currently existing objects, which hold a reference to the objects on the Variables tab. The feature also detects indirect references, like those in anonymous classes using outside variables.
+
+* To view the list of referring objects, right-click a variable on the Variables tab and select Show Referring Objects.
+
+![Referring Objects dialog](https://resources.jetbrains.com/help/img/idea/2026.3/debug_examining_referring_objects.png)
+
+The Referring Objects dialog opens, allowing you to inspect the references to the selected object and trace reference chains down to the GC roots.
+
+When you need the summary on all existing objects of some type, you can get it using the [Memory](https://www.jetbrains.com/help/idea/analyze-objects-in-the-jvm-heap.html.md) tab of the Debug tool window.
+
+<a id="collections"></a>
+
+## Browse collections' contents
+
+For arrays and lists, you can get a paginated list of entries along with a structure view for inspecting individual objects.
+
+Procedure:
+
+1. In the Variables view or in the editor, click View near a collection object.
+
+2. For custom sorting or filtering, use the icons in the column headers and the dialog's toolbar.
+
+!['Enable Local Filter' icon in the toolbar](https://resources.jetbrains.com/help/img/idea/2026.3/ij-debug-collections-view-sorting.png)
+
+!['Collection Presentation' dialog showing entries within a list](https://resources.jetbrains.com/help/img/idea/2026.3/ij-debug-view-collections.png)
+
+<a id="evaluating-expressions"></a>
+
+## Evaluate expressions
+
+IntelliJ IDEA lets you evaluate expressions during a debugging session to obtain additional details about the program state or test various execution scenarios at runtime.
+
+> **Note:**
+> When evaluating expressions, be mindful of variable scope and lifetime. All expressions are evaluated in the context of the current execution point.
+
+This feature only works if the program was suspended after hitting a breakpoint(not [paused](https://www.jetbrains.com/help/idea/starting-the-debugger-session.html.md#pause-resume)   ).
+
+If there are breakpoints inside methods called within the expression, they will be ignored.
+
+<a id="evaluate-expression-in-the-code"></a>
+
+### Evaluate a simple expression in the editor
+
+To quickly evaluate an expression, point at it in the editor. Note that method calls cannot be evaluated this way.
+
+Procedure:
+
+1. Point at the expression you want to evaluate. The result of the expression appears in a tooltip.
+
+![Value tooltip](https://resources.jetbrains.com/help/img/idea/2026.3/debug_examining_evaluating_expressions_1.png)
+
+2. To view child elements of the resulting object, click ![the Expand button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg)  or press [Error Description shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowErrorDescription").
+
+![Resulting objects are represented by trees. This helps you view their internal state](https://resources.jetbrains.com/help/img/idea/2026.3/debug_examining_evaluating_expressions_2.png)
+
+If you find value tooltips distracting, you can increase the delay or disable them altogether. To do this,   in the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")) , go to `Build, Execution, Deployment | Debugger | Data Views` and set the Show value tooltip and Value tooltip delay options according to your preference.
+
+<a id="quick-evaluate"></a>
+
+### Evaluate a complex expression in the editor
+
+If you want to evaluate an expression in the code that involves a method call or indicate a specific portion of the expression to evaluate, use the Quick Evaluate Expression option.
+
+Procedure:
+
+* Hold `Alt` and click the expression you want to evaluate.
+
+![Value tooltip appears](https://resources.jetbrains.com/help/img/idea/2026.3/debug_examining_quick_evaluate_2.png)
+
+* Alternatively, select the expression then press [Quick Evaluate Expression shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "QuickEvaluateExpression") or select Evaluate Expression from the floating toolbar that appears.
+
+![Evaluate Expression button in the floating toolbar](https://resources.jetbrains.com/help/img/idea/2026.3/evaluate-expression-floating_dark.png)
+
+> **Tip:**
+> When calling methods, make sure you are aware of their possible side effects (for example, changes to an outside variable), as they may alter the program flow or result.
+>
+>
+>
+>
+>
+>
+> ```JAVA
+> int hasSideEffects() {
+> // returns the number of entries in the list
+> someVariable++;
+> return list.size();
+> }
+> ```
+>
+>
+>
+> In the example, the value of `someVariable` will increment each time this `hasSideEffects()` is evaluated, which may affect the behavior of the program.
+
+You can configure Quick Evaluate Expression to work for a piece of code on just selecting it (without using the menu/shortcut). Use this option carefully, as you can accidentally call methods when it is enabled.
+
+<a id="quick-evaluate-on_selection-steps"></a>
+
+Procedure: Evaluate expressions on selecting code
+
+* Go to `Settings | Build, Execution, Deployment | Debugger | Data Views` and set the Show value tooltip on code selection option.
+
+<a id="evaluate-arbitrary"></a>
+
+### Evaluate arbitrary expressions
+
+Evaluating arbitrary expressions is the most flexible evaluating option. It lets you evaluate any custom code as long as it is in the context of the current frame. Using it, you can evaluate declarations,   method calls,   switch expressions,  anonymous classes,  lambdas,    loops, and so on.
+
+<a id="evaluate-arbitrary-expressions"></a>
+
+Procedure:
+
+1. To evaluate an arbitrary expression, enter it in the Evaluate expression field in the Variables pane and press [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEnter")
+
+![Expression in the Variables tab](https://resources.jetbrains.com/help/img/idea/2026.3/evaluate-in-variables-tab.png)
+
+2. The result is displayed right below. You can also [add the expression to watches](#watches) by clicking ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.debugger.addToWatch.svg) in the right-hand part of the expression field.
+
+![Result of an expression in the Variables tab](https://resources.jetbrains.com/help/img/idea/2026.3/evaluate-in-variables-tab-result.png)
+
+If you want to evaluate long code blocks, you may want to use a dedicated dialog for that:
+
+<a id="evaluate-arbitrary-expression"></a>
+
+Procedure: Evaluate expressions in a dedicated dialog
+
+1. If you want to start with some expression or a variable, which is currently in front of you (for example, in the editor or on the Variables pane), select it.
+
+![Select the expression to start from](https://resources.jetbrains.com/help/img/idea/2026.3/debug_examining_evaluating_arbitrary_1.png)
+
+2. Go to `Run | Debugging Actions | Evaluate Expression` [Evaluate Expression… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EvaluateExpression") or select Evaluate Expression from the context menu. The shortcut may not work on Ubuntu (for correct operation, [adjust the shortcut configuration](https://www.jetbrains.com/help/idea/configuring-keyboard-and-mouse-shortcuts.html.md)).
+
+3. In the Evaluate dialog, modify the selected expression or enter a new one in the Expression field.  Click Expand [Collapse Component shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "CollapseExpandableComponent") to modify a multiline code fragment.
+
+![The expression is entered in the Code Fragment field](https://resources.jetbrains.com/help/img/idea/2026.3/debug_examining_evaluating_arbitrary_2.png)
+
+> **Note:**
+> Keep in mind that any variables declared in the body of the expression go out of scope after the expression has been evaluated.
+
+4. Click Evaluate  ( [Execute Current Statement in Multiline Console shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Console.Execute.Multiline") for multiline mode). The expression result appears in the Result field.
+
+The result of the expression is taken from the return statement. When there is no return statement, the result is taken from the last line of code (it does not even have to be an expression: a single literal works too). When there is no valid line to take the value from, the result is `undefined`. If the specified expression cannot be evaluated, the Result field indicates the reason.
+
+![Expression result is calculated](https://resources.jetbrains.com/help/img/idea/2026.3/debug_examining_evaluating_arbitrary_3.png)
+
+> **Tip:**
+> When calling methods, make sure you are aware of their possible side effects (for example, changes to an outside variable), as they may alter the program flow or result.
+>
+>
+>
+>
+>
+>
+> ```JAVA
+> int hasSideEffects() {
+> // returns the number of entries in the list
+> someVariable++;
+> return list.size();
+> }
+> ```
+>
+>
+>
+> In the example, the value of `someVariable` will increment each time this `hasSideEffects()` is evaluated, which may affect the behavior of the program.
+
+The Evaluate dialog is non-modal, so you can switch the focus back to the editor to copy other variables and expressions. You can also open multiple Evaluate dialogs.
+
+<a id="inline-view"></a>
+
+## View values inline
+
+IntelliJ IDEA shows the values of the variables right next to their usage.
+
+![Variable values are displayed at the lines where they are used](https://resources.jetbrains.com/help/img/idea/2026.3/inline-debugger-1.png)
+
+Once the variable value has changed, the inline view is updated with the new value and changes its color.
+
+![Inline values of the variables change with each step](https://resources.jetbrains.com/help/img/idea/2026.3/inline-debugger-2.png)
+
+If a line contains a reference to an object, you can examine its fields right in the editor. From this popup, you can also [change the variable values](#setting-variable-values)  , create [custom type
+renderers](https://www.jetbrains.com/help/idea/customizing-views.html.md#renderers),  and [add inline watches](#inline-watch).
+
+![Inline debugger hints](https://resources.jetbrains.com/help/img/idea/2026.3/inline_debugger_hints.png)
+
+The inline view is enabled by default. To turn it off,   in the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")) , go to `Build, Execution, Deployment | Debugger | Data Views` and disable the Show values inline option.
+
+<a id="inline-watch"></a>
+
+Procedure: Add an Inline Watch
+
+If you want the result of some expression to appear on a particular line, you can set up an inline [watch](#watches) for that. Inline watches are persistent and remain active after session restart.
+
+1. Click the inline hint referring to the object whose field you want to track.
+
+2. In the popup, select the field and click Add as Inline Watch.
+
+![Adding an inline watch option](https://resources.jetbrains.com/help/img/idea/2026.3/add-inline-watch.png)
+
+3. Fine-tune the watch if needed. You can use any valid Java expression as a watch.
+
+![Setting an inline watch](https://resources.jetbrains.com/help/img/idea/2026.3/inline-watch-expr.png)
+
+Inline watches you set in the editor are also shown under Inline Watches in the   Variables tab of the Debug tool  window.
+
+To remove an inline watch, hover over the watch and click the cross near it.
+
+### DFA-assisted debugging
+
+IntelliJ IDEA also provides hifnts on what is going to happen later in the executed piece of code. This analysis includes exceptions, boolean expression results, and code paths:
+
+![A hint showing the result of a future boolean condition](https://resources.jetbrains.com/help/img/idea/2026.3/debug_dfa.png)
+
+![A hint showing that an exception will be thrown](https://resources.jetbrains.com/help/img/idea/2026.3/debug_dfa_exception.png)
+
+> **Note:**
+> Future conditions/exceptions can only be analyzed for local debugging sessions.
+
+To disable the analysis of further execution, go to `Build, Execution, Deployment | Debugger | Data Views | Java` and clear the Predict condition values and exceptions based on data flow analysis checkbox.
+
+<a id="visualize_json_and_xml"></a>
+
+## Visualize JSON and XML
+
+When you expand an [inline value](#inline-view) or [evaluate a string expression](#evaluating-expressions) that contains JSON or XML, IntelliJ IDEA gives you a structured and formatted view of the data.
+
+This lets you use editor features like [code folding](https://www.jetbrains.com/guide/java/tips/expand-collapse-code/) and [extend or shrink selection](https://www.jetbrains.com/guide/java/tips/extend-selection/) for working with subtrees and convenient navigation in big objects.
+
+Use the tabs in the preview popup to switch between the structured and raw view:
+
+![%alt](https://resources.jetbrains.com/help/img/idea/2026.3/ij-visualize-json.png)
+
+<a id="watches"></a>
+
+## Watches
+
+> **Tip:**
+> If you are looking for information on field watchpoints, refer to the [Breakpoints](https://www.jetbrains.com/help/idea/using-breakpoints.html.md) topic.
+
+If you want to keep track of some variable or the result of a more complex expression, set up a watch for this variable or expression. This is useful when you need to evaluate something that is not regularly displayed on the list of variables.
+
+This feature only works if the program was suspended after hitting a breakpoint(not [paused](https://www.jetbrains.com/help/idea/starting-the-debugger-session.html.md#pause-resume)   ).
+
+> **Tip:**
+> When calling methods, make sure you are aware of their possible side effects (for example, changes to an outside variable), as they may alter the program flow or result.
+>
+>
+>
+>
+>
+>
+> ```JAVA
+> int hasSideEffects() {
+> // returns the number of entries in the list
+> someVariable++;
+> return list.size();
+> }
+> ```
+>
+>
+>
+> In the example, the value of `someVariable` will increment each time this `hasSideEffects()` is evaluated, which may affect the behavior of the program.
+
+Watches are evaluated in the context of the selected frame. Watches cannot be evaluated when they are out of context or when they fail to compile. If this is the case, the watch is marked with the error icon ![Error icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.status.error.svg).
+
+By default, watches are shown together with variables in the Variables pane. To hide/reveal the Watches pane, use the Separate watches option in the Layout Settings![the Restore Layout button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.layout.svg)  menu.
+
+<a id="add-watch"></a>
+
+Procedure: Add a watch
+
+Depending on the expression that you want to track:
+
+* For expressions in the editor – select the expression, then click the Add to Watches icon ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.debugger.addToWatch.svg) on the floating toolbar that appears. Alternatively, drag the expression to the Variables tab.
+
+![Add to Watches button in the floating toolbar](https://resources.jetbrains.com/help/img/idea/2026.3/watch-floating.png)
+
+* For elements in the current context – right-click a variable in the Variables tab and select Add to Watches from the menu.
+
+* For arbitrary expressions – enter the expression in the top part of the Variables tab, then click Add to Watches.
+
+![The expression in the Variables tab](https://resources.jetbrains.com/help/img/idea/2026.3/add-watch-from-variables.png)
+
+If you only want the watch to be shown when an object of a particular type is inspected, you can set up a class-level watch for it.
+
+<a id="add-a-class-level-watch"></a>
+
+Procedure: Add a class-level watch
+
+* Right-click such object in the Variables pane and select New Class Level Watch.
+
+After you have added a variable/expression to Watches, it stays there and is evaluated for each [step](https://www.jetbrains.com/help/idea/stepping-through-the-program.html.md), providing you with the result in the current context.
+
+![The expression result in the Variables tab](https://resources.jetbrains.com/help/img/idea/2026.3/add-watch-from-variables-2.png)
+
+<a id="edit-watch"></a>
+
+Procedure: Edit a watch
+
+* Right-click the desired watch and select Edit.
+
+<a id="delete-watch"></a>
+
+Procedure: Delete a watch
+
+* To remove a single watch, right-click it and select Remove Watch. Alternatively, select the watch and press [Delete shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorDelete").
+
+* To remove all watches, right-click anywhere on the Variables/
+
+Watches pane and select Remove All Watches.
+
+Watches allow for the same actions as variables do. For example, you can [view them in a dedicated dialog](#view-in-a-dialog) or use them to [navigate to the source code](#navigate-to-source).
+
+Watches are a part of your project. This means you can stop and rerun the debugging session without risk of losing them.
+
+<a id="pause-resume-watches"></a>
+
+Procedure: Pause and resume watches
+
+Sometimes, a watch may rely on local context or involve heavy computations, making its evaluation impractical for some steps. In such cases, you can pause the watch and evaluate it on demand.
+
+* To pause a watch, right-click it and select Pause Watch.
+
+* To resume a watch, right-click it and select Resume Watch.
+
+* To perform a one-time evaluation of a paused watch, click Evaluate near the watch.
+
+<a id="use-labels"></a>
+
+## Labels
+
+During debugging, it is sometimes useful to mark some instance so that it is easily identifiable in any context. For this, you can add labels. Once attached, a label accompanies the object for its entire lifetime.
+
+![A labeled instance on the Variables tab](https://resources.jetbrains.com/help/img/idea/2026.3/debug_examining_labels_1.png)
+
+This is especially helpful where conditions or expressions are used – you can refer to that object by label instead of searching for the reference to this object.
+
+![Using a labeled object in comparison (Evaluate dialog)](https://resources.jetbrains.com/help/img/idea/2026.3/debug_examining_labels_2.png)
+
+If you want to keep track of an instance regardless of the context, create a watch for this label. With this type of watch, the object is always at hand irrespective of the current frame and thread.
+
+<a id="add-labels"></a>
+
+Procedure: Add label
+
+1. On the Variables tab, right-click a variable or a watch which is currently referring to the object you want to track. From the menu, select Mark Object [Toggle Bookmark shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ToggleBookmark").
+
+2. Enter the name for the label. Optionally, you can select the display color. For this, click ![Click to select color](https://resources.jetbrains.com/help/img/idea/2026.3/app.general.ellipsis.svg) and select the color. After you have finished with configuration, click OK.
+
+![Configure label name and color in the Select Object Label dialog](https://resources.jetbrains.com/help/img/idea/2026.3/debug_examining_add_label_1.png)
+
+<a id="remove-labels"></a>
+
+Procedure: Remove label
+
+* Right-click the label that you want to remove and select Unmark Object [Toggle Bookmark shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ToggleBookmark") from the menu.
+
+## Execution point
+
+<a id="find-execution-point"></a>
+
+### Return to the current execution point
+
+Examining the program state involves navigating in code, and you often need to return to the place where your program is suspended.
+
+<a id="find-execution-point_steps"></a>
+
+Procedure:
+
+Do one of the following:
+
+* In the main menu, go to `Run | Debugging Actions | Show Execution Point`.
+
+* Press [Show Execution Point shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowExecutionPoint").
+
+* Click ![The More button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.moreVertical.svg) on the stepping toolbar of the Debug tool window and select ![The Show Execution Point button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.showCurrentFrame.svg) Show Execution Point from the context menu that opens.
+
+![Blue line indicating the current execution point](https://resources.jetbrains.com/help/img/idea/2026.3/debug_examining_execution_point.png)
+
+## See also
+
+### Procedures
+
+[Debug code](https://www.jetbrains.com/help/idea/debugging-code.html.md)  [Debug tool window](https://www.jetbrains.com/help/idea/debug-tool-window.html.md)  [Start the debugger session](https://www.jetbrains.com/help/idea/starting-the-debugger-session.html.md)
+

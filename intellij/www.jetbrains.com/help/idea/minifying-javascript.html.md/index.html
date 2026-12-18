@@ -1,0 +1,123 @@
+# Minifying JavaScript
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> Available in IntelliJ IDEA with the Ultimate subscription: [download](https://www.jetbrains.com/idea/download/) to try or [explore the features](https://www.jetbrains.com/products/compare/?product=idea&product=idea-ult).
+>
+>
+>
+>
+>
+> Required plugins:
+>
+>
+>
+> `JavaScript and TypeScript` -    the plugin is bundled with IntelliJ IDEA and enabled by default.
+>
+>
+>
+> `File Watchers` -    install the plugin on the Settings | Plugins page.     The plugin is available only in IntelliJ IDEA with the Ultimate subscription.
+
+Minification or compression means removing all unnecessary characters, such as spaces, new lines, comments, without changing the functionality of the source code.   During development and debugging, these characters make code easier to read. At the production stage, they only increase the size of code to be transferred.
+
+Most often compression is done as a step in your build process, with build tools like [webpack](https://webpack.js.org/guides/production/#minification). If you're not using build tools, you can use a stand-alone tool, such as [terser](https://terser.org/).
+
+To minify your code automatically, you need to install a minification tool and configure a [File Watcher](https://www.jetbrains.com/help/idea/using-file-watchers.html.md#ws_creating_file_watchers) which will track changes to your files and run the minification tool.
+
+By default, minification starts as soon as a JavaScript file in the File Watcher's scope is changed and saved. You can specify other [events that invoke the tool](https://www.jetbrains.com/help/idea/using-file-watchers.html.md#launchFileWatcher). Learn more from [File Watchers](https://www.jetbrains.com/help/idea/using-file-watchers.html.md).
+
+The generated minified code is stored in a separate file with the name of the source JavaScript file and the extension `min.js`. The location of this generated file is defined in the Output paths to refresh field of the [New Watcher dialog](https://www.jetbrains.com/help/idea/new-watcher-dialog.html.md). However, in the Project Tree, the file with the minified code is shown under the source JavaScript file which is displayed as a node. To change this default presentation, [configure file nesting](https://www.jetbrains.com/help/idea/file-nesting-dialog.html.md) in the   Project tool window  ([ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow")) .
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/ws_js_minification_apply_file_watcher.mp4)
+
+The example below shows how you can use terser to minify your JavaScript code right from IntelliJ IDEA.
+
+> **Note:**
+> The example only illustrates the workflow. You can install another minification tool and configure it following the suggested steps.
+
+<a id="ws_js_minify_example_terser"></a>
+
+## Example: Compressing JavaScript with terser
+
+To compress your code automatically, you need to install terser and configure a [UglifyJS File Watcher](#ws_minifying_js_create_file_watcher) which will track changes to your files and run the tool.
+
+By default, minification starts as soon as a JavaScript file in the File Watcher's scope is changed and saved. You can specify other [events that invoke terser](https://www.jetbrains.com/help/idea/using-file-watchers.html.md#launchFileWatcher). Learn more from [File Watchers](https://www.jetbrains.com/help/idea/using-file-watchers.html.md).
+
+The generated minified code is stored in a separate file with the name of the source JavaScript file and the extension `min.js`. The location of this generated file is defined in the Output paths to refresh field of the [New Watcher dialog](https://www.jetbrains.com/help/idea/new-watcher-dialog.html.md). However, in the Project Tree, the file with the minified code is shown under the source JavaScript file which is displayed as a node. To change this default presentation, [configure file nesting](https://www.jetbrains.com/help/idea/file-nesting-dialog.html.md) in the   Project tool window  ([ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow")) .
+
+<a id="ws_minifying_js_before_you_start"></a>
+
+Procedure: Before you start
+
+1. Make sure you have [Node.js](http://nodejs.org/)  on your computer.
+
+2. Make sure the  JavaScript and TypeScript bundled plugin is enabled in the settings.   Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Plugins`.  In the search field, type JavaScript and TypeScript. For more information about plugins, refer to [Managing plugins](https://www.jetbrains.com/help/idea/managing-plugins.html.md).
+
+3. Install and enable the File Watchers plugin on the Settings | Plugins page, as described in [Installing plugins from
+JetBrains Marketplace](https://www.jetbrains.com/help/idea/managing-plugins.html.md#install_plugin_from_repo).
+
+<a id="ws_minifying_js_install_tools"></a>
+
+Procedure: Install terser
+
+* In your command-line shell or in the embedded Terminal ([ActivateTerminalToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateTerminalToolWindow")) , type:
+
+`npm install --save-dev terser`
+
+Learn more from the [npmjs official
+website](https://www.npmjs.com/package/terser).
+
+<a id="ws_minifying_js_create_file_watcher"></a>
+
+Procedure: Create a File Watcher
+
+1. In the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")), click File Watchers under Tools. The [File Watchers page](https://www.jetbrains.com/help/idea/settings-tools-file-watchers.html.md) that opens shows the list of already configured File Watchers.
+
+2. Click ![Add button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) or press [New… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "NewElement") and select the UglifyJS predefined template from the list.
+
+![Create UglifyJS (terser) watcher: Click Add and select template](https://resources.jetbrains.com/help/img/idea/2026.3/ws_js_minification_create_uglifyjs_file_watcher_add_watcher.png)
+
+The New Watcher dialog opens.
+
+![Create UglifyJS (terser) watcher: New Watcher dialog with default settings](https://resources.jetbrains.com/help/img/idea/2026.3/ws_js_minification_create_uglifyjs_file_watcher_new_watcher_dialog.png)
+
+3. In the Program field, specify the location of the terser executable file. Type the path manually or click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.general.openDiskHover.svg) and select the file location in the dialog that opens.
+
+4. By default, the Scope field shows Project Files. To avoid minification of already minified files, configure a custom scope with the `file:*js&&!file:*.min.*` pattern, as described in [Define a new
+scope](https://www.jetbrains.com/help/idea/configuring-scopes-and-file-colors.html.md#creating-a-new-custom-scope).
+
+![Type pattern manually](https://resources.jetbrains.com/help/img/idea/2026.3/ws_add_scope_type_pattern.png)
+
+Then select the new scope from the Scopes list.
+
+![Select custom scope](https://resources.jetbrains.com/help/img/idea/2026.3/ws_js_minification_create_uglifyjs_file_watcher_new_watcher_dialog_select_custom_scope.png)
+
+5. Accept the other default File Watcher settings or reconfigure them, if necessary, as described in [File Watchers](https://www.jetbrains.com/help/idea/using-file-watchers.html.md), and click OK. IntelliJ IDEA brings you back to the File Watchers page where the new File Watcher is added to the list:
+
+![Create UglifyJS watcher: New Watcher added to the list](https://resources.jetbrains.com/help/img/idea/2026.3/ws_js_minification_create_uglifyjs_file_watcher_new_watcher_added.png)
+
+6. Make sure the Enabled checkbox is selected.
+
+By default, the File Watcher will be available in the current project. To use it in other projects, select Global from the Level list.
+
+<a id="ws_js_minify_example_terser_run"></a>
+
+Procedure: Run terser
+
+IntelliJ IDEA runs terser automatically when you change a JavaScript file from the [selected scope](#ws_js_minify_example_terser_scope).
+
+## See also
+
+### Procedures
+
+[File Watchers](https://www.jetbrains.com/help/idea/using-file-watchers.html.md)
+
+### External Links
+
+[https://developers.google.com/closure/compiler/](https://developers.google.com/closure/compiler/) [https://terser.org/](https://terser.org/)
+
+### Language and Framework-Specific Guidelines
+
+[JavaScript](https://www.jetbrains.com/help/idea/javascript-specific-guidelines.html.md)
+

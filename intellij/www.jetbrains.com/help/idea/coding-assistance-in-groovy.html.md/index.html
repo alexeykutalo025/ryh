@@ -1,0 +1,240 @@
+# Work with Groovy code in the editor
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> Required plugin: Groovy (bundled)
+
+When you work with Groovy code in the [editor](https://www.jetbrains.com/help/idea/using-code-editor.html.md), IntelliJ IDEA offers you various code completion, [live templates](https://www.jetbrains.com/help/idea/settings-live-templates.html.md), refactoring, inspection, and Groovy intention actions that help you write code faster and easier.
+
+<a id="CodeCompletion"></a>
+
+## Code completion
+
+When you access [Basic Completion](https://www.jetbrains.com/help/idea/auto-completing-code.html.md) by pressing [Basic shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "CodeCompletion"), you get basic suggestions for variables, types, methods, expressions, for a parameter name you get type suggestions and so on. When you call Basic Completion twice, it shows you more results.
+
+The [Smart Completion](https://www.jetbrains.com/help/idea/advanced-code-completion.html.md#smart_type_matching_completion) feature is aware of the expected type and data flow, and offers the options relevant to the context. To call Smart Completion, press [Type-Matching shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "SmartTypeCompletion"). When you call Smart Completion twice, it shows you more results, including chains.
+
+![Code completion](https://resources.jetbrains.com/help/img/idea/2026.3/groovy_code_completion_import.animated.gif)
+
+> **Tip:**
+> To overwrite the identifier at the caret, instead of just inserting the suggestion, press [Tab shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorTab"). This is helpful if you're editing part of an identifier, such as a filename.
+
+To let IntelliJ IDEA complete a statement for you, press [Complete Current Statement shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorCompleteStatement").
+
+[Statement Completion](https://www.jetbrains.com/help/idea/advanced-code-completion.html.md#statements_completion) will automatically add the missing parentheses, brackets, braces and the necessary formatting.
+
+The [Postfix Completion](https://www.jetbrains.com/help/idea/postfix-code-completion.html.md) feature lets you transform an already typed expression to another one, based on the postfix you type after a dot.
+
+For more information, refer to [Auto-Completing Code](https://www.jetbrains.com/help/idea/auto-completing-code.html.md).
+
+<a id="RefactoringBasics"></a>
+
+## Refactoring basics
+
+IntelliJ IDEA offers a comprehensive set of automated code refactorings that lead to significant productivity gains when used correctly. Firstly, don't bother selecting anything before you apply a refactoring. IntelliJ IDEA is smart enough to figure out what statement you're going to refactor, and only asks for confirmation if several choices are possible.
+
+> **Tip:**
+> To undo the last refactoring, switch the focus to the [Project tool window](https://www.jetbrains.com/help/idea/project-tool-window.html.md) and press [Undo shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "$Undo").
+
+| Action | Shortcut |
+| --- | --- |
+| Rename |  [Rename… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "RenameElement")  |
+| Extract variable or type |  [Introduce Variable… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "IntroduceVariable")  |
+| Extract field |  [Introduce Field… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "IntroduceField")  |
+| Extract a constant |  [Introduce Constant… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "IntroduceConstant")  |
+| Extract a method |  [Extract Method… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ExtractMethod")  |
+| Extract a parameter |  [Introduce Parameter… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "IntroduceParameter")  |
+| Inline |  [Inline… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Inline")  |
+| Copy |  [Copy… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "CopyElement")  |
+| Move |  [Move… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Move")  |
+| Refactor this |  [Refactor This… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Refactorings.QuickListPopupAction")  |
+
+> **Tip:**
+> A real time-saver is the ability to extract part of a string expression with the help of the Extract refactorings. Just select a string fragment and apply a refactoring to replace all of the selected fragment usages with the introduced constant or variable.
+
+For more information, refer to [Code refactoring](https://www.jetbrains.com/help/idea/refactoring-source-code.html.md) .
+
+<a id="Inspections"></a>
+
+## Groovy inspections
+
+Inspections are built-in static code analysis tools that help you find probable bugs, locate dead code, detect performance issues, and improve the overall code structure.
+
+To check and configure the available Groovy inspections, go to  the Editor | Inspections settings page [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") .
+
+![Groovy inspections settings](https://resources.jetbrains.com/help/img/idea/2026.3/groovy_inspections.png)
+
+Most inspections not only tell you where a problem is, but also provide quick fixes to deal with it right away. Press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions") to choose a quick-fix.
+
+> **Tip:**
+> The editor lets you quickly navigate between the highlighted problems via keyboard shortcuts. Press [Next Highlighted Error shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoNextError") to go to the next problem, and [Previous Highlighted Error shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoPreviousError") to go to the previous one.
+
+Inspections that are too complex to be run on-the-fly are available when you perform code analysis for the entire project. You can do this in one of the following two ways: by selecting `Code | Running Code Cleanup with profile '{0}'…` from the main menu, or by selecting `Code| Analyze Code | Run Inspection by Name…` to run an inspection by its name.
+
+Note that while inspections provide quick-fixes for code that has potential problems, intentions help you apply automatic changes to code that is correct. To get a list of intentions applicable to the code at the caret, press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions").
+
+For more information, refer to [Code inspections](https://www.jetbrains.com/help/idea/code-inspection.html.md).
+
+<a id="groovy_live_templates"></a>
+
+## Groovy live templates
+
+IntelliJ IDEA provides you with various [live templates](https://www.jetbrains.com/help/idea/using-live-templates.html.md) that you can use while working with Groovy code in the editor.
+
+Before you start working with the templates, ensure that you have the [Groovy Live Templates](https://plugins.jetbrains.com/plugin/31544-groovy-live-templates) plugin [installed and enabled](https://www.jetbrains.com/help/idea/managing-plugins.html.md).
+
+You can access the settings to see the list of available templates.
+
+<a id="live_templates_settings"></a>
+
+Procedure: Access the live templates settings
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Editor | Live Templates`.
+
+2. In the list of options, click Groovy node and check the list of provided live templates.
+
+You can check an abbreviation, description, and a code sample for the template.
+
+![Groovy Live Templates Settings](https://resources.jetbrains.com/help/img/idea/2026.3/groovy_live_templates.png)
+
+<a id="groovy_intentions"></a>
+
+## Groovy intentions
+
+To read a short description of any Groovy intention action, check its code example, and disable the ones you do not need, access the Groovy intentions settings.
+
+<a id="access_groovy_intentions"></a>
+
+Procedure:
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Editor | Inspections`.
+
+2. In the list of options, click the Groovy node, locate the intention you need and make the adjustments.
+
+![Groovy Intentions settings](https://resources.jetbrains.com/help/img/idea/2026.3/groovy_intention_settings.png)
+
+3. Alternatively, while in the editor, when you press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions") to select an intention action from the context menu, press the arrow key next to it to select an option to edit its settings or disable the intention.
+
+![Groovy edit intentions settings](https://resources.jetbrains.com/help/img/idea/2026.3/groovy_intention_edit_settings.png)
+
+<a id="Groovy_strings"></a>
+
+Procedure: Strings in Groovy
+
+With the Show intentions [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions") action you can select different intentions for strings such as changing single line into a multiline, add concatenation, convert a literal string into a GString, and so on.
+
+* Convert to multiline: converts a single long line into a multiline. You can break down the line without adding any concatenation. It is helpful for copying and pasting code.
+
+![Convert a strings to a multiline](https://resources.jetbrains.com/help/img/idea/2026.3/groovy_convert_to_multiline.animated.gif)
+
+* Convert into Singleline literal: converts a multiline back into a single long line. In this case, escape sequences `/n` are added. You can continue and select the Break string on /n action to split the line adding the concatenation.
+
+![Convert a                 multiline to a single line](https://resources.jetbrains.com/help/img/idea/2026.3/groovy_convert_to_single_and_break.png)
+
+* Convert to String and Convert to GString: convert a GString into a regular String and vice versa.
+
+![GString to String Conversion](https://resources.jetbrains.com/help/img/idea/2026.3/gstring_to_string.animated.gif)
+
+<a id="declare_explicit"></a>
+
+Procedure: Declare explicit type in Groovy
+
+Among standard declarations, such as creating a field for parameter, or introducing a local variable to a result of expression, IntelliJ IDEA lets you declare an explicit type for the selected variable. Adding explicit declarations, makes code in large projects more readable and sustainable.
+
+* In the editor, press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions") on the selected variable and from the list of intentions, select Declare explicit type. To remove it, use the Remove explicit type action.
+
+![Set and remove explicit type](https://resources.jetbrains.com/help/img/idea/2026.3/set_or_remove_explicit_type.animated.gif)
+
+<a id="explicit_param"></a>
+
+Procedure: Add explicit types to parameters
+
+You can add explicit types for all the parameters in a method declaration for Groovy methods where the types of the parameters are not explicitly defined.
+
+1. In the editor, place the caret at the parameters you need and press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions").
+
+2. From the context menu, select the Add explicit types to parameters.
+
+![add explicit types to parameters](https://resources.jetbrains.com/help/img/idea/2026.3/groovy_add_expl_param.animated.gif)
+
+<a id="convert_at_compile_static"></a>
+
+Procedure: Convert to @CompileStatic
+
+Since Groovy code is compiled dynamically by default, IntelliJ IDEA lets you use the `@CompileStatic` annotation to switch to static compilation whenever this annotation is used.
+
+1. In the editor you can automatically add the @CompileStatic annotation. From the context menu, select `Refactor | Convert to @CompileStatic`.
+
+![Convert to @CompileStatic from context menu](https://resources.jetbrains.com/help/img/idea/2026.3/Convert_at_CompileStatic.animated.gif)
+
+IntelliJ IDEA makes the following adjustments to code:
+
+* The `@CompileDynamic` annotation is added to methods that depend on dynamic language features and which could not be automatically converted.
+
+* An explicit type coercion is added when it’s required.
+
+* An explicit type is added to fields when they can be inferred from field initializers.
+
+* An explicit return type is added to methods.
+
+2. If you added the `@CompileStatic` annotation manually and want to fix the related red code, invoke the Convert to @CompileStatic intention action.
+
+![intention action: convert @CompileStatic](https://resources.jetbrains.com/help/img/idea/2026.3/intention_convert_at_CompileStatic.animated.gif)
+
+<a id="change_anonymous_class"></a>
+
+Procedure: Change an anonymous class into a dynamic instantiation
+
+You can convert an anonymous class into a closure for better readability.
+
+1. In the editor, select a class you want to convert and press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions").
+
+2. From the list of options, select Change to dynamic instantiation.
+
+![Change to dynamic instantiation](https://resources.jetbrains.com/help/img/idea/2026.3/groovy_change_to_dynamic.animated.gif)
+
+<a id="recursive_calls"></a>
+
+## Recursive calls indicator
+
+When you have recursive calls in your Groovy code, IntelliJ IDEA adds ![the Recursive call](https://resources.jetbrains.com/help/img/idea/2026.3/app.gutter.recursiveMethod.svg) in the left gutter as a marker.
+
+![Recursive calls](https://resources.jetbrains.com/help/img/idea/2026.3/recursive_calls_indicator.animated.gif)
+
+<a id="groovy_type_annotations"></a>
+
+## Type annotations
+
+Since IntelliJ IDEA supports the Groovy 3 type annotation [syntax](https://www.oracle.com/technical-resources/articles/java/ma14-architect-annotations.html), the annotations can be placed almost anywhere a type is specified.  It can help you reduce the number of errors within code.
+
+<a id="add_annotation"></a>
+
+Procedure: Add annotation
+
+1. In the editor, place the caret at the type for which you want to create an annotation and specify its name.
+
+2. Press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions") and select Create annotation 'name'.
+
+![NonNull annotation](https://resources.jetbrains.com/help/img/idea/2026.3/groovy_nonNull_annotation.animated.gif)
+
+<a id="ginq"></a>
+
+## Support for GINQ in Groovy 4
+
+IntelliJ IDEA provides syntax highlighting, code completion, and inspections for [Groovy Integrated Queries (GINQ)](https://docs.groovy-lang.org/docs/next/html/documentation/#_ginq_a_k_a_groovy_integrated_query) in the Groovy 4 version.
+
+Check the following code example:
+
+![GINQ in Groovy](https://resources.jetbrains.com/help/img/idea/2026.3/groovy_ginq.animated.gif)
+
+## See also
+
+### Reference
+
+[Groovy](https://www.jetbrains.com/help/idea/groovy.html.md)
+
+### Procedures
+
+[Run, debug, and test Groovy](https://www.jetbrains.com/help/idea/getting-started-with-groovy.html.md)
+

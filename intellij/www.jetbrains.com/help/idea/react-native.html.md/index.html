@@ -1,0 +1,283 @@
+# React Native
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> Available in IntelliJ IDEA with the Ultimate subscription: [download](https://www.jetbrains.com/idea/download/) to try or [explore the features](https://www.jetbrains.com/products/compare/?product=idea&product=idea-ult).
+>
+>
+>
+>
+>
+> Required plugins:
+>
+>
+>
+> `JavaScript and TypeScript`, `JavaScript Debugger`:   the plugins are bundled with IntelliJ IDEA and enabled by default.
+
+With React Native you can develop native mobile applications for iOS and Android using JavaScript and React. It is created by Facebook and used for such well-known apps as Instagram, Airbnb, and now JetBrains’ own [YouTrack mobile](https://blog.jetbrains.com/youtrack/2016/11/introducing-youtrack-mobile/) application. Learn more from the [React Native official website](https://reactnative.dev/).
+
+IntelliJ IDEA helps you create, edit, lint, run, and maintain your React Native applications. IntelliJ IDEA also provides code completion for React and Flow symbols.
+
+<a id="react_native_before_you_start"></a>
+
+## Before you start
+
+<a id="react_native_before_you_start_steps"></a>
+
+Procedure:
+
+1. Make sure you have [Node.js](http://nodejs.org/)  on your computer.
+
+2. Make sure the  JavaScript and TypeScript plugin is enabled in the settings.   Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Plugins`.  In the search field, type JavaScript and TypeScript. For more information about plugins, refer to [Managing plugins](https://www.jetbrains.com/help/idea/managing-plugins.html.md).
+
+3. Make sure the  JavaScript Debugger bundled plugin is enabled in the settings.   Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Plugins`.  In the search field, type JavaScript Debugger. For more information about plugins, refer to [Managing plugins](https://www.jetbrains.com/help/idea/managing-plugins.html.md).
+
+<a id="create_new_react_native_app"></a>
+
+## Creating a new React Native application
+
+The recommended way to create a React Native application in IntelliJ IDEA is to use a dedicated project generator, for example, the [React Native CLI](https://reactnative.dev/docs/getting-started).
+
+<a id="creating_react_native_app_with_generator"></a>
+
+Procedure:
+
+1. Select `File | New | Project` from the main menu or click `New | Project` on the IntelliJ IDEA Home screen.
+
+2. In the New Project dialog, select React in the left-hand pane.
+
+3. In the right-hand part of the wizard, specify the project name and the folder to create it in.
+
+4. In the Project type area, select React Native.
+
+In the Node runtime field, specify the Node.js runtime to use. Select a configured runtime from the list or choose Add to configure a new one.
+
+From the React Native list, select npx --package react-native-cli react-native.
+
+Alternatively, for npm version 5.1 and earlier, install the `react-native-cli` package yourself by running `npm install -g react-native-cli` in the Terminal [ActivateTerminalToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateTerminalToolWindow"). When creating an application, select the folder where the `react-native-cli` package is stored.
+
+5. When you click Create, IntelliJ IDEA generates a React Native-specific project with all the required configuration files, downloads the dependencies, and creates a run configuration of the type React Native with default settings..
+
+6. Install other tools to get started with React Native, for example, an [iOS simulator](#ws_react_native_prepare_ios_simulator). The list of these tools depends on your operating system and the mobile platform you are going to target your application at. See [React Native Getting
+Started guide](https://reactnative.dev/docs/getting-started) for detailed installation instructions.
+
+<a id="ws_react_native_create_app_expo"></a>
+
+### Create a React Native application that uses Expo
+
+With IntelliJ IDEA, you can also develop full-stack React Native applications with the [Expo framework](https://expo.dev/).
+
+> **Warning:**
+> Debugging applications that use Expo is not supported yet.
+
+<a id="ws_react_native_create_app_expo_steps"></a>
+
+Procedure:
+
+1. Open your command-line shell or  the embedded Terminal ([ActivateTerminalToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateTerminalToolWindow")) .
+
+2. Switch to the parent folder where you want to create your application. To do that, type:
+
+```SHELL
+cd <parent_folder>
+```
+
+3. To start generating an application, type:
+
+```SHELL
+npx create-expo-app@latest <application name>
+```
+
+4. Answer the questions of the wizard. For example, accept the suggestion to install the `create-expo -app` package or select the [version of
+the Expo SDK](https://docs.expo.dev/versions/latest/) to use.
+
+![Create Expo app](https://resources.jetbrains.com/help/img/idea/2026.3/ws_react_native_create_app_expo.png)
+
+<a id="starting_with_existing_react_native_application"></a>
+
+## Starting with an existing React Native application
+
+To continue developing an existing React Native application, open it in IntelliJ IDEA and download the required dependencies.
+
+<a id="open_app_sources_that_are_on_your_machine_steps"></a>
+
+Procedure: Open the application sources that are already on your machine
+
+* Click Open on the  IntelliJ IDEA Home screen or select `File | Open`   from the main menu. In the dialog that opens, select the folder where your sources are stored.
+
+<a id="create_project_check_out_from_vcs"></a>
+
+Procedure: Check out the application sources from your version control
+
+1. Click Clone Repository on the  IntelliJ IDEA Home screen.
+
+Alternatively, select  `File | New | Get from Version Control` or  `Git | Clone…` or `VCS | Get from Version Control` from the main menu.
+
+Instead of Git in the main menu, you may see any other Version Control System that is associated with your project. For example, Mercurial or Perforce.
+
+2. In the dialog that opens, select your version control system from the list and specify the repository to check out the application sources from. For more information, refer to [Check out a
+project (clone)](https://www.jetbrains.com/help/idea/manage-projects-hosted-on-github.html.md#clone-from-GitHub).
+
+<a id="ws_start_existing_app_download_dependencies"></a>
+
+Procedure: Download the dependencies
+
+* Click Run 'npm install' or Run 'yarn install' in the popup:
+
+![Open an application and download the dependencies](https://resources.jetbrains.com/help/img/idea/2026.3/react_native_npm_yarn_package_run_npm_install.png)
+
+You can use [npm](https://docs.npmjs.com/), [Yarn 1](https://classic.yarnpkg.com/lang/en/), or [Yarn 2](https://yarnpkg.com/), refer to [npm and Yarn](https://www.jetbrains.com/help/idea/installing-and-removing-external-software-using-node-package-manager.html.md) for details.
+
+* Alternatively, select Run 'npm install' or Run 'yarn install' from the context menu of `package.json` in the editor or in the   Project tool window  ([ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow")) .
+
+Procedure: Exclude the android and iOS folders from the project
+
+1. In the   Project tool window  ([ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow")) , select the android or the iOS folder.
+
+2. From the context menu of the selection, choose Mark Directory As, and then choose Excluded.
+
+![Mark IOS folder as excluded](https://resources.jetbrains.com/help/img/idea/2026.3/ws_react_native_mark_as_excluded.png)
+
+Install other tools to get started with React Native, for example, an [iOS simulator](#ws_react_native_prepare_ios_simulator). The list of these tools depends on your operating system and the mobile platform you are going to target your application at. See [React Native Getting
+Started guide](https://reactnative.dev/docs/getting-started) for detailed installation instructions.
+
+<a id="starting_with_existing_react_native_app_project_security"></a>
+
+### Project security
+
+When you open a project that was created outside IntelliJ IDEA and was imported into it, IntelliJ IDEA displays a dialog where you can decide how to handle this project with unfamiliar source code.
+
+Select one of the following options:
+
+* Preview in Safe Mode: in this case, IntelliJ IDEA opens the project in a preview mode. It means that you can browse the project's sources but you cannot run tasks and script or run your project. IntelliJ IDEA displays a notification on top of the editor area, and you can click the Trust project… link and load your project at any time.
+
+* Trust Project: in this case, IntelliJ IDEA opens and loads a project. That means the project is initialized, project's plugins are resolved, dependencies are added, and all IntelliJ IDEA features are available.
+
+* Don't Open: in this case, IntelliJ IDEA doesn't open the project.
+
+Learn more from [Project security](https://www.jetbrains.com/help/idea/project-security.html.md).
+
+> **Tip:**
+> Projects created from the IntelliJ IDEA Home screen or via `File | New | Project`  are automatically considered trusted.
+
+<a id="react_native_coding_assistance"></a>
+
+## Coding assistance
+
+IntelliJ IDEA provides code completion for React APIs and [JSX](https://reactjs.org/docs/introducing-jsx.html) in JavaScript code. Code completion works for React methods, React-specific attributes, HTML tags and component names, [React events](https://facebook.github.io/react/docs/events.html#supported-events), component properties, and so on. See [React: Completing Code](https://www.jetbrains.com/help/idea/react.html.md#react_code_completion) for more information.
+
+Code completion for React Native StyleSheet properties is also available:
+
+![Completion for React Native StyleSheet properties](https://resources.jetbrains.com/help/img/idea/2026.3/ws_react_native_style_sheet_properties_completion.png)
+
+If you are using Flow in your project, IntelliJ IDEA can highlight the errors from this type checker in the editor. For more information, refer to [Configuring Flow in IntelliJ IDEA](https://www.jetbrains.com/help/idea/using-the-flow-type-checker.html.md#ws_js_configure_flow) and [Using Flow in WebStorm](https://blog.jetbrains.com/webstorm/2016/11/using-flow-in-webstorm/).
+
+<a id="ws_react_native_run"></a>
+
+## Running a React Native application
+
+You can run your application on a physical device or on a simulator. Before you launch your application, make sure that the simulator is already running or, if you are using a physical device, it is already connected to your computer.
+
+IntelliJ IDEA makes running React Native applications flexible. For example, if you are starting your application for the first time, you can choose to run the React Native bundler, build the application, and open it on the simulator - all that as part of a running session. You can also skip launching the bundler if it is already running or refuse building the application if you have not made any changes to its native code since the previous run.
+
+<a id="ws_react_native_create_run_config"></a>
+
+### Create a React Native run configuration
+
+![React Native Run Configuration](https://resources.jetbrains.com/help/img/idea/2026.3/ws_react_native_debug_config_build_and_launch_before_launch_task.png)
+
+<a id="ws_react_native_create_run_config_steps"></a>
+
+Procedure:
+
+1. Select Edit Configurations from the Run/Debug Configurations widget on the toolbar, click the Add New Configuration button (![the Add New Configuration button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg)) and select React Native from the list to open the configuration settings.
+
+![Start creating a run/debug configuration](https://resources.jetbrains.com/help/img/idea/2026.3/createRunDebugConfig_Start.animated.gif)
+
+2. Choose whether you want IntelliJ IDEA to build and launch the application for you:
+
+* Select the Build and launch checkbox if you are launching your application for the first time or if you have updated its native code since the last run.
+
+* Clear this checkbox if you haven't made any changes to the native code of your application since the last build.
+
+3. If you selected the Build and launch checkbox, choose the target platform, Android or iOS.
+
+Depending on your choice, IntelliJ IDEA will run the bundler with `react-native run-ios` or with `react-native run-android`.
+
+* To emulate the Android platform, use an Android virtual device.
+
+* To emulate the iOS platform, you need to install the ios-sim command-line tool globally. You can do it through the Node Package Manager (npm) , refer to [npm, pnpm, and Yarn](https://www.jetbrains.com/help/idea/installing-and-removing-external-software-using-node-package-manager.html.md), or by running the `sudo npm install ios-sim -g` command, depending on your operating system.
+
+Learn more from the [React Native official
+website](https://reactnative.dev/docs/environment-setup).
+
+Optionally, in the Arguments field,  type the arguments to be passed to React Native, for example, specify the simulator type through the `‑‑simulator` flag: `‑‑simulator="iPhone 4s"`.
+
+4. Specify the browser to use.
+
+5. In the Bundler host field, specify the host where the React Native bundler runs, the default value is localhost.
+
+6. In the Bundler port field, specify the port on which the React Native bundler runs, by default `8081` is chosen, learn more from the [React Native official website](https://reactnative.dev/docs/troubleshooting#port-already-in-use).
+
+7. Specify the Node.js runtime to use.
+
+If you choose the Project alias, IntelliJ IDEA will automatically use the project default interpreter from the Node runtime field on the [JavaScript Runtime](https://www.jetbrains.com/help/idea/javascript-runtime.html.md) page . In most cases, IntelliJ IDEA detects the project default runtime and fills in the field itself.
+
+You can also choose another configured local or remote interpreter or click ![the Browse button](https://resources.jetbrains.com/help/img/idea/2026.3/app.general.ellipsis.svg) and configure a new one.
+
+8. Specify the path to `react-native-cli` and the [working directory](http://en.wikipedia.org/wiki/Working_directory) of the application. Optionally, type the environment variables for `react-native run-android` or `react-native run-ios`.
+
+9. By default, IntelliJ IDEA starts the React Native bundler automatically when you invoke the run configuration.
+
+If you have already started the bundler from outside IntelliJ IDEA, for example, from the command line, you can re-use it without stopping and restarting. In such cases, select your bundler in the Before Launch area and click ![Remove](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.remove.svg).
+
+![Remove bundler from Before Launch](https://resources.jetbrains.com/help/img/idea/2026.3/ws_react_native_create_run_config_remove_bundler_from_before_launch_task.png)
+
+For more information about the settings that are common for all run configurations, see  [Run/debug configurations](https://www.jetbrains.com/help/idea/run-debug-configuration.html.md).
+
+<a id="ws_react_native_prepare_device"></a>
+
+### Prepare a device or a simulator
+
+If you are using an Android device, you need to prepare it every time you start working with an application.
+
+An iOS simulator has to be installed only once, after that IntelliJ IDEA starts it automatically with `react-native run-ios`.
+
+<a id="ws_react_native_prepare_device_steps"></a>
+
+Procedure:
+
+* To prepare an Android device, launch an [Android virtual device](https://reactnative.dev/docs/environment-setup) or connect to a physical Android device via USB.
+
+Learn more from the [React Native
+official website](https://reactnative.dev/docs/running-on-device#running-your-app-on-android-devices).
+
+* To prepare an iOS simulator,    open your command-line shell or  the embedded Terminal ([ActivateTerminalToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateTerminalToolWindow"))  and type:
+
+`npm install --global ios-sim`
+
+<a id="ws_react_native_run_app"></a>
+
+### Run an application
+
+From the Run/Debug Configurations widget list on the toolbar, select the newly created React Native configuration and click ![the Run button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.run.svg) next to it.  IntelliJ IDEA opens the Run tool window and first starts the React Native bundler in a new React Native tab.
+
+After that, the `react-native run-ios` or `react-native run-android` command is executed, depending on the selected target platform. If the build is successful, the simulator shows your application:
+
+![React Native packager is running](https://resources.jetbrains.com/help/img/idea/2026.3/ws_react_native_packager_running.png)
+
+## See also
+
+### Language and Framework-Specific Guidelines
+
+[React](https://www.jetbrains.com/help/idea/react.html.md) [JavaScript](https://www.jetbrains.com/help/idea/javascript-specific-guidelines.html.md) [TypeScript](https://www.jetbrains.com/help/idea/typescript-support.html.md) [Configure JavaScript libraries](https://www.jetbrains.com/help/idea/configuring-javascript-libraries.html.md)
+
+### Reference
+
+[JavaScript](https://www.jetbrains.com/help/idea/settings-languages-javascript.html.md)
+
+### External Links
+
+[Working with React in WebStorm: Coding Assistance](http://blog.jetbrains.com/webstorm/2015/10/working-with-reactjs-in-webstorm-coding-assistance/)
+

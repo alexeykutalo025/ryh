@@ -1,0 +1,411 @@
+# Code coverage
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> Manage suites: `Run | Manage Coverage Reports` [Manage Coverage Reports… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "SwitchCoverage")
+>
+>
+>
+> Coverage settings: `Settings [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") | Build, Execution, Deployment | Coverage`
+
+Code coverage in IntelliJ IDEA lets you analyze which lines of code were executed during a particular run. It helps determine the share of code covered by tests and identify areas that lack sufficient test coverage.
+
+Procedure: Enable the Code Coverage for Java plugin
+
+This functionality relies on the  Code Coverage for Java plugin, which  is bundled and enabled in IntelliJ IDEA   by default. If the relevant features are not available, make sure that you did not disable the plugin.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Plugins`.
+
+2. Find the Code Coverage for Java plugin and click Enable.
+
+<a id="run_with_coverage"></a>
+
+## Run with coverage
+
+To analyze code coverage in your project, you need to run your application in the dedicated Run with Coverage mode.
+
+By default, IntelliJ IDEA collects the coverage data with [JaCoCo](https://www.jacoco.org/jacoco/), which is commonly used in build tools and CI servers. This helps make the coverage results in the IDE consistent with coverage reports that many build processes produce.
+
+> **Tip:**
+> In addition to JaCoCo, IntelliJ IDEA also provides its own coverage runner. It collects data about how many times each line and each conditional branch ran, lets you exclude specific annotations from coverage analysis, and supports [per-test coverage results](#track_coverage_per_test). You can change the coverage runner in the [project coverage settings](#project_settings).
+
+<a id="running-with-coverage"></a>
+
+Procedure:
+
+The entry points for running coverage analysis are the same as you would normally use to [run an application](https://www.jetbrains.com/help/idea/running-applications.html.md):
+
+* For main method definitions, click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.execute.svg) Run in the editor gutter, then select Run with Coverage
+
+![A popup appears on clicking the gutter Run icon](https://resources.jetbrains.com/help/img/idea/2026.3/run-coverage-from-gutter-ij.png)
+
+* For [run configurations](https://www.jetbrains.com/help/idea/run-debug-configuration.html.md), click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.more.svg) More Actions in the [Run widget](https://www.jetbrains.com/help/idea/new-ui.html.md#window_header), then select Run with Coverage
+
+![A menu appears on clicking More Actions in the Run widget](https://resources.jetbrains.com/help/img/idea/2026.3/run-coverage-from-run-widget-ij.png)
+
+* For Gradle tasks, go to Gradle tool window, right-click the task, and select Run with Coverage
+
+![A menu appears on clicking a task in Gradle tool window](https://resources.jetbrains.com/help/img/idea/2026.3/run-coverage-for-tasks-ij.png)
+
+When you run code with coverage, IntelliJ IDEA launches a run configuration  with a coverage agent attached to it. The agent instruments the bytecode of your classes as they load, records which lines and branches are executed, and saves this data to a file when the run ends. IntelliJ IDEA then reads this file and   [displays the results](#read_the_coverage_data).
+
+<a id="select_coverage_suites"></a>
+
+## Coverage suites
+
+A coverage suite is a collection of code coverage data from a specific run. Each coverage suite stores data from either a single run configuration (if it was [run with coverage](#run_with_coverage)) or from an [imported coverage data file](#add-remove-coverage-suite).
+
+IntelliJ IDEA stores coverage suites in the `coverage` folder of the [IDE system directory](https://www.jetbrains.com/help/idea/directories-used-by-the-ide-to-store-settings-caches-plugins-and-logs.html.md#system-directory):
+
+Windows:
+`%LOCALAPPDATA%\JetBrains\IntelliJIdea2026.3\coverage`
+
+macOS:
+`~/Library/Caches/JetBrains/IntelliJIdea2026.3/coverage`
+
+Linux:
+`~/.cache/JetBrains/IntelliJIdea2026.3/coverage`
+
+IntelliJ IDEA can display results from one or more coverage suites at the same time, and you can select which suites to show. If multiple suites are selected, the IDE displays their merged results: this means that a line is considered covered if it was executed in at least one of the suites.
+
+<a id="select-coverage-suite"></a>
+
+Procedure: Select which coverage suites to display
+
+1. In the main menu, go to `Run | Manage Coverage Reports…` ([Manage Coverage Reports… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "SwitchCoverage")).
+
+2. In the Choose Coverage Suite to Display dialog that opens, select the suites you want to display results from.
+
+* If you want to hide all code coverage results, click No Coverage instead. This deselects all coverage suites and closes the dialog.
+
+![Choose Coverage Suite to Display dialog](https://resources.jetbrains.com/help/img/idea/2026.3/show-coverage-suite-ij.png)
+
+3. Click Show Selected.
+
+IntelliJ IDEA loads the code coverage results  and opens the [Coverage tool window](#coverage-tool-window).
+
+<a id="add-remove-coverage-suite"></a>
+
+Procedure: Add and remove coverage suites
+
+If you want to review code coverage results from a file that was generated outside IntelliJ IDEA (for example, by a build server or another developer), you can add the file as a separate coverage suite. This applies to files generated by [JaCoCo](https://www.jacoco.org/jacoco/) (`.exec` or `.xml`) and the IntelliJ IDEA runner (`.ic`).
+
+> **Tip:**
+> If you want to view results from a JaCoCo `.exec` file, you can double-click that file in the Project tool window. Note that this automatically loads this file as your only active suite and hides the results from other suites.
+
+You can also remove suites from the IDE or completely delete them from disk.
+
+1. In the main menu, go to `Run | Manage Coverage Reports…` ([Manage Coverage Reports… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "SwitchCoverage")).
+
+2. In the Choose Coverage Suite to Display dialog that opens, choose an action from the toolbar:
+
+* To import an external coverage file, click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) Add and browse for the file.
+
+* To remove a coverage suite from the IDE but keep it on disk, select the suite and click ![the Remove button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.remove.svg) Remove.
+
+* To delete a coverage suite from both the IDE and the disk, select the suite and click ![the Delete button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.delete.svg) Delete.
+
+<a id="read_the_coverage_data"></a>
+
+## Read coverage data
+
+IntelliJ IDEA shows coverage results in:
+
+* Coverage tool window
+
+* Project tool window
+
+* Editor
+
+> **Note:**
+> Code coverage is only supported for the code that belongs to your current project.
+
+Code coverage results are displayed in the Coverage tool window, in the Project tool window, and in the editor after you  [launch at least
+one run configuration with coverage](#run_with_coverage).
+
+<a id="coverage-in-windows"></a>
+
+### Project tool window
+
+The Project tool window displays:
+
+* the percentage of the covered classes and lines for directories
+
+* the percentage of the covered methods and lines for classes
+
+![Code coverage results in the Project tool window](https://resources.jetbrains.com/help/img/idea/2026.3/coverage-in-project-tw.png)
+
+<a id="coverage-tool-window"></a>
+
+### Coverage tool window
+
+The report breaks down the project by coverage percentage of classes, methods, lines, and branches.
+
+> **Note:**
+> If a class contains lambdas, anonymous, or inner classes, their coverage will be shown in the containing class coverage
+
+Branch coverage shows the percentage of the executed branches in statements like `if-else` or `switch`. It is available for the JaCoCo runner and for the IntelliJ IDEA runner with the [Branch Coverage](#tracing) option enabled.
+
+![Coverage results in the Coverage tool window](https://resources.jetbrains.com/help/img/idea/2026.3/coverage-tw.png)
+
+The Coverage tool window has the following options:
+
+| Item | Description |
+| --- | --- |
+| ![the Flatten Packages button](https://resources.jetbrains.com/help/img/idea/2026.3/app.objectBrowser.flattenPackages.svg)  | Select whether to show packages hierarchically or flatten the structure to show all of them on the same level. |
+| ![the Navigate with Single Click button](https://resources.jetbrains.com/help/img/idea/2026.3/app.general.autoscrollToSource.svg) | If this option is on, IntelliJ IDEA automatically opens the selected item in the editor. Otherwise, you need to double-click items to open them. |
+| ![the Always Select Opened Element button](https://resources.jetbrains.com/help/img/idea/2026.3/app.general.autoscrollFromSource.svg) | If this option is on, IntelliJ IDEA automatically locates in the tool window the files that you open in the editor. |
+| ![the Generate report button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.export.svg) |  Generate a code coverage report and save it to the specified directory. For more information, refer to [Generate coverage report](#report).  |
+| ![the Import External Coverage Report button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.import.svg) |  Import a coverage suite from disk.  |
+| ![Filters](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.filter.svg) |     Filter coverage results. You can configure the following filters:         * Show Only Modified Classes – only show classes that have been changed in the current feature branch, relative to a protected VCS branch. > **Note:** > This option requires committed changes in a feature branch Select this option to focus on updates that are not yet in the remote VCS branch. Enable if at least one protected remote VCS branch is present.    * Show Only Classes With Uncommitted Changes – only show classes that have not been committed to a VCS. > **Note:** > This option is not shown when Show Only Modified Classes is available    * Hide Fully Covered Classes – only show classes that are not fully covered with tests. Select this option when you want to exclude elements that are typically fully covered or do not have executable lines in them, such as interfaces.     |
+
+<a id="coverage-in-editor"></a>
+
+### Editor
+
+The editor displays the coverage status of individual code lines. The status is indicated by color-coded markers in the gutter:
+
+* Green (![Green highlight indicating full coverage](https://resources.jetbrains.com/help/img/idea/2026.3/go_full_code_coverage.png)): the code line was executed.
+
+* Yellow (![Yellow highlight indicating partial coverage](https://resources.jetbrains.com/help/img/idea/2026.3/go_partial_code_coverage.png)): the code line was executed partially. This happens when the code line contains conditional logic (such as an `if/else` statement, a loop, or a `switch` statement), but only some of its branches were run.
+
+* Red (![Red highlight indicating no coverage](https://resources.jetbrains.com/help/img/idea/2026.3/go_uncovered_code_coverage.png)): the code line was not executed.
+
+To open a popup with coverage statistics for a specific line, click its coverage marker in the gutter. Depending on which coverage runner you used, the popup displays different information:
+
+JaCoCo runner:
+
+![Code coverage popup for a switch statement ran with IntelliJ IDEA runner](https://resources.jetbrains.com/help/img/idea/2026.3/coverage-editor-popup-jacoco-runner.png)
+
+For the JaCoCo runner, the popup can display the following information:
+
+* Fully Covered: the code line was executed. If it contains conditional logic, all possible branches were run.
+
+* Partially Covered: the code line was executed, but only some branches of its conditional logic were run.
+
+* Uncovered: the code line was not executed at all.
+
+* Covered <number>/<number> branches: how many branches of the conditional logic were run vs. the total number of branches.
+
+IntelliJ IDEA runner:
+
+![Code coverage popup for a switch statement ran with IntelliJ IDEA runner](https://resources.jetbrains.com/help/img/idea/2026.3/coverage-editor-popup-intellij-runner.png)
+
+For the IntelliJ IDEA runner, the popup can display the following information:
+
+* Hits: how many times the code line was executed.
+
+* If the line contains conditional logic (such as an `if/else` statement, a ternary operator, or a loop): * true hits: how many times the condition was true. * false hits: how many times the condition was false.
+
+* If the line contains a `switch` statement: * case <value>: how many times a particular case was executed.
+
+Additionally, the popup includes the following icons:
+
+![Up arrow](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.ide.expui.general.up.svg)
+: Previous <Coverage Status>
+:
+:
+:
+: Navigate to the previous coverage marker and open its statistics.
+
+![Down arrow](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.ide.expui.general.down.svg)
+: Next <Coverage Status>
+:
+:
+:
+: Navigate to the next coverage marker and open its statistics.
+
+![Folder icon with a JUnit icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.ide.expui.nodes.testSourceFolder.svg)
+: Show Tests Covering Line
+:
+:
+:
+: Show tests that cover the code line in a separate popup.
+:
+:
+:
+:
+:
+: > **Note:**
+: > This option is only available if the following criteria are met:
+: >
+: >
+: >
+: > * The coverage analysis was run through a [JUnit](https://www.jetbrains.com/help/idea/run-debug-configuration-junit.html.md) or [TestNG](https://www.jetbrains.com/help/idea/run-debug-configuration-testng.html.md) run configuration.
+: >
+: > * When the analysis was run, the [Coverage settings](#project_settings) were set the following way: * Choose coverage runner was set to IntelliJ IDEA. * Track per test coverage was selected.
+: >
+: > * The line was fully or partially covered in the analysis.
+
+![Bytecode icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.ide.expui.fileTypes.javaClass.svg)
+: Show Bytecode
+:
+:
+:
+: Show the bytecode of the current class in a separate tool window.
+
+![Settings icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.ide.expui.general.settings.svg)
+: Edit Coverage Colors
+:
+:
+:
+: Open `Settings | Editor | Color Scheme | General` to [customize
+: the colors](https://www.jetbrains.com/help/idea/configuring-colors-and-fonts.html.md#edit-colors) of coverage markers.
+
+![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.empty.png)
+: Hide coverage
+:
+:
+:
+: Stop displaying coverage results in IntelliJ IDEA.
+
+<a id="hide_coverage_results"></a>
+
+## Hide coverage data
+
+Procedure:
+
+Do one of the following:
+
+* Close the tab with coverage statistics in the Coverage tool window (`View | Tool Windows | Coverage`).
+
+* Click coverage highlighting in the gutter and select Hide coverage.
+
+<a id="report"></a>
+
+## Generate coverage report
+
+<a id="generate-report"></a>
+
+Procedure:
+
+1. Go to `Run | Generate Coverage Report`, or click ![the Generate Coverage Report button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.export.svg) in the Coverage tool window.
+
+> **Note:**
+> This option only becomes available after you run the necessary tests with coverage.
+
+2. In the Generate Coverage Report dialog, specify the directory to store the generated report and optionally select the Open generated HTML in browser checkbox.
+
+<a id="configure_code_coverage"></a>
+
+## Configure code coverage
+
+In IntelliJ IDEA, there are coverage settings that apply to individual run configurations, and those applicable per-project.
+
+<a id="run_configuration_settings"></a>
+
+### Run configuration settings
+
+For each [run configuration](https://www.jetbrains.com/help/idea/run-debug-configuration.html.md), you can specify the scope of the coverage analysis.
+
+<a id="set-up-classes"></a>
+
+Procedure: Configure classes and packages
+
+1. Go to `Run | Edit Configurations` and click the run configuration on the left panel.
+
+2. Click Modify options, then select the following options under Code Coverage:
+
+* Specify classes and packages: select this option to configure classes and packages for which you want to see the coverage information.
+
+* Exclude classes and packages: select this option to configure classes and packages that you want to exclude from coverage.
+
+<a id="project_settings"></a>
+
+### Project settings
+
+> **TL;DR**
+> Path: `Settings [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") | Build, Execution, Deployment | Coverage`
+>
+>
+>
+>
+>
+> [Open in the IDE](jetbrains://tool/settings?name=Build%2C+Execution%2C+Deployment--Coverage&tool=IU)
+
+For projects, you can configure the following options:
+
+|  Show options before applying coverage to the editor  |  Ask whether to make the recently collected coverage suite active every time you run coverage analysis. In this case a dialog will appear, where you can choose to only display the new results, to add them to the existing results, or save them to storage without viewing.  |
+|  Do not apply collected coverage  |  Only save the recently collected coverage suite to storage after you have run coverage analysis. In this case, new coverage data will not be shown unless you explicitly select the corresponding suite in `Run \| Manage Coverage Reports`.  |
+|  Replace active suites with the new one  |  Hide the currently shown coverage suites and use the newly collected one after you have run coverage analysis. In this case, only the results from the most recent coverage run will be shown.  |
+|  Add to the active suites  |  Add the newly collected coverage suite to the list of active suites after you have run coverage analysis. This keeps the existing coverage results and adds the new results on top of it.  |
+|  Activate Coverage View  |  Open the [Coverage tool window](#coverage-tool-window) every time you run coverage analysis.  |
+|  Choose coverage runner  |  Select the coverage runner: IntelliJ IDEA or JaCoCo.  |
+|    Branch coverage     always on for JaCoCo    |  Collect granular coverage data for `if` and `switch` statements' branches.  |
+|    Track per test coverage     only for IntelliJ IDEA runner    |  Lets you trace back to specific tests, during which a line was executed. For details, refer to [Per-test coverage](#track_coverage_per_test).  |
+|    Collect coverage in test folders     only for IntelliJ IDEA runner    |  Collect code coverage statistics for tests. By default, coverage data only shows which lines were covered in source roots. Use this option to enable coverage collection in test roots as well.  |
+|    Exclude annotations     only for IntelliJ IDEA runner    |  Exclude elements marked with the specified annotations from coverage results, for example, Lombok's `@Generated` elements.  |
+
+<a id="color"></a>
+
+Procedure: Change colors of the coverage highlighting
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Editor | Color Scheme  | General`.
+
+2. In the list of components, expand the Line Coverage node and select a type of coverage: for example, Full, Partial or Uncovered.
+
+3. Click the Foreground field to open the Select Color dialog.
+
+4. Select a color, apply the changes, and close the dialog.
+
+![Configure code coverage colors](https://resources.jetbrains.com/help/img/idea/2026.3/coverageColors.png)
+
+<a id="track_coverage_per_test"></a>
+
+## Per-test coverage
+
+> **Note:**
+> This feature is only available for [JUnit](https://www.jetbrains.com/help/idea/junit.html.md) and [TestNG](https://www.jetbrains.com/help/idea/testng.html.md) tests and only for the IntelliJ IDEA coverage runner.
+
+Per-test coverage in IntelliJ IDEA lets you track which lines of code are covered by each test and vice versa.
+
+<a id="enable-per-test-coverage"></a>
+
+Procedure: Enable per-test coverage
+
+You can enable per-test coverage in the [project coverage settings](#project_settings).
+
+1. Open Settings ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")) and go to `Build, Execution, Deployment | Coverage`.
+
+[Open in the IDE](jetbrains://tool/settings?name=Build%2C+Execution%2C+Deployment--Coverage&tool=IU)
+
+2. Set Choose coverage runner to IntelliJ IDEA.
+
+3. Select Track per test coverage.
+
+4. Click Apply and then OK.
+
+<a id="track-tests-per-line"></a>
+
+Procedure: Track tests per line
+
+To navigate to tests covering a specific line:
+
+* Click the coverage highlighting in the editor gutter, then select ![the Show Tests Covering Line](https://resources.jetbrains.com/help/img/idea/2026.3/app.nodes.testSourceFolder.svg) Show Tests Covering Line.
+
+![Show Tests Covering Line button in the popup that appears on clicking the coverage highlighting](https://resources.jetbrains.com/help/img/idea/2026.3/track-tests-per-line.png)
+
+<a id="track-lines-per-test"></a>
+
+Procedure: Track lines per test
+
+To only highlight the lines covered within a specific test:
+
+* In the Cover tool window, select a test and click Show Coverage per Test on the toolbar.
+
+![Show Coverage per Test button on the toolbar](https://resources.jetbrains.com/help/img/idea/2026.3/track-lines-per-test.png)
+
+> **Note:**
+> Show Coverage per Test disables branch coverage. Coverage will be highlighted as full/none.
+
+## See also
+
+### Concepts
+
+[Run/debug configurations](https://www.jetbrains.com/help/idea/run-debug-configuration.html.md)
+
+### External Links
+
+[JaCoCo: Java Code Coverage Library](https://www.eclemma.org/jacoco/)
+

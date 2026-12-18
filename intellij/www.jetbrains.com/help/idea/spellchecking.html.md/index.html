@@ -1,0 +1,225 @@
+# Spellchecking
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> Configure: `Settings | Editor | Natural Languages | Spelling`
+>
+>
+>
+> Inspection: `Settings | Editor | Inspections | Proofreading | Spelling`
+
+IntelliJ IDEA looks for spelling errors in identifier names, string literals, comments, [Markdown files](https://www.jetbrains.com/help/idea/markdown.html.md), and commit messages . For this purpose, IntelliJ IDEA provides a dedicated Spelling inspection which is enabled by default.
+
+> **Tip:**
+> To learn how to manage grammar and style checks, refer to [Grammar](https://www.jetbrains.com/help/idea/grammar.html.md).
+
+![Typo quick-fix](https://resources.jetbrains.com/help/img/idea/2026.3/ij_typo_change_to.png)
+
+<a id="fix-typo"></a>
+
+Procedure: Fix a misspelled word
+
+1. Place the caret at a word highlighted by the  Spelling  inspection.
+
+2. Press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions") or click ![the yellow bulb icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.codeInsight.intentionBulb.svg) to the left of the caret to show the available actions.
+
+3. Select one of the suggested ways to fix the spelling.
+
+In string literals and comments, only the spelling of this particular word at caret changes. For code identifiers, such as variables, functions, classes, and other symbols, the inspection also suggests changing all occurrences via the [Rename](https://www.jetbrains.com/help/idea/rename-refactorings.html.md)    refactoring.
+
+<a id="accept-word"></a>
+
+Procedure: Save a word to the dictionary
+
+If a detected typo is actually a valid word, you can add it to a user-defined dictionary that extends built-in dictionaries.
+
+1. Place the caret at a word highlighted by the  Spelling  inspection.
+
+2. Press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions") or click ![the yellow bulb icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.codeInsight.intentionBulb.svg) to the left of the caret to show the available actions.
+
+3. Select Save to dictionary  to add the word to the user's dictionary and do not report it in the future.
+
+If you have added the word by mistake, press [Undo shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "$Undo") to remove it from the dictionary.
+
+By default, IntelliJ IDEA saves words to the global application-level dictionary. You can choose to save words to the project-level dictionary if the spelling is correct only for this particular project or should be shared with the team working on that project.  For more information, refer to [Select the default dictionary for saving words](#select-default-dictionary).
+
+> **Tip:**
+> Press [Next Highlighted Error shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoNextError") and [Previous Highlighted Error shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoPreviousError") to step through all problems in the current file, including typos.
+
+<a id="spelling_find_all_errors"></a>
+
+Procedure: Find all spelling errors
+
+You can [run](https://www.jetbrains.com/help/idea/running-inspections.html.md#run-one-inspection) the Spelling inspection on your entire project or a set of files.
+
+1. Press [Run Inspection by Name… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "RunInspection") or go to `Code  | Analyze Code | Run Inspection by Name…` in the main menu.
+
+2. In the Enter inspection name popup, find and select the Spelling inspection.
+
+3. In the Run 'Typo' dialog, select the scope in which you want to run the inspection, and other options, such as a file mask filter. Then click OK.
+
+IntelliJ IDEA will run the Spelling inspection on all files in the selected scope and show all found typos in a separate tab of the [Problems tool window](https://www.jetbrains.com/help/idea/problems-tool-window.html.md).
+
+<a id="configure-the-typo-inspection"></a>
+
+Procedure: Configure the Typo inspection
+
+By default, the Spelling inspection checks code identifiers, string literals, and comments in all [scopes](https://www.jetbrains.com/help/idea/configuring-scopes-and-file-colors.html.md).
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Editor | Inspections`.
+
+2. Expand the Proofreading node and click Spelling in the central pane.
+
+3. In the right pane, configure the Spelling inspection:
+
+Severity
+: Specify the [severity level](https://www.jetbrains.com/help/idea/configuring-inspection-severities.html.md) and the [scope](https://www.jetbrains.com/help/idea/configuring-scopes-and-file-colors.html.md) in which to apply this level.
+:
+:
+:
+:
+:
+: For example, if you want typos to stand out more, select Error or Warning to highlight typos similar to syntax errors or warnings in your code.
+
+Options
+: Specify the type of content to check:
+:
+:
+:
+: * Process code: check code identifiers , such as names of classes, fields, and methods.
+:
+: * Process literals: check text inside string literals.
+:
+: * Process comments: check text inside comments.
+
+To disable the Spelling inspection entirely, clear the checkbox next to it.
+
+<a id="suppress-spellchecker"></a>
+
+Procedure: Suppress the Typo inspection
+
+Like with any other inspection, you can suppress the Spelling inspection for specific files and code elements.
+
+1. Place the caret at a word highlighted by the Spelling inspection.
+
+2. Click ![the Intention action button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.codeInsight.intentionBulb.svg) or press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions") to show the available intention actions.
+
+3. On one of the suggested fixes, press the right arrow key or click ![the More Actions menu](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.moreVertical.svg) and select Suppress for class  or another relevant suppress action.
+
+![How to suppress the Typo inspection](https://resources.jetbrains.com/help/img/idea/2026.3/spellchecker_suppress.png)
+
+Depending on the language and code element, this adds a special annotation or comment that tells the editor to suppress the relevant inspection in the corresponding scope.  For example, in case of Java     , suppressing the Spelling inspection for a class  adds the following annotation before the class declaration  :
+
+```JAVA
+@SuppressWarnings("SpellCheckingInspection")
+```
+
+This suppresses all spelling checks within the class   scope.
+
+For more information, refer to [Suppress inspections](https://www.jetbrains.com/help/idea/disabling-and-enabling-inspections.html.md#suppress-inspections).
+
+<a id="disable-spellcheck"></a>
+
+## Disable spellchecking
+
+<a id="disable-spellcheck-code"></a>
+
+Procedure: Disable the Typo inspection
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Editor | Inspections`.
+
+2. Expand the Proofreading node.
+
+3. Clear the checkbox next to the  Spelling  inspection.
+
+<a id="disable-spellcheck-newprj"></a>
+
+Procedure: Disable the Typo inspection for new projects
+
+1. In the main menu, go to `File | New Projects Setup | Settings for New Projects`.
+
+2. Go to `Editor | Inspections`
+
+3. Expand the Proofreading node.
+
+4. Clear the checkbox next to the  Spelling  inspection.
+
+This will affect the projects created or opened for the first time after you save the settings.
+
+<a id="disable-spellcheckcommits"></a>
+
+Procedure: Disable spellchecking in commit messages
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Editor | Natural languages | Grammar and Style`.
+
+2. On the Scope tab, clear the Commit messages checkbox under Check in.
+
+<a id="dictionaries"></a>
+
+## Dictionaries
+
+IntelliJ IDEA includes bundled dictionaries for all [configured languages](https://www.jetbrains.com/help/idea/proofreading.html.md#add-natural-language). You cannot change them directly, but you can extend the spellchecker in other ways:
+
+* Save words to a built-in global or project dictionary.
+
+* Add plain-text files with the `.dic` extension that contain lists of words.
+
+* Add [Hunspell](https://hunspell.github.io/) dictionaries, each of which consists of two files: the `DIC` file that contains a list of words with the applicable modification rules and the `AFF` file that lists prefixes and suffixes regulated by a specific modification rule. For example, `en_GB.dic` and `en_GB.aff`.
+
+<a id="choose-dictionaries"></a>
+
+Procedure: Configure spellchecker dictionaries
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Editor | Natural Languages | Spelling`.
+
+2. Configure the list of custom dictionaries:
+
+* To add a new custom dictionary to the list, click ![the Add button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) or press [New… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "NewElement") and specify the location of the required file.
+
+* To edit the contents of a custom dictionary in IntelliJ IDEA, select it and click ![the Edit button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.edit.svg) or press [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEnter"). The corresponding file will open in a new editor tab.
+
+* To remove a custom dictionary from the list, select it and click ![the Remove button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.remove.svg) or press [Safe Delete… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "SafeDelete").
+
+<a id="select-default-dictionary"></a>
+
+Procedure: Select the default dictionary for saving words
+
+By default, IntelliJ IDEA saves words to the global application-level dictionary. You can choose to save words to the project-level dictionary if the spelling is correct only for this particular project or should be shared with the team working on that project.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Editor | Natural Languages | Spelling`.
+
+2. If you want to choose the dictionary manually every time you [save a highlighted word](#accept-word), clear the checkbox next to the Use single dictionary for saving words option.
+
+3. If you want to save highlighted words on the project level, leave the checkbox selected and choose project-level next to that option.
+
+In this case, the IDE keeps words in an XML file under `.idea/dictionaries` that you can share with your team through VCS. Your teammates will be able to access and modify the dictionary and share their changes.
+
+<a id="add-an-accepted-word"></a>
+
+Procedure: Add accepted words manually
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Editor | Natural Languages | Spelling`.
+
+2. Add words to the Accepted words list. IntelliJ IDEA always adds manually accepted words to the project-level dictionary.
+
+You cannot add words that are already present in one of the dictionaries and mixed-case words, such as `CamelCase` and `snake_case`.
+
+The  Accepted words  list also shows words that you [saved](#accept-word) to any of the built-in dictionaries using the [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions") menu.
+
+It does not show words added to the shared project-level dictionary by other users and words from other custom dictionaries, but these words will be still ignored by the spellchecker.
+
+<a id="share-dictionaries"></a>
+
+### Share dictionaries
+
+IntelliJ IDEA stores the built-in project-level dictionary in the `d.xml` file in the `.idea` subdirectory of your project directory with other project-related files.
+
+When you share this file with your project team through VCS, other team members using IntelliJ IDEA will be able to access the dictionary to share the list of ignored words.
+
+## See also
+
+### Concepts
+
+[Code inspections](https://www.jetbrains.com/help/idea/code-inspection.html.md) [Change inspection severity](https://www.jetbrains.com/help/idea/configuring-inspection-severities.html.md) [Rename refactorings](https://www.jetbrains.com/help/idea/rename-refactorings.html.md) [Scopes and file colors](https://www.jetbrains.com/help/idea/configuring-scopes-and-file-colors.html.md)
+

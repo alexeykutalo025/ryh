@@ -1,0 +1,97 @@
+# Data Editor and Viewer
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> `File | Settings | Tools | Database | Data Editor and Viewer` for Windows and Linux
+>
+>
+>
+> `IntelliJ IDEA | Settings | Tools | Database | Data Editor and Viewer` for macOS
+
+The settings on this page define how table data is shown and modified in your [query consoles](https://www.jetbrains.com/help/idea/query-consoles.html.md), [Hibernate](https://www.jetbrains.com/help/idea/working-with-the-hibernate-console.html.md) and [JPA](https://www.jetbrains.com/help/idea/using-jpa-console.html.md) consoles,  [data editors](https://www.jetbrains.com/help/idea/data-editor-and-viewer.html.md), and so on.
+
+<a id="limitations"></a>
+
+## Limitations
+
+| Option | Description |
+| --- | --- |
+|  Limit page size to |    Number of table rows that are shown on one page. If you do not want to limit the number of rows displayed simultaneously, clear the checkbox.     Also, you can change the page size by clicking the Change page size list of the pagination toolbar.     Consider the following example where Limit page size to is set to 2:     ![Limit page size to](https://resources.jetbrains.com/help/img/idea/2026.3/PageSize2.png)  |
+|  Result set prefetch size | Number of rows from a database that is retrieved in one chunk.     A bigger number means less round trips between IDE and a database but more memory for storing a chunk.   |
+|  Filter history size |    Number of recently-used filtering conditions that are saved for a table in a data editor. Consider the following example where Filter history size is set to 2. The filter history box contains only two conditions.     To open the filter history in the editor, click the WHERE or ORDER BY field and press [Search History shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSearchHistory").     ![Filter history size](https://resources.jetbrains.com/help/img/idea/2026.3/DBFilterHistorySize2.png) |
+|  Maximum number of bytes loaded per value |  Maximum size of a binary large object to be loaded in bytes. |
+| Show first N data rows in preview | Limit number of rows for a quick documentation popup. To see quick documentation, press [Quick Documentation shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "QuickJavaDoc"). |
+
+<a id="data_presentation"></a>
+
+## Data Presentation
+
+| Option | Description |
+| --- | --- |
+| Automatically transpose tables | Configure when you want to transpose tables and views when you open them in the data editor. In a transposed view, columns and rows are interchanged. Note that this setting does not transpose query results.       * Never: do not transpose a table.    * If a table has one record: transpose only tables with a single record.    * Always: always transpose tables.    |
+|  Automatically detect binary values  | Enables the default display type for binary values. |
+| Enable local filter by default |    Enables the locally run data filter that runs locally for each newly opened grid.       For more information about local filter, refer to  [Use the local filter](https://www.jetbrains.com/help/idea/tables-filter.html.md#use_the_local_filter).     |
+| Enable immediate completion in grid text cells |     Enables the local automatic value completion. The completion variants are based on the current column’s other values.     |
+|  Show geometry values as hex strings  |     Enables displaying geometry data as WKT or hexadecimal strings. Data editor transforms WKT into a hex string before saving it.     |
+|  Edit array values as text  |     Enables editing array values as plain text instead of using the [dedicated grid in the Value editor](https://www.jetbrains.com/help/idea/tables-view-data.html.md#value-editor).     |
+| Display temporal data in time zone | Set the time zone to display the date and time data in. |
+
+<a id="controls_customization"></a>
+
+## Controls Customization
+
+| Option | Description |
+| --- | --- |
+| Enable paging in in-editor results by default |    Enables the pagination control for each newly opened in-editor results grid.    |
+| Position of the grid pagination control |     Defines the location of grid pagination control for database objects data and query result sets.        * Grid bottom (floating): at the bottom center of the grid.    * Grid bottom left (floating): in the bottom-left corner of the grid.    * Grid bottom right (floating): in the bottom-right corner of the grid.    * Data editor toolbar: in the toolbar of the data editor tab.    |
+| Show quick actions popup toolbar for grid cells |    Toggles the quick actions popup toolbar of a grid cell.       For more information about the toolbar, refer to  [Quick actions popup toolbar](https://www.jetbrains.com/help/idea/cells.html.md#quick_actions_popup_toolbar).     |
+| Enable customization of the quick actions popup toolbar |     Enables an option of customizing the set of actions displayed on the quick actions popup toolbar of a grid cell.        For more information about changing the set of actions in the toolbar, refer to  [Customize the toolbar](https://www.jetbrains.com/help/idea/cells.html.md#customize_quick_actions_popup_toolbar).     |
+
+<a id="custom_number_formats"></a>
+
+## Custom Number Formats
+
+| Option | Description |
+| --- | --- |
+|  Decimal separator | Sets a symbol to be used as a decimal separator. Default: `.`. |
+| Grouping separator | Sets a symbol to be used as a grouping separator. |
+|  Infinity | Defines the way infinity will be rendered. |
+| NaN | Defines the way NaN will be rendered. |
+|  Number pattern | Enables and sets [number patterns](https://docs.oracle.com/javase/7/docs/api/java/text/DecimalFormat.html). |
+
+<a id="data_sorting"></a>
+
+## Data Sorting
+
+For more information about data sorting, refer to the [Sort data](https://www.jetbrains.com/help/idea/tables-sort.html.md) topic.
+
+| Option | Description |
+| --- | --- |
+|    Sort via ORDER BY   | Enables the default sorting method as sorting by sending the `ORDER BY` query each time you reopen the table.   |
+| Sort tables by numeric primary key   | Configures how to sort table records by the numeric primary key. Two options are available: Ascending or Descending. |
+|  Add columns to sorting | Select what action to use when you want to add columns to stacked sorting. The default is `Alt` and a click.     When you click the column name, the column data is sorted. The column sorting is not stacked by default. It means that if you click a column name to sort data by, the sorting based on other columns will be cleared. If you prefer to use the stacked sorting, click a column name while pressing `Alt`.     [Video](https://resources.jetbrains.com/help/img/idea/2026.3/db_stacked_sorting.mp4)  |
+
+<a id="data_modification"></a>
+
+## Data Modification
+
+| Option | Description |
+| --- | --- |
+|  Submit changes immediately | Submit changes instantly. For more information about submitting your changes to a database, refer to [Submit changes to a database](https://www.jetbrains.com/help/idea/submitting-and-reverting-changes.html.md).    |
+
+<a id="custom_date_time_formats"></a>
+
+## Custom Date/Time Formats
+
+For the [available date patterns](https://docs.oracle.com/javase/7/docs/api/java/text/SimpleDateFormat.html), click Date patterns.
+
+| Option | Description |
+| --- | --- |
+|  Datetime/timestamp |    Select and set a custom datetime or timestamp format.    |
+|  Datetime/timestamp with time zone |    Select and set a custom datetime or timestamp format with time zone.    |
+|  Time |    Select and set a custom time format.    |
+|  Time with time zone |    Select and set a custom time format with time zone.    |
+|  Date |    Select and set a custom date format.    |
+|  Time zone |    Select the time zone in which the datetime value should be displayed.    |
+

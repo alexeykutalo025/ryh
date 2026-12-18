@@ -1,0 +1,71 @@
+# Project security
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+To prevent potential security risks, IntelliJ IDEA lets you decide how to open a project if you are not sure about its source. IntelliJ IDEA warns you about tasks or configurations that will be executed during the opening process and lets you configure sources that you can trust.
+
+> **Note:**
+> You can configure [trusted locations](#trust_sources) to automatically load projects from particular directories.
+
+<a id="projects_security"></a>
+
+## Open a project from unknown sources
+
+When you open any project , IntelliJ IDEA immediately lets you decide how to handle a project that contains unfamiliar source code.
+
+When you open a project for the first time, the IDE shows the Trust dialog. This helps to ensure that the project is safe to perform the following actions:
+
+![Untrusted Project](https://resources.jetbrains.com/help/img/idea/2026.3/untrusted_project_first_open.png)
+
+* Preview in Safe Mode: in this case, IntelliJ IDEA opens the project in Safe Mode, meaning you can browse the project's sources, but there are restrictions on executing code, performing build-related activities, and running scripts. For more information about Safe Mode preview limitations, refer to [Safe Mode preview limitations](#safe_mode_limitations). IntelliJ IDEA notifies you about Safe Mode on top of the editor area. ![the Trust project notification](https://resources.jetbrains.com/help/img/idea/2026.3/editor_notification.png) If at this point you want to trust a project, click the Trust project… link and load your project. Alternatively, in the main menu, go to `Navigate | Search Everywhere` or press `Shift` twice to open the search window and type Trust project.
+
+* Trust Project: in this case, IntelliJ IDEA opens and initializes the project, resolves project plugins, adds dependencies, and enables all IntelliJ IDEA features.
+
+* Don't Open: in this case, IntelliJ IDEA cancels the action.
+
+> **Note:**
+> Select the Trust all projects in folder checkbox to trust the directory from which you are trying to open the project. The next time you open a project from that directory, it will be opened and loaded automatically.
+>
+>
+>
+> For Windows, the Add IDE 'project...' folders to Microsoft Defender exclusion list option is available. You can use it to exclude certain project directories from scanning, which may improve the IDE performance.
+
+<a id="safe_mode_limitations"></a>
+
+## Safe Mode preview limitations
+
+If you open a project in Safe Mode, the following limitations  will apply:
+
+* The [Gradle](https://www.jetbrains.com/help/idea/work-with-gradle-projects.html.md#gradle_refresh_project), [Maven](https://www.jetbrains.com/help/idea/delegate-build-and-run-actions-to-maven.html.md#maven_reimport), or [sbt](https://www.jetbrains.com/help/idea/sbt-support.html.md#manage_sbt_projects) import: for a project that contains any build tool, the importing process is disabled. So, no build scripts are executed and no dependencies are resolved.
+
+* [Startup tasks](https://www.jetbrains.com/help/idea/settings-tools-startup-tasks.html.md): any scripts or tasks that are executed during the opening process are disabled.
+
+* [VCS support](https://www.jetbrains.com/help/idea/version-control-integration.html.md): VCS support is fully disabled.
+
+* GDSL scripts: any Groovy DSL scripts will not be executed.
+
+* [File Watcher](https://www.jetbrains.com/help/idea/using-file-watchers.html.md) scripts will not wake up and run corresponding tools.
+
+* [Database Tools and SQL](https://www.jetbrains.com/help/idea/relational-databases.html.md): Database connections are disabled.
+
+<a id="trust_sources"></a>
+
+## Trusted locations
+
+You can configure what sources IntelliJ IDEA should consider safe and load such projects automatically during the opening process.
+
+You can add your home directory to the trusted locations to disable IntelliJ IDEA's warnings about untrusted projects.
+
+> **Warning:**
+> When you launch an instance of IntelliJ IDEA in the headless mode using a command-line launcher, the project opens in the trusted mode by default.
+
+<a id="trusted_projects"></a>
+
+Procedure: Configure trusted locations
+
+1. In the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")), go to `Appearance & Behavior | Trusted Locations`.
+
+2. On the Trusted Locations settings page, specify the local directories that the IDE should trust. Click OK to save the changes.
+
+The next time you open a project from one of those locations, IntelliJ IDEA will implicitly trust it.
+

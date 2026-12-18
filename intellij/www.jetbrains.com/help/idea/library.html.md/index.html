@@ -1,0 +1,258 @@
+# Libraries
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+A library is a collection of compiled code that you can add to your project. In IntelliJ IDEA, libraries can be defined at three levels: global (available for many projects), project (available for all modules within a project), and module (available for one module).
+
+A Java library can include class files, archives and directories with class files as well as directories with native libraries `.dll`, `.so`, or `.jnilib`.
+
+> **Note:**
+> This information is valid for projects that are built with the native IntelliJ IDEA builder. If you're using a build tool, such as [Maven](https://www.jetbrains.com/help/idea/maven-support.html.md) or [Gradle](https://www.jetbrains.com/help/idea/gradle.html.md), make all changes using the build file.
+
+If you want to create your own reusable Java library, create and build a Java project (for example, with Gradle or Maven) to produce a JAR, then add or declare that JAR as a dependency. Learn more from [Maven Getting Started Guide](https://maven.apache.org/guides/getting-started/index.html) (maven.apache.org) or [Building Java &amp; JVM
+projects](https://docs.gradle.org/current/userguide/building_java_projects.html) (docs.gradle.org) for Gradle.
+
+<a id="define-library"></a>
+
+## Define a library
+
+After you define a library and add it to module dependencies, the IDE will be supplying its contents to you as you write your code. IntelliJ IDEA will also use the code from the libraries to build and deploy your application.
+
+> **Tip:**
+> You can also create a new library from the JAR files located within a project content root. Select these files in the   Project tool window  ([ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow")) , and then select Add as Library from the context menu.
+
+<a id="define-global-library"></a>
+
+Procedure: Define a global library
+
+1. In the main menu, go to `File | Project Structure` [Project Structure… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowProjectStructureSettings").
+
+2. Under Platform Settings, select Global Libraries.
+
+3. Click ![the Add button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) and select one of the following:
+
+* Select Java or Kotlin/JS to add a library from the files located on your computer.
+
+* Select From Maven to [download a library from Maven](#download-libraries-from-maven).
+
+![Defining a global library](https://resources.jetbrains.com/help/img/idea/2026.3/define-global-library.png)
+
+In this dialog, you can also: ![Add](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) [add classes to an existing library](#add_classes_to_libraries), ![Specify Documentation URL](https://resources.jetbrains.com/help/img/idea/2026.3/app.toolbarDecorator.addLink.svg) [specify an external documentation URL](#add-library-docs), ![Exclude](https://resources.jetbrains.com/help/img/idea/2026.3/app.modules.addExcludedRoot.svg) [exclude items from a library](#excluded_lib_items), or ![Remove](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.remove.svg) remove a library.
+
+References to global libraries are stored in the IDE [configuration directory](https://www.jetbrains.com/help/idea/directories-used-by-the-ide-to-store-settings-caches-plugins-and-logs.html.md#config-directory) in `options | applicationLibraries.xml`.
+
+<a id="define-a-project-library"></a>
+
+Procedure: Define a project library
+
+1. In the main menu, go to `File | Project Structure` [Project Structure… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowProjectStructureSettings").
+
+2. Under Project Settings, select Libraries.
+
+3. Click ![the Add button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) and select one of the following:
+
+* Select Java or Kotlin/JS to add a library from the files located on your computer.
+
+* Select From Maven to [download a library from Maven](#download-libraries-from-maven).
+
+![Defining a project library](https://resources.jetbrains.com/help/img/idea/2026.3/define-project-library.png)
+
+4. Select the module or modules to which you want to add the new library.
+
+In this dialog, you can also: ![Add](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) [add classes to an existing library](#add_classes_to_libraries), ![Specify Documentation URL](https://resources.jetbrains.com/help/img/idea/2026.3/app.toolbarDecorator.addLink.svg) [specify an external documentation URL](#add-library-docs), ![Exclude](https://resources.jetbrains.com/help/img/idea/2026.3/app.modules.addExcludedRoot.svg) [exclude items from a library](#excluded_lib_items), or ![Remove](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.remove.svg) remove a library.
+
+References to project libraries are stored together with the project in the `.idea` folder in `libraries`.
+
+<a id="define-a-module-library"></a>
+
+Procedure: Add a library to module dependencies
+
+Global and project libraries are not available until you add them to module dependencies.
+
+1. In the main menu, go to `File | Project Structure | Project Settings | Modules`.
+
+2. Select the module for which you want to add a library and click Dependencies.
+
+3. Click the ![Add](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) button and select Library.
+
+![Adding a new module library](https://resources.jetbrains.com/help/img/idea/2026.3/add-new-module-lib.png)
+
+4. In the dialog that opens, select a project or a global library that you want to add to the module.
+
+Alternatively, click New Library and select the required option: you can add a Java and Kotlin libraries from files on your computer, or download a library from Maven.
+
+![Adding a new module library](https://resources.jetbrains.com/help/img/idea/2026.3/add-new-module-lib2.png)
+
+References to module libraries are stored in the module `.iml` file. This file is used for keeping module configuration. For more information about module files, refer to [Modules](https://www.jetbrains.com/help/idea/creating-and-managing-modules.html.md).
+
+<a id="download-libraries-from-maven"></a>
+
+Procedure: Download a library from Maven
+
+1. In the main menu, go to `File | Project Structure` [Project Structure… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowProjectStructureSettings") and click Libraries to add a project library or Global Libraries to add a global library.
+
+2. Click ![Add](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) and select From Maven.
+
+3. In the next dialog, specify the library artifact. If you don't know its exact name, enter the keywords and click ![Search](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.search.svg).
+
+You can also specify another library location, and select whether you want to download transitive dependencies, source files, Javadoc files, or annotations.
+
+![Downloading a library from Maven](https://resources.jetbrains.com/help/img/idea/2026.3/projects_libraries.png)
+
+IntelliJ IDEA will download the library from Maven or Nexus public repositories. You can also configure a [custom remote repository](#configure-custom-remote-repo).
+
+<a id="add_classes_to_libraries"></a>
+
+Procedure: Add classes to a library
+
+Once the library is added, you can add more classes to it:
+
+1. In the main menu, go to `File | Project Structure`. Then click Global Libraries to modify a global library or Libraries to modify a project library.
+
+To modify a module library, select `File | Project Structure` from the main menu and go to `Modules | Dependencies`.
+
+Select the library that you want to modify and click ![Edit](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.edit.svg).
+
+![Adding classes to a library](https://resources.jetbrains.com/help/img/idea/2026.3/add_classes_to_lib.png)
+
+2. Click ![the Add button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) and select the classes you want to add in the dialog that opens.
+
+For a Java library, these may be individual `class` and `java` files, directories and archives `jar` and `zip` containing such files,or directories with Java native libraries `.dll`, `.so` or `.jnilib`.
+
+3. IntelliJ IDEA will analyze the selected files and folders, and automatically assign their contents to the appropriate library categories (Classes, Sources, Documentation, Native Library Locations, and so on).
+
+When IntelliJ IDEA cannot guess the category (for example, when you select an empty folder), a dialog will be shown, in which you will be able to specify the category yourself.
+
+<a id="include-transitive-dependencies"></a>
+
+Procedure: Include specific transitive dependencies
+
+If you want to include only specific transitive dependencies, you can use the library properties editor.
+
+1. In the main menu, go to `File | Project Structure` [Project Structure… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowProjectStructureSettings"), and go to `Modules | Dependencies`.
+
+2. Select the necessary Maven library and click ![Edit](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.edit.svg).
+
+3. In the next dialog, click Edit, and then click Configure next to the Include transitive dependencies option.
+
+4. Select the dependencies you want to include in the library and click OK.
+
+<a id="lib_levels"></a>
+
+## Change the library level
+
+<a id="move-library-higher"></a>
+
+Procedure: Move a library to a higher level
+
+In IntelliJ IDEA, you can move a project or a module library to a higher level. This is helpful if you want to extend its scope of usage. For example, use this procedure if you want to use a module library across the project or the entire IDE.
+
+1. In the main menu, go to `File | Project Structure` [Project Structure… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowProjectStructureSettings") and locate the library that you want to change.
+
+2. Right-click the necessary library and select Move to Project Libraries or Move to Global Libraries.
+
+![Moving a module library to a higher level](https://resources.jetbrains.com/help/img/idea/2026.3/change-lib-level.png)
+
+<a id="copy-lib-to-lower-level"></a>
+
+Procedure: Copy a library to a lower level
+
+You can create a copy of a library on a lower level. For example, use this procedure if you want to add more classes to a project library, but you want to use them in one module only.
+
+1. In the main menu, go to `File | Project Structure` [Project Structure… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowProjectStructureSettings") and locate the library that you want to change.
+
+2. Right-click the necessary library and select Copy to Project Libraries or Add to Modules.
+
+![Copying a global library to a lower level](https://resources.jetbrains.com/help/img/idea/2026.3/move-lib-lower.png)
+
+<a id="excluded_lib_items"></a>
+
+## Exclude library items
+
+IntelliJ IDEA allows you to temporarily exclude library items in order to increase IDE performance. You can exclude folders, archives (for example, JARs) and folders within archives.
+
+Classes from excluded packages won't be shown in code completion suggestion lists, references to such classes will be shown in the editor as unresolved, and so on. However, when you compile or run your code, a library will still be used as a whole, irrespective of whether there are excluded items in that library or not.
+
+<a id="exclude-items-from-library"></a>
+
+Procedure: Exclude items from a project or a global library
+
+1. In the main menu, go to `File | Project Structure` [Project Structure… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowProjectStructureSettings") and click Libraries.
+
+2. Click ![Exclude](https://resources.jetbrains.com/help/img/idea/2026.3/app.modules.addExcludedRoot.svg) and select the library items that you want to exclude.
+
+<a id="exclude-items-from-module-library"></a>
+
+Procedure: Exclude items from a module library
+
+1. In the main menu, go to `File | Project Structure` [Project Structure… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowProjectStructureSettings") and select `Modules | Dependencies`.
+
+2. Select the library that you want to modify and click ![Edit](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.edit.svg).
+
+3. Click ![Exclude](https://resources.jetbrains.com/help/img/idea/2026.3/app.modules.addExcludedRoot.svg) and select the library items that you want to exclude.
+
+Excluded items will be marked with the ![Excluded root](https://resources.jetbrains.com/help/img/idea/2026.3/app.modules.excludeRoot.svg) icon. To return library items to their original state, remove the excluded items.
+
+<a id="configure-custom-remote-repo"></a>
+
+## Configure a custom remote repository
+
+Procedure:
+
+You can view the full list of remote repositories and add a custom repository in the settings. Note that IntelliJ IDEA can load libraries from Maven even if you don't use Maven as a build tool for your project.
+
+1. In the Settings dialog [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings"), go to `Build, Execution, Deployment | Remote Jar Repositories`.
+
+2. Click Add in the corresponding dialog section, and specify the repository URL.
+
+<a id="add-library-docs"></a>
+
+## Configure library documentation
+
+You can add library documentation to IntelliJ IDEA so that you can get information about symbols and method signatures right from the editor in the [Quick Documentation](https://www.jetbrains.com/help/idea/viewing-reference-information.html.md#inline-quick-documentation) popup.
+
+You can also configure external documentation by specifying the path to the reference information online. External documentation opens the necessary information in a browser so that you can navigate to related symbols and keep the information for further reference at the same time.
+
+> **Tip:**
+> If you are [downloading a library from Maven](#download-libraries-from-maven), select the JavaDoc checkbox to get the library documentation together with the library code.
+
+<a id="library-documentation-paths"></a>
+
+Procedure: Specify library documentation paths
+
+To view external library documentation, configure the documentation URL first.
+
+1. Open the Project Structure dialog ([Project Structure… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowProjectStructureSettings")) and go to Libraries.
+
+2. Select a library from the list and click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.toolbarDecorator.addLink.svg) Specify Documentation URL in the right section of the dialog.
+
+3. In the dialog that opens, enter the root URL of a Javadocs site and click OK .
+
+![Specifying the library documentation path in the Project Structure dialog](https://resources.jetbrains.com/help/img/idea/2026.3/external-lib-docs-url.png)
+
+4. Apply the changes and close the dialog.
+
+<a id="docs-offline"></a>
+
+Procedure: Add library documentation to your project
+
+You can add downloaded documentation to your project to be able to access it offline.
+
+1. Open the Project Structure dialog ([Project Structure… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowProjectStructureSettings")) and go to Libraries.
+
+2. Select a library from the list and click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) Add in the right section of the dialog.
+
+![Adding library documentation with a file in the Project Structure dialog](https://resources.jetbrains.com/help/img/idea/2026.3/add-library-docs.png)
+
+3. In the dialog that opens, select the JAR file that includes the documentation and click Open.
+
+4. Apply the changes and close the dialog.
+
+When the documentation is configured, you can [open it in the editor](https://www.jetbrains.com/help/idea/viewing-reference-information.html.md#inline-quick-documentation).
+
+## See also
+
+### Procedures
+
+[Module dependencies](https://www.jetbrains.com/help/idea/working-with-module-dependencies.html.md) [Configure JavaScript libraries](https://www.jetbrains.com/help/idea/configuring-javascript-libraries.html.md) [Package an application into a JAR](https://www.jetbrains.com/help/idea/compiling-applications.html.md#package_into_jar)
+

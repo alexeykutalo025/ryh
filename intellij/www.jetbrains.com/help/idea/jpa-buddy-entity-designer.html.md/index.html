@@ -1,0 +1,457 @@
+# Entity Designer
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+Once you [install JPA Buddy](https://www.jetbrains.com/help/idea/jpa-buddy.html.md), you will find:
+
+1.  Editor toolbar
+
+2.  JPA Designer tool window
+
+![JPA Buddy visual tools](https://resources.jetbrains.com/help/img/idea/2026.3/jpa-buddy-interface_without_persistence.png)
+
+> **Tip:**
+> Previously, the JPA Explorer tool window was also a part of JPA Buddy. Starting from IntelliJ IDEA 2024.2, most of the features from JPA Explorer are available in the [Persistence](https://www.jetbrains.com/help/idea/persistence-tool-window.html.md) tool window.
+
+You can customize the appearance of JPA Designer in the [designer settings](#designer-settings). You can display it together with other panels, as separate panels, integrate it into the standard IntelliJ IDEA panels, or hide it altogether.
+
+<a id="jpa-structure"></a>
+
+## Persistence tool window
+
+Most of the features previously available in JPA Structure are now available in the [Persistence tool window](https://www.jetbrains.com/help/idea/persistence-tool-window.html.md). Additionally, JPA Buddy adds the following features to the Persistence tool window:
+
+* Create JPA Entity, Generate JPA Entity from a Java or Kotlin class
+
+* Create Spring Data JPA Repository and Spring Data Projection
+
+* Create DTO based on JPA entities
+
+* View DTOs and projections for each entity
+
+![Persistence tool window](https://resources.jetbrains.com/help/img/idea/2026.3/persistence_tool_window_with_jpa_buddy.png)
+
+> **Note:**
+> You can set up JPA Structure visibility in [visual designer
+> settings](#designer-settings).
+
+<a id="jpa-palette"></a>
+
+## JPA Palette
+
+![jpa-palette](https://resources.jetbrains.com/help/img/idea/2026.3/jpa-palette.png)
+
+The JPA Palette aims to generate appropriate code for the current context. For an entity, it can be an attribute or index; for a repository - a query method, etc.
+
+JPA Palette provides code-generation wizards for the following features:
+
+* [Attributes](https://www.youtube.com/embed/8A_ftrU_yYE)
+
+* [Lifecycle Callbacks](https://www.youtube.com/embed/d77p30UXBzc)
+
+* [Indexes](https://www.youtube.com/embed/9YVtxVeN9Yk)
+
+* [Named Query](https://www.youtube.com/embed/iV6jTbzjgkE)
+
+* [Reverse Engineering](https://youtu.be/az9ghvGczys)
+
+* [Utilities – Equals/HashCode/ToString](https://youtu.be/jTdMIOfyx2Q)
+
+> **Note:**
+> You can set up JPA Palette's visibility in [visual designer
+> settings](#designer-settings).
+
+<a id="associations-performance-tips"></a>
+
+### Associations Performance Tips
+
+Hibernate has many relationship mapping types, but not all are equally efficient.
+
+During association creation, JPA Buddy briefly explains why the current configuration is inefficient and may cause performance issues. Use the Learn more button to see it.
+
+![learn-more](https://resources.jetbrains.com/help/img/idea/2026.3/learn-more.jpeg)
+
+Also, you can apply optimizations suggested by JPA Buddy. Just select it from a drop-down list with possible options:
+
+![suggested-optimizations](https://resources.jetbrains.com/help/img/idea/2026.3/suggested-optimizations.jpeg)
+
+[Video](https://www.youtube.com/v/QLQi02WzItw)
+
+<a id="jpa-inspector"></a>
+
+## JPA Inspector
+
+![jpa-inspector](https://resources.jetbrains.com/help/img/idea/2026.3/jpa-inspector.png)
+
+JPA Inspector is designed to edit existing code: attributes, indexes, queries, etc.
+
+JPA Inspector allows you to configure JPA entities and attributes in it. Click on any element that you need to configure, and change the required properties:
+
+[Video](https://www.youtube.com/v/SwnxWJMVin0)
+
+> **Note:**
+> You can set up JPA Inspector visibility in [visual designer
+> settings](#designer-settings).
+
+<a id="hibernate-validations"></a>
+
+### Hibernate Validations
+
+For projects with Hibernate Validations, a section appears with validations that you can apply for the selected attribute:
+
+[Video](https://www.youtube.com/v/yIOcQ_bGxBc)
+
+<a id="editor-toolbar"></a>
+
+## Editor Toolbar
+
+Editor Toolbar contains relevant actions depending on the file content. You can find it on top of the editor window.
+
+[Video](https://www.youtube.com/v/psZWTxq73ws)
+
+> **Note:**
+> You can set up Editor Toolbar visibility in [visual designer
+> settings](#designer-settings).
+
+<a id="entity-generation"></a>
+
+## Entity Generation
+
+To create a new JPA entity, right-click on the desired folder and select New -> JPA Entity (1). Also, you can create a new entity from the JPA Structure (2) tab:
+
+![jpa-structure-create-new-entity](https://resources.jetbrains.com/help/img/idea/2026.3/jpa-structure-create-new-entity.png)
+
+After that, the following window will appear:
+
+![new-entity](https://resources.jetbrains.com/help/img/idea/2026.3/new-entity.jpeg)
+
+<a id="languages-support"></a>
+
+### Languages Support
+
+JPA Buddy supports both [Java](https://www.java.com/) and [Kotlin](https://kotlinlang.org/). When JPA Buddy detects the [Kotlin
+dependency](https://kotlinlang.org/docs/maven.html) in your project, an additional option will appear in the New Entity window, letting you pick the language:
+
+![new-entity-language-choose](https://resources.jetbrains.com/help/img/idea/2026.3/new-entity-language-choose.jpeg)
+
+Also, in the Settings -> Tools -> JPA Buddy -> Entity Declaration, you can choose which language you want to select by default in the New Entity window:
+
+![settings-scaffolding-language](https://resources.jetbrains.com/help/img/idea/2026.3/settings-scaffolding-language.jpeg)
+
+<a id="id-and-its-generation-strategy"></a>
+
+### ID and Its Generation Strategy
+
+According to the JPA specification, an ID attribute is required for an entity definition. JPA Buddy allows you to generate this attribute and choose the type (1) and generation strategy (2). Also, you can specify what sequence to use for the `Sequence` generation strategy (3).
+
+![sequence-id.jpeg](https://resources.jetbrains.com/help/img/idea/2026.3/sequence-id.jpeg)
+
+If you want to use an Embedded entity as an ID, JPA Buddy will provide you the list of `@Embeddable` entities that exist in the project:
+
+![embeddable-entity-as-id](https://resources.jetbrains.com/help/img/idea/2026.3/embeddable-entity-as-id.jpeg)
+
+Also, you can generate an ID attribute via JPA Palette (1), Editor Toolbar (2) or use a quick-fix ([Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions")) (3).
+
+![id-generation](https://resources.jetbrains.com/help/img/idea/2026.3/id-generation.png)
+
+After that, a wizard with more comprehensive customization options will appear:
+
+![new-id-attribute](https://resources.jetbrains.com/help/img/idea/2026.3/new-id-attribute.jpeg)
+
+See the example of the generated ID below:
+
+```JAVA
+@Id
+  @GeneratedValue(
+      strategy=GenerationType.SEQUENCE,
+      generator = "owners_seq"
+  )
+  @SequenceGenerator(
+      name = "owners_seq",
+      sequenceName = "SEQ_OWNER",
+      initialValue = 5,
+      allocationSize = 10
+  )
+  @Column(name = "id", nullable = false)
+  private Long id;
+```
+
+<a id="extract-to-mappedsuperclass"></a>
+
+## Extract to MappedSuperclass
+
+As your application grows and the JPA model evolves, you may realize that certain attributes are common among multiple entities and should be extracted to a `@MappedSuperclass` for better code organization. JPA Buddy can easily extract methods and attributes along with their JPA annotations to the MappedSuperclass and build a well-designed entity hierarchy.
+
+To achieve this, click on the entity's attribute then navigate to the Entity Designer tab and access the Actions menu or press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions") to open the Context Actions menu. From there, select Extract to MappedSuperclass as shown below:
+
+![ed-extract-to-mappedsuperclass.png](https://resources.jetbrains.com/help/img/idea/2026.3/ed-extract-to-mappedsuperclass.png)
+
+Next choose the desired attributes and methods to include in the MappedSuperclass. JPA Buddy will automatically apply the existing annotations to the extracted attributes. Note that any attribute used in the methods will be included as well.
+
+![extract-to-mappedsuperclass.png](https://resources.jetbrains.com/help/img/idea/2026.3/extract-to-mappedsuperclass.png)
+
+After applying the parameters above, our Pet entity will extend from the following generated class removing the extracted attributes:
+
+```JAVA
+//Getters and setters are omitted for brevity
+  @MappedSuperclass
+  public class GenericPet {
+      @Id
+      @Column(name = "id", nullable = false)
+      private Integer id;
+
+      @Column(name = "name", length = Integer.MAX_VALUE)
+      private String name;
+
+      @Column(name = "birth_date")
+      private LocalDate birthDate;
+
+      @ManyToOne(fetch = FetchType.LAZY, optional = false)
+      @JoinColumn(name = "type_id", nullable = false)
+      private Type type;
+
+      @Override
+      public boolean equals(Object o) {
+          if (this == o) return true;
+          if (o == null || Hibernate.getClass(this) != Hibernate.getClass(o)) return false;
+          Pet pet = (Pet) o;
+          return getId() != null && Objects.equals(getId(), pet.getId());
+      }
+
+      @Override
+      public int hashCode() {
+          return getClass().hashCode();
+      }
+  }
+```
+
+[Video](https://www.youtube.com/v/M4ramT0LgzU)
+
+<a id="lombok"></a>
+
+## Lombok
+
+<a id="inspections"></a>
+
+### Inspections
+
+[Lombok](https://projectlombok.org/) is a great tool that makes your Java code concise and clean. But there are a few things to consider when using Lombok with JPA. JPA Buddy helps you follow best practices when using Lombok in your JPA entities with a set of inspections:
+
+Avoid using `@EqualsAndHashCode` and `@Data` with JPA entities.
+
+Entities are mutable by their nature, so implementing equals() and hashCode() for them is not a trivial task. The implementations provided by Lombok are not well suited for JPA entities and may cause issues with collections and accidental loading of lazy attributes.
+
+[Video](https://www.youtube.com/v/E6qZXvz-Fs0)
+
+Always exclude lazy attributes when using `@ToString`
+
+By default, `@ToString` includes all the object fields. Such an approach can have an unwanted side effect for JPA entities: accidentally loading lazy attributes. This can easily harm the application performance or lead to a LazyInitializationException if it happens outside a transaction.
+
+[Video](https://www.youtube.com/v/fUtRJBKskig)
+
+Don't forget to add `@NoArgsConstructor` to entities with `@Builder` or `@AllArgsConstructor`
+
+They introduce their own constructors, so the compiler doesn't generate a default one. A no-argument constructor is required for all JPA entities according to the specification.
+
+![no-args-constructor](https://resources.jetbrains.com/help/img/idea/2026.3/no-args-constructor.jpeg)
+
+Check out our [article](https://www.jpa-buddy.com/blog/lombok-and-jpa-what-may-go-wrong/) to learn more about why it is so important to follow the rules above.
+
+<a id="annotations"></a>
+
+### Annotations
+
+For projects with Lombok, the JPA Inspector displays a section with possible annotations that you can add to the entity.
+
+![jpa-inspector-lombok-annotations](https://resources.jetbrains.com/help/img/idea/2026.3/jpa-inspector-lombok-annotations.png)
+
+<a id="settings"></a>
+
+### Settings
+
+JPA Buddy provides a possibility to generate new entities and attributes with Lombok annotations. To configure which attributes you want to add when creating new entities or attributes, you can select the desired options at the bottom of the Entity Declaration window.
+
+![lombok-settings](https://resources.jetbrains.com/help/img/idea/2026.3/lombok-settings.jpeg)
+
+<a id="hibernate"></a>
+
+## Hibernate
+
+<a id="types-jpa-converters"></a>
+
+### Types & JPA Converters
+
+JPA Buddy helps you generate blanks for JPA Converter or a Hibernate Custom Type via JPA Inspector:
+
+[Video](https://www.youtube.com/v/taBDP5x9nLc)
+
+Also, you can create it via JPA Structure. Click ![Add](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.add.svg) and select JPA Converter or Hibernate CustomType .
+
+![jpa-structure-jpa-converter](https://resources.jetbrains.com/help/img/idea/2026.3/jpa-structure-jpa-converter.png)
+
+In the Create Custom Type window, you can configure the class name, entity attribute type and database column type.
+
+For JPA Converter you can define whether it will be auto-applicable or not.
+
+![create-custom-type-jpa](https://resources.jetbrains.com/help/img/idea/2026.3/create-custom-type-jpa.jpeg)
+
+For Hibernate Custom Type you can set whether it will be possible to alter the behavior of types based on parameters or not.
+
+![create-custom-type-hibernate](https://resources.jetbrains.com/help/img/idea/2026.3/create-custom-type-hibernate.jpeg)
+
+Here is an example of generated Hibernate Custom Type:
+
+```JAVA
+public class BooleanConverter extends AbstractSingleColumnStandardBasicType<Boolean> {
+      public BooleanConverter() {
+          super(new CharTypeDescriptor(), new BooleanConverterDescriptor());
+      }
+
+      @Override
+      public String getName() {
+          return "BooleanConverter";
+      }
+
+      @Override
+      public Object resolve(Object value,
+                            SharedSessionContractImplementor session,
+                            Object owner,
+                            Boolean overridingEager) throws HibernateException {
+          return null;
+      }
+  }
+```
+
+<a id="event-system"></a>
+
+### Event System
+
+Hibernate Event System is a powerful tool that allows you to log or broadcast changes, perform additional checks before irreversible operations, hook business logic when data states change, etc. For all these occasions, Hibernate provides Event Listeners, and JPA Buddy helps to scaffold them in a few clicks:
+
+[Video](https://www.youtube.com/v/TVa-T8aLgbA)
+
+<a id="envers-support"></a>
+
+### Envers Support
+
+> **Note:**
+> To enable this functionality, add the [corresponding dependency](https://www.jetbrains.com/help/idea/jpa-buddy.html.md#dependencies) to the project.
+
+[Video](https://www.youtube.com/v/k5OTgQBmSrg)
+
+Use JPA Designer to add the `@Audited` annotation for both JPA entities and its fields:
+
+![envers-jpa-designer](https://resources.jetbrains.com/help/img/idea/2026.3/envers-jpa-designer.png)
+
+<a id="revision-entity"></a>
+
+#### Revision Entity
+
+Hibernate stores all versions of the audited entities in a separate table. By default, each new revision will be assigned a revision number and timestamp. If you want to create a custom revision entity and don't have any entities annotated with `@RevisionEntity`, JPA Buddy provides a convenient dialogue for that.
+
+![revision-entity-action](https://resources.jetbrains.com/help/img/idea/2026.3/revision-entity-action.png)
+
+In the Create Revision Entity wizard, JPA Buddy allows you to specify:
+
+1. The parent entity (for example, `DefaultRevisionEntity` or `DefaultTrackingModifyingEntitiesRevisionEntity`).
+
+2. The name of the table.
+
+3. Whether to create a revision listener or choose an existing one.
+
+4. The required fields for the revision number and timestamp (in case the parent is not specified).
+
+5. The source root and package where the entity will be saved.
+
+![create-revision-entity-wizard](https://resources.jetbrains.com/help/img/idea/2026.3/create-revision-entity-wizard.png)
+
+The given configuration will generate the following code:
+
+```JAVA
+public class CustomRevisionEntityListener implements RevisionListener {
+      @Override
+      public void newRevision(Object revisionEntity) {
+          CustomRevisionEntity customRevisionEntity = (CustomRevisionEntity) revisionEntity;
+          // TODO ("Not yet implemented")
+      }
+  }
+
+  @Entity
+  @Table(name = "revinfo")
+  @RevisionEntity(CustomRevisionEntityListener.class)
+  public class CustomRevisionEntity {
+      @Id
+      @RevisionNumber
+      @Column(name = "id", nullable = false)
+      private int id;
+
+      @RevisionTimestamp
+      @Column(name = "timestamp", nullable = false)
+      private long timestamp;
+
+      //getters and setter are omitted
+  }
+```
+
+<a id="inspections-1"></a>
+
+## Inspections
+
+JPA Buddy provides a lot of inspections that help during coding. By default, all inspections are enabled in all scopes and have warning severity. You can view and configure the complete list of provided inspections in Settings -> Editor -> Inspections -> JPA Buddy.
+
+![inspections](https://resources.jetbrains.com/help/img/idea/2026.3/inspections.png)
+
+<a id="settings-1"></a>
+
+## Settings
+
+<a id="naming-templates"></a>
+
+### Naming Templates
+
+Java code style may change from project to project. Also, working with external databases, you have to follow naming conventions for tables, columns, and so on, when mapping them to JPA entities. JPA Buddy offers you flexible configurations of naming templates, which are automatically applied to new entities and attributes.
+
+[Video](https://www.youtube.com/v/npHuDl8pdmM)
+
+> **Note:**
+> The name that is specified is logical, and the appropriate physical naming strategy will be applied to it. Even if you have specified the name in a certain way, it may be saved to the database with a different one. Learn more about naming strategies in [our article](https://www.jpa-buddy.com/blog/hibernate-naming-strategies-jpa-specification-vs-springboot-opinionation/). JPA Buddy allows you to choose naming strategies for scripts generation in the [settings](https://www.jetbrains.com/help/idea/database-versioning.html.md).
+
+By default, Spring Boot configures the physical naming strategy with SpringPhysicalNamingStrategy. This implementation provides the same table structure as Hibernate 4: all dots are replaced by underscores, and camel casing is replaced by underscores as well. Additionally, by default, all table names are generated in lower case. For example, for both of the entity declarations below, the actual name of the DB table will be pet_type.
+
+```JAVA
+@Entity
+  public class PetType {
+      // fields omitted
+  }
+```
+
+or
+
+```JAVA
+@Entity
+  @Table(name = "PetType")
+  public class PetType {
+      // fields omitted
+  }
+```
+
+<a id="constants-generation"></a>
+
+### Constants Generation
+
+Maintainability is a crucial aspect of any project, and JPA projects often contain numerous Strings that involve JPQL or native query statements, references to attributes, queries, and bind parameter names. According to the best practices, one of the ways to rest your persistence layer well-structured is constants. You can learn about it in [Thorben Janssen](https://thorben-janssen.com/hibernate-best-practices-for-readable-and-maintainable-code/) article.
+
+[Video](https://www.youtube.com/v/xc-ayDDdjss)
+
+JPA Buddy provides constant generation for the entity, table, and column names. You can also choose where you want to place constants.
+
+![constants-generation](https://resources.jetbrains.com/help/img/idea/2026.3/constants-generation.jpeg)
+
+<a id="designer-settings"></a>
+
+### Designer Settings
+
+JPA Buddy comes with a feature-rich tool window in its default mode. However, tool windows may occupy significant horizontal space for users with smaller screens. In such cases, JPA Buddy offers a [minimalistic mode](https://www.jetbrains.com/help/idea/jpa-buddy-minimalistic-mode.html.md) as an option. Additionally, JPA Buddy provides settings to fine-tune the appearance of the main visual elements:
+
+![designer-settings](https://resources.jetbrains.com/help/img/idea/2026.3/designer-settings.png)
+

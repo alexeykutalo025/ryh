@@ -1,0 +1,141 @@
+# Add Spring support to existing project
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+IntelliJ IDEA automatically detects Spring in your project based on the XML configuration or `@Configuration` annotations. Normally, a Spring project does not require manual configuration, and most of the features are available without adding the Spring facet.
+
+However, if you have multiple Spring application contexts, you have to map existing configuration files to application contexts so that IntelliJ IDEA provides correct coding assistance and enables gutter icons in bean definitions. The IDE will inform you if the project requires additional configuration, and a warning will be displayed on top of a configuration file if it is not mapped to any application context. You can also check the Spring configuration using [the dedicated action](#check-spring-configuration). To map you configuration files to application contexts, you have to do the following:
+
+* In the project settings, [add the Spring facet](#add-spring-facet).
+
+* [Create application contexts](#create-application-context).
+
+<a id="add-spring-facet"></a>
+
+Procedure: Add Spring facet
+
+1. In the main menu, go to `File | Project Structure…` or press [Project Structure… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowProjectStructureSettings") to open the Project Structure dialog.
+
+2. From the left-hand list, select Modules.
+
+3. Select the necessary module and click ![The Add button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) in the middle section.
+
+4. Select Spring from the list.
+
+At this point, you may already see autodetected contexts and configuration files as well as unmapped files.
+
+![Spring Add Facet](https://resources.jetbrains.com/help/img/idea/2026.3/spring_add_facet.png)
+
+<a id="create-application-context"></a>
+
+Procedure: Create application contexts
+
+1. In the project structure ([Project Structure… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowProjectStructureSettings")), under `Project Settings | Facets`, select the added Spring facet.
+
+2. Click ![The Add button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) to create a new context.
+
+3. In the New Application Context dialog, specify the name for context and select the configuration files that should be used in the context (either XML files or source code files annotated with `@Configuration`).
+
+![Spring Add Facet](https://resources.jetbrains.com/help/img/idea/2026.3/spring_add_application_context.png)
+
+If your project is correctly configured, you will see Spring gutter icons marking each component, bean, and so on. To configure gutter icons, open the IDE settings with [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") and go to `Editor | General | Gutter Icons`.
+
+<a id="check-spring-configuration"></a>
+
+Procedure: Check Spring Configuration
+
+If you have unmapped configuration files, the corresponding warning will be displayed in `File | Project Structure…` and on top of the configuration file when opened in the editor. If in doubt, you can check the Spring configuration using the dedicated action.
+
+1. Press `Shift` twice to open the search window and go to the Actions tab or just press [Find Action… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoAction").
+
+2. In the search field, type Check Spring Configuration and select the corresponding action. If your project has unmapped configuration files, a notification will be displayed.
+
+3. Click the link with the number of unmapped files (for example, 2 files) and select one of the files. This will open the file in the editor where you can either select one of the available contexts or [create a new one](#create-application-context).
+
+<a id="configure-parent-context"></a>
+
+## Configure a parent context
+
+IntelliJ IDEA allows you to configure a parent-child relationship between contexts. Beans from a parent context are visible to beans in child contexts, but not vice versa. Therefore, beans from child contexts can use configuration from the parent context.
+
+For example, Spring MVC applications usually have two contexts: one for the web layer beans and the other for services and repositories. The web layer context will be a child context in this case, as you need to inject services into controllers, not the other way around.
+
+To configure a parent context, use the New Application Context dialog, as described in [Create application contexts](#create-application-context).
+
+The Multiple Contexts panel shows up on top of the editor for files included in two or more application contexts. You can use this panel to select the active context, for example, if you want to run your application with a specific configuration, and change highlighting. To disable the panel, click ![The Settings button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.settings.svg) and clear the Show Multiple Contexts panel checkbox.
+
+> **Note:**
+> IntelliJ IDEA can configure the parent context automatically. For example, if the IDE detects the Spring Cloud context, it will make it a parent application context for Spring Boot.
+
+<a id="spring-change-active-profiles"></a>
+
+## Change active profiles
+
+Spring allows you to map specific contexts or beans to different profiles, for example, test or production. This way, you can activate different profiles in different environments.
+
+The profiles that you activate in IntelliJ IDEA define which beans and configuration files the IDE resolves when it analyzes your code. They do not affect how your application builds or runs. To activate profiles for a running application, specify them in the Active profiles field of the [Spring Boot run configuration](https://www.jetbrains.com/help/idea/run-debug-configuration-spring-boot.html.md#spring-boot).
+
+If your project depends on the Spring library, the Spring Profiles widget appears in the status bar at the bottom-right part of the IDE. The widget icon shows whether any profiles are active for the current file:
+
+* ![Spring profiles are active](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.spring.icons.expui.springProfile.svg): at least one profile is active.
+
+* ![No active Spring profiles](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.spring.icons.expui.springProfileEmpty.svg): no profiles are active.
+
+![The Spring Profiles widget on the right side of the status bar, with the Change Active Spring Profiles tooltip.](https://resources.jetbrains.com/help/img/idea/2026.3/change_active_spring_profiles_widget.png)
+
+<a id="change-active-profiles"></a>
+
+Procedure: Change active profiles
+
+1. Open the Change Active Spring Profiles popup in one of the following ways:
+
+* In the status bar, click the Spring Profiles widget.
+
+* Press [Search Everywhere shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "SearchEverywhere") to open [Search Everywhere](https://www.jetbrains.com/help/idea/searching-everywhere.html.md), start typing `Change Active Spring Profiles`, and select the action with this name.
+
+* In the [Spring tool window](https://www.jetbrains.com/help/idea/spring-tool-window.html.md), right-click a component and select Change Active Spring Profiles.
+
+2. Under Scope, select where to activate the profiles:
+
+* Project: all modules of the project.
+
+* Module: the module of the current file. If you open the popup from the Spring tool window, this is the module of the selected component.
+
+* Context: the application context of the current file.
+
+The Module and Context options are available only if IntelliJ IDEA can detect the module or the application context. By default, the popup selects the narrowest scope available for the current file.
+
+3. In the Active Spring profiles field, enter a comma-separated list of profiles. IntelliJ IDEA suggests the profiles that are defined in the project and shows the type of each profile, for example, Test Spring Profile for a profile defined in test sources.
+
+![The Change Active Spring Profiles popup suggesting the dev profile, with the Module scope selected and the Context scope unavailable.](https://resources.jetbrains.com/help/img/idea/2026.3/change_active_spring_profiles_popup.png)
+
+4. Press `Enter` to apply the changes.
+
+To close the popup without applying the changes, press `Esc` or click outside the popup.
+
+If the project does not define any profiles, IntelliJ IDEA shows a message instead of the popup. You cannot change active profiles while the IDE indexes the project.
+
+<a id="share-facet-settings"></a>
+
+Procedure: Share facet settings
+
+You can change and share settings by creating custom facets and adding a module file with the `.iml` extension to the version control system.
+
+For example, to share an application context within your team, you can create a Spring facet and commit its settings.
+
+1. In the main menu, go to `File | Project Structure` or press [Project Structure… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowProjectStructureSettings"). Then select Modules.
+
+2. Make sure the module to which you want to add a facet is selected and click ![the Add button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.add.svg) above the list of modules. From the list of available facets, select Spring.
+
+![Adding Spring facet](https://resources.jetbrains.com/help/img/idea/2026.3/add_spring_facet.png)
+
+3. In the right section, click ![the Add button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.add.svg) to add a new application context.
+
+4. Name the context, click ![the Add button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.add.svg), select a context type, and then select the file on your computer.
+
+5. Reopen the project. After that, the changes will appear in the `.iml` file of the module to which you have added the facet.
+
+![Spring facet in module file](https://resources.jetbrains.com/help/img/idea/2026.3/spring_facet_iml.png)
+
+6. [Add the .iml file](https://www.jetbrains.com/help/idea/adding-files-to-version-control.html.md#add-files-to-vcs) to your version control system.
+

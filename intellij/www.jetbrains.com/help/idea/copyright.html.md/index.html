@@ -1,0 +1,340 @@
+# Copyright
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> Required plugin: Copyright (bundled)
+
+Your project may contain files that you want to protect by copyright. Instead of adding a copyright notice to each file separately, you can use copyright profiles.
+
+A profile defines copyright notice text and a set of files ([a scope](https://www.jetbrains.com/help/idea/configuring-scopes-and-file-colors.html.md)) in which this text will be incorporated.
+
+You may need several different copyright notices for files within the same project. In this case, you can configure several profiles and associate them with different scopes.
+
+> **Warning:**
+> Use shared scopes  to configure copyrights. Local scopes are not available for copyright profile configuration.
+
+[Video](https://www.youtube.com/v/qcE7LscHmuI)
+
+<a id="configure-copyright-profiles"></a>
+
+## Configure copyright profiles
+
+In IntelliJ IDEA, copyright profiles can be local and shared.
+
+Shared profiles are stored in the `.idea/copyright` in `.xml` files and are available to other members of your team through VCS.
+
+Local copyright profiles are stored on the IDE level and are available in all projects that you open in the current IDE instance.
+
+<a id="copyright-profile"></a>
+
+Procedure: Create a new copyright profile
+
+A profile allows you to define a copyright text that you can later insert across the project or add to specific files only.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Editor | Copyright | Copyright Profiles`.
+
+To configure the default profile for all newly created projects, select `File | New Projects Setup | Settings for New Projects` and go to `Editor | Copyright | Copyright Profiles`.
+
+2. Click ![Add](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) and name the new profile.
+
+3. Select Share through VCS to place this profile in the .idea folder and share it with your team or deselect the checkbox to keep this profile locally and make it available in all projects.
+
+4. Enter the copyright notice text.
+
+You can enter plain text or configure a Velocity template. For the template, use [variables](#variables), and click Validate to make sure that it is configured correctly.
+
+![Configuring a copyright profile](https://resources.jetbrains.com/help/img/idea/2026.3/copyright_profile_sample.png)
+
+Once the profile is configured, you can [select the scope of files](#assign-profile-to-scope) to which you want to add the text or [set this profile as the default profile](#default) for all files in the project that are not included in any scope.
+
+<a id="variables"></a>
+
+### Copyright variables
+
+Currently, the following variables are available in the Velocity context:
+
+| Name | Type | Comment |
+| --- | --- | --- |
+| `$today` | `DateInfo` | The current date and time. Use it with [DateInfo properties](#dateinfo-properties), for example, `$today.year` inserts the current year. |
+| `$file.fileName` | `String` | The name of the currently opened file where the notice is to be generated. |
+| `$file.pathName` | `String` | The complete path and name of the currently opened file where the notice is to be generated. |
+| `$file.className` | `String` | In Java and Groovy files, the name of the class. In other files, the file name, the same as `$file.fileName`. |
+| `$file.qualifiedClassName` | `String` | In Java and Groovy files, the fully qualified name of the class. In other files, the complete path and name of the file, the same as `$file.pathName`. |
+| `$file.lastModified` | `DateInfo` | The date and time when the current file was last changed. Use it with [DateInfo properties](#dateinfo-properties), for example, `$file.lastModified.year`. |
+| `$project.name` | `String` | The name of the current project. |
+| `$module.name` | `String` | The name of the current module. |
+| `$username` | `String` | The login name of the current operating system user. |
+| `$originalComment.match(regexp, group, suffix, ignoreValue)` | `String` |    The text that `regexp` captures in the `group` group of the existing copyright notice, followed by `suffix`. Use it to keep the original year when you update a notice.     Returns an empty string if there is no existing notice, if `regexp` does not match it, or if the captured text equals `ignoreValue`.     You can omit `ignoreValue`. If you pass only `regexp`, `group` is `1` and no suffix is added.    |
+
+`$today` and `$file.lastModified` have the following properties and method. The table shows them with `$today`. For the last modification date, use the same names with `$file.lastModified`, for example, `$file.lastModified.year`.
+
+| Name | Type | Comment |
+| --- | --- | --- |
+| `$today.year` | `int` | The year, for example, `2026`. |
+| `$today.month` | `int` | The month (1-12). |
+| `$today.day` | `int` | The day of the month (1-31). |
+| `$today.hour` | `int` | The hour in the 12-hour format (0-11). |
+| `$today.hour24` | `int` | The hour in the 24-hour format (0-23). |
+| `$today.minute` | `int` | The minute of the hour (0-59). |
+| `$today.second` | `int` | The second of the minute (0-59). |
+| `$today.format(String format)` | `String` | The date and time formatted with a [date and time pattern](https://docs.oracle.com/javase/8/docs/api/java/text/SimpleDateFormat.html), for example, `$today.format("yyyy-MM-dd")` returns `2026-10-01`. |
+
+<a id="copyright-templates-examples"></a>
+
+### Examples of the copyright template text
+
+Example 1:
+
+Template:
+
+```GENERIC
+Copyright (c) $today.year $username
+File: $file.fileName
+Project: $project.name
+Created on: $today.format("yyyy-MM-dd HH:mm")
+Last modified: $file.lastModified.format("yyyy-MM-dd HH:mm")
+```
+
+Result:
+
+```JAVA
+/*
+ * Copyright (c) 2025 jetbrains
+ * File: Alphabet.java
+ * Project: Samples
+ * Created on: 2025-05-26 15:18
+ * Last modified: 2025-01-27 13:14
+ */
+```
+
+Example 2:
+
+Template:
+
+```GENERIC
+Copyright © $today.year JetBrains. All rights reserved.
+
+Project: $project.name
+Module: $module.name
+Author: $username
+Created on: $today.format("yyyy-MM-dd HH:mm:ss")
+File path: $file.pathName
+Last Edit: $file.lastModified.format("yyyy-MM-dd HH:mm:ss")
+```
+
+Result:
+
+```JAVA
+/*
+ * Copyright © 2025 JetBrains. All rights reserved.
+ *
+ * Project: Samples
+ * Module: Samples
+ * Author: jetbrains
+ * Created on: 2025-05-26 15:23:13
+ * File path: /Users/jetbrains/Projects/Samples/src/Alphabet.java
+ * Last Edit: 2025-05-26 15:22:44
+ */
+```
+
+Example 3:
+
+Template:
+
+```GENERIC
+Copyright © $today.year $username <$username@jetbrains.com>
+
+This file is part of the $project.name project.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+http://www.apache.org/licenses/LICENSE-2.0
+
+File: $file.qualifiedClassName
+Last Updated: $file.lastModified.format("yyyy-MM-dd HH:mm:ss")
+```
+
+Result:
+
+```JAVA
+/*
+ * Copyright © 2025 jetbrains <jetbrains@jetbrains.com>
+ *
+ * This file is part of the Samples project.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * File: Alphabet
+ * Last Updated: 2025-05-26 15:25:49
+ */
+
+```
+
+<a id="copyright-dates"></a>
+
+### Dates in the copyright template
+
+By default, the copyright template contains two years: the original year and the current year.
+
+If you insert a new copyright notice, the original year is going to match the current year, so only one year is going to be added (for example, `2021`). The next year, when you update your copyright, you will be able to regenerate the notice, so that the original year is going to appear alongside the current year (`2021 – 2022`). This way you don't have to add the year manually every time you update the copyright.
+
+In the template, the original year is pulled with the `$originalComment.match("Copyright \(c\) (\d+)", 1, "-")` code, and the current year is inserted with `$today.year`. Learn more from the [source code on GitHub](https://github.com/JetBrains/intellij-community/blob/cb3d161687f1306eda1106d2ea98a6407cc17bb6/plugins/copyright/src/com/maddyhome/idea/copyright/pattern/CommentInfo.java).
+
+![Copyright template in settings](https://resources.jetbrains.com/help/img/idea/2026.3/copyright-template.png)
+
+Note that the year is going to update correctly if the format of the new copyright matches the format of the previous copyright in the template. So, make sure to edit the part of the template that pulls the year from files so that it matches the format of the original copyright.
+
+For example, if your original notice was `Copyright 2019-2021 MongoDB, Inc.`, remove the copyright sign `(c)` from the template: `$originalComment.match("Copyright (\d+)", 1, "-")`.
+
+<a id="assign-profile-to-scope"></a>
+
+Procedure: Assign a profile to a scope of files
+
+Select the [scope](https://www.jetbrains.com/help/idea/configuring-scopes-and-file-colors.html.md) of files to which you want to add the configured copyright text:
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Editor | Copyright`.
+
+2. Click ![Add](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) (or press [New… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "NewElement")), and select an existing shared [scope](https://www.jetbrains.com/help/idea/configuring-scopes-and-file-colors.html.md) from the list.
+
+You can define a new scope if necessary. Click the Select Scopes to add scopes or modify existing ones link in the lower part of the page.
+
+3. From the Copyright list, select the profile that you want to link with the scope.
+
+4. Apply the changes and close the dialog.
+
+![Associating a profile with a scope](https://resources.jetbrains.com/help/img/idea/2026.3/copyright_dialog.png)
+
+After that, you can [add the copyright](#paste-copyright) to the necessary files.
+
+<a id="default"></a>
+
+Procedure: Set the default copyright profile
+
+The settings of the default profile will be applied to files that are not explicitly included in any scope covered by a profile.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Editor | Copyright`.
+
+2. From the Default project copyright list, select the profile you want to use as the default profile.
+
+3. Apply the changes and close the dialog.
+
+After that, you can [add the copyright](#paste-copyright) to the necessary files.
+
+<a id="configure-copyright-format"></a>
+
+Procedure: Configure the copyright text format
+
+By default, the IDE pastes a block comment before other comments with a prefix in each line and adds a blank line after the block.
+
+![copyright notice in the default format](https://resources.jetbrains.com/help/img/idea/2026.3/copyright-default-format.png)
+
+You can change the default format for all files or for each file type separately:
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Editor | Copyright | Formatting`.
+
+2. On this page, you can configure the formatting for all types of files.
+
+To change the formatting for a specific file type, select it under the Formatting node.
+
+3. Configure the formatting options. Use the preview section to make sure that the new formatting looks as intended.
+
+![Changing the formatting for copyright notice](https://resources.jetbrains.com/help/img/idea/2026.3/ij-copyright-formatting-settings.png)
+
+<a id="import-copyright-profile"></a>
+
+Procedure: Import a copyright profile
+
+If you want to use a profile in another project, copy the `.xml` file with the profile settings to a different location and then import it:
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Editor | Copyright | Copyright Profiles`.
+
+2. Click ![Import Profile](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.import.svg) and in the dialog that opens, select the `.xml` file containing the profile that you want to use.
+
+3. Change the name of the profile if necessary and click OK.
+
+If the settings are imported successfully, you will see a confirmation popup.
+
+![Popup confirming that copyright profile is imported](https://resources.jetbrains.com/help/img/idea/2026.3/import_copyright_profile.png)
+
+<a id="paste-copyright"></a>
+
+## Insert copyright text into files
+
+Procedure:
+
+* To insert the text in a single file, open it in the editor, press [New… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "NewElement"), and select Copyright from the popup.
+
+* To insert the text into a group of files, right-click a node in the Project tool window, and select Update Copyright. You will be prompted to select in which scope you want to update the notice.
+
+A node may include files that belong to different scopes. In this case, copyright notices will be generated according to the assigned profiles.
+
+If a node contains a file that doesn't belong to any scope, the IDE will assign the [default profile](#default) to it.
+
+<a id="update-copyright-notice"></a>
+
+## Update copyright notices
+
+<a id="update-copyright"></a>
+
+Procedure: Update copyright text
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Editor | Copyright | Copyright Profiles`.
+
+2. Select the necessary profile and edit the copyright text.
+
+3. In the Regexp to detect copyright in comments field, specify a regular expression that will be used to find existing copyright notices in files.
+
+The IDE will use this expression to identify the copyright comment among other comments. For example, such comments normally contain the word `Copyright`.
+
+4. In the Allow replacing copyright if old copyright matches field:
+
+Optionally, specify a regular expression that limits which existing copyright notices IntelliJ IDEA updates. IntelliJ IDEA replaces a detected notice only if this expression matches some part of its text. The expression is case-sensitive. If you leave the field empty, IntelliJ IDEA replaces all detected notices.
+
+For example, to update notices of your company and leave the notices in third-party code unchanged, specify the company name: `Acme Corp`.
+
+5. Apply the changes and close the dialog.
+
+6. In the Project ([ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow")) tool window, right-click the node for which you want to update the text, and select Update Copyright.
+
+<a id="update-copyright-on-save"></a>
+
+Procedure: Update copyright on save
+
+You can configure the IDE to update copyright notices every time the IDE saves your changes.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Tools | Actions on Save`.
+
+2. Select the Update copyright notice checkbox.
+
+The checkbox is available if you have configured at least one [copyright profile](#copyright-profile) and [specified a scope of files](#assign-profile-to-scope) to which this profile is applied.
+
+If you haven't configured a profile yet, click the Configure… link.
+
+![Configuring the Update copyright notice option in settings](https://resources.jetbrains.com/help/img/idea/2026.3/copyright-on-save.png)
+
+When the profile is configured, return to `Tools | Actions on Save` and enable the Update copyright notice checkbox.
+
+3. Apply the changes and close the dialog.
+
+For more information about actions that you can enable on save, refer to [Trigger actions when saving changes](https://www.jetbrains.com/help/idea/saving-and-reverting-changes.html.md#actions-on-save).
+
+> **Tip:**
+> You can also insert the copyright while sending your changes to VCS. For more information, refer to [Commit and push changes to Git repository](https://www.jetbrains.com/help/idea/commit-and-push-changes.html.md#pre_commit_options).
+
+## See also
+
+### Procedures
+
+[Scopes and file colors](https://www.jetbrains.com/help/idea/configuring-scopes-and-file-colors.html.md)
+
+### Reference
+
+[Copyright Settings](https://www.jetbrains.com/help/idea/copyright-settings.html.md)
+

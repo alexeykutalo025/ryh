@@ -1,0 +1,354 @@
+# Create and Modify dialogs
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+In IntelliJ IDEA, Create and Modify dialogs have the same fields and functionality for a given database object. This way, you can edit the same fields when you create a new object and when you edit an existing one.
+
+* To create a database object, right-click a data source, a database, or a schema name in the Database tool window ( `View | Tool Windows | Database` ) and navigate to `New | <database_object>`.
+
+* To modify a database object, right-click the object name in the Database tool window ( `View | Tool Windows | Database` ) and select Modify <database_object>. Alternatively, click the object name and press [Change Signature… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ChangeSignature").
+
+This topic describes the Create and Modify dialogs for the following database objects: [schemas](#schemas), [tables](#tables_and_table_objects), [columns](#columns), [keys](#keys), [foreign keys](#foreign_keys), [indexes](#indexes), [checks](#checks), [virtual columns](#virtual_columns), [virtual foreign keys](#virtual_foreign_keys), [views](#views), [users and roles](#users_and_roles), and [virtual views](#virtual_views).
+
+Starting from IntelliJ IDEA version 2024.3, the dialogs are non-modal.
+
+<a id="databases"></a>
+
+## Databases
+
+> **Note:**
+> The available fields and options depend on the DBMS. For further details, refer to the official documentation for your DBMS.
+
+For more information about databases, refer to the [Databases](https://www.jetbrains.com/help/idea/databases.html.md)            topic.
+
+![the Create database dialog](https://resources.jetbrains.com/help/img/idea/2026.3/db_create_database.png)
+
+| Item | Description |
+| --- | --- |
+| Name |    Sets a name for the database.      If available, click ![the Auto Generate icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.textAutoGenerate.svg) Auto Generate for the name to be generated automatically.     |
+| Comment |    Adds a comment to the database.      For more information about how to view comments in   Database   tool window , refer to [View Options](https://www.jetbrains.com/help/idea/database-tool-window.html.md#view_options).     |
+| Template |     PostgreSQL-specific. Disabled by default. Defines the `IS_TEMPLATE` parameter, marking the new database as a template if enabled.     |
+| Allow Connections |     PostgreSQL-specific. Enabled by default. Defines the `ALLOW_CONNECTIONS` parameter, allowing new connections to the database if enabled.     |
+| Tablespace |     PostgreSQL-specific. Set the default tablespace for the new database.     |
+| Owner | Defines the owner of the database. |
+|   Grants pane |  ![the Add icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg), ![the Remove icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.remove.svg), ![the Up icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.moveUp.svg), ![the Down icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.moveDown.svg)  |  Use these buttons to add items, remove them, and move them up and down the list.  |
+| Left part | Defines the grantee. |
+| Right part |    Defines the permissions.      For more information about granting permissions to users and roles, refer to the [Users and roles](https://www.jetbrains.com/help/idea/database-users-and-roles.html.md) topic.     |
+| Preview |      The pane under the Preview separator shows the statement or statements that IntelliJ IDEA will run to achieve the result you have specified using the GUI.       You can both use this pane as a preview of the auto-generated SQL script, and to write and edit statements yourself.        * To select the settings to run the script with, click ![the Settings icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.settings.svg) Settings.    * To close the dialog and open your SQL script in a query console, click ![the Open query in query console icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.actions.MoveTo2.svg) Open query in console.     |
+
+<a id="schemas"></a>
+
+## Schemas
+
+> **Note:**
+> The available fields and options depend on the DBMS. For further details, refer to the official documentation for your DBMS.
+
+For more information about schemas, refer to the  [Schemas](https://www.jetbrains.com/help/idea/schemas.html.md)           topic.
+
+![the Create schema dialog](https://resources.jetbrains.com/help/img/idea/2026.3/db_create_schema.png)
+
+| Item | Description |
+| --- | --- |
+| Name |    Sets a name for the schema.      If available, click ![the Auto Generate icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.textAutoGenerate.svg) Auto Generate for the name to be generated automatically.     |
+| Comment |    Adds a comment to the schema.      For more information about how to view comments in   Database   tool window , refer to [View Options](https://www.jetbrains.com/help/idea/database-tool-window.html.md#view_options).     |
+| Owner | Defines the owner of the schema. |
+|   Grants pane |  ![the Add icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg), ![the Remove icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.remove.svg), ![the Up icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.moveUp.svg), ![the Down icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.moveDown.svg)  |  Use these buttons to add items, remove them, and move them up and down the list.  |
+| Left part | Defines the grantee. |
+| Right part |    Defines the permissions.      For more information about granting permissions to users and roles, refer to the [Users and roles](https://www.jetbrains.com/help/idea/database-users-and-roles.html.md) topic.     |
+| Preview |      The pane under the Preview separator shows the statement or statements that IntelliJ IDEA will run to achieve the result you have specified using the GUI.       You can both use this pane as a preview of the auto-generated SQL script, and to write and edit statements yourself.        * To select the settings to run the script with, click ![the Settings icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.settings.svg) Settings.    * To close the dialog and open your SQL script in a query console, click ![the Open query in query console icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.actions.MoveTo2.svg) Open query in console.     |
+
+<a id="tables_and_table_objects"></a>
+
+## Tables and table objects
+
+The table structure editor on the upper-left side of the dialog lets you manage the objects within the table. In the objects editor on the upper-right side, you can edit properties of table's objects. The preview pane on the lower part of the dialog shows the SQL script that IntelliJ IDEA will run when you close the dialog by clicking the OK button.
+
+![Parts of the Create and Modify dialogs](https://resources.jetbrains.com/help/img/idea/2026.3/db_modify_create_dialogs.png)
+
+1. [Table structure editor.](#table_structure_editor)
+
+2. [Objects editor.](#objects_editor)
+
+3. [SQL script preview pane](#preview).
+
+<a id="table_structure_editor"></a>
+
+### Table structure editor
+
+In the table editor section, you can edit the table's structure by adding and deleting the objects.
+
+* To add a new object, in the toolbar, click the Add button (![the Add icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.add.svg)) and select the object. Alternatively, select the family node of the object that you want to add, or any other object of that type, and click the Add button (![the Add icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.add.svg)) on the toolbar.
+
+* By default, to edit the object in the [Objects editor](#objects_editor), double-click it. Alternatively, select it and click the Edit button (![the Edit icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.edit.svg)) on the toolbar, or press [Jump to Source shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditSource"). To select the object for editing by clicking it in the tree, click the Edit On Selection button (![the Edit On Selection icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.autoscrollToSource.svg)) on the toolbar.
+
+* To delete an object, select it in the tree and click the Remove button (![the Remove icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.remove.svg)) on the toolbar.
+
+For more information about tables, refer to the   [Tables](https://www.jetbrains.com/help/idea/working-with-the-data-editor.html.md)          topic.
+
+![Table structure editor in Create and Modify dialogs](https://resources.jetbrains.com/help/img/idea/2026.3/db_create_modify_dialog_table_structure_editor.png)
+
+| Icon | Item | Shortcut | Description |
+| --- | --- | --- | --- |
+| ![the Add icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.add.svg) | Add | [New… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "NewElement") | Create a new object. |
+| ![the Remove icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.remove.svg) | Remove | [Safe Delete… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "SafeDelete") | Delete the selected object. |
+| ![the Edit icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.edit.svg) | Edit | [Jump to Source shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditSource") | Open selected object in the object editor. |
+| ![the Edit On Selection icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.autoscrollToSource.svg) | Edit On Selection |  | Toggle between opening the object in object editor on selection and by double-clicking it. |
+| ![the Back icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.left.svg) | Back | [Back shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Back") | Previous object. |
+| ![the Forward icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.right.svg) | Forward | [Forward shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Forward") | Next object. |
+
+<a id="objects_editor"></a>
+
+### Objects editor
+
+In the upper-right pane of the dialog, you can edit properties of the object.
+
+The following table objects are available for editing in the object editor:
+
+Tables:
+
+> **Note:**
+> The available fields and options depend on the DBMS. For further details, refer to the official documentation for your DBMS.
+
+For more information about tables, refer to the   [Tables](https://www.jetbrains.com/help/idea/working-with-the-data-editor.html.md)          topic.
+
+![Create a new table](https://resources.jetbrains.com/help/img/idea/2026.3/db_create_new_table.png)
+
+| Item | Description |
+| --- | --- |
+| Name |    Sets a name for the table.      If available, click ![the Auto Generate icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.textAutoGenerate.svg) Auto Generate for the name to be generated automatically.     |
+| Comment |    Adds a comment to the table.      For more information about how to view comments in   Database   tool window , refer to [View Options](https://www.jetbrains.com/help/idea/database-tool-window.html.md#view_options).     |
+| Owner | Defines the owner of the table. |
+|   Grants pane |  ![the Add icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg), ![the Remove icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.remove.svg), ![the Up icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.moveUp.svg), ![the Down icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.moveDown.svg)  |  Use these buttons to add items, remove them, and move them up and down the list.  |
+| Left part | Defines the grantee. |
+| Right part |    Defines the permissions.      For more information about granting permissions to users and roles, refer to the [Users and roles](https://www.jetbrains.com/help/idea/database-users-and-roles.html.md) topic.     |
+
+Columns:
+
+> **Note:**
+> Column properties depend on the database vendor. For example, the Auto Increment checkbox is only available for SQLite, MySQL, and other vendors that allow it for a primary key column of an integer data type.
+
+For more information about columns, refer to the    [Columns](https://www.jetbrains.com/help/idea/columns.html.md)         topic.
+
+![Add a column](https://resources.jetbrains.com/help/img/idea/2026.3/db_add_new_column.png)
+
+| Item | Description |
+| --- | --- |
+| Name |    Sets a name for the column.      If available, click ![the Auto Generate icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.textAutoGenerate.svg) Auto Generate for the name to be generated automatically.     |
+| Comment |    Adds a comment to the column.      For more information about how to view comments in   Database   tool window , refer to [View Options](https://www.jetbrains.com/help/idea/database-tool-window.html.md#view_options).     |
+| Data Type | Sets a data type for the column. |
+| Not Null | Defines whether a cell value can be null. |
+| Default Expression | Sets a default expression for the column cell values. |
+
+<a id="auto_generated_values"></a>
+
+#### Auto-generated values
+
+Value generation is defined in the database, for example, by using default expressions, sequences, or auto-increment settings.
+
+The available options depend on the database vendor. For details, refer to the documentation for your DBMS.
+
+Keys:
+
+> **Note:**
+> The available fields and options depend on the DBMS. For further details, refer to the official documentation for your DBMS.
+
+For more information about keys, refer to the     [Primary keys](https://www.jetbrains.com/help/idea/primary-keys.html.md)        topic.
+
+![Create a primary key](https://resources.jetbrains.com/help/img/idea/2026.3/db_create_primary_key.png)
+
+| Item | Description |
+| --- | --- |
+| Name |    Sets a name for the key.      If available, click ![the Auto Generate icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.textAutoGenerate.svg) Auto Generate for the name to be generated automatically.     |
+| Comment |    Adds a comment to the key.      For more information about how to view comments in   Database   tool window , refer to [View Options](https://www.jetbrains.com/help/idea/database-tool-window.html.md#view_options).     |
+| Primary | Makes the key a primary one. |
+|  Columns  pane |  ![the Add icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg), ![the Remove icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.remove.svg), ![the Up icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.moveUp.svg), ![the Down icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.moveDown.svg)  |  Use these buttons to add items, remove them, and move them up and down the list.  |
+| Column Name | Sets which column to use in current table. |
+| Target Name | Sets which column to use in target table. |
+
+Foreign keys:
+
+> **Note:**
+> The available fields and options depend on the DBMS. For further details, refer to the official documentation for your DBMS.
+
+For more information about foreign keys, refer to the      [Foreign keys](https://www.jetbrains.com/help/idea/foreign-keys.html.md)       topic.
+
+![Create a foreign key](https://resources.jetbrains.com/help/img/idea/2026.3/db_create_foreign_key.png)
+
+| Item | Description |
+| --- | --- |
+| Name |    Sets a name for the key.      If available, click ![the Auto Generate icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.textAutoGenerate.svg) Auto Generate for the name to be generated automatically.     |
+| Comment |    Adds a comment to the key.      For more information about how to view comments in   Database   tool window , refer to [View Options](https://www.jetbrains.com/help/idea/database-tool-window.html.md#view_options).     |
+| Target Table | Sets the target table. |
+|  Columns  pane |  ![the Add icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg), ![the Remove icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.remove.svg), ![the Up icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.moveUp.svg), ![the Down icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.moveDown.svg)  |  Use these buttons to add items, remove them, and move them up and down the list.  |
+| Column Name | Sets which column to use in current table. |
+| Target Name | Sets which column to use in target table. |
+| Deferrable |  Defines whether a foreign key checking can be postponed until the end of the transaction. Otherwise, it will be checked after every statement.  |
+| Initially Deferred |  Sets a foreign key to be checked only at the end of the transaction. Otherwise, it will be checked after every statement.  |
+| On Delete | Sets a referential action to be performed once a referenced row is deleted. |
+| On Update | Sets a referential action to be performed once a referenced row is updated. |
+
+Indexes:
+
+> **Note:**
+> The available fields and options depend on the DBMS. For further details, refer to the official documentation for your DBMS.
+
+For more information about indexes, refer to the       [Indexes](https://www.jetbrains.com/help/idea/indexes.html.md)      topic.
+
+![Create an index](https://resources.jetbrains.com/help/img/idea/2026.3/db_create_index.png)
+
+| Item | Description |
+| --- | --- |
+| Name |    Sets a name for the index.      If available, click ![the Auto Generate icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.textAutoGenerate.svg) Auto Generate for the name to be generated automatically.     |
+| Comment |    Adds a comment to the index.      For more information about how to view comments in   Database   tool window , refer to [View Options](https://www.jetbrains.com/help/idea/database-tool-window.html.md#view_options).     |
+| Unique | Defines whether the index is unique. |
+|  Columns  pane |  ![the Add icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg), ![the Remove icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.remove.svg), ![the Up icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.moveUp.svg), ![the Down icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.moveDown.svg)  |  Use these buttons to add items, remove them, and move them up and down the list.  |
+| Column Name | Sets which column to use in current table. |
+| Order | Defines in which order the data is stored. |
+| Collation | Defines how the data is sorted and compared. |
+
+Checks:
+
+> **Note:**
+> The available fields and options depend on the DBMS. For further details, refer to the official documentation for your DBMS.
+
+![Create a check](https://resources.jetbrains.com/help/img/idea/2026.3/db_create_check.png)
+
+| Item | Description |
+| --- | --- |
+| Name |    Sets a name for the check.      If available, click ![the Auto Generate icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.textAutoGenerate.svg) Auto Generate for the name to be generated automatically.     |
+| Comment |    Adds a comment to the check.      For more information about how to view comments in   Database   tool window , refer to [View Options](https://www.jetbrains.com/help/idea/database-tool-window.html.md#view_options).     |
+| Predicate | Defines an expression used to specify the allowed cell values. |
+
+Virtual columns:
+
+For more information about virtual columns, refer to the         [Virtual columns](https://www.jetbrains.com/help/idea/virtual-columns.html.md)    topic.
+
+![Create a virtual column](https://resources.jetbrains.com/help/img/idea/2026.3/db_create_virtual_column.png)
+
+| Item | Description |
+| --- | --- |
+| Name |    Sets a name for the virtual column.      If available, click ![the Auto Generate icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.textAutoGenerate.svg) Auto Generate for the name to be generated automatically.     |
+| Expression |    Defines the expression used to calculate values.       The expression used to calculate values for virtual column is stored in `external-data-<data_source_name>.xml`. You can select another name for the XML file and other place to store this file. To change or see the path to the XML document, open data source settings by pressing   [Data Source Properties shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "DatabaseView.PropertiesAction") , click the Options tab and see the Virtual objects and attributes field.      |
+
+Virtual foreign keys:
+
+The virtual foreign key relation is stored in `external-data-<data_source_name>.xml`. You can select another name for the XML file and other place to store this file. To change or see the path to the XML document, open data source settings by pressing   [Data Source Properties shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "DatabaseView.PropertiesAction") , click the Options tab and see the Virtual objects and attributes field.
+
+For more information about virtual foreign keys, refer to the        [Virtual foreign keys](https://www.jetbrains.com/help/idea/virtual-foreign-keys.html.md)     topic.
+
+![Create a virtual foreign key in the Modify dialog](https://resources.jetbrains.com/help/img/idea/2026.3/db_create_virtual_foreing_key_in_modify_dialog.png)
+
+| Item | Description |
+| --- | --- |
+| Name |    Sets a name for the virtual key.      If available, click ![the Auto Generate icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.textAutoGenerate.svg) Auto Generate for the name to be generated automatically.     |
+| Target Table |    Sets the target table.    |
+|  Columns  pane |  ![the Add icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg), ![the Remove icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.remove.svg), ![the Up icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.moveUp.svg), ![the Down icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.moveDown.svg)  |  Use these buttons to add items, remove them, and move them up and down the list.  |
+| Column Name | Sets which column to use in current table. |
+| Target Name | Sets which column to use in target table. |
+
+<a id="preview"></a>
+
+### Preview
+
+The pane under the Preview separator shows the statement or statements that IntelliJ IDEA will run to achieve the result you have specified using the GUI.
+
+You can both use this pane as a preview of the auto-generated SQL script, and to write and edit statements yourself.
+
+* To select the settings to run the script with, click ![the Settings icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.settings.svg) Settings.
+
+* To close the dialog and open your SQL script in a query console, click ![the Open query in query console icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.actions.MoveTo2.svg) Open query in console.
+
+![Object editor tabs in the Modify dialog](https://resources.jetbrains.com/help/img/idea/2026.3/db_modify_create_dialogs_preview_pane.png)
+
+<a id="productivity_tips_tables"></a>
+
+### Productivity tips
+
+Pin the object tabs
+: To pin the tab with the current object, hover over the tab name and click the Pin Tab icon (![the Pin icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.pin.svg)). Alternatively, right-click the tab name and select Pin Tab.
+:
+:
+:
+: ![Objects editor tabs in the Modify dialog](https://resources.jetbrains.com/help/img/idea/2026.3/db_modify_create_dialogs_context_menu_objects_editor.png)
+
+Use context menu of table objects
+: You can also use manage the objects using their context menu.
+:
+:
+:
+: ![Manage objects in a Modify dialog using a context menu](https://resources.jetbrains.com/help/img/idea/2026.3/db_modify_create_dialogs_context_menu.png)
+
+View similar objects list
+: The Modify dialog can display objects of the same kind in a list. To see that list, in the left pane of the dialog, double-click the family node.
+:
+:
+:
+: ![Table with similar database objects in a family node of a Modify dialog](https://resources.jetbrains.com/help/img/idea/2026.3/similar_objects_table_in_family_nodes.png)
+
+<a id="views"></a>
+
+## Views
+
+> **Note:**
+> The available fields and options depend on the DBMS. For further details, refer to the official documentation for your DBMS.
+
+For more information about views, refer to the          [Views](https://www.jetbrains.com/help/idea/views.html.md)   topic.
+
+![Create a view](https://resources.jetbrains.com/help/img/idea/2026.3/db_create_view.png)
+
+| Item | Description |
+| --- | --- |
+| Name |    Sets a name for the view.      If available, click ![the Auto Generate icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.textAutoGenerate.svg) Auto Generate for the name to be generated automatically.     |
+| Comment |    Adds a comment to the view.      For more information about how to view comments in   Database   tool window , refer to [View Options](https://www.jetbrains.com/help/idea/database-tool-window.html.md#view_options).     |
+| Owner | Defines the owner of the view. |
+| Source Text | Defines the statement used to create the view. |
+|   Grants pane |  ![the Add icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg), ![the Remove icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.remove.svg), ![the Up icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.moveUp.svg), ![the Down icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.moveDown.svg)  |  Use these buttons to add items, remove them, and move them up and down the list.  |
+| Left part | Defines the grantee. |
+| Right part |    Defines the permissions.      For more information about granting permissions to users and roles, refer to the [Users and roles](https://www.jetbrains.com/help/idea/database-users-and-roles.html.md) topic.     |
+| Preview |      The pane under the Preview separator shows the statement or statements that IntelliJ IDEA will run to achieve the result you have specified using the GUI.       You can both use this pane as a preview of the auto-generated SQL script, and to write and edit statements yourself.        * To select the settings to run the script with, click ![the Settings icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.settings.svg) Settings.    * To close the dialog and open your SQL script in a query console, click ![the Open query in query console icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.actions.MoveTo2.svg) Open query in console.     |
+
+<a id="users_and_roles"></a>
+
+## Users and roles
+
+> **Note:**
+> The available fields and options depend on the DBMS. For further details, refer to the official documentation for your DBMS.
+
+For more information about users and roles, refer to the           [Users and roles](https://www.jetbrains.com/help/idea/database-users-and-roles.html.md)  topic.
+
+![Create a user](https://resources.jetbrains.com/help/img/idea/2026.3/db_create_user_or_role.png)
+
+| Item | Description |
+| --- | --- |
+| Name |    Sets a name for the user or role.      If available, click ![the Auto Generate icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.textAutoGenerate.svg) Auto Generate for the name to be generated automatically.     |
+| Comment |    Adds a comment to the user or role.      For more information about how to view comments in   Database   tool window , refer to [View Options](https://www.jetbrains.com/help/idea/database-tool-window.html.md#view_options).     |
+| Create DB | Determines whether the user can create new databases or not. |
+|   Grants pane |  ![the Add icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg), ![the Remove icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.remove.svg), ![the Up icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.moveUp.svg), ![the Down icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.moveDown.svg)  |  Use these buttons to add items, remove them, and move them up and down the list.  |
+| Left part | Defines the grantee. |
+| Right part |    Defines the permissions.      For more information about granting permissions to users and roles, refer to the [Users and roles](https://www.jetbrains.com/help/idea/database-users-and-roles.html.md) topic.     |
+| Preview |      The pane under the Preview separator shows the statement or statements that IntelliJ IDEA will run to achieve the result you have specified using the GUI.       You can both use this pane as a preview of the auto-generated SQL script, and to write and edit statements yourself.        * To select the settings to run the script with, click ![the Settings icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.settings.svg) Settings.    * To close the dialog and open your SQL script in a query console, click ![the Open query in query console icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.actions.MoveTo2.svg) Open query in console.     |
+
+<a id="virtual_views"></a>
+
+## Virtual views
+
+For more information about virtual views, refer to the          [Views](https://www.jetbrains.com/help/idea/views.html.md)   topic.
+
+![Create a virtual view](https://resources.jetbrains.com/help/img/idea/2026.3/db_create_virtual_view.png)
+
+| Item | Description |
+| --- | --- |
+| Name |    Sets a name for the virtual view.      If available, click ![the Auto Generate icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.textAutoGenerate.svg) Auto Generate for the name to be generated automatically.     |
+| Query |    Defines the SQL statements that are used to get a result set.       The SQL statement of virtual view is stored in `external-data-<data_source_name>.xml`. You can select another name for the XML file and other place to store this file. To change or see the path to the XML document, open data source settings by pressing   [Data Source Properties shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "DatabaseView.PropertiesAction") , click the Options tab and see the Virtual objects and attributes field.      |
+| Preview |      The pane under the Preview separator shows the statement or statements that IntelliJ IDEA will run to achieve the result you have specified using the GUI.       You can both use this pane as a preview of the auto-generated SQL script, and to write and edit statements yourself.        * To select the settings to run the script with, click ![the Settings icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.settings.svg) Settings.    * To close the dialog and open your SQL script in a query console, click ![the Open query in query console icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.actions.MoveTo2.svg) Open query in console.     |
+
+## See also
+
+### Procedures
+
+[Schemas](https://www.jetbrains.com/help/idea/schemas.html.md) [Tables](https://www.jetbrains.com/help/idea/working-with-the-data-editor.html.md) [Columns](https://www.jetbrains.com/help/idea/columns.html.md) [Primary keys](https://www.jetbrains.com/help/idea/primary-keys.html.md) [Foreign keys](https://www.jetbrains.com/help/idea/foreign-keys.html.md) [Indexes](https://www.jetbrains.com/help/idea/indexes.html.md) [Virtual columns](https://www.jetbrains.com/help/idea/virtual-columns.html.md) [Virtual foreign keys](https://www.jetbrains.com/help/idea/virtual-foreign-keys.html.md) [Views](https://www.jetbrains.com/help/idea/views.html.md) [Users and roles](https://www.jetbrains.com/help/idea/database-users-and-roles.html.md) [Virtual views](https://www.jetbrains.com/help/idea/virtual-views.html.md)
+
+### Reference
+
+[Database tool window](https://www.jetbrains.com/help/idea/database-tool-window.html.md) [Data sources and their elements](https://www.jetbrains.com/help/idea/database-tool-window.html.md#icons-for-data-sources-and-their-elements)
+

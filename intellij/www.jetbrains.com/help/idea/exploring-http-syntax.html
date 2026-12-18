@@ -1,0 +1,232 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="soft" data-primary-color="#307FFF" data-link-color="#4F86EA">
+<!-- Mirrored from www.jetbrains.com/help/idea/exploring-http-syntax.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 16 Dec 2026 10:24:54 GMT -->
+<head><link rel="canonical" href="exploring-http-syntax.html" data-react-helmet="true"/><meta charset="UTF-8"></meta><meta name="built-on" content="2026-12-07T14:54:41.687215027"><meta name="build-number" content="3089"><link rel="describedby" href="llms.txt/index.html"><link rel="alternate" type="text/markdown" href="exploring-http-syntax.html.md/index.html"><title>Exploring the HTTP request syntax | IntelliJ&nbsp;IDEA Documentation</title><script type="application/json" id="virtual-toc-data">[{"id":"comments-in-http-requests","level":0,"title":"Use comments in HTTP requests","anchor":"#comments-in-http-requests"},{"id":"http_request_names","level":0,"title":"Set names for HTTP requests","anchor":"#http_request_names"},{"id":"short-form-for-get-requests","level":0,"title":"Use short form for GET requests","anchor":"#short-form-for-get-requests"},{"id":"compose-several-requests-in-a-file","level":0,"title":"Compose several requests in a single file","anchor":"#compose-several-requests-in-a-file"},{"id":"execution-delay","level":0,"title":"Set an execution delay","anchor":"#execution-delay"},{"id":"break-long-requests-into-several-lines","level":0,"title":"Break long requests into several lines","anchor":"#break-long-requests-into-several-lines"},{"id":"access-web-service-with-authentication","level":0,"title":"Access a web service with authentication","anchor":"#access-web-service-with-authentication"},{"id":"provide-request-body","level":0,"title":"Provide the request message body","anchor":"#provide-request-body"},{"id":"use-multipart-form-data","level":0,"title":"Use multipart/form-data content type","anchor":"#use-multipart-form-data"},{"id":"enable-disable-redirects","level":0,"title":"Disable following redirects","anchor":"#enable-disable-redirects"},{"id":"enable-disable-saving-request","level":0,"title":"Disable saving requests to requests history","anchor":"#enable-disable-saving-request"},{"id":"enable-disable-saving-cookies","level":0,"title":"Disable saving received cookies to the cookies jar","anchor":"#enable-disable-saving-cookies"},{"id":"disabling-encoding","level":0,"title":"Disable encoding","anchor":"#disabling-encoding"},{"id":"specify-request-timeouts","level":0,"title":"Customize HTTP request timeouts","anchor":"#specify-request-timeouts"},{"id":"response-handling","level":0,"title":"Handle the response","anchor":"#response-handling"},{"id":"response-redirect","level":0,"title":"Redirect the response","anchor":"#response-redirect"}]</script><script type="application/json" id="topic-shortcuts">{"CodeCompletion":{"Windows":{"keystrokes":[{"keys":["mod-Control","key-Space"]}],"platform":"PC"},"GNOME":{"keystrokes":[{"keys":["mod-Control","key-Space"]}],"platform":"PC"},"KDE":{"keystrokes":[{"keys":["mod-Control","key-Space"]}],"platform":"PC"},"XWin":{"keystrokes":[{"keys":["mod-Control","key-Space"]}],"platform":"PC"},"Emacs":{"keystrokes":[{"keys":["mod-Alt","char-/"]}],"platform":"PC"},"NetBeans":{"keystrokes":[{"keys":["mod-Control","key-Space"]}],"platform":"PC"},"Eclipse":{"keystrokes":[{"keys":["mod-Control","key-Space"]}],"platform":"PC"},"Sublime Text":{"keystrokes":[{"keys":["mod-Control","key-Space"]}],"platform":"PC"},"Visual Studio":{"keystrokes":[{"keys":["mod-Control","key-Space"]}],"platform":"PC"},"macOS":{"keystrokes":[{"keys":["mod-Control","key-Space"]}],"platform":"MAC"},"macOS System Shortcuts":{"keystrokes":[{"keys":["mod-Control","key-Space"]}],"platform":"MAC"},"IntelliJ IDEA Classic (macOS)":{"keystrokes":[{"keys":["mod-Control","key-Space"]}],"platform":"MAC"},"Eclipse (macOS)":{"keystrokes":[{"keys":["mod-Control","key-Space"]}],"platform":"MAC"},"Sublime Text (macOS)":{"keystrokes":[{"keys":["mod-Control","key-Space"]}],"platform":"MAC"},"Visual Studio (macOS)":{"keystrokes":[{"keys":["mod-Control","key-Space"]}],"platform":"MAC"}},"ShowIntentionActions":{"Windows":{"keystrokes":[{"keys":["mod-Alt","key-Enter"]}],"platform":"PC"},"GNOME":{"keystrokes":[{"keys":["mod-Alt","key-Enter"]}],"platform":"PC"},"KDE":{"keystrokes":[{"keys":["mod-Alt","key-Enter"]}],"platform":"PC"},"XWin":{"keystrokes":[{"keys":["mod-Alt","key-Enter"]}],"platform":"PC"},"Emacs":{"keystrokes":[{"keys":["mod-Alt","key-Enter"]}],"platform":"PC"},"NetBeans":{"keystrokes":[{"keys":["mod-Alt","key-Enter"]}],"platform":"PC"},"Eclipse":{"keystrokes":[{"keys":["mod-Control","char-1"]}],"platform":"PC"},"Sublime Text":{"keystrokes":[{"keys":["mod-Alt","key-Enter"]}],"platform":"PC"},"Visual Studio":{"keystrokes":[{"keys":["mod-Alt","key-Enter"]}],"platform":"PC"},"macOS":{"keystrokes":[{"keys":["mod-Alt","key-Enter"]}],"platform":"MAC"},"macOS System Shortcuts":{"keystrokes":[{"keys":["mod-Alt","key-Enter"]}],"platform":"MAC"},"IntelliJ IDEA Classic (macOS)":{"keystrokes":[{"keys":["mod-Alt","key-Enter"]}],"platform":"MAC"},"Eclipse (macOS)":{"keystrokes":[{"keys":["mod-Command","char-1"]}],"platform":"MAC"},"Sublime Text (macOS)":{"keystrokes":[{"keys":["mod-Alt","key-Enter"]}],"platform":"MAC"},"Visual Studio (macOS)":{"keystrokes":[{"keys":["mod-Alt","key-Enter"]}],"platform":"MAC"}}}</script><link href="../../../resources.jetbrains.com/writerside/apidoc/6.32/app.css" rel="stylesheet"><link rel="manifest" href="https://www.jetbrains.com/site.webmanifest"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="../../favicon-32x32.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content="https://resources.jetbrains.com/storage/products/intellij-idea/img/meta/preview.png"><!-- Open Graph --><meta property="og:title" content="Exploring the HTTP request syntax | IntelliJ&nbsp;IDEA"><meta property="og:description" content=""><meta property="og:image" content="https://resources.jetbrains.com/storage/products/intellij-idea/img/meta/preview.png"><meta property="og:site_name" content="IntelliJ&nbsp;IDEA Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="https://www.jetbrains.com/help/idea/exploring-http-syntax.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@IntelliJIDEA"><meta name="twitter:title" content="Exploring the HTTP request syntax | IntelliJ&nbsp;IDEA"><meta name="twitter:description" content=""><meta name="twitter:creator" content="@IntelliJIDEA"><meta name="twitter:image:src" content="https://resources.jetbrains.com/storage/products/intellij-idea/img/meta/preview.png"><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "https://www.jetbrains.com/help/idea/exploring-http-syntax.html#webpage",
+    "url": "https://www.jetbrains.com/help/idea/exploring-http-syntax.html",
+    "name": "Exploring the HTTP request syntax | IntelliJ IDEA",
+    "description": "",
+    "image": "https://resources.jetbrains.com/storage/products/intellij-idea/img/meta/preview.png",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "https://www.jetbrains.com/help/idea/#website",
+    "url": "https://www.jetbrains.com/help/idea/",
+    "name": "IntelliJ IDEA Help"
+}</script><!-- End Schema.org --><script>
+    (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        var f = d.getElementsByTagName(s)[0], j = d.createElement(s), dl = l != 'dataLayer' ? '&amp;l=' + l : '';
+        j.async = true;
+        j.src = '../../../www.googletagmanager.com/gtm5445.html?id=' + i + dl;
+        f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-5P98');
+</script>
+<script src="../../../resources.jetbrains.com/storage/help-app/v6/analytics.js"></script>
+</head><body data-id="Exploring_HTTP_Syntax" data-main-title="Exploring the HTTP request syntax" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="web-development.topic|Web development///Http_client_in__product__code_editor.topic|HTTP Client"><div style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0"><a href="llms.txt/index.html">llms.txt</a>: machine-readable documentation index. <a href="exploring-http-syntax.html.md/index.html">Markdown version of this page</a> is also available.</div><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>IntelliJ&nbsp;IDEA 2026.3 Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="Exploring_HTTP_Syntax" id="Exploring_HTTP_Syntax.topic">Exploring the HTTP request syntax</h1><p id="-p0bno6_4">This section describes the HTTP request format. For more information about sending HTTP requests and viewing HTTP responses, refer to <a href="http-client-in-product-code-editor.html" id="-p0bno6_23" data-tooltip="With the HTTP Client plugin, you can create, edit, and execute HTTP requests directly in the IntelliJ&nbsp;IDEA code editor.">HTTP Client</a>.</p><p id="-p0bno6_5">To compose an HTTP request in the IntelliJ&nbsp;IDEA code editor, use the following general syntax:</p><div class="code-block" data-lang="http">
+        Method Request-URI HTTP-Version
+        Header-field: Header-value
+
+        Request-Body
+    </div><section class="procedure-steps"><h3 id="comments-in-http-requests" data-toc="comments-in-http-requests">Use comments in HTTP requests</h3><ul class="list _bullet"><li class="list__item" id="-p0bno6_24"><p id="-p0bno6_25">Within a request, start any line with <code class="code" id="-p0bno6_27">//</code> or <code class="code" id="-p0bno6_28">#</code> to make it a comment line.</p><div class="code-block" data-lang="http">
+                // A basic request
+                GET http://example.com/a/
+            </div></li></ul></section><section class="procedure-steps"><h3 id="http_request_names" data-toc="http_request_names">Set names for HTTP requests</h3><p id="-p0bno6_29">To quickly find your request in <a href="http-client-in-product-code-editor.html#http-request-run-debug-configurations" id="-p0bno6_33">run/debug configurations</a>, <a href="searching-everywhere.html" id="-p0bno6_34">Search Everywhere</a>, and <a href="running-anything.html#send_http_requests" id="-p0bno6_35">Run Anything</a>, you can give it a name.</p><ul class="list _bullet"><li class="list__item" id="-p0bno6_30"><p id="-p0bno6_36">Type a name above the request next to <code class="code" id="-p0bno6_38">###</code>, <code class="code" id="-p0bno6_39"># @name</code>, or <code class="code" id="-p0bno6_40"># @name =</code>.</p><figure id="-p0bno6_37"><img alt="Enter the HTTP request name" src="../../../resources.jetbrains.com/help/img/idea/2026.3/aqua_http_request_name.png" class="article__bordered-element" title="Enter the HTTP request name" data-dark-src="https://resources.jetbrains.com/help/img/idea/2026.3/aqua_http_request_name_dark.png" width="600" height="320"></figure></li></ul><p id="-p0bno6_31">If a request does not have a name, IntelliJ&nbsp;IDEA will use its position in the request file (such as <code class="code" id="-p0bno6_41">#1</code>) as the request name. If a request file contains multiple requests with the same name, IntelliJ&nbsp;IDEA will append the request position number to each of the names. This will make each request name unique so that you can easily find the needed one in the <span class="control" id="-p0bno6_42">Services</span> tool window, run/debug configurations, and so on.</p><figure id="-p0bno6_32"><img alt="HTTP requests in Services tool window" src="../../../resources.jetbrains.com/help/img/idea/2026.3/aqua_http_request_same_names.png" class="article__bordered-element" title="HTTP requests in Services tool window" data-dark-src="https://resources.jetbrains.com/help/img/idea/2026.3/aqua_http_request_same_names_dark.png" width="392" height="255"></figure></section><section class="procedure-steps"><h3 id="short-form-for-get-requests" data-toc="short-form-for-get-requests">Use short form for GET requests</h3><ul class="list _bullet"><li class="list__item" id="-p0bno6_43"><p id="-p0bno6_44">For <span class="emphasis" id="-p0bno6_48">GET</span> requests, you can omit the request method and only specify the URI.</p><div class="code-block" data-lang="http">
+                // A basic request
+                https://example.com/a/
+            </div><p id="-p0bno6_47">In the Java context, you can use <a href="auto-completing-code.html" id="-p0bno6_49" data-tooltip="
+        Code completion predicts and suggests a list of possible code constructs in the current context.
+    ">code completion</a> <kbd id="-p0bno6_50" data-key="CodeCompletion">Ctrl+Space</kbd> to specify URIs based on the defined <code class="code" id="-p0bno6_51">@Path</code> annotations. Any changes to the <code class="code" id="-p0bno6_52">@Path</code> annotations in Java code will be reflected in the contents of the suggestion list.</p></li></ul></section><section class="procedure-steps"><h3 id="compose-several-requests-in-a-file" data-toc="compose-several-requests-in-a-file">Compose several requests in a single file</h3><ol class="list _decimal"><li class="list__item" id="-p0bno6_53"><p id="-p0bno6_55">Mark the end of a request by typing the <code class="code" id="-p0bno6_57">###</code> separator below it.</p><div class="code-block" data-lang="http">
+                // A basic request
+                https://example.com/a/
+
+                ###
+            </div></li><li class="list__item" id="-p0bno6_54"><p id="-p0bno6_58">Compose another request below the separator.</p><div class="code-block" data-lang="http">
+                // A basic request
+                https://example.com/a/
+
+                ###
+
+                // A second request using the GET method
+                https://example.com:8080/api/html/get?id=123&amp;value=content
+            </div></li></ol></section><section class="procedure-steps"><h3 id="execution-delay" data-toc="execution-delay">Set an execution delay</h3><ul class="list _bullet"><li class="list__item" id="-p0bno6_60"><p id="-p0bno6_63">The <code class="code" id="-p0bno6_65">sleep(ms)</code> function allows you to pause the execution of an HTTP request or a script for a specified duration in milliseconds. This is particularly useful for various connection tests, websocket testing, and more.</p><p id="-p0bno6_64">Use the <code class="code" id="-p0bno6_66">sleep()</code> function together with the <code class="code" id="-p0bno6_67">await</code> keyword to pause execution: <code class="code" id="-p0bno6_68">await sleep(milliseconds)</code>.</p></li><li class="list__item" id="-p0bno6_61"><p id="-p0bno6_69">If you want to schedule a piece of code to run after a delay without blocking the rest of the script, use the <a href="https://developer.mozilla.org/en-US/docs/Web/API/Window" id="-p0bno6_71" data-external="true" rel="noopener noreferrer" target="_blank">Web API methods</a>:</p><ul class="list _bullet" id="-p0bno6_70"><li class="list__item" id="-p0bno6_72"><p><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/setTimeout" id="-p0bno6_74" data-external="true" rel="noopener noreferrer" target="_blank"><code class="code" id="-p0bno6_75">setTimeout()</code></a>: schedules a function to run once after the specified number of milliseconds. Returns a timer ID.</p></li><li class="list__item" id="-p0bno6_73"><p><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/clearTimeout" id="-p0bno6_76" data-external="true" rel="noopener noreferrer" target="_blank"><code class="code" id="-p0bno6_78">clearTimeout()</code></a>: cancels a timeout set with <code class="code" id="-p0bno6_77">setTimeout()</code>. Accepts a timer ID.</p></li></ul></li><li class="list__item" id="-p0bno6_62"><p id="-p0bno6_79">In pre-request scripts, you can delay the actual sending of an HTTP request. In response handlers, use the functions to delay test execution or logic following a received response.</p><div class="code-block" data-lang="http">
+&lt; {%
+    const job = setTimeout(() =&gt; {
+        console.log("This timer is cleared and will not execute.");
+    }, 1000);
+
+    console.log("Pre-request: Starting sleep...");
+    clearTimeout(job);
+
+    const start = Date.now();
+    await sleep(10000);
+
+    console.log(`Pre-request: Finished sleep after ${Date.now() - start}ms`);
+    console.log("Pre-request: Proceeding to request.");
+%}
+
+GET https://examples.http-client.intellij.net/anything
+
+&gt; {%
+    setTimeout(() =&gt; {
+        console.log("Post-script: One second timer fired during sleep.");
+    }, 1000);
+
+    console.log("Post-script: Starting sleep...");
+
+    const start = Date.now();
+    await sleep(10000);
+
+    console.log(`Post-script: Finished sleep after ${Date.now() - start}ms`);
+    console.log("Post-script: Script execution complete.");
+%}
+                </div></li></ul></section><section class="procedure-steps"><h3 id="break-long-requests-into-several-lines" data-toc="break-long-requests-into-several-lines">Break long requests into several lines</h3><ul class="list _bullet"><li class="list__item" id="-p0bno6_81"><p id="-p0bno6_84">Indent all query string lines but the first one.</p><div class="code-block" data-lang="http">
+                // Using line breaks with indent
+                GET http://example.com:8080
+                    /api
+                    /html
+                    /get
+                    ?id=123
+                    &amp;value=content
+            </div><aside class="prompt" data-type="tip" data-title="" id="-p0bno6_86"><p>The indent size for the URL parts is configured in <span class="menupath" id="-p0bno6_87">Settings | Editor | Code Style | HTTP Request | Tabs and Indents | URL parts indent</span>.</p></aside></li><li class="list__item" id="-p0bno6_82"><p id="-p0bno6_88">If the URL is too long because of the query string, you can use the dedicated context action to put each query parameter on a new line. Place the caret at the query string part, press <kbd id="-p0bno6_91" data-key="ShowIntentionActions">Alt+Enter</kbd> (<span class="control" id="-p0bno6_92">Show Context Actions</span>), and select <span class="control" id="-p0bno6_93">Put query parameters on separate lines</span>.</p><div class="code-comparer" id="-p0bno6_89" data-comparing="vertically"><div class="code-block" data-lang="http" data-title="Before">
+                    GET https://example.com:8080/api/get/html?firstname=John&amp;lastname=Doe&amp;planet=Tatooine&amp;town=Freetown
+                </div><div class="code-block" data-lang="http" data-title="After">
+                    GET https://example.com:8080/api/get/html?
+                        firstname=John&amp;
+                        lastname=Doe&amp;
+                        planet=Tatooine&amp;
+                        town=Freetown
+                </div></div><aside class="prompt" data-type="note" data-title="" id="-p0bno6_90"><p>You can enforce the consistent wrapping of query parameters using the HTTP Client code style in <span class="menupath" id="-p0bno6_96">Settings | Editor | Code Style | HTTP Request | Wrapping and Braces | Query parameters wrap</span>.</p></aside></li><li class="list__item" id="-p0bno6_83"><p id="-p0bno6_97">Similarly, you can format the body in requests with <code class="code" id="-p0bno6_100">Content-Type: application/x-www-form-urlencoded</code>. Place the caret at the body, press <kbd id="-p0bno6_101" data-key="ShowIntentionActions">Alt+Enter</kbd> (<span class="control" id="-p0bno6_102">Show Context Actions</span>), and select <span class="control" id="-p0bno6_103">Put form-urlencoded parameters on separate lines</span>.</p><div class="code-comparer" id="-p0bno6_98" data-comparing="vertically"><div class="code-block" data-lang="http" data-title="Before">
+                        POST https://ijhttp-examples.jetbrains.com/post
+                        Content-Type: application/x-www-form-urlencoded
+
+                        key1=value1&amp;key2=value2&amp;key3=value3&amp;key4=value4&amp;key5=value5
+                    </div><div class="code-block" data-lang="http" data-title="After">
+                        POST https://ijhttp-examples.jetbrains.com/post
+                        Content-Type: application/x-www-form-urlencoded
+
+                        key1 = value1 &amp;
+                        key2 = value2 &amp;
+                        key3 = value3 &amp;
+                        key4 = value4 &amp;
+                        key5 = value5
+                    </div></div><p id="-p0bno6_99">To configure wrapping for the <code class="code" id="-p0bno6_106">x-www-form-urlencoded</code> body, use <span class="menupath" id="-p0bno6_107">Settings | Editor | Code Style | HTTP Request | Wrapping and Braces | Form-urlencoded parameters wrap</span>. To configure spaces before and after <code class="code" id="-p0bno6_108">=</code> and before <code class="code" id="-p0bno6_109">&amp;</code>, use <span class="menupath" id="-p0bno6_110">Settings | Editor | Code Style | HTTP Request | Spaces</span>.</p></li></ul></section><section class="procedure-steps"><h3 id="access-web-service-with-authentication" data-toc="access-web-service-with-authentication">Access a web service with authentication</h3><ul class="list _bullet"><li class="list__item" id="-p0bno6_111"><p id="-p0bno6_113">Depending on the web service you are accessing, provide the <a href="https://en.wikipedia.org/wiki/Basic_access_authentication" id="-p0bno6_115" data-external="true" rel="noopener noreferrer" target="_blank">basic</a> or <a href="https://en.wikipedia.org/wiki/Digest_access_authentication" id="-p0bno6_116" data-external="true" rel="noopener noreferrer" target="_blank">digest</a> <span class="emphasis" id="-p0bno6_117">Authorization</span> header.</p><div class="code-block" data-lang="http">
+                // Basic authentication
+                GET http://example.com
+                Authorization: Basic username password
+
+                ###
+
+                // Digest authentication
+                GET http://example.com
+                Authorization: Digest username password
+            </div></li></ul><aside class="prompt" data-type="note" data-title="" id="-p0bno6_112"><p id="-p0bno6_118">Similarly to other HTTP request elements, the provided <code class="code" id="-p0bno6_119">username</code> and <code class="code" id="-p0bno6_120">password</code> can be parameterized by means of <a href="http-client-variables.html" id="-p0bno6_121">environment variables</a>.</p></aside></section><section class="procedure-steps"><h3 id="provide-request-body" data-toc="provide-request-body">Provide the request message body</h3><p id="-p0bno6_122">Inside the request, prepend the request body with a blank line and do one of the following:</p><ul class="list _bullet"><li class="list__item" id="injections"><p id="-p0bno6_126">Type the request body in place:</p><div class="code-block" data-lang="http">
+                // The request body is provided in place
+                POST https://example.com:8080/api/html/post HTTP/1.1
+                Content-Type: application/json
+                Cookie: key=first-value
+
+                { "key" : "value", "list": [1, 2, 3] }
+            </div><p id="-p0bno6_128">If you set the <span class="emphasis" id="-p0bno6_129">Content-Type</span> header field value to one of the  <a href="discover-intellij-idea.html#IntelliJ-IDEA-supported-languages" id="-p0bno6_130">supported languages</a>, then the corresponding language fragment will be <a href="using-language-injections.html" id="-p0bno6_131" data-tooltip="
+        Language injections allow you to embed a different language or treat string literals as references
+        inside your code.
+      ">auto-injected</a> into the HTTP request message body. If <span class="emphasis" id="-p0bno6_132">Content-Type</span> is not specified, you can inject a language fragment manually.</p></li><li class="list__item" id="-p0bno6_124"><p>In the Java context, you can use  <a href="auto-completing-code.html" id="-p0bno6_138" data-tooltip="
+        Code completion predicts and suggests a list of possible code constructs in the current context.
+    ">code completion</a> <kbd id="-p0bno6_134" data-key="CodeCompletion">Ctrl+Space</kbd> to specify the <code class="code" id="-p0bno6_135">Accept</code> header field value based on the defined <code class="code" id="-p0bno6_136">@Produces</code> annotations. Any changes to the <code class="code" id="-p0bno6_137">@Produces</code> annotations in Java code will be reflected in the contents of the suggestion list.</p></li><li class="list__item" id="-p0bno6_125"><p id="-p0bno6_139">To read the request body from a file, type the <code class="code" id="-p0bno6_141">&lt;</code> symbol followed by the path to the file.</p><div class="code-block" data-lang="shell">
+                // The request body is read from a file
+                POST https://example.com:8080/api/html/post
+                Content-Type: application/json
+
+                &lt; ./input.json
+            </div></li></ul></section><section class="procedure-steps"><h3 id="use-multipart-form-data" data-toc="use-multipart-form-data">Use multipart/form-data content type</h3><ul class="list _bullet"><li class="list__item" id="-p0bno6_142"><p id="multipart">Set the request's <span class="emphasis" id="-p0bno6_146">Content-Type</span> to <span class="emphasis" id="-p0bno6_147">multipart/form-data</span>. To send a file as part of the <span class="emphasis" id="-p0bno6_148">multipart/form-data</span> message, include the <code class="code" id="-p0bno6_149">filename</code> parameter in the <span class="emphasis" id="-p0bno6_150">Content-Disposition</span> header.</p><div class="code-block" data-lang="http">
+                POST https://example.com/api/upload HTTP/1.1
+                Content-Type: multipart/form-data; boundary=boundary
+
+                --boundary
+                Content-Disposition: form-data; name="first"; filename="input.txt"
+
+                // The 'input.txt' file will be uploaded
+                &lt; ./input.txt
+
+                --boundary
+                Content-Disposition: form-data; name="second"; filename="input-second.txt"
+
+                // A temporary 'input-second.txt' file with the 'Text' content will be created and uploaded
+                Text
+                --boundary
+                Content-Disposition: form-data; name="third";
+
+                // The 'input.txt' file contents will be sent as plain text.
+                &lt; ./input.txt --boundary--
+            </div><aside class="prompt" data-type="tip" data-title="" id="-p0bno6_145"><p id="-p0bno6_151">To speed up creating a <span class="emphasis" id="-p0bno6_152">multipart/form-data</span> request, use the <span class="control" id="-p0bno6_153">mptr</span> <a href="using-live-templates.html" id="-p0bno6_154" data-tooltip="
+            Use live templates to insert common constructs into your code,
+            such as
+            loops, conditions, declarations, or print statements
+            .
+        ">live template</a>.</p></aside></li></ul></section><section class="procedure-steps"><h3 id="enable-disable-redirects" data-toc="enable-disable-redirects">Disable following redirects</h3><p id="-p0bno6_155">When an HTTP request is redirected (a 3xx status code is received), the redirected page response is returned. In the <span class="control" id="-p0bno6_160">Services</span> tool window, you can view the redirected page response as well as all redirections that happened during the request.</p><p id="-p0bno6_156">You may want to disable following redirects. In this case, the actual redirect response header (such as 301 or 302) is returned.</p><ul class="list _bullet"><li class="list__item" id="-p0bno6_157"><p id="-p0bno6_161">Before the request, add a comment line with the <code class="code" id="-p0bno6_163">@no-redirect</code> tag.</p><div class="code-block" data-lang="http">
+                // @no-redirect
+                example.com/status/301
+            </div></li></ul><p id="-p0bno6_158">If you already have a redirected request, you can click <span class="control" id="-p0bno6_164">Disable</span> next to the <code class="code" id="-p0bno6_165">Redirections</code> list in the <span class="control" id="-p0bno6_166">Services</span> tool window. This will add the <code class="code" id="-p0bno6_167">@no-redirect</code> tag to the initial request.</p><figure id="-p0bno6_159"><img alt="HTTP response with redirections" src="../../../resources.jetbrains.com/help/img/idea/2026.3/aqua_http_response_redirect.png" class="article__bordered-element" title="HTTP response with redirections" data-dark-src="https://resources.jetbrains.com/help/img/idea/2026.3/aqua_http_response_redirect_dark.png" width="706" height="223"></figure></section><section class="procedure-steps"><h3 id="enable-disable-saving-request" data-toc="enable-disable-saving-request">Disable saving requests to requests history</h3><p id="-p0bno6_168">If necessary, you can prevent saving a request to the <a href="http-client-in-product-code-editor.html#requests_history" id="-p0bno6_170">requests history</a>. This can be helpful in case a request contains some sensitive data, and you don't want to log it.</p><ul class="list _bullet"><li class="list__item" id="-p0bno6_169"><p id="-p0bno6_171">Before the request, add a comment line with the <code class="code" id="-p0bno6_173">@no-log</code> tag.</p><div class="code-block" data-lang="http">
+                // @no-log
+                GET example.com/api
+            </div></li></ul></section><section class="procedure-steps"><h3 id="enable-disable-saving-cookies" data-toc="enable-disable-saving-cookies">Disable saving received cookies to the cookies jar</h3><p id="-p0bno6_174">If necessary, you can prevent saving the received cookie <a href="http-client-in-product-code-editor.html#manage_cookies" id="-p0bno6_176">to the cookies jar</a>. This way you will avoid removing the unwanted cookies from the <span class="filepath" id="-p0bno6_177">http-client.cookies</span> file manually.</p><ul class="list _bullet"><li class="list__item" id="-p0bno6_175"><p id="-p0bno6_178">Before the request, add a comment line with the <code class="code" id="-p0bno6_180">@no-cookie-jar</code> tag.</p><div class="code-block" data-lang="http">
+                // @no-cookie-jar
+                GET example.com/api
+            </div></li></ul></section><section class="procedure-steps"><h3 id="disabling-encoding" data-toc="disabling-encoding">Disable encoding</h3><p id="-p0bno6_181">By default, the HTTP client encodes the request parameters and body into an ASCII format. For example, a slash character in your request parameter will be sent as <code class="code" id="-p0bno6_183">%2F</code>. You can disable encoding to send the request as it is.</p><ul class="list _bullet"><li class="list__item" id="-p0bno6_182"><p id="-p0bno6_184">Before the request, add a comment line with the <code class="code" id="-p0bno6_186">@no-auto-encoding</code> tag.</p><div class="tabs" id="-p0bno6_185" data-anchors="[encoding-disabled,encoding-enabled]"><div class="tabs__content" data-gtm="tab" id="encoding-disabled" data-title="Encoding disabled"><p id="-p0bno6_189">When the tag is used, the request parameters and body are not encoded:</p><div class="code-block" data-lang="http" data-title="http request">
+                        # @no-auto-encoding
+                        GET https://examples.com/api?
+                                    name=@#$somebody&amp;
+                                    qwerty=%40%23%24
+                    </div><p id="-p0bno6_191">The resulting request will be sent unchanged:</p><div class="code-block" data-lang="http" data-title="http request">
+                        https://examples.com/api?name=@#$somebody&amp;qwerty=%40%23%24
+                    </div></div><div class="tabs__content" data-gtm="tab" id="encoding-enabled" data-title="Encoding enabled"><p id="-p0bno6_193">Encoding is enabled by default when the tag is not used.</p><div class="code-block" data-lang="http" data-title="http request">
+                        ### Default behavior
+                        GET https://examples.com/api?
+                                    name=@#$somebody&amp;
+                                    qwerty=%40%23%24
+                    </div><p id="-p0bno6_195">In this request, parameters will be encoded:</p><div class="code-block" data-lang="http" data-title="http request">
+                         https://examples.com/api?name=%40%23%24somebody&amp;qwerty=%40%23%24
+                    </div></div></div></li></ul></section><section class="procedure-steps"><h3 id="specify-request-timeouts" data-toc="specify-request-timeouts">Customize HTTP request timeouts</h3><p id="-p0bno6_197">The HTTP Client has a timeout of 60 seconds for establishing a connection with a server, and a separate 60 seconds timeout for awaiting new packets in ongoing connections. You can customize both of these timeouts.</p><ul class="list _bullet"><li class="list__item" id="-p0bno6_198"><p id="-p0bno6_202">To set a timeout for new packets in established connections, add a comment line with the <code class="code" id="-p0bno6_204">@timeout</code> tag before the request.</p><div class="code-block" data-lang="http">
+                    # @timeout 600
+                    GET example.com/api
+            </div></li><li class="list__item" id="-p0bno6_199"><p id="-p0bno6_205">To set a connection timeout, add a comment line with the <code class="code" id="-p0bno6_207">@connection-timeout</code> tag before the request.</p><div class="code-block" data-lang="http">
+                    // @connection-timeout 2 m
+                    GET example.com/api
+            </div></li></ul><p id="-p0bno6_200">By default, the timeout values are in seconds, but you can add an explicit unit of time after the value: <code class="code" id="-p0bno6_208">ms</code> for milliseconds, <code class="code" id="-p0bno6_209">s</code> for seconds, <code class="code" id="-p0bno6_210">m</code> for minutes, for example <code class="code" id="-p0bno6_211">100&nbsp;ms</code> or <code class="code" id="-p0bno6_212">5 m</code>.</p><aside class="prompt" data-type="note" data-title="" id="-p0bno6_201"><p id="-p0bno6_213">You can also change these timeouts at the IDE level, using VM options (<span class="menupath" id="-p0bno6_216">Help | Edit Custom VM Options</span>).</p><ul class="list _bullet" id="-p0bno6_214"><li class="list__item" id="-p0bno6_217"><p><code class="code" id="-p0bno6_219">-Didea.connection.timeout</code> configures connection timeout (in milliseconds by default). In individual HTTP requests, the <code class="code" id="-p0bno6_220">@connection-timeout</code> attribute overrides it.</p></li><li class="list__item" id="-p0bno6_218"><p><code class="code" id="-p0bno6_221">-Didea.read.timeout</code> configures timeout for new packets (in milliseconds by default). In individual HTTP requests, the <code class="code" id="-p0bno6_222">@timeout</code> attribute overrides it.</p></li></ul><p id="-p0bno6_215">Be aware that VM options impact IntelliJ&nbsp;IDEA behavior across the entire application. These timeouts apply not just to HTTP requests made using the HTTP Client, but also to all HTTP requests that IntelliJ&nbsp;IDEA might send when interacting with the network, such as when accessing an external service.</p></aside></section><section class="chapter"><h2 id="response-handling" data-toc="response-handling">Handle the response</h2><p id="-p0bno6_223">You can handle the response using JavaScript. Type the <code class="code" id="-p0bno6_227">&gt;</code> character after the request and specify the path and name of the JavaScript file or put the response handler script code wrapped in <code class="code" id="-p0bno6_228">{% ... %}</code>.</p><div class="code-block" data-lang="http">
+            GET https://httpbin.org/get
+
+            &gt; /path/to/responseHandler.js
+        </div><div class="code-block" data-lang="http">
+            GET https://httpbin.org/get
+
+            &gt; {%
+                client.global.set("my_cookie", response.headers.valuesOf("Set-Cookie")[0]);
+            %}
+        </div><p id="-p0bno6_226">For more information, refer to <a href="http-response-handling-api-reference.html" id="-p0bno6_229">HTTP Response handling API reference</a>.</p></section><section class="chapter"><h2 id="response-redirect" data-toc="response-redirect">Redirect the response</h2><p id="-p0bno6_230">You can redirect a response to a file. Use <code class="code" id="-p0bno6_237">&gt;&gt;</code> to create a new file with a suffix if it already exists and <code class="code" id="-p0bno6_238">&gt;&gt;!</code> to rewrite the file if it exists. You can specify an absolute path or relative to the current HTTP Request file. You can also use variables in paths, including environment variables and the following predefined variables:</p><ul class="list _bullet" id="-p0bno6_231"><li class="list__item" id="-p0bno6_239"><p><code class="code" id="-p0bno6_241">{{$projectRoot}}</code> points to the project root directory</p></li><li class="list__item" id="-p0bno6_240"><p><code class="code" id="-p0bno6_242">{{$historyFolder}}</code> points to <span class="filepath" id="-p0bno6_243">.idea/httpRequests/</span></p></li></ul><p id="-p0bno6_232">The following example HTTP request creates <span class="filepath" id="-p0bno6_244">myFile.json</span> in <span class="filepath" id="-p0bno6_245">myFolder</span> next to the HTTP Request file and redirects the response to it. If the file already exists, it creates <span class="filepath" id="-p0bno6_246">myFile-1.json</span>.</p><div class="code-block" data-lang="http">
+POST https://httpbin.org/post
+Content-Type: application/json
+
+{
+  "id": 999,
+  "value": "content"
+}
+
+&gt;&gt; myFolder/myFile.json
+        </div><p id="-p0bno6_234">The following example HTTP request creates <span class="filepath" id="-p0bno6_247">myFile.json</span> in <span class="filepath" id="-p0bno6_248">.idea/httpRequests/</span>. If the file already exists, it overwrites the file. It also <a href="#response-handling" id="-p0bno6_249">handles the response</a> with the <span class="filepath" id="-p0bno6_250">handler.js</span> script that resides in the project root.</p><div class="code-block" data-lang="http">
+POST https://httpbin.org/post
+Content-Type: application/json
+
+{
+  "id": 999,
+  "value": "content"
+}
+
+&gt; {{$projectRoot}}/handler.js
+
+&gt;&gt;! {{$historyFolder}}/myFile.json
+        </div><aside class="prompt" data-type="note" data-title="" id="-p0bno6_236"><p id="-p0bno6_251">For Windows, specify paths with the backslash <code class="code" id="-p0bno6_252">\</code>.</p></aside></section><div class="last-modified">13 February 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="http-client-in-product-code-editor.html" class="navigation-links__prev">HTTP Client</a><a href="http-client-variables.html" class="navigation-links__next">HTTP Client variables</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="../../../resources.jetbrains.com/writerside/apidoc/6.32/app.js"></script></body>
+<!-- Mirrored from www.jetbrains.com/help/idea/exploring-http-syntax.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 16 Dec 2026 10:24:57 GMT -->
+</html>

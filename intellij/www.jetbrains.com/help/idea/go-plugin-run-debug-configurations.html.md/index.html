@@ -1,0 +1,52 @@
+# Go run/debug configurations
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+<a id="list-of-fields-in-run-debug-configurations"></a>
+
+## List of fields in run/debug configurations
+
+The fields that appear in the right-hand pane display the default settings for the selected configuration type.
+
+| Name | Description |
+| --- | --- |
+|  Run kind  |    A building scope for your application. File and Package scopes work similarly in tests and compilation/running configurations (in terms of the scope they cover).        * Directory: build an application in the specified directory as a package, without processing any subdirectories. For test configurations, IntelliJ IDEA runs all the tests in the specified directory and all its subdirectories.    * File: build an application from files specified in the Files field. To pass multiple file paths, use the vertical bar (`\|`) as a delimiter. This configuration is automatically selected when you run your program from scratch files.    * Package: build a single package with all its dependencies. Specify a full import path to the package that you want to build in the Package path field (for example, `github.com/gorilla/mux`). This configuration is automatically selected when you run the `main` function by using the Run icon (![the Run button](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.execute.svg)) in the gutter.    |
+|  Package path  |    A full import path of the package that you want to compile (for example, `github.com/gorilla/mux`). This field is available only when you select the Package run kind.      You can press [Basic shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "CodeCompletion") to see a list of available packages.     |
+|  Output directory  | A directory for the executable file. |
+|  Run after build  | Execute the application after the build. |
+|  Emulate terminal in output console  |    Executes the application and displays the output in the Run tool window as it would appear in the terminal.    |
+|  Working directory  | Directory that is used for the built application. If you have any code that creates relative files or directories, they will be relative to this directory.  |
+|  Environment  |    Environment variables for your application.      To edit environment variables, click the Browse button at the end of the field. In the Environment Variables dialog, click the Add button and add the environment variables that you need.     |
+|  Go tool arguments  | Arguments for the go tool (for example, `-o`). Also, you can use [macros](https://www.jetbrains.com/help/idea/built-in-macros.html.md) in this field.  |
+|  Use all custom build tags  |    Select this checkbox to add the tags from the Custom tags field under `Languages & Frameworks \| Go \| Build Tags` to the build command.     If Go tool arguments already contains `-tags`, the command uses those tags instead.     |
+|  Program arguments  | Arguments for the built application. Also, you can use [macros](https://www.jetbrains.com/help/idea/built-in-macros.html.md) in this field. |
+|  Run with sudo  | Grant sudo privileges for the application. |
+|  Module  | Name of the current module. |
+|  Before launch  | Add tasks that you want to launch before the launch of the selected run/debug configuration. To add a task click the  Add  button [New… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "NewElement") and select the tool that you want to add.  |
+|  Store as project file  |  Enable this option to save your configuration as a project file and share it with team members through [VCS](https://www.jetbrains.com/help/idea/version-control-integration.html.md).  |
+
+<a id="using-macros"></a>
+
+## Using macros
+
+[Macros](https://www.jetbrains.com/help/idea/built-in-macros.html.md) are used to make a sequence of computing instructions available to the programmer as a single program statement. In IntelliJ IDEA, you can use macros in Go tool arguments and Program arguments fields.
+
+<a id="using-macros-in-goland"></a>
+
+Procedure:
+
+1. Navigate to `Run | Edit configurations`.
+
+2. Select or create a run/debug configuration in which you plan to use macros.
+
+3. In Go tool arguments and Program arguments fields, click the Insert Macros icon (![the Insert Macros icon ](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg)).
+
+4. In the Macros window, select a macro from the Macros list (for example, ClipboardContent - The clipboard content). In the Macro preview pane, you can see the output of the macro if the output is available.
+
+5. Click Insert.
+
+See the following animation, that shows the usage of the ClipboardContent macro. You can copy [the code snippet
+from GitHub](https://github.com/apronichev/documentation-code-examples/blob/master/usingMacros/main.go). Before running the run/debug configuration, copy one positive number to the clipboard.
+
+![Using the ClipboardContent macro](https://resources.jetbrains.com/help/img/idea/2026.3/go_using_macros.animated.gif)
+

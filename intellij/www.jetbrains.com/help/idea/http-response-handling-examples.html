@@ -1,0 +1,137 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="soft" data-primary-color="#307FFF" data-link-color="#4F86EA">
+<!-- Mirrored from www.jetbrains.com/help/idea/http-response-handling-examples.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 16 Dec 2026 10:24:57 GMT -->
+<head><link rel="canonical" href="http-response-handling-examples.html" data-react-helmet="true"/><meta charset="UTF-8"></meta><meta name="built-on" content="2026-12-07T14:54:42.527668395"><meta name="build-number" content="3089"><link rel="describedby" href="llms.txt/index.html"><link rel="alternate" type="text/markdown" href="http-response-handling-examples.html.md/index.html"><title>Response handling examples | IntelliJ&nbsp;IDEA Documentation</title><script type="application/json" id="virtual-toc-data">[{"id":"checking-response-headers-body","level":0,"title":"Check response headers, body, and content type","anchor":"#checking-response-headers-body"},{"id":"script-var-example","level":0,"title":"Use global variables","anchor":"#script-var-example"},{"id":"cookie-in-a-variable","level":0,"title":"Save a cookie as a global variable","anchor":"#cookie-in-a-variable"},{"id":"stream_scripting","level":0,"title":"Process each line of an event stream","anchor":"#stream_scripting"},{"id":"xml_responses","level":0,"title":"Handle XML responses using DOM APIs","anchor":"#xml_responses"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="../../../resources.jetbrains.com/writerside/apidoc/6.32/app.css" rel="stylesheet"><link rel="manifest" href="https://www.jetbrains.com/site.webmanifest"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="../../favicon-32x32.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content="https://resources.jetbrains.com/storage/products/intellij-idea/img/meta/preview.png"><!-- Open Graph --><meta property="og:title" content="Response handling examples | IntelliJ&nbsp;IDEA"><meta property="og:description" content=""><meta property="og:image" content="https://resources.jetbrains.com/storage/products/intellij-idea/img/meta/preview.png"><meta property="og:site_name" content="IntelliJ&nbsp;IDEA Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="https://www.jetbrains.com/help/idea/http-response-handling-examples.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@IntelliJIDEA"><meta name="twitter:title" content="Response handling examples | IntelliJ&nbsp;IDEA"><meta name="twitter:description" content=""><meta name="twitter:creator" content="@IntelliJIDEA"><meta name="twitter:image:src" content="https://resources.jetbrains.com/storage/products/intellij-idea/img/meta/preview.png"><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "https://www.jetbrains.com/help/idea/http-response-handling-examples.html#webpage",
+    "url": "https://www.jetbrains.com/help/idea/http-response-handling-examples.html",
+    "name": "Response handling examples | IntelliJ IDEA",
+    "description": "",
+    "image": "https://resources.jetbrains.com/storage/products/intellij-idea/img/meta/preview.png",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "https://www.jetbrains.com/help/idea/#website",
+    "url": "https://www.jetbrains.com/help/idea/",
+    "name": "IntelliJ IDEA Help"
+}</script><!-- End Schema.org --><script>
+    (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        var f = d.getElementsByTagName(s)[0], j = d.createElement(s), dl = l != 'dataLayer' ? '&amp;l=' + l : '';
+        j.async = true;
+        j.src = '../../../www.googletagmanager.com/gtm5445.html?id=' + i + dl;
+        f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-5P98');
+</script>
+<script src="../../../resources.jetbrains.com/storage/help-app/v6/analytics.js"></script>
+</head><body data-id="HTTP_Response_Handling_Examples" data-main-title="Response handling examples" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="web-development.topic|Web development///Http_client_in__product__code_editor.topic|HTTP Client///HTTP_Response_handling_API_reference.topic|HTTP Response handling API reference"><div style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0"><a href="llms.txt/index.html">llms.txt</a>: machine-readable documentation index. <a href="http-response-handling-examples.html.md/index.html">Markdown version of this page</a> is also available.</div><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>IntelliJ&nbsp;IDEA 2026.3 Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="HTTP_Response_Handling_Examples" id="HTTP_Response_Handling_Examples.topic">Response handling examples</h1><p id="fpkirf_3">In this topic, we'll examine a couple of HTTP response handling examples. To try examples yourself, explore the <span class="emphasis" id="fpkirf_9">auth-requests</span> and <span class="emphasis" id="fpkirf_10">test-responses</span> <a href="http-client-in-product-code-editor.html#open-requests-collection" id="fpkirf_11">requests collections</a>.</p><section class="chapter"><h2 id="checking-response-headers-body" data-toc="checking-response-headers-body">Check response headers, body, and content type</h2><p id="fpkirf_12">In this example, we will create several tests to verify the following:</p><ul class="list _bullet" id="fpkirf_13"><li class="list__item" id="fpkirf_16"><p>The request is executed successfully, that is, the response status is <span class="emphasis" id="fpkirf_19">200</span>.</p></li><li class="list__item" id="fpkirf_17"><p>Headers are received within the response body.</p></li><li class="list__item" id="fpkirf_18"><p>The response's content type is <span class="emphasis" id="fpkirf_20">application/json</span>.</p></li></ul><p id="fpkirf_14">To create a test, we call the <code class="code" id="fpkirf_21">test</code> method of the <a href="http-client-reference.html" id="fpkirf_22">client</a> object. Inside the test, we can assert a specific condition by calling the <code class="code" id="fpkirf_23">assert</code> method of the <code class="code" id="fpkirf_24">client</code> object and refer to various properties of the <a href="http-response-reference.html" id="fpkirf_25">response</a> object to validate them.</p><div class="code-block" data-lang="javascript">
+            // Check response status, headers, and content-type
+            GET https://httpbin.org/get
+
+            &gt; {%
+                client.test("Request executed successfully", function() {
+                    client.assert(response.status === 200, "Response status is not 200");
+                });
+
+                client.test("Headers option exists", function() {
+                    client.assert(response.body.hasOwnProperty("headers"), "Cannot find 'headers' option in response");
+                });
+
+                client.test("Response content-type is json", function() {
+                    var type = response.contentType.mimeType;
+                    client.assert(type === "application/json", "Expected 'application/json' but received '" + type + "'");
+                });
+            %}
+        </div></section><section class="chapter"><h2 id="script-var-example" data-toc="script-var-example">Use global variables</h2><p id="fpkirf_26">In this example, we will capture a value from the received response into a <a href="http-client-reference.html#global-variables-storage-reference" id="fpkirf_33">global variable</a>, which can be then used in subsequent requests.</p><p id="fpkirf_27">The first request involves a response handler script, which saves an authentication token from the received response body into the <code class="code" id="fpkirf_34">auth_token</code> variable under <a href="http-client-reference.html#global-variables-storage-reference" id="fpkirf_35">client.global</a>. To achieve this, we use the <code class="code" id="fpkirf_36">client.global.set(VariableName, VariableValue)</code> construction. As the <code class="code" id="fpkirf_37">VariableValue</code> argument, we use the value of the <code class="code" id="fpkirf_38">token</code> field from the <a href="http-response-reference.html#response-properties" id="fpkirf_39">response body</a> returned by the server. This value is then assigned to the <code class="code" id="fpkirf_40">"auth_token"</code> variable.</p><div class="code-block" data-lang="http">
+            POST https://examples.http-client.intellij.net/body-echo
+            Content-Type: application/json
+
+            {
+            "token": "my-secret-token"
+            }
+
+            &gt; {% client.global.set("auth_token", response.body.token); %}
+        </div><p id="fpkirf_29">After the request is executed, the <code class="code" id="fpkirf_41">auth_token</code> variable can be accessed from subsequent requests (in the <code class="code" id="fpkirf_42">{{auth_token}}</code> variable) and response handler scripts (by means of the <code class="code" id="fpkirf_43">client.global.get("auth_token")</code> construction).</p><div class="code-block" data-lang="http">
+            //Accessing a variable
+            GET https://examples.http-client.intellij.net/headers
+            Authorization: Bearer {{auth_token}}
+        </div><p id="fpkirf_31">To obtain a value from a response header, use the <code class="code" id="fpkirf_44">valueOf</code> method of the <a href="http-response-reference.html#headers-reference" id="fpkirf_45">headers</a> object. If several headers with the same name are received, use the <code class="code" id="fpkirf_46">valuesOf</code> method instead. This will return an array of all response header values.</p><div class="code-block" data-lang="shell">
+            POST https://httpbin.org/cookies
+
+            //Saving a cookie from the first Set-Cookie header
+            &gt; {%
+                client.global.set("my_cookie", response.headers.valuesOf("Set-Cookie")[0]);
+            %}
+        </div></section><section class="chapter"><h2 id="cookie-in-a-variable" data-toc="cookie-in-a-variable">Save a cookie as a global variable</h2><p id="fpkirf_47">In this example, we will send a request that returns a cookie, extract that cookie from the response using a response handler script, save its value as a <a href="http-client-reference.html#global-variables-storage-reference" id="fpkirf_51">global variable</a>, and then reuse it in a subsequent request.</p><p id="fpkirf_48">Suppose an endpoint returns a <code class="code" id="fpkirf_52">SOCS</code> cookie in the response. We use the <a href="http-response-reference.html#cookies-by-name" id="fpkirf_53"><code class="code" id="fpkirf_54">response.cookiesByName("SOCS")</code></a> method to find and extract this cookie from the response.</p><p id="fpkirf_49">Saving the cookie value as a global variable (<code class="code" id="fpkirf_55">client.global.set()</code>) allows us to reuse it in subsequent requests. In the next request, we reference <code class="code" id="fpkirf_56">{{SOCS_COOKIE}}</code> in the <code class="code" id="fpkirf_57">Cookie</code> header to send the extracted value.</p><div class="code-block" data-lang="javascript">
+            GET https://www.google.com
+
+&gt; {%
+    const cookie = response.cookiesByName("SOCS")[0];
+
+    if (cookie) {
+        client.global.set("SOCS_COOKIE", cookie.value);
+        console.log("Saved SOCS_COOKIE =", cookie.value);
+    } else {
+        console.log("SOCS cookie not found");
+    }
+%}
+
+###
+
+// Request 2 — Send the saved cookie to a test endpoint that echoes cookies
+GET https://httpbin.org/cookies
+    Cookie: SOCS={{SOCS_COOKIE}}
+        </div></section><section class="chapter"><h2 id="stream_scripting" data-toc="stream_scripting">Process each line of an event stream</h2><p id="fpkirf_58">If you subscribe to an event stream, a server will automatically send events to your client when new data becomes available. This data can be in the form of Server-Sent Events or newline-delimited JSON (NDJSON). In IntelliJ&nbsp;IDEA, you can use the HTTP Client <a href="http-response-reference.html#textstreamresponse_reference" id="fpkirf_62">response.body.onEachLine</a> method to call a function on each line of this event stream.</p><p id="fpkirf_59">Suppose you have a server that regularly sends information on the gold price. In this example, let's write a response handler script, which does the following:</p><ol class="list _decimal" id="fpkirf_60" type="1"><li class="list__item" id="fpkirf_63"><p>Takes each chunk of data (JSON object) received from the server and logs the price value. When you run the request, you can view the logged info in the <span class="control" id="fpkirf_66">Response Handler</span> tab of the <span class="control" id="fpkirf_67">Services</span> tool window.</p></li><li class="list__item" id="fpkirf_64"><p>Stops processing the received data when the number of events exceeds 10. Note that this does not unsubscribe you from the event stream – you'll keep receiving events as long as the HTTP connection is open (check the <span class="control" id="fpkirf_68">Console</span> tab of the <span class="control" id="fpkirf_69">Services</span> tool window).</p></li><li class="list__item" id="fpkirf_65"><p>Tests the obtained chunks of data: if the price is less than 45, the test fails. You can view the test results in the <span class="control" id="fpkirf_70">Tests</span> tab of the <span class="control" id="fpkirf_71">Services</span> tool window.</p></li></ol><div class="code-block" data-lang="javascript">
+GET localhost/stocks/subscribe?symbol=GOLD
+
+&gt; {%
+var updatesCount = 0;
+response.body.onEachLine(
+    (symbolUpdate, unsubscribe) =&gt; {
+        updatesCount++;
+        client.log(symbolUpdate.pricePresentation);
+        if (updatesCount &gt; 10) {
+            unsubscribe();
+            return;
+        }
+
+        client.test("Price test " + updatesCount, () =&gt; {
+            client.assert(symbolUpdate.lastPrice &gt;= 45, "Price must be &gt;= 45");
+            client.log(symbolUpdate.pricePresentation);
+        });
+    }
+)
+%}
+        </div></section><section class="chapter"><h2 id="xml_responses" data-toc="xml_responses">Handle XML responses using DOM APIs</h2><p id="fpkirf_72">If the <code class="code" id="fpkirf_75">Content-Type</code> of a response is XML (for example, <code class="code" id="fpkirf_76">application/xml</code> or <code class="code" id="fpkirf_77">text/xml</code>) the HTTP Client exposes <code class="code" id="fpkirf_78">response.body</code> as a <a href="https://developer.mozilla.org/en-US/docs/Web/API/XMLDocument" id="fpkirf_79" data-external="true" rel="noopener noreferrer" target="_blank">DOM <code class="code" id="fpkirf_83">Document</code></a>. To parse and validate the response, you can use the <a href="javascript-api-supported-by-http-client.html#dom-methods" id="fpkirf_80">supported DOM methods</a> directly. If you want to apply string operations or regex, you can serialize a DOM <code class="code" id="fpkirf_81">Document</code> to a string using <code class="code" id="fpkirf_82">new XMLSerializer().serializeToString(response.body)</code>.</p><aside class="prompt" data-type="note" data-title="" id="fpkirf_73"><p>In error messages, the DOM <code class="code" id="fpkirf_84">Document</code> may appear as <code class="code" id="fpkirf_85">XmlDomDocument</code>. This is the internal implementation backing <code class="code" id="fpkirf_86">response.body</code> for XML responses.</p></aside><section class="chapter"><h3 id="xml-response-validation" data-toc="xml-response-validation">XML response validation</h3><p id="fpkirf_87">Suppose a server returns a breakfast menu in XML format. In this example, the response handler script extracts values from the XML document and validates them using tests.</p><div class="code-block" data-lang="javascript">
+GET https://www.w3schools.com/xml/simple.xml
+
+&gt; {%
+    client.test("First food item is Belgian Waffles", () =&gt; {
+
+        const foods = response.body.getElementsByTagName("food");
+        client.assert(foods.length &gt; 0, "No food elements found");
+
+        const firstFood = foods[0];
+
+        const name = firstFood
+            .getElementsByTagName("name")[0]
+            .textContent
+            .trim();
+
+        const calories = firstFood
+            .getElementsByTagName("calories")[0]
+            .textContent
+            .trim();
+
+        client.log("Name:", name);
+        client.log("Calories:", calories);
+
+        client.assert(name === "Belgian Waffles", "Unexpected food name: " + name);
+        client.assert(calories === "650", "Unexpected calories: " + calories);
+    });
+%}
+            </div><p id="fpkirf_89">The script parses the <code class="code" id="fpkirf_91">response.body</code> in the DOM <code class="code" id="fpkirf_92">Document</code> format and performs the following actions:</p><ul class="list _bullet" id="fpkirf_90"><li class="list__item" id="fpkirf_93"><p>Retrieves all <code class="code" id="fpkirf_97">food</code> elements using <code class="code" id="fpkirf_98">getElementsByTagName()</code>.</p></li><li class="list__item" id="fpkirf_94"><p>Ensures that at least one <code class="code" id="fpkirf_99">food</code> element is present.</p></li><li class="list__item" id="fpkirf_95"><p>Selects the first <code class="code" id="fpkirf_100">food</code> element. Then, extracts the text values of its nested <code class="code" id="fpkirf_101">name</code> and <code class="code" id="fpkirf_102">calories</code> elements using <code class="code" id="fpkirf_103">textContent</code>.</p></li><li class="list__item" id="fpkirf_96"><p>Verifies that the extracted values match the expected ones using <code class="code" id="fpkirf_104">client.assert()</code>.</p></li></ul></section></section><div class="last-modified">24 February 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="http-response-reference.html" class="navigation-links__prev">HTTP request and response reference</a><a href="http-client-cli.html" class="navigation-links__next">HTTP Client CLI</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="../../../resources.jetbrains.com/writerside/apidoc/6.32/app.js"></script></body>
+<!-- Mirrored from www.jetbrains.com/help/idea/http-response-handling-examples.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 16 Dec 2026 10:24:59 GMT -->
+</html>

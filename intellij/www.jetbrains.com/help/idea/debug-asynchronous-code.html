@@ -1,0 +1,137 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="soft" data-primary-color="#307FFF" data-link-color="#4F86EA">
+<!-- Mirrored from www.jetbrains.com/help/idea/debug-asynchronous-code.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 16 Dec 2026 10:01:28 GMT -->
+<head><link rel="canonical" href="debug-asynchronous-code.html" data-react-helmet="true"/><meta charset="UTF-8"></meta><meta name="built-on" content="2026-12-07T14:54:50.238212345"><meta name="build-number" content="3089"><link rel="describedby" href="llms.txt/index.html"><link rel="alternate" type="text/markdown" href="debug-asynchronous-code.html.md/index.html"><title>Debug asynchronous code | IntelliJ&nbsp;IDEA Documentation</title><script type="application/json" id="virtual-toc-data">[{"id":"async_stack_traces_in_the_console","level":0,"title":"Async stack traces in the console","anchor":"#async_stack_traces_in_the_console"},{"id":"async-annotation","level":0,"title":"Async annotations","anchor":"#async-annotation"},{"id":"define-capture-and-insertion-points","level":1,"title":"Define capture and insertion points","anchor":"#define-capture-and-insertion-points"},{"id":"async_external_annotations","level":1,"title":"Use external annotations","anchor":"#async_external_annotations"},{"id":"add-external-async-annotations","level":2,"title":"Add async annotations to library methods","anchor":"#add-external-async-annotations"},{"id":"custom_async_annotations","level":1,"title":"Define custom annotations","anchor":"#custom_async_annotations"},{"id":"async_stack_traces_remote","level":0,"title":"View async stack traces in remote JVMs","anchor":"#async_stack_traces_remote"},{"id":"async_stack_traces_overhead","level":0,"title":"Async stack traces\u0027 overhead","anchor":"#async_stack_traces_overhead"}]</script><script type="application/json" id="topic-shortcuts">{"ShowSettings":{"Windows":{"keystrokes":[{"keys":["mod-Control","mod-Alt","char-S"]}],"platform":"PC"},"GNOME":{"keystrokes":[{"keys":["mod-Control","mod-Alt","char-S"]}],"platform":"PC"},"KDE":{"keystrokes":[{"keys":["mod-Control","mod-Alt","char-S"]}],"platform":"PC"},"XWin":{"keystrokes":[{"keys":["mod-Control","mod-Alt","char-S"]}],"platform":"PC"},"Emacs":{"keystrokes":[{"keys":["mod-Control","mod-Alt","char-S"]}],"platform":"PC"},"NetBeans":{"keystrokes":[{"keys":["mod-Control","mod-Alt","char-S"]}],"platform":"PC"},"Eclipse":{"keystrokes":[{"keys":["mod-Control","mod-Alt","char-S"]}],"platform":"PC"},"Sublime Text":{"keystrokes":[{"keys":["mod-Control","mod-Alt","char-S"]}],"platform":"PC"},"Visual Studio":{"keystrokes":[{"keys":["mod-Control","mod-Alt","char-S"]}],"platform":"PC"},"macOS":{"keystrokes":[{"keys":["mod-Command","char-,"]}],"platform":"MAC"},"macOS System Shortcuts":{"keystrokes":[{"keys":["mod-Command","char-,"]}],"platform":"MAC"},"IntelliJ IDEA Classic (macOS)":{"keystrokes":[{"keys":["mod-Command","char-,"]}],"platform":"MAC"},"Eclipse (macOS)":{"keystrokes":[{"keys":["mod-Command","char-,"]}],"platform":"MAC"},"Sublime Text (macOS)":{"keystrokes":[{"keys":["mod-Command","char-,"]}],"platform":"MAC"},"Visual Studio (macOS)":{"keystrokes":[{"keys":["mod-Command","char-,"]}],"platform":"MAC"}}}</script><link href="../../../resources.jetbrains.com/writerside/apidoc/6.32/app.css" rel="stylesheet"><link rel="manifest" href="https://www.jetbrains.com/site.webmanifest"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="../../favicon-32x32.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content="https://resources.jetbrains.com/storage/products/intellij-idea/img/meta/preview.png"><!-- Open Graph --><meta property="og:title" content="Debug asynchronous code | IntelliJ&nbsp;IDEA"><meta property="og:description" content=""><meta property="og:image" content="https://resources.jetbrains.com/storage/products/intellij-idea/img/meta/preview.png"><meta property="og:site_name" content="IntelliJ&nbsp;IDEA Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="https://www.jetbrains.com/help/idea/debug-asynchronous-code.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@IntelliJIDEA"><meta name="twitter:title" content="Debug asynchronous code | IntelliJ&nbsp;IDEA"><meta name="twitter:description" content=""><meta name="twitter:creator" content="@IntelliJIDEA"><meta name="twitter:image:src" content="https://resources.jetbrains.com/storage/products/intellij-idea/img/meta/preview.png"><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "https://www.jetbrains.com/help/idea/debug-asynchronous-code.html#webpage",
+    "url": "https://www.jetbrains.com/help/idea/debug-asynchronous-code.html",
+    "name": "Debug asynchronous code | IntelliJ IDEA",
+    "description": "",
+    "image": "https://resources.jetbrains.com/storage/products/intellij-idea/img/meta/preview.png",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "https://www.jetbrains.com/help/idea/#website",
+    "url": "https://www.jetbrains.com/help/idea/",
+    "name": "IntelliJ IDEA Help"
+}</script><!-- End Schema.org --><script>
+    (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        var f = d.getElementsByTagName(s)[0], j = d.createElement(s), dl = l != 'dataLayer' ? '&amp;l=' + l : '';
+        j.async = true;
+        j.src = '../../../www.googletagmanager.com/gtm5445.html?id=' + i + dl;
+        f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-5P98');
+</script>
+<script src="../../../resources.jetbrains.com/storage/help-app/v6/analytics.js"></script>
+</head><body data-id="Debug_asynchronous_code" data-main-title="Debug asynchronous code" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="Debugging_Code.topic|Debugging"><div style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0"><a href="llms.txt/index.html">llms.txt</a>: machine-readable documentation index. <a href="debug-asynchronous-code.html.md/index.html">Markdown version of this page</a> is also available.</div><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>IntelliJ&nbsp;IDEA 2026.3 Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="Debug_asynchronous_code" id="Debug_asynchronous_code.topic">Debug asynchronous code</h1><div class="micro-format" data-content="{&quot;microFormat&quot;:[&quot;<p id=\&quot;-wc8vjd_15\&quot;>Enable/disable: <span class=\&quot;menupath\&quot; id=\&quot;-wc8vjd_16\&quot;>Settings | Build, execution, deployment | Debugger | Async stack traces | Instrumenting agent</span></p>&quot;]}"></div><p id="-wc8vjd_4">Debugging asynchronous code is a challenge because the tasks are often scheduled in one thread and executed in another. Every thread has its own stack trace, making it difficult to figure out what happened before the thread started.</p><p id="-wc8vjd_5">IntelliJ&nbsp;IDEA makes it easier by establishing a connection between frames in different threads. This allows you to look back from a worker thread to the place where the task was scheduled and debug the program as if the execution was all in the same thread.</p><p id="-wc8vjd_6">To try async stack traces, debug the following example:</p><div class="code-block" data-lang="java">
+        import java.util.*;
+        import java.util.concurrent.*;
+
+        public class AsyncExample {
+
+            static List&lt;Task&gt; tasks = new ArrayList&lt;&gt;();
+            static ExecutorService executor = Executors.newScheduledThreadPool(4);
+
+            public static void main(String[] args) {
+                createTasks();
+                executeTasks();
+            }
+
+            private static void createTasks() {
+                for (int i = 0; i &lt; 20; i++) {
+                    tasks.add(new Task(i));
+                }
+            }
+
+            private static void executeTasks() {
+                for (Task task : tasks) {
+                    executor.submit(task);
+                }
+            }
+
+            static class Task extends Thread {
+
+                int num;
+
+                public void run() {
+                    try {
+                        Thread.sleep(new Random().nextInt(2000));
+                    } catch (InterruptedException e) {
+                        e.printStackTrace();
+                    }
+                    printNum();
+                }
+
+                private void printNum() {
+                    // Set a breakpoint at the following line
+                    System.out.print(num + " ");
+                }
+
+                public Task(int num) {
+                    this.num = num;
+                }
+            }
+        }
+    </div><p id="-wc8vjd_8">When we stop at the breakpoint in the <code class="code" id="-wc8vjd_17">printNum()</code> method, there are two stacktraces available to us:</p><ul class="list _bullet" id="-wc8vjd_9"><li class="list__item" id="-wc8vjd_18"><p>The current thread (worker)</p></li><li class="list__item" id="-wc8vjd_19"><p>The main thread (where the task was scheduled)</p></li></ul><figure id="-wc8vjd_10"><img alt="Threads tab shows two parts of the stack trace – one for the worker thread and another for the scheduling thread" src="../../../resources.jetbrains.com/help/img/idea/2026.3/async_stacktraces.png" title="Threads tab shows two parts of the stack trace – one for the worker thread and another for the scheduling thread" data-dark-src="https://resources.jetbrains.com/help/img/idea/2026.3/async_stacktraces_dark.png" width="706" height="305"></figure><section class="chapter"><h2 id="async_stack_traces_in_the_console" data-toc="async_stack_traces_in_the_console">Async stack traces in the console</h2><p id="-wc8vjd_20">By default, async stack traces are shown in the console when you debug code or run <a href="junit.html" id="-wc8vjd_26">JUnit</a>/<a href="testng.html" id="-wc8vjd_27">TestNG</a> unit tests.</p><figure id="-wc8vjd_21"><img alt="Async stack trace printed in the console for a failed test" src="../../../resources.jetbrains.com/help/img/idea/2026.3/async-stack-trace-in-console.png" class="article__bordered-element" title="Async stack trace printed in the console for a failed test" data-dark-src="https://resources.jetbrains.com/help/img/idea/2026.3/async-stack-trace-in-console_dark.png" width="710" height="270"></figure><p id="-wc8vjd_22">You can disable async stack traces for tests by clearing the <span class="control" id="-wc8vjd_28">Print async stack trace for exceptions</span> checkbox in the corresponding run configuration.</p><figure id="-wc8vjd_23"><img alt="'Print async stack trace for exceptions' checkbox in run configuration dialog" src="../../../resources.jetbrains.com/help/img/idea/2026.3/async-stack-trace-in-console-remove.png" class="article__bordered-element--rounded" title="'Print async stack trace for exceptions' checkbox in run configuration dialog" data-dark-src="https://resources.jetbrains.com/help/img/idea/2026.3/async-stack-trace-in-console-remove_dark.png" width="706" height="482"></figure><p id="-wc8vjd_24">For turning async stack traces on or off for debug sessions, use the <span class="control" id="-wc8vjd_29">Instrumenting agent</span> option in the <span class="menupath" id="-wc8vjd_30">Settings | Build, execution, deployment | Debugger | Async stack traces</span>.</p><p id="-wc8vjd_25">Asynchronous stack traces also appear in the console when a breakpoint with the <span class="control" id="-wc8vjd_31">Stack trace</span> <a href="using-breakpoints.html#log" id="-wc8vjd_32">logging option</a> enabled is reached.</p></section><section class="chapter"><h2 id="async-annotation" data-toc="async-annotation">Async annotations</h2><p id="-wc8vjd_33">Async stack traces work out of the box with Swing and Java Concurrency API. To extend them to your own classes and to library classes, mark the relevant methods with special annotations. You can add these annotations to the source code or store them as <a href="#async_external_annotations" id="-wc8vjd_42">external annotations</a>.</p><aside class="prompt" data-type="note" data-title="" id="-wc8vjd_34"><p id="-wc8vjd_43">To use async annotations, you need to <a href="annotating-source-code.html#jetbrains-annotations" id="-wc8vjd_44">add the annotations library to your project</a>. If adding a dependency is not an option, you can <a href="#custom_async_annotations" id="-wc8vjd_45">create your own annotations</a>.</p></aside><p id="-wc8vjd_35">Annotations are used to define capture and insertion points:</p><ul class="list _bullet" id="-wc8vjd_36"><li class="list__item" id="-wc8vjd_46"><p>A <span class="emphasis" id="-wc8vjd_49">capture point</span> is a method where the stack trace is captured. At capture points, stack traces are stored and assigned a key. Capture points are marked with the <code class="code" id="-wc8vjd_50">@Async.Schedule</code> annotation.</p></li><li class="list__item" id="-wc8vjd_47"><p>An <span class="emphasis" id="-wc8vjd_51">insertion point</span> is a method where one of the previously stored stack traces is attached to the current stack. Insertion points are marked with the <code class="code" id="-wc8vjd_52">@Async.Execute</code> annotation.</p></li><li class="list__item" id="-wc8vjd_48"><p>A <span class="emphasis" id="-wc8vjd_53">key</span> is a parameter or object reference that serves as a unique identifier for a captured stack trace. It is required for the matching the parts of an async stack trace.</p></li></ul><section class="procedure-steps"><h3 id="define-capture-and-insertion-points" data-toc="define-capture-and-insertion-points">Define capture and insertion points</h3><p id="-wc8vjd_54">You can annotate either methods or their parameters:</p><ul class="list _bullet"><li class="list__item" id="-wc8vjd_55"><p id="-wc8vjd_57">If you want the object reference (<code class="code" id="-wc8vjd_59">this</code>) to be used as the key, annotate the method itself, for example:</p><div class="code-block" data-lang="java">
+                    @Async.Schedule
+                    private static void schedule(Integer i) {
+                        System.out.println("Scheduling " + i);
+                        queue.put(i);
+                    }
+                </div></li><li class="list__item" id="-wc8vjd_56"><p id="-wc8vjd_60">If you want the parameter value to be used as the key, annotate the method parameter, for example:</p><div class="code-block" data-lang="java">
+                    private static void schedule(@Async.Schedule Integer i) {
+                        System.out.println("Scheduling " + i);
+                        queue.put(i);
+                    }
+                </div></li></ul></section><p id="-wc8vjd_38">To test how annotations work, you can use the following example:</p><div class="code-block" data-lang="java">
+            import org.jetbrains.annotations.Async;
+
+            import java.util.concurrent.*;
+
+            public class AsyncSchedulerExample {
+                private static final BlockingQueue&lt;Integer&gt; queue = new LinkedBlockingQueue&lt;&gt;();
+
+                public static void main(String[] args) throws InterruptedException {
+                    new Thread(() -&gt; {
+                        try {
+                            while (true) {
+                                process(queue.take());
+                            }
+                        } catch (InterruptedException e) {
+                            e.printStackTrace();
+                        }
+                    }).start();
+                    schedule(1);
+                    schedule(2);
+                    schedule(3);
+                }
+
+                private static void schedule(@Async.Schedule Integer i) throws InterruptedException {
+                    System.out.println("Scheduling " + i);
+                    queue.put(i);
+                }
+
+                private static void process(@Async.Execute Integer i) {
+                    // Set a breakpoint at the following line
+                    System.out.println("Processing " + i);
+                }
+            }
+        </div><section class="chapter"><h3 id="async_external_annotations" data-toc="async_external_annotations">Use external annotations</h3><p id="-wc8vjd_62">If you cannot change the code that schedules and executes tasks, for example, because it belongs to a library, you can add async annotations as <a href="annotating-source-code.html#external-annotations" id="-wc8vjd_64">external annotations</a>.</p><section class="procedure-steps"><h3 id="add-external-async-annotations" data-toc="add-external-async-annotations">Add async annotations to library methods</h3><ol class="list _decimal"><li class="list__item" id="-wc8vjd_65"><p>In the <a href="annotating-source-code.html#configure-annotations-root" id="-wc8vjd_68">annotations root directory</a> of the library, create <span class="filepath" id="-wc8vjd_69">annotations.xml</span> in the directory that matches the package of the class, for example, <span class="filepath" id="-wc8vjd_70">com/example/queue/annotations.xml</span>.</p></li><li class="list__item" id="-wc8vjd_66"><p id="-wc8vjd_71">Add the annotations to the file. For example, the following code annotates the first parameter of the <code class="code" id="-wc8vjd_74">submit()</code> and <code class="code" id="-wc8vjd_75">handle()</code> methods:</p><div class="code-block" data-lang="markup">
+                        &lt;root&gt;
+                          &lt;item name='com.example.queue.JobQueue void submit(java.lang.Integer) 0'&gt;
+                            &lt;annotation name='org.jetbrains.annotations.Async.Schedule'/&gt;
+                          &lt;/item&gt;
+                          &lt;item name='com.example.queue.JobQueue void handle(java.lang.Integer) 0'&gt;
+                            &lt;annotation name='org.jetbrains.annotations.Async.Execute'/&gt;
+                          &lt;/item&gt;
+                        &lt;/root&gt;
+                    </div><p id="-wc8vjd_73">To annotate the method itself, omit the parameter index at the end of the <code class="code" id="-wc8vjd_76">name</code> value.</p></li><li class="list__item" id="-wc8vjd_67"><p>Restart the debug session to apply the changes.</p></li></ol></section></section><section class="chapter"><h3 id="custom_async_annotations" data-toc="custom_async_annotations">Define custom annotations</h3><p id="-wc8vjd_77">If you do not want to add the <a href="annotating-source-code.html#jetbrains-annotations" id="-wc8vjd_79">JetBrains annotations dependency</a> for your project, you can define your own annotations and use them instead of the default ones. Custom annotations also work as <a href="#async_external_annotations" id="-wc8vjd_80">external annotations</a>.</p><section class="procedure-steps" id="-wc8vjd_78"><ol class="list _decimal"><li class="list__item" id="-wc8vjd_81"><p>Create your own annotations for the capture point and the insertion point. For reference, refer to <a href="https://github.com/JetBrains/java-annotations/blob/master/src/jvmMain/java/org/jetbrains/annotations/Async.java" id="-wc8vjd_87" data-external="true" rel="noopener noreferrer" target="_blank">Async.java</a> and <a href="https://github.com/JetBrains/java-annotations/blob/master/src/commonMain/kotlin/org/jetbrains/annotations/Async.kt" id="-wc8vjd_88" data-external="true" rel="noopener noreferrer" target="_blank">Async.kt</a>.</p></li><li class="list__item" id="-wc8vjd_86"><p>Press <kbd id="-wc8vjd_92" data-key="ShowSettings">Ctrl+Alt+S</kbd> to open settings and then select <span class="menupath" id="-wc8vjd_93">Build | Execution | Deployment | Debugger | Async Stack Traces</span>.</p></li><li class="list__item" id="-wc8vjd_83"><p>Click <span class="control" id="-wc8vjd_94">Configure Annotations</span>.</p></li><li class="list__item" id="-wc8vjd_84"><p>In the <span class="control" id="-wc8vjd_95">Async Annotations Configuration</span> dialog, click <img src="https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg" class="inline-icon-" data-dark-src="https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add_dark.svg" id="-wc8vjd_96" title="add" alt="add" width="16" height="16"> to add your custom annotations to <span class="control" id="-wc8vjd_97">Async Schedule annotations</span> and <span class="control" id="-wc8vjd_98">Async Execute annotations</span>.</p></li></ol></section></section></section><section class="chapter"><h2 id="async_stack_traces_remote" data-toc="async_stack_traces_remote">View async stack traces in remote JVMs</h2><p id="-wc8vjd_99">If you are debugging a remote process, for example, managed within a <a href="docker.html" id="-wc8vjd_102" data-tooltip="
+        IntelliJ&nbsp;IDEA integrates the Docker functionality and provides assistance for creating Docker images,
+        running Docker containers, managing Docker Compose applications,
+        using public and private Docker registries, and much more directly from the IDE.
+    ">Docker</a> container, you can still use the JVM Instrumenting Agent to display Async Stack Traces as if it were started from the IDE.</p><p id="-wc8vjd_100">To use the agent remotely, do the following:</p><ul class="list _bullet" id="-wc8vjd_101"><li class="list__item" id="-wc8vjd_103"><p>copy &lt;IDEA installation folder&gt;/lib/rt/debugger-agent.jar to any location on the remote machine</p></li><li class="list__item" id="-wc8vjd_104"><p>add <code class="code" id="-wc8vjd_105">-javaagent:&lt;path to debugger-agent.jar&gt;</code> to the remote JVM options</p></li></ul></section><section class="chapter"><h2 id="async_stack_traces_overhead" data-toc="async_stack_traces_overhead">Async stack traces' overhead</h2><p id="-wc8vjd_106">In some cases, async stack traces may introduce visible overhead. This can happen when async stack grows too long, such as with numerous <code class="code" id="-wc8vjd_109">CompletableFuture</code> callback or coroutine continuations.</p><p id="-wc8vjd_107">When this occurs, IntelliJ&nbsp;IDEA applies throttling, meaning it only collects async stack traces when their performance is normal. Async stack traces that have not been collected because of throttling are marked with <span class="control" id="-wc8vjd_110">Could not capture</span> in the <span class="control" id="-wc8vjd_111">Frames</span> tab. You can control this behavior in <span class="menupath" id="-wc8vjd_112">Settings | Build, Execution, Deployment | Debugger | Async Stack Traces</span>.</p><p id="-wc8vjd_108">For measuring and managing debugger overhead, refer to <a href="monitor-debugger-overhead.html" id="-wc8vjd_113">Monitor debugger overhead</a>.</p></section><div class="last-modified">23 November 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="analyze-java-stream-operations.html" class="navigation-links__prev">Analyze Java Stream operations</a><a href="attach-to-process.html" class="navigation-links__next">Attach to process</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="../../../resources.jetbrains.com/writerside/apidoc/6.32/app.js"></script></body>
+<!-- Mirrored from www.jetbrains.com/help/idea/debug-asynchronous-code.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 16 Dec 2026 10:01:30 GMT -->
+</html>

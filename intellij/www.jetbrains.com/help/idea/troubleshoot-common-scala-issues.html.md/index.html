@@ -1,0 +1,123 @@
+# Troubleshoot common Scala issues
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> Required plugin: Scala: [how to install](https://www.jetbrains.com/help/idea/get-started-with-scala.html.md#scala_plugin)
+
+Check the following answers on most common scala and sbt questions that can help you solve compiler, performance or code highlighting issues you might come across while working with your project.
+
+<a id="type_aware_highlighting"></a>
+
+## Why is my code highlighted incorrectly?
+
+The Scala plugin uses its own type checker and performs its own type inference in real time, while you type your code. The type checking is optimized for editing rather than compiling code. Its logic is independent of the Scala compiler so that it can work with incomplete code and doesn't require prior compilation. However, it also means that sometimes the results of the Scala plugin type checking differ from the Scala compiler – and that's a bug.
+
+Typically this happens when the code is complex, and you just made an important modification. The type checker might need time to catch up, and occasionally it might fail.
+
+* Try to update IntelliJ IDEA and the Scala plugin. It is possible that you experience an issue that was already reported and fixed.
+
+* You may also look through our list of open and fixed tickets on [our YouTrack](https://youtrack.jetbrains.com/issues/SCL). If you find a ticket describing an issue similar to yours, and it's fixed, but not yet released on the Public update channel, you may consider [switching to the Nightly update channel](https://www.jetbrains.com/help/idea/get-started-with-scala.html.md#ChannelUpdate).
+
+* If the above doesn't work then, first, create a ticket for us.
+
+* If the type-aware highlighting highlights the correct code, and it's an error that rarely happens, try to disable the highlighting locally. 1. Highlight the code and from the main menu select `Code | Surround With`. 2. Select the / * _ * /.../ * _ * / option from the list. ![Surround code action](https://resources.jetbrains.com/help/img/idea/2026.3/T_surround_with_action.png) The error is not highlighted anymore. ![Surround code action - result](https://resources.jetbrains.com/help/img/idea/2026.3/T_surround_with_action_result.png) > **Note:** > The type-aware highlighting ![Type-aware highlighting icon](https://resources.jetbrains.com/help/img/idea/2026.3/type_aware_highlighting_icon.png) is enabled in your project by default. To disable it, find its icon in the bottom-right corner of the window and click on it. Click again to enable the highlighting.
+
+* If a lot of code is highlighted incorrectly, consider enabling Compiler-based highlighting. Go to `Settings | Languages & Frameworks | Scala` and on the Editor tab, change the error highlighting to Compiler. ![Scala compiler-based highlighting](https://resources.jetbrains.com/help/img/idea/2026.3/scala_compiler_based_highlighting.png) > **Note:** > However, before that, think about possible drawbacks. Compiler-based highlighting is slower, it requires more resources (type checking is done twice, `.class` files are generated), the highlighted code does not come with quick-fixes proposals, it is not optimized for on-the-fly editing, and requires full compilation of the project, which means it might not work for incomplete code.
+
+<a id="scala_assertion_error"></a>
+
+## Why do I get Assertion error when I use the Make Project command?
+
+Change the Scala version to 2.12 and later. We also recommend that you use unique names for private methods in value classes.
+
+<a id="scala_compile_error"></a>
+
+## Why am I unable to compile my Scala project?
+
+In most cases your project JDK is not compatible with the Scala or sbt version. Try to change the Scala Compile Server SDK.
+
+Procedure:
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Build, Execution, Deployment | Compiler | Scala | Scala Compiler Server`.
+
+2. In JVM SDK field specify the appropriate SDK.
+
+![Scala compiler server](https://resources.jetbrains.com/help/img/idea/2026.3/scala_compiler_server.png)
+
+We recommend that you use Java 8 SDK as the Scala version 2.12, and sbt versions 1.10 and later are not compatible with older Java SDK versions.
+
+<a id="scala_outofmemory_error"></a>
+
+## How do I resolve OutOfMemory exceptions when I compile my Scala project?
+
+To fix `Out Of Memory` issues with the Scala compiler, increase the heap size in the JVM maximum heap size field of the Scala compiler server settings located in `Settings | Languages & Frameworks`.
+
+![Scala server settings](https://resources.jetbrains.com/help/img/idea/2026.3/scala_jvm_heap_size.png)
+
+<a id="sbt_migrate"></a>
+
+## How do I migrate an IntelliJ IDEA-based Scala project to the sbt project?
+
+You would need to add the `build.sbt` file to your project, describe your whole project inside `build.sbt` and then re-import the project.
+
+We recommend that you choose the sbt-based project right from the start. See [Get started with Scala](https://www.jetbrains.com/help/idea/get-started-with-scala.html.md).
+
+![New sbt project](https://resources.jetbrains.com/help/img/idea/2026.3/scala_project_start.png)
+
+<a id="sbt_integration_test"></a>
+
+## Does IntelliJ IDEA support the sbt model of integration tests?
+
+When you build sbt projects, keep in mind that the IntelliJ IDEA project model doesn't really have the same concept of configurations as sbt does, so only compile and test are fully supported. For other cases, we recommend that you run the build from the [integrated sbt shell](https://www.jetbrains.com/help/idea/sbt-support.html.md#sbt_shell).
+
+<a id="sbt_outofmemory"></a>
+
+## How do I resolve OutOfMemory exceptions in my sbt project?
+
+When your sbt process doesn't have enough memory, increase maximum heap size in the sbt settings (click the ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.settings.svg) located in the sbt projects tool window).
+
+![sbt settings](https://resources.jetbrains.com/help/img/idea/2026.3/sbt_heap_size.png)
+
+<a id="scala_unusedimports"></a>
+
+## How do I stop the Scala plugin from marking my imports as unused and removing them?
+
+Figuring out if an import is used or not is complex and costly, and sometimes - for example, in some cases of implicit conversions imported from another package – the Scala plugin may wrongly mark your import as unused. And then, when you call the Optimize Imports action, that import will be removed.
+
+Consider this example:
+
+![Unused import - classes](https://resources.jetbrains.com/help/img/idea/2026.3/scala_unusedimport.png)
+
+![Unused import - usage](https://resources.jetbrains.com/help/img/idea/2026.3/scala_unusedimport2.png)
+
+Notice that `import Mappers._` in `HelloWorld` is marked as unused. You can make IntelliJ IDEA and the Scala plugin aware that this import is actually used by opening the quick-fix popup menu and choosing Mark import as always used in this project.
+
+![mark import as unused](https://resources.jetbrains.com/help/img/idea/2026.3/scala_markimportasused.png)
+
+The import will be added to the list of imports always considered to be used. You can modify the list in `Settings | Editor | CodeStyle | Scala | Imports`.
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/scala_importpanel.mp4)
+
+It might also happen that your import is marked as unused and removed immediately, preventing you from using the quick-fix. It means that you have enabled the Optimize imports on the fly mode. Go to `Settings | Editor | General | Auto Import` and turn it off.
+
+![auto import](https://resources.jetbrains.com/help/img/idea/2026.3/scala_autoimport.png)
+
+<a id="scala_version_change"></a>
+
+## How to change scala version after creating project?
+
+In most cases, the Scala version of your project will be specified in the build script of your project (for example, sbt) and when you import the project, IntelliJ IDEA will pick it up. But it may happen that you create a Scala project from scratch in IntelliJ IDEA, or that you need to update the Scala version in the build script after the project is created, and IntelliJ IDEA does not register the change.
+
+Go to `File | Project Structure` and from the list on the left, choose Global Libraries. There you can download and add a new Scala SDK, set the Scala version, and remove the old SDK from your project.
+
+![Scala version update](https://resources.jetbrains.com/help/img/idea/2026.3/scala_version_update.png)
+
+<a id="scala_discord"></a>
+
+## IntelliJ Scala Discord server
+
+If you have not found an answer to your problem on this page or in other Help pages, consider joining the [IntelliJ Scala Discord server](https://discord.gg/46QJcqAewM) and ask the development team directly.
+
+Before posting your question, try searching for existing solutions and check if they resolve your problem. If your problem persists, make sure to include a clear description of your problem, what you have already tried, and the results or errors you encountered.
+

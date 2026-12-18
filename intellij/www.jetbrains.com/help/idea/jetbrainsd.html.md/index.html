@@ -1,0 +1,64 @@
+# JetBrainsd service
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+The daemon (`jetbrainsd`) is a background service that coordinates JetBrains tools on your machine. It starts automatically when you launch the [Toolbox App](https://www.jetbrains.com/toolbox-app/) or certain JetBrains IDEs.
+
+Jebrainsd service handles the URL requests and forwards them to the Toolbox App or an IDE. Specifically, any `jetbrains://` URI (for example, SSH, OAuth callback, and so on) triggers the daemon process. The daemon receives URI from the system, forwards it to the Toolbox App, where the standard logic is applied.
+
+If a newer version of the daemon is bundled in IntelliJ IDEA, it will update automatically on the initial launch of the IDE. Note that the update occurs only on the first startup.
+
+The daemon runs with user-level privileges (not admin/root). All communication is strictly local – no ports are opened for external access.
+
+<a id="location"></a>
+
+Procedure: Check the daemon location
+
+1. There is an archive inside the IntelliJ IDEA distribution.
+
+2. When you start IntelliJ IDEA, it unpacks the archive into the `extract` directory. The `extract` directory is located under the daemon bundle directory.
+
+macOS:
+
+```
+~/Library/Application Support/JetBrains/Daemon/bundles/extract/
+```
+
+Linux:
+
+```
+~/.local/share/JetBrains/Daemon/bundles/extract/
+```
+
+Windows:
+
+```
+%LOCALAPPDATA%\JetBrains\Daemon\bundles\extract\
+```
+
+3. After unpacking, the IDE starts the daemon.
+
+4. The daemon executes from the `extract` directory only once and then is copied to the following permanent location based on your OS:
+
+macOS:
+
+```
+~/Library/Application Support/JetBrains/Daemon/bundles/current/
+```
+
+Linux:
+
+```
+~/.local/share/JetBrains/Daemon/bundles/current/
+```
+
+(respects `XDG_DATA_HOME`)
+
+Windows:
+
+```
+%LOCALAPPDATA%\JetBrains\Daemon\bundles\current\
+```
+
+The daemon then runs from the main location and exits the temporary one.
+

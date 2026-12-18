@@ -1,0 +1,206 @@
+# DDL data sources
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+Procedure: Enable the Database Tools and SQL plugin
+
+This functionality relies on the  Database Tools and SQL plugin, which  is bundled and enabled in IntelliJ IDEA   by default. If the relevant features are not available, make sure that you did not disable the plugin.
+
+> **Note:**
+> Database Tools and SQL functionality support is limited in IntelliJ IDEA without the Ultimate subscription.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Plugins`.
+
+2. Find the Database Tools and SQL plugin and click Enable.
+
+DDL data source is a virtual view of a database structure based on SQL files that contain data definition language statements (DDL statements). You can reference all tables, columns and other objects defined in such files in the editor. Diagrams are also supported.
+
+DDL data source lets you maintain database versioning. Keep the SQL files under a VCS system and regenerate them every time your database structure is updated.
+
+Once created, DDL data sources are available in    Database   tool window  ( `View  | Tool Windows |  Database` ) . You can create and manage the SQL files with statements in the   Project tool window  ( `View  | Tool Windows | Project` ) .
+
+![DDL data source in Database tool window and SQL files with statements in Project tool window](https://resources.jetbrains.com/help/img/idea/2026.3/ddl_data_source_and_files.png)
+
+In IntelliJ IDEA, you can create a DDL data source by dumping an existing data source and by using existing SQL files:
+
+* When you [dump an existing data source to a DDL data source](#create_ddl_data_sources_from_existing_data_sources), the folder with SQL files for this DDL data source is automatically attached in the Database tool window . If you already have a DDL data source for the selected data source, you can choose whether to dump DDL files to the existing DDL data source or create a new one.
+
+* To [create a DDL data source using existing SQL files](#create-a-ddl-data-source-from-existing-sql-files), add the directory with the SQL files to your project and drag them from the Project tool window to the Database tool window .
+
+Use [file scopes](https://www.jetbrains.com/help/idea/configuring-scopes-and-file-colors.html.md) to filter the files and folders that are used as sources for the DDL data source. When you dump DLL files to the existing DDL data source, the excluded ones will be ignored.
+
+<a id="create_a_ddl_data_source"></a>
+
+## Create a DDL data source
+
+<a id="create_ddl_data_sources_from_existing_data_sources"></a>
+
+Procedure: Dump an existing data source to a DDL data source
+
+1. In the   Database   tool window ,  right-click a data source that you want to dump to a DDL data source and select `Import/Export | Dump to DDL Data Source`.
+
+To configure code settings for the DDL data source, refer to [Configuring DDL generation settings](#configuring-ddl-generation-settings).
+
+2. In the Data Sources and Drivers dialog, select the DDL data source, and click Add directories or DDL files.
+
+3. In the file browser, navigate to the directory that will store DDL files of a data source and click Open.
+
+4. Click OK.
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/create_ddl_data_sources_from_existing_data_sources.mp4)
+
+<a id="create-a-ddl-data-source-from-existing-sql-files"></a>
+
+Procedure: Create a DDL data source from existing files
+
+1. Open data source properties by doing one of the following:
+
+* On the Database tool window toolbar, click ![The Data Sources icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.manageDataSources.svg) Data Sources.
+
+* Press [Data Source Properties shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "DatabaseView.PropertiesAction") .
+
+![Open the Data Source and Drivers dialog](https://resources.jetbrains.com/help/img/idea/2026.3/open_data_sources_and_drivers_dialog.png)
+
+2. In the Data Sources  tab of the Data Sources and Drivers dialog left pane, click the Add icon (![The Add icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg)) and select DDL Data Source.
+
+![The Add data source button](https://resources.jetbrains.com/help/img/idea/2026.3/db_click_add_data_source.png)
+
+3. In the  Sources  pane, click the Add button (![the Add button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg)) and select DDL Files.
+
+4. In the file browser, navigate to the SQL file or files with DDL statements and click Open.
+
+5. Click the Dialect link and select a dialect that you want to use for added SQL files.
+
+6. Apply settings and click OK.
+
+![Create a DDL data source from existing SQL files](https://resources.jetbrains.com/help/img/idea/2026.3/db_create_ddl_data_sources_from_existing_files.png)
+
+<a id="work_with_ddl_data_sources"></a>
+
+## Work with DDL data sources
+
+<a id="filter-files-and-folders-using-scopes"></a>
+
+Procedure: Filter files and folders using scopes
+
+1. Open data source properties by doing one of the following:
+
+* On the Database tool window toolbar, click ![The Data Sources icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.manageDataSources.svg) Data Sources.
+
+* Press [Data Source Properties shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "DatabaseView.PropertiesAction") .
+
+![Open the Data Source and Drivers dialog](https://resources.jetbrains.com/help/img/idea/2026.3/open_data_sources_and_drivers_dialog.png)
+
+2. In the  Sources  pane, click the Add button (![the Add button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg)) and select DDL Files.
+
+3. In the file browser, navigate to the directory that contains SQL files with DDL statements and click Open.
+
+4. In the  Sources  pane, click the Add button (![the Add button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg)) and select  Files Scope.
+
+5. To filter files and folders using scopes, select one of the following options:
+
+* To use the existing scope, select it from the menu.
+
+* To create a group of files specifically for the current DDL data source, select Anonymous Scope. This scope will not be stored among others.
+
+* To edit the existing scope or create a new one, click Edit Scopes…. For more information about scopes, refer to [Scopes and file colors](https://www.jetbrains.com/help/idea/configuring-scopes-and-file-colors.html.md).
+
+6. Apply settings and click OK.
+
+![Filter the files and folders using scopes](https://resources.jetbrains.com/help/img/idea/2026.3/db_ddl_ds_filter_sources_using_scopes.png)
+
+If the Auto sync is selected, the DDL data source is automatically refreshed with changes to the corresponding files. To disable this behavior, clear the checkbox.
+
+<a id="reference-objects-in-data-source"></a>
+
+Procedure: Reference objects in a data source
+
+You can create an index in the DDL data source that references a table in a usual data source. In your code, this table will be correctly referenced and the table with the index will appear in the database tree.
+
+1. Open data source properties by doing one of the following:
+
+* On the Database tool window toolbar, click ![The Data Sources icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.manageDataSources.svg) Data Sources.
+
+* Press [Data Source Properties shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "DatabaseView.PropertiesAction") .
+
+![Open the Data Source and Drivers dialog](https://resources.jetbrains.com/help/img/idea/2026.3/open_data_sources_and_drivers_dialog.png)
+
+2. Select a DDL data source that you want to extend.
+
+3. Click the Add icon (![the Add icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg)), select Extend Data Source and select the data source that you want to reference.
+
+![Reference objects in data source](https://resources.jetbrains.com/help/img/idea/2026.3/db_reference_objects_in_data_source.png)
+
+<a id="set-a-dialect-for-sql-files-in-the-ddl-data-source"></a>
+
+Procedure: Set a dialect for SQL files in the DDL data source
+
+1. Open data source properties by doing one of the following:
+
+* On the Database tool window toolbar, click ![The Data Sources icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.manageDataSources.svg) Data Sources.
+
+* Press [Data Source Properties shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "DatabaseView.PropertiesAction") .
+
+![Open the Data Source and Drivers dialog](https://resources.jetbrains.com/help/img/idea/2026.3/open_data_sources_and_drivers_dialog.png)
+
+2. Click a DDL data source that you want to modify.
+
+3. On the Sources tab, click the Configure SQL Dialect icon (![the Configure SQL Dialect icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.edit.svg)).
+
+![Set a dialect for SQL files in the DDL data source](https://resources.jetbrains.com/help/img/idea/2026.3/db_set_a_dialect_for_sql_files_in_the_ddl_data_source.png)
+
+<a id="creating_objects_in_the_ddl_data_source"></a>
+
+Procedure: Creating objects in the DDL data source
+
+* In the   Database   tool window ,  right-click an item under the DDL data source node and navigate to New. In the list of objects, select the object that you want to create.
+
+![Creating objects in the DDL data source](https://resources.jetbrains.com/help/img/idea/2026.3/creating_objects_in_the_ddl_data_source.png)
+
+<a id="configuring-ddl-generation-settings"></a>
+
+## Configuring DDL generation settings
+
+You can configure [code settings](#settings-of-the-generation-tab) for files that are generated for the DDL data source.
+
+<a id="configuring_code_settings_for_ddl_data_source"></a>
+
+Procedure:
+
+1. Open data source properties by doing one of the following:
+
+* On the Database tool window toolbar, click ![The Data Sources icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.manageDataSources.svg) Data Sources.
+
+* Press [Data Source Properties shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "DatabaseView.PropertiesAction") .
+
+![Open the Data Source and Drivers dialog](https://resources.jetbrains.com/help/img/idea/2026.3/open_data_sources_and_drivers_dialog.png)
+
+2. On the Data Sources tab, select the DDL data source.
+
+3. Click the  New File Layout  tab.
+
+<a id="settings-of-the-generation-tab"></a>
+
+### Settings of the New File Layout tab
+
+| Option | Description |
+| --- | --- |
+| Layout | Defines the way how to store and generate DDL files.       * File per object by schema: generate separate files for each object and place them in folders with schema names. ![File per object by schema](https://resources.jetbrains.com/help/img/idea/2026.3/db_file_per_object_by_schema.png)    * File per object by schema and database: generate separate files for each object and place them in folders with schema names. Places folders with schema names in folders with database names. ![File per object by schema and database](https://resources.jetbrains.com/help/img/idea/2026.3/db_file_per_object_by_schema_and_database.png)    * File per object: generate separate files for each object and place them in one directory. ![File per object](https://resources.jetbrains.com/help/img/idea/2026.3/db_file_per_object.png)    * File per object with order: generate separate files for each object and add a numeric prefix to a file name. ![File per object with order](https://resources.jetbrains.com/help/img/idea/2026.3/db_file_per_object_with_order.png)    * File per object by schema and type: generate separate files for each object and place them in folders with type names. Place folders with type names in folders with schema names. ![File per object by schema and type](https://resources.jetbrains.com/help/img/idea/2026.3/db_file_per_object_by_schema_and_type.png)    |
+| Root path | Defines the location directory for DDL files. |
+| Code style | Applies the code style to generated DDL files. |
+| Qualify objects with schema names | Adds a schema name to the table name. You can qualify a table when you have two and more tables with identical names in different schemes. This option has the following parameters:       * Auto: automatically qualifies table names if you have more than two identical table names in different schemes.    * Never: never qualifies table names.    * Always: always qualifies table names.    |
+| Place constraints | Defines where to place `FOREIGN KEY`, `UNIQUE`, `CHECK`, and other constraints.       * Inside column: into the column definition when the constraint is based on one column. When the constraint is based on two or more columns, place constraints into the table definition after all the columns. ![Place constraints inside column](https://resources.jetbrains.com/help/img/idea/2026.3/db_place_constraints_inside_column.png)    * Inside table: into the table definition, after all the columns. ![Place constraints inside table](https://resources.jetbrains.com/help/img/idea/2026.3/db_place_constraints_inside_table.png)    * After table: after the table definition, using `ALTER TABLE ADD CONSTRAINT`. ![Place constraints inside table](https://resources.jetbrains.com/help/img/idea/2026.3/db_place_constraints_after_table.png)    |
+| Regenerate database-provided code | Regenerate property definitions that are provided as a part of source code by the database. |
+| Reformat generated code | Reformat generated code with the current code style profile. This option affects generated code only and does not affect the code received directly from the server. |
+| Default schemas/databases | Set a default schema or database for objects in the DDL data source. DDL data sources have unnamed databases and schemas. The following table allows you to set the default schema name.      ![Default schemas/databases](https://resources.jetbrains.com/help/img/idea/2026.3/default_schemas_databases.png)  |
+
+## See also
+
+### Reference
+
+[Data sources and their elements](https://www.jetbrains.com/help/idea/database-tool-window.html.md#icons-for-data-sources-and-their-elements) [Data Sources and Drivers dialog](https://www.jetbrains.com/help/idea/data-sources-and-drivers-dialog.html.md)
+
+### Tool Windows
+
+[Database tool window](https://www.jetbrains.com/help/idea/database-tool-window.html.md)
+

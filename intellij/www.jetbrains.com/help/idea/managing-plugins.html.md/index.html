@@ -1,0 +1,437 @@
+# Plugins
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+Plugins extend the core functionality of IntelliJ IDEA. For example, install plugins to integrate the IDE with version control systems, issue trackers, build management servers, get coding assistance support for various languages and frameworks, and more.
+
+Most plugins can be used with any JetBrains product. Some are limited only to commercial products, others require a separate license.
+
+If existing plugins do not provide some functionality that you need, you can create your own plugin for IntelliJ IDEA. For more information, refer to [Develop your own plugins](#plugin-dev).
+
+<a id="adding-plugins-to-a-workspace"></a>
+
+## Install plugins
+
+By default, IntelliJ IDEA includes bundled plugins that come with the IDE as part of its installation. You can install additional plugins from JetBrains Marketplace or from a local archive file (ZIP or JAR). These additional plugins are called non-bundled or downloaded plugins.
+
+<a id="install_plugin_from_repo"></a>
+
+Procedure: Install a plugin from Marketplace
+
+1. [Open settings](jetbrains://tool/settings?name=Plugins) or press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") in your IDE and then select `Plugins`.
+
+2. Type the name of the plugin you want to install in the search field.
+
+Click ![](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.icons.expui.general.sortBy.png) Show Marketplace results in the search field to see options sorting search results. Click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.filter.svg) Filter plugins to see the available filtering options.
+
+3. To install the plugin, click Install and restart the IDE if prompted.
+
+![Installing a plugin on Plugins page in IDE settings](https://resources.jetbrains.com/help/img/idea/2026.3/install_plugin_settings.png)
+
+To install a specific version, go to the plugin page in [JetBrains Marketplace](https://plugins.jetbrains.com/), download and install it as described in [Install plugin from disk](#install_plugin_from_disk). For example, you can do it if the most recent version of the plugin is broken.
+
+<a id="open-plugin-settings"></a>
+
+Procedure: Open plugin settings
+
+* [Open settings](jetbrains://tool/settings?name=Plugins) or press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") in your IDE and then select `Plugins`.
+
+Here you can find several categories of plugins:
+
+* Installed: additional plugins that have been installed from JetBrains Marketplace, a custom plugin repository, or a local archive.
+
+* Bundled: plugins that are included with IntelliJ IDEA by default. You can enable or disable most of them, but you cannot uninstall them.
+
+* Suggested: plugins that IntelliJ IDEA [recommends](#suggested-plugins) based on the technologies detected in the current project.
+
+* Marketplace: plugins that are available for installation from JetBrains Marketplace. These plugins appear as search results when you look for plugins.
+
+* Plugins that come from your [custom repository](#repos) if you use one.
+
+![Plugins settings showing plugins list; AI Agent Extension details on the right](https://resources.jetbrains.com/help/img/idea/2026.3/plugins_settings.png)
+
+If a plugin depends on some other plugin, you can find a list of the dependencies in the Additional Info tab. If your project depends on certain plugins, add them to the list of [required plugins](#required-plugins).
+
+<a id="install_plugin_from_disk"></a>
+
+Procedure: Install plugin from disk
+
+You can install a plugin from disk if you need a specific plugin version that you have downloaded from JetBrains Marketplace or a plugin provided by a third party. In this case, you install the plugin from a local ZIP or JAR archive.
+
+1. Download the plugin archive (ZIP or JAR).
+
+2. [Open settings](jetbrains://tool/settings?name=Plugins) or press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") in your IDE and then select `Plugins`.
+
+3. On the  Plugins  page, click ![The Settings button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.settings.svg)  Manage Repositories, Configure Proxy or Install Plugin from Disk and then click  Install Plugin from Disk .
+
+![The Plugins settings page with the settings menu open, showing the "Install Plugin from Disk" option.](https://resources.jetbrains.com/help/img/idea/2026.3/py_install_plugin_from_disk.png)
+
+4. Select the plugin archive file and click OK.
+
+5. Click OK to apply the changes and restart the IDE if prompted.
+
+<a id="install_plugin_cmd"></a>
+
+Procedure: Install plugin from command line
+
+Install plugins from the command line when you want to automate IDE setup or install plugins without using the graphical interface.
+
+1. Quit the IDE on which you want to install the plugin.
+
+2. In [JetBrains Marketplace](https://plugins.jetbrains.com/), find a page of the plugin that you want to install, scroll down to the Additional Information section, and copy the value from the Plugin ID parameter, for example, `org.jetbrains.plugins.github`.
+
+3. Install the plugin:
+
+Windows:
+
+Navigate to the `bin` directory under your IntelliJ IDEA [installation directory](https://www.jetbrains.com/help/idea/directories-used-by-the-ide-to-store-settings-caches-plugins-and-logs.html.md) and run the following command:
+
+```
+idea64.exe installPlugins <PluginID>
+```
+
+For example:
+
+```
+idea64.exe installPlugins org.jetbrains.plugins.github
+```
+
+macOS:
+
+Run the following command:
+
+```
+open -na "IntelliJ IDEA.app" --args installPlugins <PluginID>
+```
+
+For example:
+
+```
+open -na "IntelliJ IDEA.app" --args installPlugins org.jetbrains.plugins.github
+```
+
+Linux:
+
+Navigate to the `bin` directory under your IntelliJ IDEA [installation directory](https://www.jetbrains.com/help/idea/directories-used-by-the-ide-to-store-settings-caches-plugins-and-logs.html.md) and run the following command:
+
+```
+idea.sh installPlugins <PluginID>
+```
+
+For example:
+
+```
+idea.sh installPlugins org.jetbrains.plugins.github
+```
+
+> **Tip:**
+> If you are using the [Toolbox App](https://www.jetbrains.com/toolbox/app/), you can run this command using the shell script generated by Toolbox App. You can find the script name and location in Toolbox App, in the IDE settings. For more information, refer to [Shell scripts generated by the Toolbox App](https://www.jetbrains.com/help/idea/working-with-the-ide-features-from-command-line.html.md#toolbox).
+
+For more information, refer to [Install plugins from the command line](https://www.jetbrains.com/help/idea/install-plugins-from-the-command-line.html.md).
+
+<a id="plugin-update"></a>
+
+## Update plugins
+
+<a id="update-plugins"></a>
+
+Procedure: Update plugins manually
+
+Plugin updates are available for plugins with a [configured update source](#plugin-update-sources).
+
+1. [Open settings](jetbrains://tool/settings?name=Plugins) or press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") in your IDE and then select `Plugins`.
+
+2. If a new version of an installed plugin is available, the Update button appears in the plugin settings. Click it to update the plugin.
+
+![Plugins settings with Kafka plugin selected; Update button visible for the newer available version.](https://resources.jetbrains.com/help/img/idea/2026.3/update_plugins.png)
+
+To configure whether your IDE should check for updates, open Settings [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") and go to `Appearance & Behavior | System Settings | Updates`. On this page, you can also click Check for Updates to manually check your plugin repository for available plugin updates.
+
+If you prefer the IDE to update all plugins automatically, you can [configure it accordingly](#update-plugins-automatically).
+
+For more information about the IDE and plugin updates, refer to [Update IntelliJ IDEA](https://www.jetbrains.com/help/idea/update.html.md).
+
+<a id="update-plugins-automatically"></a>
+
+Procedure: Update plugins automatically
+
+By default, IntelliJ IDEA notifies you to manually update a plugin when a new version of the plugin becomes available. You can configure IntelliJ IDEA to automatically download plugin updates and apply them on the next IDE restart.
+
+Automatic plugin updates are available for plugins with a [configured update source](#plugin-update-sources). In this case, IntelliJ IDEA checks for updates in the specified repository and does not automatically install updates from other repositories.
+
+1. [Open settings](jetbrains://tool/settings?name=Plugins) or press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") in your IDE and then select `Plugins`.
+
+2. Click ![The Settings button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.settings.svg)  Manage Repositories, Configure Proxy or Install Plugin from Disk
+
+and select Update Plugins Automatically.
+
+![Settings dialog, Plugins page, gear icon menu open with Update Plugins Automatically option checked and highlighted.](https://resources.jetbrains.com/help/img/idea/2026.3/update_plugin_automatically.png)
+
+Alternatively, go to `Appearance & Behavior | System Settings | Updates` and select Update plugins automatically.
+
+<a id="plugin-update-sources"></a>
+
+### Plugin update sources
+
+IntelliJ IDEA updates plugins only if their source is known. When you install a plugin from JetBrains Marketplace or a custom plugin repository, IntelliJ IDEA records that repository as the plugin source.
+
+If a plugin does not have an update source configured, IntelliJ IDEA does not automatically update it or notify you when updates are available. This can happen, for example, when you install a plugin from disk or when the IDE cannot determine the source of a previously installed plugin.
+
+If IntelliJ IDEA stops updating a plugin, you will see a notification with a link to set the source. Otherwise, you can check the source in settings.
+
+<a id="check-or-change-plugin-update-source"></a>
+
+Procedure: Check or change a plugin update source
+
+1. [Open settings](jetbrains://tool/settings?name=Plugins) or press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") in your IDE and then select `Plugins`.
+
+2. Select the installed plugin and open the Additional Info tab.
+
+3. Find the Updates from field to view or change the plugin update source.
+
+Select a repository that you trust and from which you want to receive updates for the plugin.
+
+<a id="deactivate-plugins"></a>
+
+## Deactivate plugins
+
+<a id="disable-plugin"></a>
+
+Procedure: Disable plugins
+
+You can disable a plugin without removing it if you do not need the corresponding functionality, but you do not want to uninstall the plugin from your IDE.
+
+1. [Open settings](jetbrains://tool/settings?name=Plugins) or press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") in your IDE and then select `Plugins`.
+
+2. Find and select the plugin that you want to disable.
+
+3. On the plugin's description pane, click Disable.
+
+Alternatively, you can use the toggle buttons in the list of plugins or the Disable all buttons for plugin categories.
+
+You can disable or enable all non-bundled plugins at once in the menu under                     ![The Settings button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.settings.svg)  Manage Repositories, Configure Proxy or Install Plugin from Disk.
+
+![Disable all downloaded plugins](https://resources.jetbrains.com/help/img/idea/2026.3/plugins-disable-all.png)
+
+<a id="uninstall-plugin"></a>
+
+Procedure: Uninstall plugins
+
+> **Note:**
+> You cannot uninstall bundled plugins.
+
+1. [Open settings](jetbrains://tool/settings?name=Plugins) or press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") in your IDE and then select `Plugins`.
+
+2. Find and select the plugin that you want to uninstall.
+
+3. Expand the Disable list and select Uninstall.
+
+![Uninstalling a plugin in IDE settings](https://resources.jetbrains.com/help/img/idea/2026.3/plugins_uninstall.png)
+
+> **Tip:**
+> If you need to remove a plugin without launching IntelliJ IDEA, you can delete it manually from the [plugin directory](https://www.jetbrains.com/help/idea/directories-used-by-the-ide-to-store-settings-caches-plugins-and-logs.html.md#plugins-directory).
+
+<a id="required-plugins"></a>
+
+## Required plugins
+
+A project may require plugins that provide support for certain technologies or frameworks. You can add such plugins to the list of required plugins for the current project, so that IntelliJ IDEA will verify that the plugins are installed and enabled. It will notify you if you forget about some plugin, or someone on your team is not aware about the dependency as they work on the project.
+
+<a id="add-required-plugin"></a>
+
+Procedure: Add a required plugin for your current project
+
+> **Note:**
+> Make sure the required plugin is installed.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Appearance & Behavior | Required Plugins`.
+
+2. On the Required Plugins page, click ![The Add icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) Add and select the plugin. Optionally, specify the minimum and maximum version of the plugin.
+
+> **Tip:**
+> To specify the required version of IntelliJ IDEA itself, add IDE Core to the list of required plugins.
+
+The list of required plugins is stored in the `.idea/externalDependencies.xml` file of your project. When you open the project in IntelliJ IDEA, it will notify you if the required plugin is disabled, not installed, or requires an update.
+
+Click the link in the notification message to enable, install, or update the required plugin.
+
+<a id="suggested-plugins"></a>
+
+## Suggested plugins
+
+When you open a project, IntelliJ IDEA can suggest installing and enabling plugins based on libraries and facets used in your project. Do not confuse suggested plugins with [required plugins](#required-plugins) that you can manually add to a project so that your teammates also use it.
+
+> **Tip:**
+> For more information about the criteria for suggesting plugins, refer to the [JetBrains Marketplace documentation](https://plugins.jetbrains.com/docs/marketplace/intellij-plugin-recommendations.html).
+
+If you do not need a particular plugin, you can prevent IntelliJ IDEA from suggesting it. You can also use your [notification settings](https://www.jetbrains.com/help/idea/settings-notifications.html.md) to disable or enable notifications of all plugin suggestions and the way they are displayed.
+
+<a id="disable-plugin-suggestions"></a>
+
+Procedure: Disable suggestions of a plugin
+
+* When a notification of a suggested plugin appears, click Don't suggest again.
+
+Next time when you open a project, IntelliJ IDEA will not suggest this plugin.
+
+<a id="check-suggested-plugins"></a>
+
+Procedure: Check a project for suggested plugins
+
+You can check your project for suggested plugins except for plugins for which you have [disabled suggestions](#disable-plugin-suggestions).
+
+1. Press [Find Action… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoAction") and start typing Check Suggested Plugins.
+
+2. Select the Check Suggested Plugins action.
+
+![Go to Action popup showing Check Suggested Plugins action highlighted as the top result under the Actions tab.](https://resources.jetbrains.com/help/img/idea/2026.3/check_suggested_plugins.png)
+
+3. If IntelliJ IDEA has a plugin applicable to your project, you see a notification message. Click the link in the notification message to install or enable the suggested plugin.
+
+Alternatively, you can open the IDE settings ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")) and select Plugins: if there are plugins suggested for your project, they will be displayed in the Suggested section.
+
+![Plugins settings showing plugins list; AI Agent Extension details on the right](https://resources.jetbrains.com/help/img/idea/2026.3/plugins_settings.png)
+
+<a id="plugin-dev"></a>
+
+## Develop your own plugins
+
+You can use any edition of IntelliJ IDEA to develop plugins. It provides an open API, a dedicated SDK, module, and run/debug configurations to help you.
+
+The recommended workflow is to use Gradle. The old workflow using the internal IntelliJ IDEA build system is also supported. For more information, refer to the [IntelliJ Platform SDK Developer Guide](https://plugins.jetbrains.com/docs/intellij/welcome.html).
+
+<a id="repos"></a>
+
+## Custom plugin repositories
+
+By default, IntelliJ IDEA is configured to use plugins from [JetBrains Marketplace](https://plugins.jetbrains.com/). This is a public repository where everyone can host their plugins. However, if you develop plugins for internal use only, you can set up a custom plugin repository for them.
+
+For more information about setting up a custom plugin repository, see the [IntelliJ Platform SDK documentation](https://plugins.jetbrains.com/docs/intellij/custom-plugin-repository.html).
+
+Once you set up your plugin repository, add it to IntelliJ IDEA:
+
+<a id="add_plugin_repos"></a>
+
+Procedure: Add custom repositories
+
+1. [Open settings](jetbrains://tool/settings?name=Plugins) or press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") in your IDE and then select `Plugins`.
+
+2. On the  Plugins  page, click ![The Settings button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.settings.svg)  Manage Repositories, Configure Proxy or Install Plugin from Disk.
+
+3. In the Custom Plugin Repositories dialog, click ![The Add icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) Add and specify your repository URL.
+
+The URL needs to point to the location of the [XML file that describes your plugin](https://plugins.jetbrains.com/docs/intellij/update-plugins-format.html#format-of-updatepluginsxml-file), for example, `updatePlugins.xml`. The file can be on the same server as your custom plugins, or on a dedicated one.
+
+![How to add a custom plugin repository](https://resources.jetbrains.com/help/img/idea/2026.3/plugins_add_custom_repo.png)
+
+4. Click OK in the Custom Plugin Repositories dialog to save the list of plugin repositories.
+
+5. Click OK in the Settings dialog to apply the changes.
+
+When you search for plugins, IntelliJ IDEA will show you results both from default [JetBrains Marketplace](https://plugins.jetbrains.com/) and any custom repositories that you specify. To browse only a certain custom plugin repository, click ![Filter plugins](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.filter.svg) Filter plugins, select Repository, and then select this repository from the list.
+
+Alternatively, you can add your custom plugin repositories using the `idea.plugin.hosts` property:
+
+<a id="plugin-repo-property"></a>
+
+Procedure:
+
+1. Go to `Help | Edit Custom Properties…`.
+
+2. Add the `idea.plugin.hosts` property to the platform properties file and specify the URL of the [XML file that describes your plugin](https://plugins.jetbrains.com/docs/intellij/update-plugins-format.html#format-of-updatepluginsxml-file). For example:
+
+```PLAINTEXT
+idea.plugin.hosts="http://plugins.example.com:8080/updatePlugins.xml"
+```
+
+> **Note:**
+> To add multiple URLs, separate them with semicolons `;`.
+
+3. Restart IntelliJ IDEA.
+
+You may want to replace default [JetBrains Marketplace](https://plugins.jetbrains.com/) with your custom plugin repository. This can be helpful if you want only your custom repository plugins to be available from IntelliJ IDEA.
+
+<a id="replace-plugin-repo"></a>
+
+Procedure: Replace the default plugin repository
+
+1. Go to `Help | Edit Custom Properties…`.
+
+2. Add the `idea.plugins.host` property to the platform properties file and specify the URL of the application that can properly handle requests from IntelliJ IDEA, that is, act as the default plugin repository application instead of [JetBrains Marketplace](https://plugins.jetbrains.com/).
+
+In particular, it should handle the following requests:
+
+* [Get the list of plugins](https://plugins.jetbrains.com/docs/marketplace/plugins-list.html)
+
+* [Download the latest plugin update](https://plugins.jetbrains.com/docs/marketplace/plugin-update-download.html)
+
+3. Restart IntelliJ IDEA.
+
+If you replace the default plugin repository, the search field of the Plugins dialog will browse only the plugins in the new default repository and any custom repositories that you add.
+
+<a id="configure-plugin-update-sources-manually"></a>
+
+### Configure plugin update sources manually
+
+Organizations can install or update plugins directly in the IDE plugin directory. Since this bypasses the standard installation process, IntelliJ IDEA may not know where to check for updates. Users may see warnings about missing update sources, and these plugins will not update automatically.
+
+Administrators can configure plugin update sources by editing the `pluginUpdateSources.xml` file.
+
+Procedure:
+
+1. Locate and open the IntelliJ IDEA [configuration directory](https://www.jetbrains.com/help/idea/directories-used-by-the-ide-to-store-settings-caches-plugins-and-logs.html.md#config-directory).
+
+2. Open the `options` folder.
+
+3. Open or create the `pluginUpdateSources.xml` file.
+
+4. Add an entry for each plugin whose update source you want to configure.
+
+```XML
+<application>
+    <component name="PluginUpdateSources">
+        <sources>
+            <entry pluginId="pluginId">
+                <!-- For a custom repository -->
+                <!-- The custom repository URL is exactly the URL of custom repository with trimmed `/` on the end,
+                as it is configured in IDE  -->
+                <updateSource host="<custom repository url>" isMarketplace="false" />
+            </entry>
+
+            <!-- Plugin2 will be updated from JetBrains Marketplace or Marketplace proxy for users of ToolBox Enterprise -->
+            <entry pluginId="pluginId2">
+                <updateSource />
+            </entry>
+
+            <entry pluginId="pluginId3">
+                <updateSource  .../>
+            </entry>
+            ...
+        </sources>
+    </component>
+</application>
+```
+
+<a id="tips"></a>
+
+## Productivity tips
+
+<a id="install_plugins_from_links"></a>
+
+### Install plugins from links
+
+Some websites that integrate with the IDE, documentation pages, and tutorials might include links that open your IDE and prompt you to install a plugin. When you click an installation link:
+
+1. Your IDE opens.
+
+2. The IDE checks whether the requested plugin is available.
+
+3. If the plugin is compatible, you are prompted to install or enable it.
+
+4. After installation, the plugin is ready to use. If a restart is required, the IDE will prompt you.
+
+If multiple plugins are included in the link, you can install them in a single operation.
+
+For example, you can use this link to [install the
+Mercurial plugin](jetbrains://tool/plugin/install?id=hg4idea).
+

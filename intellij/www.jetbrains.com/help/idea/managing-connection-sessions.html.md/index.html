@@ -1,0 +1,172 @@
+# Sessions
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+Procedure: Enable the Database Tools and SQL plugin
+
+This functionality relies on the  Database Tools and SQL plugin, which  is bundled and enabled in IntelliJ IDEA   by default. If the relevant features are not available, make sure that you did not disable the plugin.
+
+> **Note:**
+> Database Tools and SQL functionality support is limited in IntelliJ IDEA without the Ultimate subscription.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Plugins`.
+
+2. Find the Database Tools and SQL plugin and click Enable.
+
+In IntelliJ IDEA, connections to the database are established in special wrappers – sessions.  Each session is a wrapper over a single connection, and it stores the connection's information (for example, whether it is active or not, transaction control mode, and other settings).
+
+Within a session, connections can open and close when required and in accordance with the defined [settings](https://www.jetbrains.com/help/idea/configuring-database-connections.html.md).
+
+Sessions can have clients – files, whose queries are sent by using the connection that the session holds. [Data editor](https://www.jetbrains.com/help/idea/data-editor-and-viewer.html.md) can also be a client for a session.
+
+You can view data sources, sessions, and session clients in the Services tool window. The green dot in the corner of a session's icon indicates a connected session.  To open the Services tool window, click `View | Tool Windows | Services`.   For more information about the tool window, refer to  [the Services tool window topic](https://www.jetbrains.com/help/idea/services-tool-window.html.md).
+
+![The Services tool window](https://resources.jetbrains.com/help/img/idea/2026.3/db_services_tool_window_db.png)
+
+In the picture above, the Services tool window displays the following nodes:
+
+1. Data source.
+
+2. Disconnected session.
+
+3. Connected session.
+
+4. Session clients.
+
+For more information about the session managing options and toolbar controls, refer to  [Services  tool window](https://www.jetbrains.com/help/idea/services-tool-window.html.md#db-sessions) topic.
+
+If you close IntelliJ IDEA and open it again, all your sessions will be available in the Services tool window, but they will be empty.
+
+<a id="new_session"></a>
+
+## New session
+
+Depending on the way you create a new session, it can be connected either automatically or after a certain action. The green dot in the corner of a session's icon indicates the connected status.
+
+You can create a new session by doing either of the following:
+
+* Open a [query console](https://www.jetbrains.com/help/idea/query-consoles.html.md), view database object's data in data editor, or attach an SQL file to a data source. As a result, under the data source node in the Services tool window, the new session node appears with a client node under it. 1. For a query console, the session will be connected once you perform an action that requires interaction with the database. For example, once you [run a query](https://www.jetbrains.com/help/idea/run-a-query.html.md#run_statements_in_a_query_console). 2. For a table, the session is connected automatically, as IntelliJ IDEA requires an active connection to request the table data from the database, receive it, and display it in the data editor. 3. For an SQL file, the session is connected automatically. To run queries against either of the data source databases or schemas, you have to attach your file to them by selecting them in the <schema> list.
+
+* Perform an action that requires interaction with the database. For example, [run a stored procedure](https://www.jetbrains.com/help/idea/run-a-query.html.md) or run a script by using [run configurations](https://www.jetbrains.com/help/idea/run-debug-configuration.html.md). As a result, the new connected session node appears under the data source node in the Services tool window.
+
+<a id="manage_sessions"></a>
+
+## Manage sessions
+
+IntelliJ IDEA offers three modes of distributing client connections among sessions: Single shared session, Two sessions: shared and introspection, and Dedicated sessions.
+
+Single shared session
+: A single session is shared across multiple clients, including introspection. The shared session is `default`.
+:
+:
+:
+: Use this mode, for example, if each new query requires MFA approval.
+:
+:
+:
+: ![All connections are in a single shared session](https://resources.jetbrains.com/help/img/idea/2026.3/session_control_single_shared.png)
+
+Two sessions: shared and introspection
+: The IDE uses two sessions: one for introspection and the `default` session shared by all other clients.
+:
+:
+:
+: Switch to this mode if you want to use the Single shared session mode but keep introspection in a separate session. This way, if introspection takes longer, it does not block other clients.
+:
+:
+:
+: The database introspection session is displayed as `introspection`  in the Services tool window under the data source node.
+:
+:
+:
+: ![All connections are in one session and introspection is in a separate session](https://resources.jetbrains.com/help/img/idea/2026.3/session_control_two_sessions.png)
+:
+: To enable displaying the `introspection`  session, press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open the IDE settings, go to `Database | Query Execution | Output and Results`, and select Show internal sessions in Services tool window.
+
+Dedicated sessions
+: Each new client creates a separate session.
+:
+:
+:
+: The database introspection session is displayed as  `1` in the Services tool window under the data source node.
+:
+:
+:
+: ![Each client uses a separate session](https://resources.jetbrains.com/help/img/idea/2026.3/session_control_dedicated.png)
+:
+: To enable displaying the  `1` session, press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open the IDE settings, go to `Database | Query Execution | Output and Results`, and select Show internal sessions in Services tool window.
+
+<a id="switch_session_mode"></a>
+
+Procedure: Change session mode
+
+To control how clients use sessions, do the following:
+
+1. Open the   Data Sources and Drivers  dialog (  [Data Source Properties shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "DatabaseView.PropertiesAction") )  and select your data source.
+
+2. On the right pane of the dialog, open the Options tab.
+
+3. In the Connection settings section, select the mode from the Session control drop-down.
+
+4. Click OK to apply the changes.
+
+5. (Optional) If the Apply Changes dialog appears, select the way you want to proceed.
+
+![the Apply Changes dialog](https://resources.jetbrains.com/help/img/idea/2026.3/db_single_session_mode_apply_changes_dialog.png)
+
+* No: Leaves the connected sessions intact.
+
+* Yes: Disconnects all the connected sessions.
+
+![Change session mode for a data source in the Data Source and Drivers dialog](https://resources.jetbrains.com/help/img/idea/2026.3/db_change_session_mode.png)
+
+<a id="switch_sessions"></a>
+
+Procedure: Switch sessions
+
+In case you need to run your queries or SQL file in a different session, you can switch the session to another one.
+
+* To switch the session, in the Services tool window, right-click the file that you want to switch the session for, click Switch Session, and select the session that you want to attach the file to.
+
+![Switch sessions for an SQL file in the Services tool window](https://resources.jetbrains.com/help/img/idea/2026.3/db_switch_session_for_sql_file.png)
+
+Using the context menu, you can perform the following basic actions to work with sessions: change the transaction mode, cancel the statements running in the session, and switch the client's session or data source. You can also [move a session to a separate tab](#move_a_session_to_a_separate_tab) of the Services tool window.
+
+![Database sessions context menu](https://resources.jetbrains.com/help/img/idea/2026.3/db_database_sessions_context_menu.png)
+
+Tx Mode
+: Sets the transaction mode.
+
+Switch Session
+: Attach the client to another session.
+
+Switch Data Source
+: Attach the client to another data source.
+
+Open in New Tab
+: Moves a session or a data source to a separate tab.
+
+Delete
+: Deletes the session.
+
+Jump to Source
+: Moves focus to the session's client.
+
+<a id="move_a_session_to_a_separate_tab"></a>
+
+Procedure: Move a session to a separate tab
+
+* Right-click a session and select Open in New Tab.
+
+* All sessions ![All database sessions in one tab](https://resources.jetbrains.com/help/img/idea/2026.3/db_sessions_all_sessions.png)
+
+* Separate tab ![Separate tab for a session](https://resources.jetbrains.com/help/img/idea/2026.3/db_sessions_separate_tab.png)
+
+<a id="services_tool_window_reference"></a>
+
+## Services tool window reference
+
+For more information about tool window controls and tabs, refer to  the [the Services tool window](https://www.jetbrains.com/help/idea/services-tool-window.html.md#db-sessions) topic.
+
+![Database services in the Services tool window](https://resources.jetbrains.com/help/img/idea/2026.3/db_services_tool_window_database_services.png)
+

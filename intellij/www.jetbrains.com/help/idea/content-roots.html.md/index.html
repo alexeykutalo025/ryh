@@ -1,0 +1,185 @@
+# Content roots
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+Content in IntelliJ IDEA is a group of files that contain your source code, build scripts, tests, and documentation. These files are usually organized in a hierarchy. The top-level folder is called a content root.
+
+Modules normally have one content root. You can add more content roots. For example, this might be useful if pieces of your code are stored in different locations on your computer.
+
+At the same time, modules can exist without content roots. In this case, you can use them as a collection of dependencies for other modules.
+
+<a id="configure-folders"></a>
+
+## Configure folder structure
+
+Folders within a content root can be assigned to several categories depending on the content that they keep.
+
+Procedure: Configure folders in the Project tool window
+
+1. In the Project tool window ([ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow")), right-click a folder and select Mark Directory As.
+
+2. Select the necessary [category](#folder-categories). This way you can assign categories to subfolders as well.
+
+![Marking a file as a plain text file](https://resources.jetbrains.com/help/img/idea/2026.3/ij_exclude_folder.png)
+
+To restore the previous category of a folder, right-click this folder again, select Mark Directory As, and then select Unmark as <folder category>. For excluded folders, select Cancel Exclusion.
+
+<a id="configure_folders_in_project_structure"></a>
+
+Procedure: Configure folders in Project Structure
+
+Use these steps if you want to configure multiple folders.
+
+1. In the main menu, go to `File | Project Structure` or press [Project Structure… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowProjectStructureSettings") to open the Project Structure dialog.
+
+2. From the list on the left, select Modules.
+
+In the middle section of the dialog, select the module for which you want to configure the folder structure. Then make sure that you are on the Sources tab.
+
+3. Select the folders for which you want to assign a [category](#folder-categories) and then click the corresponding button on the toolbar above the module tree.
+
+![Configuring folders in Project Structure](https://resources.jetbrains.com/help/img/idea/2026.3/configure_folders_in_structure.png)
+
+<a id="folder-categories"></a>
+
+### Folder categories
+
+* ![Sources root](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.nodes.sourceRoot.svg) Sources This folder contains production code that should be compiled. > **Note:** > IntelliJ IDEA compiles the code within the Sources folder. Do not place configuration files (the `.idea` folder or its content and the `.iml` file) to this folder. For more information about different types of settings, refer to [Project, module, and global settings](https://www.jetbrains.com/help/idea/working-with-projects.html.md#settings-types).
+
+* ![Generated Sources Root](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.nodes.generatedSource.svg) Generated Sources The IDE considers that files in the Generated Sources folder are generated automatically rather than written manually, and can be regenerated.
+
+* ![Test Sources Root](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.nodes.testRoot.svg) Test Sources These folders keep code related to testing separately from production code. Compilation results for sources and test sources are normally placed into different folders.
+
+* ![Generated Test Sources Root](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.nodes.generatedTestRoot.svg) Generated Test Sources The IDE considers that files in this folder are generated automatically rather than written manually, and can be regenerated.
+
+* ![Resources Root](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.nodes.resourcesRoot.svg) Resources (Java only) Resource files used in your application: images, configuration XML and properties files, and so on. During the build process, resource files are copied to the output folder as is by default. You can [Change the output path](#specify_output_path) for resource files in your project. Similarly to sources, you can specify that your resources are generated. You can also specify which folder within the output folder your resources should be copied to.
+
+* ![Test Resources Root](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.nodes.testResourcesRoot.svg) Test Resources These folders are for resource files associated with your test sources.
+
+* ![Excluded](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.nodes.excludeRoot.svg) Excluded Files in excluded folders are ignored by code completion, navigation and inspection. That is why when you exclude a folder that you don't need at the moment, you can increase the IDE performance. Normally, compilation output folders are marked as excluded. Apart from excluding the entire folders, you can also [exclude specific files](#exclude-files). > **Note:** > Marking files or folders as excluded does not affect deployment. To learn more about deployment exclusions, refer to [Exclude files and folders from uploading and downloading](https://www.jetbrains.com/help/idea/excluding-files-and-folders-from-deployment.html.md) .
+
+<a id="adding_content_root"></a>
+
+## Add a new content root
+
+Procedure:
+
+1. In the main menu, go to `File | Project Structure` or press [Project Structure… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowProjectStructureSettings") and click `Project Settings | Modules`.
+
+2. Select the necessary module and then open the Sources tab in the right-hand part of the dialog.
+
+3. Click Add Content Root and specify the folder that you want to add as a new content root.
+
+![Adding a new content root](https://resources.jetbrains.com/help/img/idea/2026.3/add-new-content-root.png)
+
+To remove a content root, click the Remove content entry button (![the Remove content entry button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.closeSmall.svg)). IntelliJ IDEA marks the selected root as a regular folder. The folder itself and its contents will not be deleted.
+
+<a id="exclude-files-folders"></a>
+
+## Exclude files and folders
+
+<a id="exclude-files"></a>
+
+### Exclude files
+
+> **Tip:**
+> Java files and binaries cannot be excluded.
+
+If you don't need specific files, but you don't want to completely remove them, you can temporarily exclude these files from the project. Excluded files are ignored by code completion, navigation, and inspections.
+
+To exclude a file, you need to mark it as a plain text file. You can always return excluded files to their original state.
+
+Procedure:
+
+1. Go to the  Project tool window  ([ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow")).
+
+2. Right-click a file and select `Override File Type | Plain text`.
+
+Plain text files are marked with the ![Plain text icon represented by horizontal lines](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.fileTypes.text.svg) icon.
+
+![Marking a file as a plain text file](https://resources.jetbrains.com/help/img/idea/2026.3/ij_exclude_file.png)
+
+To revert the changes, right-click the file and select Revert File Type Override. from the menu.
+
+<a id="exclude_folders"></a>
+
+### Exclude folders
+
+Procedure:
+
+1. Go to the  Project tool window  ([ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow")) .
+
+2. Right-click a folder and select `Mark Directory As | Excluded`.
+
+Excluded folders are marked with the ![Excluded root icon represented by an orange folder](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.nodes.excludeRoot.svg) icon.
+
+![Marking a file as a plain text file](https://resources.jetbrains.com/help/img/idea/2026.3/ij_exclude_folder.png)
+
+To restore the previous category of a folder, right-click this folder again, select Mark Directory As, and then select Cancel Exclusion.
+
+<a id="exclude-files-folders-by-name-patterns"></a>
+
+### Exclude files and folders by name patterns
+
+In some cases, excluding files or folders one by one is not convenient. For example, this may be inconvenient if your source code files and files that are generated automatically (by a compiler, for instance) are placed in the same directories, and you want to exclude the generated files only. In this case, you can configure one or several name patterns for a specific content root.
+
+If a folder or a filename located inside the selected content root matches one of the patterns, it will be marked as excluded. Objects outside the selected content root won't be affected.
+
+All files within excluded folders will be excluded as well.
+
+Procedure:
+
+1. In the main menu, go to `File | Project Structure` or press [Project Structure… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowProjectStructureSettings")
+
+2. Click Modules under the Project Settings section, and then select a module.
+
+If there are several content roots in this module, select the one that you want to exclude files or folders from.
+
+3. In the Exclude files field located at the bottom of the dialog, enter a pattern. For example, enter `*.aj` to exclude AspectJ files.
+
+You can configure multiple patterns and separate them with the semicolon symbol (`;`).
+
+Patterns are applied to file and directory names only. You cannot use them to match specific paths or directories (for example, `vendor/bin/*` is not supported). If a directory name matches, all its contents are excluded.
+
+> **Note:**
+> Marking files or folders as excluded does not affect deployment. To learn more about deployment exclusions, refer to [Exclude files and folders from uploading and downloading](https://www.jetbrains.com/help/idea/excluding-files-and-folders-from-deployment.html.md) .
+
+<a id="assign_package_prefix"></a>
+
+## Assign a package prefix to Java sources
+
+In Java, you can assign a package prefix to a folder instead of configuring a folder structure manually. A package prefix can be assigned to source folders, generated source folders, test source folders and generated test source folders.
+
+Procedure:
+
+1. In the main menu, go to `File | Project Structure` or press [Project Structure… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowProjectStructureSettings") and click Modules.
+
+2. Select the necessary module and open the Sources tab.
+
+3. In the right-hand pane, click ![the Edit Properties button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.edit.svg) next to Source Folders or Test Source Folders.
+
+4. Specify the package prefix and click OK.
+
+![Assigning a package prefix to a sources folder](https://resources.jetbrains.com/help/img/idea/2026.3/package_prefix.png)
+
+<a id="specify_output_path"></a>
+
+## Change the output path for resources
+
+When you're building a project, the resources are copied into the compilation output folder by default. You can specify a different directory within the output folder to place resources.
+
+> **Note:**
+> This information is valid for projects that are built with the native IntelliJ IDEA builder. If you're using a build tool, such as [Maven](https://www.jetbrains.com/help/idea/maven-support.html.md) or [Gradle](https://www.jetbrains.com/help/idea/gradle.html.md), make all changes using the build file.
+
+Procedure:
+
+1. In the main menu, go to `File | Project Structure` or press [Project Structure… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowProjectStructureSettings") and click Modules.
+
+2. Select the necessary module and open the Sources tab.
+
+3. In the right-hand pane, under Resource Folders or Test Resource Folders, click ![the Edit Properties button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.edit.svg) to the right of the necessary folder (folder path).
+
+4. Specify the path relative to the output folder root, and click OK.
+
+![Changing the output path for resources](https://resources.jetbrains.com/help/img/idea/2026.3/resource-properties-project-structure-image.png)
+

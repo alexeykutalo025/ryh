@@ -1,0 +1,47 @@
+# Remove middleman
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+The Remove Middleman refactoring lets you replace all calls to delegating methods in a class with the equivalent calls directly to the field delegated to. Additionally, you can automatically remove the classes delegating methods, which will now be unused.
+
+This refactoring is useful if you have a class that simply forwards many of its method calls to objects of other classes, and you wish to simplify your design.
+
+> **Tip:**
+> This refactoring is also available from [UML Class diagram](https://www.jetbrains.com/help/idea/class-diagram.html.md).
+
+Procedure: Install the Additional Java Refactorings plugin
+
+This functionality relies on the [Additional Java Refactorings](https://plugins.jetbrains.com/plugin/17656-additional-java-refactorings)  plugin, which   you need to install and enable.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Plugins`.
+
+2. Find the Additional Java Refactorings plugin, and click Install. Restart the IDE if prompted.
+
+<a id="to_remove_middleman"></a>
+
+Procedure: Run the Remove Middleman refactoring
+
+1. Open the class in question in the editor, and place the caret at the name of the delegating field.
+
+2. On the main or context menu, select `Refactor | Remove Middleman`.
+
+3. In the dialog that opens, select methods that you want to inline.
+
+![Remove middleman refactoring](https://resources.jetbrains.com/help/img/idea/2026.3/remove_middleman.png)
+
+4. [Preview and apply your changes](https://www.jetbrains.com/help/idea/refactoring-source-code.html.md#changes_preview)
+
+<a id="remove_middleman_example"></a>
+
+## Example
+
+| Before | After |
+| --- | --- |
+|     ```JAVA     // File Foo.java public class Foo {     Bar bar;     public Foo getImpValue() {         return bar.getImpValue();     } } // File Bar.java public class Bar {     private Foo impValue1;     public Bar(Foo impValue) {         impValue1 = impValue;     }     public Foo getImpValue() {         return impValue1;     } } // File Client.java public class Client {    Foo a;    Foo impValue = a.getImpValue(); } ```    |     ```JAVA     // File Foo.java public class Foo {     Bar bar;     public Bar getbar() {         return bar;     } } // File Bar.java public class Bar {     private Foo impValue1;     public Bar(Foo impValue) {         impValue1 = impValue;     }     public Foo getImpValue(){         return impValue1;     } } // File Client.java public class Client {    Foo a;    Foo impValue = a.getbar().getImpValue(); } ```    |
+
+## See also
+
+### Concepts
+
+[Code refactoring](https://www.jetbrains.com/help/idea/refactoring-source-code.html.md)
+

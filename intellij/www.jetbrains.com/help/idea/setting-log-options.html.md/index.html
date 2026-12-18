@@ -1,0 +1,84 @@
+# Logs
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+When running your application, you can view the associated local log files in separate tabs of the  Run  or  Debug  tool window. For IntelliJ IDEA to identify which logs to show, you need to specify them in the respective [run/debug configuration](https://www.jetbrains.com/help/idea/run-debug-configuration.html.md).
+
+<a id="log_settings"></a>
+
+## Log settings
+
+Depending on the run/debug configuration type, you can access logs by clicking the Modify options button or opening the Logs tab. If there is neither, it means that the selected run/debug configuration type doesn't support logs.
+
+Modify options button:
+
+![The 'Modify options' button in the 'Run/Debug Configurations' dialog](https://resources.jetbrains.com/help/img/idea/2026.3/logs-modify-options.png)
+
+Logs tab:
+
+![The 'Logs' tab in the 'Run/Debug Configurations' dialog](https://resources.jetbrains.com/help/img/idea/2026.3/logs-tab.png)
+
+No logs:
+
+![No 'Modify options' button or 'Logs' tab in the 'Run/Debug Configurations' dialog](https://resources.jetbrains.com/help/img/idea/2026.3/no-logs.png)
+
+<a id="add_log"></a>
+
+## Add a log
+
+Procedure:
+
+1. In the [run/debug configuration](https://www.jetbrains.com/help/idea/run-debug-configuration.html.md) that will be used for launching the app, add or navigate to the [Specify logs to be shown in the console](#log_settings) option.
+
+2. In the table, click Add.
+
+3. Specify Tab Name (the name that will be displayed in the tool window tabs) and the path to the log file.
+
+You can also specify an Ant pattern for the log path. In case several files of a rolling log match the pattern, the most recent one will be taken. If you want to track all the logs that match the pattern, select Show all files coverable by pattern.
+
+> **Tip:**
+> For information on pattern syntax and examples, refer to [Ant official documentation](https://ant.apache.org/manual/dirtasks.html).
+
+4. Specify whether the corresponding tab should only show the new log entries using the  Skip Content  option.
+
+When you have set up a log in the Logs section, the log will open in a separate tab of the Run or Debug tool window whenever you run or debug the application. If you want to temporarily disable the log, you can do so by clearing the Is Active box.
+
+<a id="save-console-output-to-a-file"></a>
+
+## Save console output to a file
+
+If you use console output for logging, you can save it to a file for later inspection.
+
+Procedure:
+
+1. In the [run/debug configuration](https://www.jetbrains.com/help/idea/run-debug-configuration.html.md) that will be used for launching the app, add or navigate to the [Save console output to file](#log_settings) option.
+
+2. Specify the path to the file. If the file does not exist, it will be created automatically upon the first write.
+
+For a hands-on example, refer to [Save console output to a file](https://www.jetbrains.com/help/idea/run-java-applications.html.md#save_console_output).
+
+<a id="links_in_logs"></a>
+
+## Navigate to loggers
+
+IntelliJ IDEA recognizes messages from common logging frameworks, such as slf4j and log4j2 and allows you to navigate to the corresponding logger calls from the console.
+
+Logger links are marked with a dotted underline:
+
+![Grey dotted underline in console indicates a link to a logger](https://resources.jetbrains.com/help/img/idea/2026.3/links-in-logs-ij.png)
+
+To turn this navigation off, go to `Settings | Advanced Settings`, scroll down to JVM Languages, and clear the Process terminal output to find class names and highlight them option.
+
+<a id="setting_buffer_size"></a>
+
+## Set console buffer size
+
+If your log gets cut when viewing large files, you can increase the size of the console buffer.
+
+Procedure:
+
+* Go to `Settings | Editor | General | Console`, select Override console cycle buffer size, and specify the required size in KB.
+
+> **Note:**
+> This is a global setting that affects every console (Run, Debug, and so on). Large buffer size can affect performance in the case of chatty processes.
+

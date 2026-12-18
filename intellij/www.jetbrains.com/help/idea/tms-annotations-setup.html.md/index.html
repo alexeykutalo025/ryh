@@ -1,0 +1,161 @@
+# TMS link annotations
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+Annotations are special markers in code that contain metadata about code. You can use TMS link annotations to provide additional information about tests. This allows IntelliJ IDEA to link your unit tests to TMS items.
+
+TMS link annotations enable IntelliJ IDEA to perform better analysis, for example, to find test cases that are already referenced from unit tests.
+
+> **Tip:**
+> An annotation is just a class with a declaration similar to the following:
+>
+>
+>
+>
+> ```
+> @interface MyAnnotation { } // Java
+> annotation class MyAnnotation // Kotlin
+> ```
+
+Your project may already use an annotation that links code to the corresponding tests. If that is the case, you can proceed with [configuring IntelliJ IDEA to recognize this annotation.](#configure-settings)
+
+If not, you can [use a third-party annotation](#use-third-party-annotation) or [create your own custom annotation](#create-custom-annotation). Both options work equally well.
+
+Maven:
+
+<a id="add_maven_dependency"></a>
+
+Procedure: Import a third-party annotation
+
+1. Open `pom.xml` in the root directory of your project.
+
+> **Tip:**
+> To quickly navigate to a file, press [Go to File… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoFile") and enter its name.
+
+2. In `pom.xml`, press [Generate… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Generate"), and select Dependency.
+
+![Generate a dependency](https://resources.jetbrains.com/help/img/idea/2026.3/aqua_tms_generate_annotation_maven.png)
+
+3. In the tool window that opens, enter the name of the dependency, for example, `io.qameta.allure:allure-java-commons`.
+
+Make sure to select the required dependency version and click Add.
+
+![Selecting dependency](https://resources.jetbrains.com/help/img/idea/2026.3/aqua_tms_import_annotation.png)
+
+4. Apply the changes in the build script. For that, press `Ctrl+Shift+O` or click Sync Maven Changes in the notification that appears in the top-right corner of the editor.
+
+![Loading changes](https://resources.jetbrains.com/help/img/idea/2026.3/aqua_tms_import_annotation_reload_maven.png)
+
+Gradle:
+
+<a id="add_gradle_dependency"></a>
+
+Procedure: Import a third-party annotation
+
+1. Open `build.gradle` in the root directory of your project.
+
+> **Tip:**
+> To quickly navigate to a file, press [Go to File… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoFile") and enter its name.
+
+2. In `build.gradle`, press [Generate… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Generate"), and select Add Maven artifact dependency.
+
+![Generate a dependency](https://resources.jetbrains.com/help/img/idea/2026.3/aqua_tms_generate_annotation_gradle.png)
+
+3. In the tool window that opens, enter the name of the dependency, for example, `io.qameta.allure:allure-java-commons`.
+
+Make sure to select the required dependency version and click Add.
+
+![Selecting dependency](https://resources.jetbrains.com/help/img/idea/2026.3/aqua_tms_import_annotation.png)
+
+4. Apply the changes in the build script. For that, press `Ctrl+Shift+O` or click Sync Gradle Changes in the notification that appears in the top-right corner of the editor.
+
+![Loading changes](https://resources.jetbrains.com/help/img/idea/2026.3/aqua_tms_import_annotation_reload_gradle.png)
+
+If you cannot add extra dependencies to your module, you can create your own annotation class.
+
+Java:
+
+<a id="create-java-custom-annotation"></a>
+
+Procedure: Create a custom annotation
+
+1. In the Project tool window ([ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow")), right-click the node in which you want to create a new class and select `New | Java Class`.
+
+2. Paste the code below to the file. You can replace `MyTmsAnnotation` with any other valid name.
+
+```JAVA
+public @interface MyTmsAnnotation {
+    public String value() default "";
+}
+```
+
+Kotlin:
+
+<a id="create-kotlin-custom-annotation"></a>
+
+Procedure: Create a custom annotation
+
+1. In the Project tool window ([ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow")), right-click the node in which you want to create a new class and select `New | Kotlin Class/File`.
+
+2. Paste the code below to the file. You can replace `MyTmsAnnotation` with any other valid name.
+
+```KOTLIN
+annotation class MyTmsAnnotation(val value: String = "")
+```
+
+After the annotation is already in the project, you need to tell the TMS plugin to use that specific annotation.
+
+<a id="configure-settings"></a>
+
+Procedure: Enable annotations in TMS settings
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Tools | TMS | References From Code | Java/Kotlin`.
+
+2. Click Add ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) to add the annotation.
+
+![TMS settings](https://resources.jetbrains.com/help/img/idea/2026.3/aqua_tms_settings.png)
+
+3. Specify the annotation class and click OK.
+
+![Enable annotations in settings](https://resources.jetbrains.com/help/img/idea/2026.3/aqua_tms_setup_annotation.png)
+
+Finally, for IntelliJ IDEA to establish a linkage between a unit test and a TMS item, the test needs to be annotated with one of the annotations configured for the project.
+
+Java:
+
+<a id="annotate-java-unit-test"></a>
+
+Procedure: Annotate a unit test
+
+1. Open the unit test file in the editor.
+
+2. Put a TMS link annotation before the method definition as shown below.
+
+```JAVA
+// C58439
+@MyTmsAnnotation("C58439")
+@Test
+void TestCase1() {
+    Assertions.assertEquals(4, Calculator.multiply(2,2));
+}
+```
+
+Kotlin:
+
+<a id="annotate-kotlin-unit-test"></a>
+
+Procedure: Annotate a unit test
+
+1. Open the unit test file in the editor.
+
+2. Put a TMS link annotation before the method definition as shown below.
+
+```KOTLIN
+// C58439
+@MyTmsAnnotation("C58439")
+@Test
+fun TestCase1() {
+    Assertions.assertEquals(4, Calculator.multiply(2,2))
+}
+```
+

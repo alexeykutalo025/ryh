@@ -1,0 +1,219 @@
+# Glossary for the database management functionality
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+Procedure: Enable the Database Tools and SQL plugin
+
+This functionality relies on the  Database Tools and SQL plugin, which  is bundled and enabled in IntelliJ IDEA   by default. If the relevant features are not available, make sure that you did not disable the plugin.
+
+> **Note:**
+> Database Tools and SQL functionality support is limited in IntelliJ IDEA without the Ultimate subscription.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Plugins`.
+
+2. Find the Database Tools and SQL plugin and click Enable.
+
+Connection to a database
+: To connect to a database, IntelliJ IDEA requires connection details (for example, host, port, password, SSH configuration settings, and so on). For every database, the connection details are stored in a dedicated connection configuration — [data source](https://www.jetbrains.com/help/idea/managing-data-sources.html.md).
+:
+:
+:
+: For a data source, connections to the database are established in special wrappers – [sessions](https://www.jetbrains.com/help/idea/managing-connection-sessions.html.md).  Each session is a wrapper over a single connection, and it stores the connection's information (for example, whether it is active or not, transaction control mode, and other settings).
+:
+:
+:
+: A connection within a session appears when you perform an action that requires interaction with the database.
+:
+:
+:
+: For example, once you double-click a table under a data source in   Database   tool window , a new session is created, connected, and it has the [data editor](https://www.jetbrains.com/help/idea/data-editor-and-viewer.html.md) as its client. IntelliJ IDEA requires an active connection to request the table data from the database, receive it, and display it in the data editor.
+:
+:
+:
+: [Video](https://resources.jetbrains.com/help/img/idea/2026.3/connect_session.mp4)
+:
+: For more information about connecting to databases, refer to  [Connection to a database](https://www.jetbrains.com/help/idea/connecting-to-a-database.html.md) topic.
+
+Data source
+: Data source is a connection configuration. It stores a list of connection details that are used to establish connection to a database. For example, host, port, database name, driver, SSH and SSL configuration settings, and so on. In data source settings, you can also select databases and schemas for introspection and display in   Database   tool window , and change the driver for your connection.
+:
+:
+:
+: ![Data source with connection details for a PostgreSQL database](https://resources.jetbrains.com/help/img/idea/2026.3/db_connection_details_postgresql_default.png)
+:
+: You can view the list of created data sources and explore them in the    Database   tool window  ( `View  | Tool Windows |  Database` ) .
+:
+:
+:
+: ![Data sources in Database tool window](https://resources.jetbrains.com/help/img/idea/2026.3/data_sources_list.png)
+:
+: For more information about creating a data source for the supported database vendors, refer to  the [Create a data source](https://www.jetbrains.com/help/idea/managing-data-sources.html.md#create_a_data_source) section.
+:
+:
+:
+: For more information about managing data sources, refer to  the [Data sources](https://www.jetbrains.com/help/idea/managing-data-sources.html.md) topic.
+:
+:
+:
+: For more information about the Data Sources and Drivers dialog, refer to the [Data Sources and Drivers dialog](https://www.jetbrains.com/help/idea/data-sources-and-drivers-dialog.html.md) topic.
+
+DDL data source
+: DDL data source is a virtual view of a database structure based on SQL files that contain data definition language statements (DDL statements). You can reference all tables, columns and other objects defined in such files in the editor. Diagrams are also supported.
+:
+:
+:
+: DDL data source lets you maintain database versioning. Keep the SQL files under a VCS system and regenerate them every time your database structure is updated.
+:
+:
+:
+: Once created, DDL data sources are available in    Database   tool window  ( `View  | Tool Windows |  Database` ) . You can create and manage the SQL files with statements in the   Project tool window  ( `View  | Tool Windows | Project` ) .
+:
+:
+:
+: ![DDL data source in Database tool window and SQL files with statements in Project tool window](https://resources.jetbrains.com/help/img/idea/2026.3/ddl_data_source_and_files.png)
+:
+: For more information about DDL data sources, refer to  the [DDL data sources](https://www.jetbrains.com/help/idea/ddl-data-sources.html.md) topic.
+
+Session
+: Each session is a wrapper over a single connection, and it stores the connection's information (for example, whether it is active or not, transaction control mode, and other settings).
+:
+:
+:
+: Sessions can have clients – files, whose queries are sent by using the connection that the session holds. [Data editor](https://www.jetbrains.com/help/idea/data-editor-and-viewer.html.md) can also be a client for a session.
+:
+:
+:
+: For example, once you double-click a table in   Database   tool window , a new session connects to the database, and the table is attached to the session as its client.
+:
+: You can view data sources, sessions, and session clients in the Services tool window. The green dot in the corner of a session's icon indicates a connected session.
+:
+: For more information about sessions, refer to  [Sessions](https://www.jetbrains.com/help/idea/managing-connection-sessions.html.md).
+
+Data editor and viewer
+: The data editor and viewer, or data editor, provides a user interface for working with data. In the data editor, you can sort, filter, add, edit, and remove the data as well as perform other associated tasks.
+:
+:
+:
+: In IntelliJ IDEA, the data editor and viewer lets you work with database object data, query result sets, and also User files data.
+:
+:
+:
+: Database object data:
+:
+:
+: ![Database object data in data editor](https://resources.jetbrains.com/help/img/idea/2026.3/data_editor_db_object_data_glossary.png)
+:
+: Query result set: Services  tool window:
+:
+:
+: ![Data editor in a Result tab](https://resources.jetbrains.com/help/img/idea/2026.3/db_data_editor_query_result_tab_glossary.png)
+:
+: Query result set: In-Editor Results:
+:
+:
+: ![Data editor in the in-editor results](https://resources.jetbrains.com/help/img/idea/2026.3/db_data_editor_query_result_ineditor_glossary.png)
+:
+: User files data:
+:
+:
+: ![Data editor tab in a delimiter-separated values file editor](https://resources.jetbrains.com/help/img/idea/2026.3/data_editor_for_dsv_files_data_intro.png)
+:
+:
+: For more information about data editor, refer to  [Data editor and viewer](https://www.jetbrains.com/help/idea/data-editor-and-viewer.html.md).
+
+Database tool window
+: In the   Database   tool window ,  you can work with databases and DDL [data sources](https://www.jetbrains.com/help/idea/managing-data-sources.html.md#data_sources) . You can view and modify data structures in your databases and perform other associated tasks.
+:
+:
+:
+: The available data sources are shown as a tree of data sources, schemas, tables, and so on.
+:
+:
+:
+: ![Database tool window](https://resources.jetbrains.com/help/img/idea/2026.3/db_database_tool_window.png)
+:
+: For more information about working with database objects in   Database   tool window , refer to the [Database objects](https://www.jetbrains.com/help/idea/database-objects.html.md) section.
+:
+:
+:
+: For more information about   Database   tool window , refer to the [Database tool window](https://www.jetbrains.com/help/idea/database-tool-window.html.md) topic.
+
+Introspection
+: [Introspection](https://www.jetbrains.com/help/idea/introspection.html.md)  is a process of loading metadata of a database. When you perform introspection, structural information in the data source is inspected to detect tables, columns, routines, and other database objects with their attributes.
+:
+:
+:
+: IntelliJ IDEA uses this information to show the objects in   Database   tool window , display their DDL, suggest them during completion, and for other coding assistance features.
+:
+:
+:
+: Once you initiate introspection, IntelliJ IDEA displays the introspection progress bars on the right-hand side of the status bar.
+:
+:
+:
+: ![Introspection run process](https://resources.jetbrains.com/help/img/idea/2026.3/introspection_run.png)
+:
+: By default, only the schemas and databases selected to be shown in the   Database   tool window  are introspected.
+:
+:
+:
+: For a few databases, three introspection levels are supported to reduce the number of introspected objects.  For more information about the levels, refer to  the [introspection levels](https://www.jetbrains.com/help/idea/introspection-levels.html.md) topic.
+
+Query file
+: Query files are SQL and JS files that you can create for a data source in the IDE and store them in an IDE project. In query files, you can write, run, and store your SQL statements. A query file is included in the project context if you choose to store it in the current project directory.  You can find your query files in  Database   in the Query Files folder under a data source.
+:
+:
+:
+: ![Query file](https://resources.jetbrains.com/help/img/idea/2026.3/query_file_overview.png) You can specify the location for a query file when [creating it](https://www.jetbrains.com/help/idea/query-files.html.md#create_a_query_file). Query file can be stored in the current project directory, in a directory attached to the project, or in a directory outside the project.
+:
+: * For more information about query files, refer to the [Query files](https://www.jetbrains.com/help/idea/query-files.html.md) topic.
+:
+: * For more information about other types of SQL files in IntelliJ IDEA, refer to [File management](https://www.jetbrains.com/help/idea/working-with-files.html.md) topic.
+
+Query console
+: Query consoles are SQL and JS files are created for a data source automatically, always attached to it, and stored outside an IDE project. You can write and execute SQL statements in query consoles the same way as you do it in terminal. Query consoles are not included in the project context.
+:
+:
+:
+: ![Query console](https://resources.jetbrains.com/help/img/idea/2026.3/db_query_console_overview.png)
+:
+: For more information about working with query results in query consoles, refer to  [Query results](https://www.jetbrains.com/help/idea/viewing-query-results.html.md).
+:
+:
+:
+: When you create a data source, a query console is created automatically and attached to this data source by default. If necessary, you can create additional query consoles for this data source.
+:
+:
+:
+: By default, query consoles are stored in the    `Scratches and Consoles | Database Consoles` internal directory  .
+:
+:
+:
+: * For more information about query consoles, refer to the [Query consoles](https://www.jetbrains.com/help/idea/query-consoles.html.md) topic.
+:
+: * For more information about other types of SQL files in IntelliJ IDEA, refer to [File management](https://www.jetbrains.com/help/idea/working-with-files.html.md) topic.
+
+User files
+: User files are the files that are stored on your machine or any other place you have access to. To work with them in IntelliJ IDEA, access the directory that contains them in the  Project tool window .
+:
+:
+:
+: For more information about user files, refer to  the [User files](https://www.jetbrains.com/help/idea/working-with-user-files.html.md) topic.
+:
+:
+:
+: For more information about other types of SQL files in IntelliJ IDEA, refer to  the [File management](https://www.jetbrains.com/help/idea/working-with-files.html.md) topic.
+
+Routines
+: In IntelliJ IDEA, routines combine functions and procedures. You can set   Database   tool window  to display them separately or under a single routines node.
+:
+:
+:
+: * Procedures and functions combined under routines node ![Routines display enabled in Database tool window](https://resources.jetbrains.com/help/img/idea/2026.3/routines_database_tool_window.png)
+:
+: * Procedures and functions displayed separately under dedicated nodes ![Routines display disabled in Database tool window](https://resources.jetbrains.com/help/img/idea/2026.3/routines_database_tool_window_separated.png)
+:
+:
+:
+: For more information about the Database tool window and its view options, refer to  the [Database tool window](https://www.jetbrains.com/help/idea/database-tool-window.html.md) topic and [View Options](https://www.jetbrains.com/help/idea/database-tool-window.html.md#view_options) chapter.
+

@@ -1,0 +1,259 @@
+# WSL
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **Warning:**
+> To work with Gradle or Maven projects, ensure that Remote Execution Agent: Binary Files is [enabled](https://www.jetbrains.com/help/idea/managing-plugins.html.md).
+
+[WSL](https://docs.microsoft.com/en-us/windows/wsl/about) ([WSL 2](https://docs.microsoft.com/en-us/windows/wsl/wsl2-index)) – Windows Subsystem for Linux – is a compatibility layer for running Linux binary executables natively on Windows 10 and later. Currently, it supports several [Linux distributions](https://docs.microsoft.com/windows/wsl/install-win10#windows-10-fall-creators-update-and-later-install-from-the-microsoft-store), such as Ubuntu, OpenSUSE, and SLES.
+
+IntelliJ IDEA lets you create and open projects in the WSL file system, run, and debug applications in the WSL environment. You can also use local Windows-based projects and run the applications remotely in WSL with the [run targets](https://www.jetbrains.com/help/idea/run-targets.html.md) feature.
+
+<a id="wsl-general"></a>
+
+Procedure: Configure WSL
+
+1. Download and install a WSL distribution (for instance, Ubuntu) from [Microsoft Store](https://jb.gg/clion-wsl) on your Windows machine.
+
+For this step, be sure to use at least Windows 10 or later with the latest “Fall Creators Update” (minimum version 1709, build 16299.15). See the official guide [Install the Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/install-win10) for instructions.
+
+To work with WSL 2, your Windows version should be 10 build 18917 or later. Follow [these instructions](https://docs.microsoft.com/windows/wsl/wsl2-install#set-a-distro-to-be-backed-by-wsl-2-using-the-command-line) to switch the distributive.
+
+Note that IntelliJ IDEA does not support legacy WSL, which you may have installed before upgrading your system to the build 16299.15 or later of Windows 10. In this case, you need to update your WSL distribution.
+
+2. Run the Linux distribution.
+
+Upon the first launch, the system may prompt you to enable the Windows optional feature. In this case, you need to do the following:
+
+* Open Windows PowerShell as Administrator and run ```SHELL Enable-WindowsOptionalFeature -Online -FeatureName Microsoft-Windows-Subsystem-Linux ```
+
+* Restart your computer.
+
+> **Note:**
+> If you are using Linux distribution other than Ubuntu, ensure that the distribution has the [iproute2](https://wiki.linuxfoundation.org/networking/iproute2) package installed or install it manually once the WSL instance is deployed.
+
+You can create a project and store it in the WSL environment, open one from the WSL file system, and develop your projects further in WSL.
+
+<a id="create_project_for_wsl"></a>
+
+Procedure: Create a new project in the WSL file system
+
+1. [Install and run](https://www.jetbrains.com/help/idea/installation-guide.html.md) IntelliJ IDEA locally on Windows as you normally would.
+
+2. On the IntelliJ IDEA Home screen, click  Connect to Remote. Alternatively, go to `File | Connect to Remote` in the main menu.
+
+3. In the Connect to Remote window, click the WSL tab.
+
+![WSL tab](https://resources.jetbrains.com/help/img/idea/2026.3/wsl_start_page.png)
+
+Click New Project to create the new project in the WSL system.
+
+4. On the Choose WSL Instance page, in the Location field specify a directory where your project will reside.
+
+Alternatively, click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.actions.more.svg),in the dialog that opens select the location you need and click OK.
+
+![Path to WSL directory](https://resources.jetbrains.com/help/img/idea/2026.3/path_to_wsl_directory.png)
+
+Click Next.
+
+5. On the page that opens, select the following options:
+
+* Name: type the name of your project.
+
+* Create Git repository: select this checkbox if you want to add your project to Git.
+
+* Location: specify the location of your new project on WSL. The syntax of the path to a project is as follows: ``` \\wsl.localhost\DistributionName\home\UserName\ProjectName ``` `DistributionName` is the name of the Linux distribution, `UserName` is the name of your user directory. Check the following example: `\\wsl.localhost\Ubuntu\home\test\MyProject`.
+
+* Build system: specify a build tool for your project.
+
+* JDK: specify your project SDK located on WSL.
+
+* Add sample code: select this option for IntelliJ IDEA to add a simple, runnable code to your project.
+
+* Advanced settings: depending on your project, the settings contain additional options.
+
+![New Project: project sdk](https://resources.jetbrains.com/help/img/idea/2026.3/new_project_wsl.png)
+
+6. Click Create.
+
+IntelliJ IDEA creates a project located in WSL, and you can develop and build your project inside the WSL environment without leaving the IDE.
+
+<a id="open-a-project-in-wsl"></a>
+
+Procedure: Open a project stored in the WSL file system
+
+In IntelliJ IDEA, you can directly open a project stored in the WSL file system and work with it like with any other project.
+
+1. Select `File | Open` from the main menu.
+
+2. In the  dialog that opens, select the folder in the WSL file system that contains the project to open, or type the path to the project location manually.
+
+The path syntax is `\\wsl.localhost\DistributionName` where `DistributionName` is the name of your Linux distribution such as Ubuntu, Debian, Arch, and so on.
+
+![Open project stored in the WSL file system](https://resources.jetbrains.com/help/img/idea/2026.3/open_project.png)
+
+> **Tip:**
+> IntelliJ IDEA supports Git from the Windows Subsystem for Linux 2 (WSL2), which is available in [Windows 10 version 2004](https://devblogs.microsoft.com/commandline/wsl2-will-be-generally-available-in-windows-10-version-2004/).
+>
+>
+>
+> If Git is not installed on Windows, IntelliJ IDEA searches for Git in WSL and uses it from there. Also, IntelliJ IDEA automatically switches to Git from WSL for projects that are opened when you use the `\\wsl$` path.
+>
+>
+>
+> For more information about working with Git in IntelliJ IDEA, refer to [Git](https://www.jetbrains.com/help/idea/using-git-integration.html.md).
+
+<a id="project_location"></a>
+
+Procedure: Configure the project location
+
+You can ensure that any project you create or open uses the appropriate WSL location.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Appearance & Behavior | System Settings`.
+
+2. Under the Project section, in the Default project directory field, specify the appropriate WSL directory and click OK to save the changes.
+
+![Default project directory](https://resources.jetbrains.com/help/img/idea/2026.3/default_project_directory.png)
+
+From now on, whenever you [create](#create_project_for_wsl), [open](#open-a-project-in-wsl), or [clone](https://www.jetbrains.com/help/idea/set-up-a-git-repository.html.md#clone-repo) a project, the specified directory is selected by default.
+
+When you [run](https://www.jetbrains.com/help/idea/running-applications.html.md) code in your project, it is run in WSL. If you open the run configuration, note that IntelliJ IDEA refers to WSL as local machine.
+
+![Run configuration](https://resources.jetbrains.com/help/img/idea/2026.3/run_configuration_wsl.png)
+
+The results of the code execution are displayed in the Run tool window.
+
+> **Tip:**
+> If you need to work with the terminal, you can do so without any additional configuration for your WSL project.
+
+<a id="local_project"></a>
+
+## Use WSL to run a project in the Windows file system
+
+You can [create](https://www.jetbrains.com/help/idea/new-project-wizard.html.md)   or [open](https://www.jetbrains.com/help/idea/import-project-or-module-wizard.html.md) your project locally on Windows OS with local JDK and then run your compiled code in WSL using [run targets](https://www.jetbrains.com/help/idea/run-targets.html.md). This might be helpful for the cross-platform development.
+
+> **Note:**
+> The run target feature is supported in the IntelliJ IDEA Ultimate edition only.
+
+> **Note:**
+> You might need to configure [firewall settings](#debugging_system_settings), before you use WSL features in the IDE.
+
+<a id="wsl_run_target"></a>
+
+Procedure: Create a run configuration for WSL
+
+1. In the main menu, click `Run | Edit Configurations` Alternatively, press [Run… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ChooseRunConfiguration"), then `0`.
+
+2. Select one of the [supported](https://www.jetbrains.com/help/idea/run-targets.html.md#supported-rcs) run/debug configuration types.
+
+3. From the Run on menu, under the New targets section, select WSL to add a WSL target.
+
+When you add the WSL target, IntelliJ IDEA performs an introspection and automatically adds a path to a remote JDK in WSL, and the JDK version in the New Target: WSL dialog.
+
+![New Target: WSL](https://resources.jetbrains.com/help/img/idea/2026.3/new_target_wsl.png)
+
+4. If you need to add additional information to the existing WSL target, click  Manage targets…  and in the Run Targets dialog, add the needed information. For example, you can select Maven or Gradle as a runtime. Click OK to save the changes.
+
+![Run targets dialog](https://resources.jetbrains.com/help/img/idea/2026.3/run_target_dialog.png)
+
+5. In the main menu, go to Run and select the necessary run configuration or press ([Run shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Run")) to run your code and check the output in the Run tool window.
+
+<a id="debugging_system_settings"></a>
+
+## Firewall configuration
+
+You need to perform the following steps to ensure that the building of a project works properly.
+
+<a id="enable-debugging"></a>
+
+Procedure: Configure firewall settings
+
+1. Run the Windows PowerShell as Administrator.
+
+![Restore firewalls to default](https://resources.jetbrains.com/help/img/idea/2026.3/wsl_prep_debugging_firewall.png)
+
+2. Use the following command to check the exact interface name such as `vEthernet (WSL)`, `vEthernet (WSL2)`, or something else if you renamed it:
+
+```
+Get-NetAdapter
+```
+
+3. Execute the following command to allow connections using WSL:
+
+```
+New-NetFirewallRule -DisplayName "WSL" -Direction Inbound  -InterfaceAlias "vEthernet (WSL)"  -Action Allow
+```
+
+4. Then execute the command to renew the firewall rules:
+
+```
+Get-NetFirewallProfile -Name Public | Get-NetFirewallRule | where DisplayName -ILike "IntelliJ IDEA*" |
+Disable-NetFirewallRule
+```
+
+> **Note:**
+> If you are using another IDE, replace `IntelliJ IDEA*` with its name.
+
+5. Now [start the debugger session](https://www.jetbrains.com/help/idea/starting-the-debugger-session.html.md) . When the Windows Firewall popup appears, select the Public networks checkbox.
+
+![Allow public networks](https://resources.jetbrains.com/help/img/idea/2026.3/windows_security_alert.png)
+
+<a id="tools_in_wsl"></a>
+
+## Tools in WSL
+
+If your project is stored in WSL, path macros return the path in the format that IntelliJ IDEA uses.
+
+The macro preview shows the same value:
+
+```
+\\wsl.localhost\Ubuntu\home\me\index.php
+```
+
+.
+
+When you run the tool, IntelliJ IDEA converts the paths to the format of the environment where the tool runs.
+
+Check the following example:
+
+```
+<path>/home/me/index.php</path>.
+```
+
+IntelliJ IDEA selects the environment as follows:
+
+1.  If Program points to a file inside WSL, the tool runs in WSL.
+
+2.  If Program is a command name, such as `node` or `git`, the Working directory defines the environment. If the working directory is inside WSL, the tool runs in WSL, and IntelliJ IDEA looks for the command in the `PATH` of that WSL distribution.
+
+3. In all other cases, the tool runs on Windows.
+
+> **Warning:**
+> If Program is an absolute Windows path, for example `C:\Program Files\nodejs\node.exe`, the tool runs on Windows even if the project and the working directory are in WSL. In this case, the arguments contain paths that exist only in WSL, and the tool fails with errors such as `No such file or directory`. To run the tool in WSL, specify the command name or the path to the executable inside WSL.
+
+IntelliJ IDEA converts the path in Program, the path in Working directory, and each argument that consists of a path only. Paths inside longer arguments and paths in environment variables stay unchanged. For example, with the `-e "console.log('$FilePath$')"` arguments, the tool receives the path in the `\\wsl.localhost\...` format.
+
+To get the Linux path, pass it as a separate argument and refer to that argument in the command:
+
+```PLAINTEXT
+-e "console.log(process.argv[1])" $FilePath$
+```
+
+<a id="wslg"></a>
+
+## WSLg
+
+[WSLg](https://devblogs.microsoft.com/commandline/wslg-architecture) lets you run Linux GUI applications and shows their output on the Windows desktop.
+
+We do not recommend running IntelliJ IDEA through WSLg. IntelliJ IDEA already provides native WSL integration, which is the preferred approach.
+
+Keep in mind the following:
+
+* WSLg has limitations related to rendering, popups, window management, input methods, and desktop integration.
+
+* We do not provide dedicated support, installation guidance, onboarding, or product-specific fixes for running IntelliJ IDEA through WSLg.
+
+To learn how to open a project, refer to [Open a project stored in the WSL file system](#open-a-project-in-wsl) or if you want to create the new one, refer to [Create a new project in the WSL file system](#create_project_for_wsl).
+
+## See also
+

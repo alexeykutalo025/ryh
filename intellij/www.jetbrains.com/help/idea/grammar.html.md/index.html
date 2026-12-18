@@ -1,0 +1,125 @@
+# Grammar
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> Configure: `Settings | Editor | Natural Languages | Grammar and Style`
+>
+>
+>
+> Inspection: `Settings | Editor | Inspections | Proofreading | Grammar`
+
+Procedure: Enable the Natural Languages plugin
+
+This functionality relies on the [Natural Languages](https://plugins.jetbrains.com/plugin/12175-grazie-lite)  plugin, which  is bundled and enabled in IntelliJ IDEA   by default. If the relevant features are not available, make sure that you did not disable the plugin.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Plugins`.
+
+2. Find the Natural Languages plugin and click Enable.
+
+IntelliJ IDEA checks the grammar in text files, such as your project's `README.md`. You can also [configure it](#scope) to check various textual elements in your source code: string literals, comments, Javadocs,   and even your commit messages. It highlights mistakes related to morphology, punctuation, the overall structure, and style.
+
+> **Tip:**
+> To learn how to manage the Spelling inspection, refer to [Spellchecking](https://www.jetbrains.com/help/idea/spellchecking.html.md).
+
+By default, IntelliJ IDEA includes support for the English language and suggests adding support for other languages that it detects. For more information about supported languages and how to add them, refer to [Natural languages](https://www.jetbrains.com/help/idea/proofreading.html.md).
+
+IntelliJ IDEA checks grammar using the Grammar inspection.  Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and select Editor | Inspections.  The Grammar inspection is under Proofreading. By default, it is set to the lowest severity level (subtle underline) and is applied in all scopes.
+
+<a id="fix"></a>
+
+Procedure: Fix grammar mistakes
+
+1. Place the caret at a word highlighted by the Grammar inspection.
+
+2. Press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions") or click ![the yellow bulb icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.codeInsight.intentionBulb.svg) to the left of the caret to show the available actions.
+
+3. Select the proper fix from the list of suggestions.
+
+![Intention action to fix the mistake](https://resources.jetbrains.com/help/img/idea/2026.3/grazie-intention-fix.png)
+
+Besides applying the fix, you can either [disable the rule](#rules) that triggered the inspection or add the detected phrase as an [exception](#exceptions).
+
+<a id="scope"></a>
+
+## Scope of grammar checks
+
+You can choose which file types and parts of code to check for grammar issues. For example, you can enable grammar checks in Markdown files and in strings and comments in Java files, while disabling them in YAML and JSON files.
+
+Regular code comments and documentation comments  (such as Javadoc  comments)  are treated separately, so you can enable or disable checks for each independently.
+
+<a id="configure_scope"></a>
+
+Procedure: Configure where to check grammar
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Editor | Natural Languages | Grammar and Style`.
+
+2. On the Scope tab, select the parts of code where you want to check grammar and the types of files for which you want to enable grammar checks.
+
+| Option | Description |
+| --- | --- |
+| String literals | Check grammar in string literals. |
+| Comments | Check grammar in generic line and block comments. |
+| Documentation | Check grammar in embedded code documentation, such as Javadoc comments. |
+| Commit messages |  Check grammar in commit messages for the [configured VCS](https://www.jetbrains.com/help/idea/version-control-integration.html.md). If you enable this, IntelliJ IDEA adds the corresponding inspection tool to the `.idea/vcs.xml` configuration file.  |
+
+<a id="rules"></a>
+
+## Grammar rules
+
+IntelliJ IDEA checks grammar against a set of rules defined for a language. For example, in English, there are rules on how to properly use articles, commas, and past tense forms, stylistic hints for creative and plain writing, common typos and words that are commonly confused, proper collocations, and many more.
+
+Most of these rules are enabled by default and detect definite mistakes. However, some of them are suggestions that you may not agree with or not care about. In this case, you can disable a specific rule from the [intention action](#fix)  or in the settings.
+
+![Intention action to disable the rule](https://resources.jetbrains.com/help/img/idea/2026.3/grazie-intention-disable-rule.png)
+
+<a id="configure_rules"></a>
+
+Procedure: Configure the set of rules
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Editor | Natural Languages | Grammar and Style`.
+
+2. On the  Rules  tab, expand the language node and select the rules against which you want to check your text.
+
+3. In the Other rules section at the bottom of the dialog, enable the rules you want to use.
+
+4. Use the search field to filter the list of rules with a keyword, such as `article` or `comma`.
+
+![Configuring writing style per domain](https://resources.jetbrains.com/help/img/idea/2026.3/grammar_rules_per_domain.png)
+
+<a id="automatically-fix-simple-issues"></a>
+
+Procedure: Automatically fix simple issues
+
+There are certain mistakes that are trivial enough to fix them automatically. For example, you can specify your preferred dash style and be sure that the IDE will convert any dash or hyphen you use to the proper one for you.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Editor | Natural Languages`.
+
+2. Select Automatically fix simple issues as you type (e.g., convert hyphens to dashes).
+
+<a id="automatically-download-language-updates"></a>
+
+Procedure: Download language updates automatically
+
+You can configure your IDE to automatically update language bundles when you open a project. This option is disabled by default.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Editor | Natural Languages`.
+
+2. Select the Download language updates automatically checkbox.
+
+<a id="exceptions"></a>
+
+## Exceptions
+
+Exceptions are words and phrases that you want to be always considered correct. If some rule triggers a mistake in a phrase that you do not want to highlight, you do not need to disable this rule, because then it will not be triggered in other places where the rule is valid. In this case, you can add the phrase as an exception using the    [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions")  menu.
+
+![Intention action to add an exception](https://resources.jetbrains.com/help/img/idea/2026.3/grazie-intention-exception.png)
+
+<a id="list_exceptions"></a>
+
+Procedure: Review all added exceptions
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") or choose `File | Settings` (Windows and Linux) or `IntelliJ IDEA | Preferences` (macOS) from the menu  , then choose `Editor | Natural Languages | Grammar and Style` on the left.
+
+2. On the  Exceptions  tab, you can see the list of words and phrases added as exceptions. Remove an exception by selecting it and clicking ![the Remove button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.remove.svg) .
+

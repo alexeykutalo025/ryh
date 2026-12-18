@@ -1,0 +1,195 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="soft" data-primary-color="#307FFF" data-link-color="#4F86EA">
+<!-- Mirrored from www.jetbrains.com/help/idea/extract-parameter.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 16 Dec 2026 09:45:07 GMT -->
+<head><link rel="canonical" href="extract-parameter.html" data-react-helmet="true"/><meta charset="UTF-8"></meta><meta name="built-on" content="2026-12-07T14:54:44.158685588"><meta name="build-number" content="3089"><link rel="describedby" href="llms.txt/index.html"><link rel="alternate" type="text/markdown" href="extract-parameter.html.md/index.html"><title>Extract parameter | IntelliJ&nbsp;IDEA Documentation</title><script type="application/json" id="virtual-toc-data">[{"id":"extract_param_example","level":0,"title":"Extract parameter examples","anchor":"#extract_param_example"},{"id":"functional_parameter","level":0,"title":"Functional parameter examples","anchor":"#functional_parameter"},{"id":"pmlaoa_8","level":0,"title":"Special notes for the Extract Parameter refactoring","anchor":"#pmlaoa_8"},{"id":"side_effects","level":0,"title":"Side effects","anchor":"#side_effects"},{"id":"extract_parameter_dialog","level":0,"title":"Extract parameter dialog (Java)","anchor":"#extract_parameter_dialog"},{"id":"extract_param_groovy_dialog","level":0,"title":"Extract parameter dialog (Groovy)","anchor":"#extract_param_groovy_dialog"}]</script><script type="application/json" id="topic-shortcuts">{"IntroduceFunctionalParameter":{"Windows":{"keystrokes":[{"keys":["mod-Control","mod-Alt","mod-Shift","char-P"]}],"platform":"PC"},"GNOME":{"keystrokes":[{"keys":["mod-Control","mod-Alt","mod-Shift","char-P"]}],"platform":"PC"},"KDE":{"keystrokes":[{"keys":["mod-Control","mod-Alt","mod-Shift","char-P"]}],"platform":"PC"},"XWin":{"keystrokes":[{"keys":["mod-Control","mod-Alt","mod-Shift","char-P"]}],"platform":"PC"},"Emacs":{"keystrokes":[{"keys":["mod-Control","mod-Alt","mod-Shift","char-P"]}],"platform":"PC"},"NetBeans":{"platform":"PC"},"Eclipse":{"keystrokes":[{"keys":["mod-Control","mod-Alt","mod-Shift","char-P"]}],"platform":"PC"},"Sublime Text":{"keystrokes":[{"keys":["mod-Control","mod-Alt","mod-Shift","char-P"]}],"platform":"PC"},"Visual Studio":{"keystrokes":[{"keys":["mod-Control","mod-Alt","mod-Shift","char-P"]}],"platform":"PC"},"macOS":{"keystrokes":[{"keys":["mod-Command","mod-Alt","mod-Shift","char-P"]}],"platform":"MAC"},"macOS System Shortcuts":{"keystrokes":[{"keys":["mod-Command","mod-Alt","mod-Shift","char-P"]}],"platform":"MAC"},"IntelliJ IDEA Classic (macOS)":{"keystrokes":[{"keys":["mod-Command","mod-Alt","mod-Shift","char-P"]}],"platform":"MAC"},"Eclipse (macOS)":{"keystrokes":[{"keys":["mod-Command","mod-Alt","mod-Shift","char-P"]}],"platform":"MAC"},"Sublime Text (macOS)":{"keystrokes":[{"keys":["mod-Command","mod-Alt","mod-Shift","char-P"]}],"platform":"MAC"},"Visual Studio (macOS)":{"keystrokes":[{"keys":["mod-Command","mod-Alt","mod-Shift","char-P"]}],"platform":"MAC"}},"IntroduceParameter":{"Windows":{"keystrokes":[{"keys":["mod-Control","mod-Alt","char-P"]}],"platform":"PC"},"GNOME":{"keystrokes":[{"keys":["mod-Control","mod-Alt","char-P"]}],"platform":"PC"},"KDE":{"keystrokes":[{"keys":["mod-Control","mod-Alt","char-P"]}],"platform":"PC"},"XWin":{"keystrokes":[{"keys":["mod-Control","mod-Alt","char-P"]}],"platform":"PC"},"Emacs":{"keystrokes":[{"keys":["mod-Control","mod-Alt","char-P"]}],"platform":"PC"},"NetBeans":{"keystrokes":[{"keys":["mod-Control","mod-Alt","char-P"]}],"platform":"PC"},"Eclipse":{"keystrokes":[{"keys":["mod-Control","mod-Alt","char-P"]}],"platform":"PC"},"Sublime Text":{"keystrokes":[{"keys":["mod-Control","mod-Alt","char-P"]}],"platform":"PC"},"Visual Studio":{"keystrokes":[{"keys":["mod-Control","char-R"]},{"keys":["char-P"]}],"platform":"PC"},"macOS":{"keystrokes":[{"keys":["mod-Command","mod-Alt","char-P"]}],"platform":"MAC"},"macOS System Shortcuts":{"keystrokes":[{"keys":["mod-Command","mod-Alt","char-P"]}],"platform":"MAC"},"IntelliJ IDEA Classic (macOS)":{"keystrokes":[{"keys":["mod-Command","mod-Alt","char-P"]}],"platform":"MAC"},"Eclipse (macOS)":{"keystrokes":[{"keys":["mod-Command","mod-Alt","char-P"]}],"platform":"MAC"},"Sublime Text (macOS)":{"keystrokes":[{"keys":["mod-Command","mod-Alt","char-P"]}],"platform":"MAC"},"Visual Studio (macOS)":{"keystrokes":[{"keys":["mod-Command","char-R"]},{"keys":["char-P"]}],"platform":"MAC"}},"NextParameter":{"Windows":{"keystrokes":[{"keys":["key-Tab"]}],"platform":"PC"},"GNOME":{"keystrokes":[{"keys":["key-Tab"]}],"platform":"PC"},"KDE":{"keystrokes":[{"keys":["key-Tab"]}],"platform":"PC"},"XWin":{"keystrokes":[{"keys":["key-Tab"]}],"platform":"PC"},"Emacs":{"keystrokes":[{"keys":["key-Tab"]}],"platform":"PC"},"NetBeans":{"keystrokes":[{"keys":["key-Tab"]}],"platform":"PC"},"Eclipse":{"keystrokes":[{"keys":["key-Tab"]}],"platform":"PC"},"Sublime Text":{"keystrokes":[{"keys":["key-Tab"]}],"platform":"PC"},"Visual Studio":{"keystrokes":[{"keys":["key-Tab"]}],"platform":"PC"},"macOS":{"keystrokes":[{"keys":["key-Tab"]}],"platform":"MAC"},"macOS System Shortcuts":{"keystrokes":[{"keys":["key-Tab"]}],"platform":"MAC"},"IntelliJ IDEA Classic (macOS)":{"keystrokes":[{"keys":["key-Tab"]}],"platform":"MAC"},"Eclipse (macOS)":{"keystrokes":[{"keys":["key-Tab"]}],"platform":"MAC"},"Sublime Text (macOS)":{"keystrokes":[{"keys":["key-Tab"]}],"platform":"MAC"},"Visual Studio (macOS)":{"keystrokes":[{"keys":["key-Tab"]}],"platform":"MAC"}},"PrevParameter":{"Windows":{"keystrokes":[{"keys":["mod-Shift","key-Tab"]}],"platform":"PC"},"GNOME":{"keystrokes":[{"keys":["mod-Shift","key-Tab"]}],"platform":"PC"},"KDE":{"keystrokes":[{"keys":["mod-Shift","key-Tab"]}],"platform":"PC"},"XWin":{"keystrokes":[{"keys":["mod-Shift","key-Tab"]}],"platform":"PC"},"Emacs":{"keystrokes":[{"keys":["mod-Shift","key-Tab"]}],"platform":"PC"},"NetBeans":{"keystrokes":[{"keys":["mod-Shift","key-Tab"]}],"platform":"PC"},"Eclipse":{"keystrokes":[{"keys":["mod-Shift","key-Tab"]}],"platform":"PC"},"Sublime Text":{"keystrokes":[{"keys":["mod-Shift","key-Tab"]}],"platform":"PC"},"Visual Studio":{"keystrokes":[{"keys":["mod-Shift","key-Tab"]}],"platform":"PC"},"macOS":{"keystrokes":[{"keys":["mod-Shift","key-Tab"]}],"platform":"MAC"},"macOS System Shortcuts":{"keystrokes":[{"keys":["mod-Shift","key-Tab"]}],"platform":"MAC"},"IntelliJ IDEA Classic (macOS)":{"keystrokes":[{"keys":["mod-Shift","key-Tab"]}],"platform":"MAC"},"Eclipse (macOS)":{"keystrokes":[{"keys":["mod-Shift","key-Tab"]}],"platform":"MAC"},"Sublime Text (macOS)":{"keystrokes":[{"keys":["mod-Shift","key-Tab"]}],"platform":"MAC"},"Visual Studio (macOS)":{"keystrokes":[{"keys":["mod-Shift","key-Tab"]}],"platform":"MAC"}}}</script><link href="../../../resources.jetbrains.com/writerside/apidoc/6.32/app.css" rel="stylesheet"><link rel="manifest" href="https://www.jetbrains.com/site.webmanifest"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="../../favicon-32x32.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content="https://resources.jetbrains.com/storage/products/intellij-idea/img/meta/preview.png"><!-- Open Graph --><meta property="og:title" content="Extract parameter | IntelliJ&nbsp;IDEA"><meta property="og:description" content=""><meta property="og:image" content="https://resources.jetbrains.com/storage/products/intellij-idea/img/meta/preview.png"><meta property="og:site_name" content="IntelliJ&nbsp;IDEA Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="https://www.jetbrains.com/help/idea/extract-parameter.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@IntelliJIDEA"><meta name="twitter:title" content="Extract parameter | IntelliJ&nbsp;IDEA"><meta name="twitter:description" content=""><meta name="twitter:creator" content="@IntelliJIDEA"><meta name="twitter:image:src" content="https://resources.jetbrains.com/storage/products/intellij-idea/img/meta/preview.png"><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "https://www.jetbrains.com/help/idea/extract-parameter.html#webpage",
+    "url": "https://www.jetbrains.com/help/idea/extract-parameter.html",
+    "name": "Extract parameter | IntelliJ IDEA",
+    "description": "",
+    "image": "https://resources.jetbrains.com/storage/products/intellij-idea/img/meta/preview.png",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "https://www.jetbrains.com/help/idea/#website",
+    "url": "https://www.jetbrains.com/help/idea/",
+    "name": "IntelliJ IDEA Help"
+}</script><!-- End Schema.org --><script>
+    (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        var f = d.getElementsByTagName(s)[0], j = d.createElement(s), dl = l != 'dataLayer' ? '&amp;l=' + l : '';
+        j.async = true;
+        j.src = '../../../www.googletagmanager.com/gtm5445.html?id=' + i + dl;
+        f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-5P98');
+</script>
+<script src="../../../resources.jetbrains.com/storage/help-app/v6/analytics.js"></script>
+</head><body data-id="Extract_Parameter" data-main-title="Extract parameter" data-article-props="{&quot;seeAlso&quot;:[{&quot;title&quot;:&quot;Refactoring&quot;,&quot;links&quot;:[{&quot;url&quot;:&quot;refactoring-source-code.html&quot;,&quot;text&quot;:&quot;Code refactoring&quot;}]}],&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="Refactoring_Source_Code.topic|Refactor code///Extract/Introduce refactorings"><div style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0"><a href="llms.txt/index.html">llms.txt</a>: machine-readable documentation index. <a href="extract-parameter.html.md/index.html">Markdown version of this page</a> is also available.</div><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>IntelliJ&nbsp;IDEA 2026.3 Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="Extract_Parameter" id="Extract_Parameter.topic">Extract parameter</h1><div class="micro-format" data-content="{&quot;microFormat&quot;:[&quot;<p id=\&quot;pmlaoa_13\&quot;><span class=\&quot;menupath\&quot; id=\&quot;pmlaoa_17\&quot;>Refactor | Extract | Parameter</span></p>&quot;,&quot;<p id=\&quot;pmlaoa_14\&quot;><kbd id=\&quot;pmlaoa_18\&quot; data-key=\&quot;IntroduceParameter\&quot;>Ctrl+Alt+P</kbd></p>&quot;,&quot;<p id=\&quot;pmlaoa_15\&quot;><span class=\&quot;menupath\&quot; id=\&quot;pmlaoa_19\&quot;>Refactor | Extract | Functional Parameter</span></p>&quot;,&quot;<p id=\&quot;pmlaoa_16\&quot;><kbd id=\&quot;pmlaoa_20\&quot; data-key=\&quot;IntroduceFunctionalParameter\&quot;>Ctrl+Alt+Shift+P</kbd></p>&quot;]}"></div><p id="pmlaoa_3">The <span class="control" id="pmlaoa_21">Extract Parameter</span> refactoring lets you extract a new parameter to a method.</p><p id="pmlaoa_4">You can also use the <span class="control" id="pmlaoa_22">Extract Functional Parameter</span> refactoring. In this case, IntelliJ&nbsp;IDEA analyzes the selected code, finds out what the method signature would be for the extracted fragment, finds all functional interfaces with this method signature and wraps the code fragment with an anonymous class based on the selected interface and uses this anonymous class as a parameter.</p><section class="procedure-steps" id="java_proc"><ol class="list _decimal"><li class="list__item" id="pmlaoa_23"><p id="pmlaoa_27">In the editor, place the caret within the expression that you want to introduce as a parameter and press <kbd id="pmlaoa_29" data-key="IntroduceParameter">Ctrl+Alt+P</kbd> or go to <span class="menupath" id="pmlaoa_30">Refactor | Extract | Parameter</span> in the main menu.</p><p id="pmlaoa_28">Alternatively, select a code fragment. On the <a href="working-with-source-code.html#floating_toolbar" id="pmlaoa_31">toolbar</a> that appears, click <span class="control" id="pmlaoa_32">Extract</span> and select <span class="control" id="pmlaoa_33">Parameter</span>.</p></li><li class="list__item" id="pmlaoa_24"><p>If you want to extract a functional parameter, press <kbd id="pmlaoa_34" data-key="IntroduceFunctionalParameter">Ctrl+Alt+Shift+P</kbd> or go to <span class="menupath" id="pmlaoa_35">Refactor | Extract | Functional Parameter</span> in the main menu.</p></li><li class="list__item" id="pmlaoa_25"><p id="pmlaoa_36">Specify a name of the parameter, select the necessary options in the <span class="control" id="pmlaoa_39">Extract Parameter</span> popup. When you invoke this refactoring, IntelliJ&nbsp;IDEA also displays <img src="https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.settings.svg" class="inline-icon-" data-dark-src="https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.settings_dark.svg" id="pmlaoa_40" title="the Gear icon" alt="the Gear icon" width="16" height="16"> that you can use to configure more options.</p><figure id="pmlaoa_37"><img alt="Introduce Parameter: more options" src="../../../resources.jetbrains.com/help/img/idea/2026.3/introduce_parameter_more_options.png" class="article__bordered-element" title="Introduce Parameter: more options" width="460" height="175"></figure><p id="pmlaoa_38">For example, if you don't want to change the existing method calls, select the <span class="control" id="pmlaoa_41">Delegate via overloading method</span> checkbox.</p></li><li class="list__item" id="pmlaoa_26"><p>If you need, press <kbd id="pmlaoa_42" data-key="PrevParameter">Shift+Tab</kbd> to change a type of the new parameter. (If, at this step, you want to return to editing the parameter name, press <kbd id="pmlaoa_43" data-key="NextParameter">Tab</kbd>.)</p></li></ol></section><section class="chapter"><h2 id="extract_param_example" data-toc="extract_param_example">Extract parameter examples</h2><p id="pmlaoa_44">When extracting a new parameter you can either introduce a parameter into the existing method or use the <span class="control" id="pmlaoa_49">Delegate via overloading method</span> option to save the original method and define a new method with your parameter.</p><p id="pmlaoa_45">Let's replace the string value <code class="code" id="pmlaoa_50">"Hello, World!"</code> in the method <code class="code" id="pmlaoa_51">generateText ()</code> with the new parameter <code class="code" id="pmlaoa_52">text</code>. The value <code class="code" id="pmlaoa_53">"Hello, World!"</code> is passed to the method in the updated method call <code class="code" id="pmlaoa_54">generateText("Hello, World!")</code>.</p><div class="tabs" id="pmlaoa_46" data-anchors="[pmlaoa_55,pmlaoa_56]"><div class="tabs__content" data-gtm="tab" id="pmlaoa_55" data-title="Java"><div class="table-wrapper"><table class="wide" id="pmlaoa_57"><thead><tr class="ijRowHead" id="pmlaoa_58"><th id="pmlaoa_60" width="50%"><p>Before</p></th><th id="pmlaoa_61" width="50%"><p>After</p></th></tr></thead><tbody><tr id="pmlaoa_59"><td id="pmlaoa_62"><div class="code-block" data-lang="java">
+public class HelloWorldPrinter {
+    public static void print() {
+        System.out.println(generateText());
+    }
+    private static String generateText() {
+        return "Hello, World!".toUpperCase();
+    }
+}
+                            </div></td><td id="pmlaoa_63"><div class="code-block" data-lang="java">
+public class HelloWorldPrinter {
+    public static void print() {
+        System.out.println(generateText("Hello, World!"));
+    }
+    private static String generateText(String text) {
+        return text.toUpperCase();
+    }
+}
+                            </div></td></tr></tbody></table></div></div><div class="tabs__content" data-gtm="tab" id="pmlaoa_56" data-title="Kotlin"><div class="table-wrapper"><table class="wide" id="pmlaoa_66"><thead><tr class="ijRowHead" id="pmlaoa_67"><th id="pmlaoa_69" width="50%"><p>Before</p></th><th id="pmlaoa_70" width="50%"><p>After</p></th></tr></thead><tbody><tr id="pmlaoa_68"><td id="pmlaoa_71"><div class="code-block" data-lang="kotlin">
+object HelloWorldPrinter {
+    fun print() {
+        println(generateText())
+    }
+
+    private fun generateText(): String {
+        return "Hello, World!".toUpperCase()
+    }
+}
+                            </div></td><td id="pmlaoa_72"><div class="code-block" data-lang="none">
+object HelloWorldPrinter {
+    fun print() {
+        println(generateText("Hello, World!"))
+    }
+
+    private fun generateText(text: String): String {
+        return text.toUpperCase()
+    }
+}
+                            </div></td></tr></tbody></table></div></div></div><p id="pmlaoa_47">Now let's use <span class="control" id="pmlaoa_75">Delegate via overloading method</span>. In this case, a new overloading method is created and the new parameter is extracted in the definition of this method (the second of the <code class="code" id="pmlaoa_76">generateText()</code> methods). The signature of the existing <code class="code" id="pmlaoa_77">generateText()</code> method is not changed. However, the method itself has been modified. Now, it calls the new <code class="code" id="pmlaoa_78">generateText()</code> method and passes the value <code class="code" id="pmlaoa_79">"Hello, World!"</code> to it in this call. Note that the existing call of <code class="code" id="pmlaoa_80">generateText()</code> (in the method <code class="code" id="pmlaoa_81">print()</code>) is not changed.</p><div class="tabs" id="pmlaoa_48" data-anchors="[pmlaoa_82,pmlaoa_83]"><div class="tabs__content" data-gtm="tab" id="pmlaoa_82" data-title="Java"><div class="table-wrapper"><table class="wide" id="pmlaoa_84"><thead><tr class="ijRowHead" id="pmlaoa_85"><th id="pmlaoa_87" width="50%"><p>Before</p></th><th id="pmlaoa_88" width="50%"><p>After</p></th></tr></thead><tbody><tr id="pmlaoa_86"><td id="pmlaoa_89"><div class="code-block" data-lang="java">
+public class HelloWorldPrinter {
+    public static void print() {
+        System.out.println(generateText());
+    }
+    private static String generateText() {
+        return "Hello, World!".toUpperCase();
+    }
+}
+                            </div></td><td id="pmlaoa_90"><div class="code-block" data-lang="java">
+public class HelloWorldPrinter {
+    public static void print() {
+        System.out.println(generateText());
+    }
+    private static String generateText() {
+        return generateText("Hello, World!");
+    }
+    private static String generateText(String text) {
+        return text.toUpperCase();
+    }
+}
+                            </div></td></tr></tbody></table></div></div><div class="tabs__content" data-gtm="tab" id="pmlaoa_83" data-title="Kotlin"><div class="table-wrapper"><table class="wide" id="pmlaoa_93"><thead><tr class="ijRowHead" id="pmlaoa_94"><th id="pmlaoa_96" width="50%"><p>Before</p></th><th id="pmlaoa_97" width="50%"><p>After</p></th></tr></thead><tbody><tr id="pmlaoa_95"><td id="pmlaoa_98"><div class="code-block" data-lang="none">
+object HelloWorldPrinter {
+    fun print() {
+        println(generateText())
+    }
+
+    private fun generateText(): String {
+        return "Hello, World!".toUpperCase()
+    }
+}
+                            </div></td><td id="pmlaoa_99"><div class="code-block" data-lang="none">
+// if you selected the "Introduce default value" option
+
+object HelloWorldPrinter {
+    fun print() {
+        println(generateText())
+    }
+
+    private fun generateText(text: String = "Hello, World!"): String {
+        return text.toUpperCase()
+    }
+}
+
+                            </div></td></tr></tbody></table></div></div></div></section><section class="chapter"><h2 id="functional_parameter" data-toc="functional_parameter">Functional parameter examples</h2><p id="pmlaoa_102">Let's perform the refactoring on <code class="code" id="pmlaoa_108">System.out.println(s);</code> within <code class="code" id="pmlaoa_109">Hello.printHello()</code>.</p><p id="interface">IntelliJ&nbsp;IDEA finds all functional interfaces with the appropriate method signature <code class="code" id="pmlaoa_110">(String) -&gt; void</code> and suggests that you select one of them. (In this example, the interface <code class="code" id="pmlaoa_111">Person</code> is selected.)</p><p id="pmlaoa_104">As a result, the selected fragment <code class="code" id="pmlaoa_112">System.out.println(s);</code> is wrapped with an anonymous class based on the interface <code class="code" id="pmlaoa_113">Person</code>. This anonymous class is passed as a parameter to the call to <code class="code" id="pmlaoa_114">printHello()</code> within <code class="code" id="pmlaoa_115">printText()</code>.</p><p id="pmlaoa_105"><code class="code" id="pmlaoa_116">Person</code> is added as a parameter to <code class="code" id="pmlaoa_117">printHello()</code> and the initially selected code fragment is replaced with the call to the method of the interface <code class="code" id="pmlaoa_118">sayHello()</code>.</p><aside class="prompt" data-type="tip" data-title="" id="pmlaoa_106"><p id="pmlaoa_119">Only the interfaces marked with <code class="code" id="pmlaoa_120">@FunctionalInterface</code> or ones belonging to well-known libraries such as Guava, Apache Collections, etc. are suggested.</p></aside><div class="table-wrapper"><table class="wide" id="pmlaoa_107"><thead><tr class="ijRowHead" id="pmlaoa_121"><th id="pmlaoa_123"><p>Before</p></th><th id="pmlaoa_124"><p>After</p></th></tr></thead><tbody><tr id="pmlaoa_122"><td id="pmlaoa_125"><div class="code-block" data-lang="java">
+@FunctionalInterface
+public interface Person {
+    public void sayHello (String s);
+}
+
+public class Hello {
+    private void printHello () {
+        String s="Hello";
+        System.out.println(s);
+    }
+    private void printText () {
+        printHello();
+    }
+}
+                    </div></td><td id="pmlaoa_126"><div class="code-block" data-lang="java">
+@FunctionalInterface
+public interface Person {
+    public void sayHello (String s);
+}
+
+public class Hello {
+    private void printHello(Person person) {
+        String s = "Hello";
+        person.sayHello(s);
+    }
+    private void printText () {
+        printHello(new Person() {
+            public void sayHello(String s) {
+                System.out.println(s);
+            }
+        });
+    }
+}
+                    </div></td></tr></tbody></table></div></section><section class="chapter"><div class="collapse"><div class="collapse__title"><h2 id="pmlaoa_8" data-toc="pmlaoa_8">Special notes for the Extract Parameter refactoring</h2></div><div class="collapse__content"><ul class="list _bullet" id="pmlaoa_129"><li class="list__item" id="pmlaoa_130"><p>If you want a field to be provided as a new parameter in the method declaration, in a method call this field will be presented as a field of a class instance.</p></li><li class="list__item" id="pmlaoa_131"><p>If a class member is inaccessible (for instance, in the example above the field is private), it will be inserted in a method call but will be highlighted as an error making this file uncompilable.</p></li><li class="list__item" id="pmlaoa_132"><p>If you use for the Extract Parameter refactoring a field with a getter, you will be prompted with an extended dialog. The dialog has an option group <span class="control" id="pmlaoa_134">Replace fields used in expressions with their getters</span>: </p><ul class="list _bullet" id="pmlaoa_135"><li class="list__item" id="pmlaoa_136"><p><span class="control" id="pmlaoa_139">Do not replace</span>: None of the fields will be replaced with calls to the getter.</p></li><li class="list__item" id="pmlaoa_137"><p><span class="control" id="pmlaoa_140">Replace fields inaccessible in usage context</span>: Only the fields that cannot be directly accessed from the usage context will be replaced with calls to the getter.</p></li><li class="list__item" id="pmlaoa_138"><p><span class="control" id="pmlaoa_141">Replace all fields</span>: All fields will be replaced with calls to the getter.</p></li></ul></li><li class="list__item" id="pmlaoa_133"><p>Applying the refactoring on a local variable will call the <span class="control" id="pmlaoa_142">Extract Parameter</span> dialog with additional checkboxes: </p><ul class="list _bullet" id="pmlaoa_143"><li class="list__item" id="pmlaoa_144"><p><span class="control" id="pmlaoa_147">Replace all occurrences (&lt;number_of_occurrences&gt; occurrences)</span>: If enabled, all occurrences of the selected variable will be replaced with a parameter and the <span class="control" id="pmlaoa_148">Delete variable definition</span> checkbox is enabled. Otherwise, only the selected variable usage will be replaced with a parameter.</p></li><li class="list__item" id="pmlaoa_145"><p><span class="control" id="pmlaoa_149">Delete variable definition</span>: If enabled, the variable definition will be deleted.</p></li><li class="list__item" id="pmlaoa_146"><p><span class="control" id="pmlaoa_150">Use variable initializer to initialize parameter</span>: If enabled, the variable initializer will be used to initialize the parameter in the method call.</p></li></ul></li></ul></div></div></section><section class="chapter"><div class="collapse"><div class="collapse__title"><h2 id="side_effects" data-toc="side_effects">Side effects</h2></div><div class="collapse__content"><p id="pmlaoa_151">Using the <span class="control" id="pmlaoa_161">Extract Parameter</span> refactoring can have unexpected side effects if applied on class instances or expressions which are actual method parameters. For instance, in case of such code:</p><div class="code-block" data-lang="java">
+class AClass {
+    int field;
+    int method() {
+        return field;
+    }
+}
+
+class Usage {
+    void method(List list) {
+        int sum = 0;
+        for(Iterator it = list.iterator(); it.hasNext(); ) {
+            sum += ((AClass) it.next()).method();
+        }
+    }
+}
+</div><p id="pmlaoa_153">The code after refactoring applied to the field <code class="code" id="pmlaoa_162">field</code>:</p><div class="code-block" data-lang="java">
+class AClass {
+    int field;
+    int method(int newfield) {
+        return newfield;
+    }
+}
+
+class Usage {
+    void method(List list) {
+        int sum = 0;
+        for(Iterator it = list.iterator; it.hasNext(); ) {
+            sum += ((AClass) it.next()).method(((AClass) it.next()).field);
+        }
+    }
+}
+</div><p id="pmlaoa_155">The iterator value is increased twice which is, actually, not the behavior you would expect.</p><p id="pmlaoa_156">However, IntelliJ&nbsp;IDEA can use a temporary variable successfully and resolve such cases as increment/decrement/assignment operations and the new keyword usage. For instance:</p><div class="code-block" data-lang="java">
+public int myMethod(List list) {
+    return list.size();
+}
+
+public void anotherMethod() {
+    myMethod(new ArrayList());
+}
+</div><p id="pmlaoa_158">Same code after refactoring looks as follows:</p><div class="code-block" data-lang="java">
+public int myMethod(List list, int newPar) {
+    return list.size();
+}
+public void anotherMethod() {
+    final ArrayList list = new ArrayList();
+    myMethod(list, list.size());
+}
+</div><p id="pmlaoa_160">The new variable <code class="code" id="pmlaoa_163">list</code> was created and all parameters used for the method call are provided using this variable.</p></div></div></section><section class="chapter"><h2 id="extract_parameter_dialog" data-toc="extract_parameter_dialog">Extract parameter dialog (Java)</h2><p id="pmlaoa_164">Use this dialog to specify the settings for extracting a parameter.</p><div class="table-wrapper"><table class="wide" id="pmlaoa_165"><thead><tr class="ijRowHead" id="pmlaoa_166"><th id="pmlaoa_179" width="20%"><p>Item</p></th><th id="pmlaoa_180"><p>Description</p></th></tr></thead><tbody><tr id="pmlaoa_167"><td id="pmlaoa_181"><p>Parameter of type</p></td><td id="pmlaoa_182"><p>Specify the type of the new parameter. Usually, you don't need to change the type suggested by IntelliJ&nbsp;IDEA.</p></td></tr><tr id="pmlaoa_168"><td id="pmlaoa_183"><p>Name</p></td><td id="pmlaoa_184"><p>Specify the name for the new parameter.</p></td></tr><tr id="pmlaoa_169"><td id="pmlaoa_185"><p>Replace all occurrences</p></td><td id="pmlaoa_186"><p>Select this option to replace all the occurrences of the selected expression within the method.</p></td></tr><tr id="pmlaoa_170"><td id="pmlaoa_187"><p>Declare final</p></td><td id="pmlaoa_188"><p>Select this option to declare the parameter <code class="code" id="pmlaoa_189">final</code>.</p></td></tr><tr id="pmlaoa_171"><td id="pmlaoa_190"><p>Delegate via overloading method</p></td><td id="pmlaoa_191"><p>Select this option to keep the existing method calls unchanged. </p><p id="pmlaoa_192">As a result, a new overloading method will be created and the new parameter will be added to the definition of this method. The method with the old signature will be kept. The call to the new method will be added to the old method. The necessary value (or expression) will be passed to the new method in this call.</p></td></tr><tr id="pmlaoa_172"><td id="pmlaoa_193" colspan="2"><p>The following options are available if the expression contains a direct call to a class field that has a getter.</p></td></tr><tr id="pmlaoa_173"><td id="pmlaoa_194"><p>Do not replace</p></td><td id="pmlaoa_195"><p>Select this option to use a direct call to the field regardless of the scope context.</p></td></tr><tr id="pmlaoa_174"><td id="pmlaoa_196"><p>Replace fields inaccessible in usage context</p></td><td id="pmlaoa_197"><p>Select this option to use a call to the getter only where a field is directly inaccessible.</p></td></tr><tr id="pmlaoa_175"><td id="pmlaoa_198"><p>Replace all fields</p></td><td id="pmlaoa_199"><p>Select this option to use a call to the getter.</p></td></tr><tr id="pmlaoa_176"><td id="pmlaoa_200" colspan="2"><p>The following options are available when the refactored expression contains local variables.</p></td></tr><tr id="pmlaoa_177"><td id="pmlaoa_201"><p>Delete variable definition</p></td><td id="pmlaoa_202"><p>Select this option to remove the definition of a local variable.</p></td></tr><tr id="pmlaoa_178"><td id="pmlaoa_203"><p>Use variable initializer to initialize parameter</p></td><td id="pmlaoa_204"><p>Select this option to use the default value of the selected variable in the corrected method calls. </p><aside class="prompt" data-type="warning" data-title="" id="pmlaoa_205"><p id="pmlaoa_206">It is strongly recommended that you select both checkboxes. Otherwise, the code may become uncompilable.</p></aside></td></tr></tbody></table></div></section><section class="chapter"><h2 id="extract_param_groovy_dialog" data-toc="extract_param_groovy_dialog">Extract parameter dialog (Groovy)</h2><p id="pmlaoa_207">Use this dialog to specify the options and settings related to the Extract Parameter refactoring in Groovy.</p><div class="table-wrapper"><table class="wide" id="pmlaoa_208"><thead><tr class="ijRowHead" id="pmlaoa_209"><th id="pmlaoa_219"><p>Item</p></th><th id="pmlaoa_220"><p>Description</p></th></tr></thead><tbody><tr id="pmlaoa_210"><td id="pmlaoa_221"><p>Type</p></td><td id="pmlaoa_222"><p>Specify the type of the new parameter. Usually, you don't need to change the type suggested by IntelliJ&nbsp;IDEA. </p></td></tr><tr id="pmlaoa_211"><td id="pmlaoa_225"><p>Name</p></td><td id="pmlaoa_226"><p>Specify the name for the new parameter. </p></td></tr><tr id="pmlaoa_212"><td id="pmlaoa_229"><p>Declare final</p></td><td id="pmlaoa_230"><p>Select this option to declare the parameter <code class="code" id="pmlaoa_231">final</code>.</p></td></tr><tr id="pmlaoa_213"><td id="pmlaoa_232"><p>Delegate via overloading method</p></td><td id="pmlaoa_233"><p>Select this option to keep the existing method calls unchanged. </p><p id="pmlaoa_234">As a result, a new overloading method will be created and the new parameter will be added to the definition of this method. The method with the old signature will be kept. The call to the new method will be added to the old method. The necessary value (or expression) will be passed to the new method in this call.</p></td></tr><tr id="pmlaoa_214"><td id="pmlaoa_235"><p>Remove parameter &lt;name&gt; no longer used</p></td><td id="pmlaoa_236"><p>Select this checkbox to remove a parameter.</p></td></tr><tr id="pmlaoa_215"><td id="pmlaoa_237"><p>Use explicit return statement</p></td><td id="pmlaoa_238"><p>This checkbox is active if the method returns a value. You can omit <code class="code" id="pmlaoa_239">return</code> keyword if it is the last return statement in the method. If you select this checkbox the keyword is returned.</p></td></tr><tr id="pmlaoa_216"><td id="pmlaoa_240"><p>Parameters</p></td><td id="pmlaoa_241"><p>In this area, select parameters to be passed to the new method/function. </p><aside class="prompt" data-type="tip" data-title="" id="pmlaoa_242"><p id="pmlaoa_243">If a parameter that is critical for the functionality of the new method is not selected, IntelliJ&nbsp;IDEA will be unable to proceed with the refactoring.</p></aside></td></tr><tr id="pmlaoa_217"><td id="pmlaoa_244"><p>Move Up/Down</p></td><td id="pmlaoa_245"><p>Use these buttons to change the order of the parameters.</p></td></tr><tr id="pmlaoa_218"><td id="pmlaoa_246"><p>Signature preview</p></td><td id="pmlaoa_247"><p>In this read-only field, view the declaration of the new method/function.</p></td></tr></tbody></table></div></section><div class="last-modified">17 August 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="extract-superclass.html" class="navigation-links__prev">Extract superclass</a><a href="extract-into-class-refactorings.html" class="navigation-links__next">Extract into class refactorings</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="../../../resources.jetbrains.com/writerside/apidoc/6.32/app.js"></script></body>
+<!-- Mirrored from www.jetbrains.com/help/idea/extract-parameter.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 16 Dec 2026 09:45:09 GMT -->
+</html>

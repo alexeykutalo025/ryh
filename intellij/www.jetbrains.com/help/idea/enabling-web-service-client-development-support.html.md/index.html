@@ -1,0 +1,142 @@
+# Enable web service client development support
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+To develop a web service client in IntelliJ IDEA, configure the corresponding module and supply all required libraries. The instructions on this page are applicable for developing a web service client of the following types:
+
+* GlassFish/JAXWS2.X RI/Netro 1.X/JWSDP2.0
+
+* Apache Axis
+
+* RESTful Web Service
+
+Procedure: Install the Jakarta EE: Web Services (JAX-WS) plugin
+
+This functionality relies on the   plugin, which   you need to install and enable.
+
+> **Note:**
+> The Jakarta EE: Web Services (JAX-WS) plugin is not available in IntelliJ IDEA without the Ultimate subscription.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Plugins`.
+
+2. Find the Jakarta EE: Web Services (JAX-WS) plugin, and click Install. Restart the IDE if prompted.
+
+<a id="create-new-project"></a>
+
+Procedure: Create a new Jakarta EE project with JAX-WS
+
+1. Open the New Project wizard:
+
+* If you are on the Home screen, select `![Plus sign](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.icons.expui.general.add.svg) New | ![Folder icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.icons.expui.nodes.folder.svg) Project…`.
+
+* If you have another project open, go to `File | New | Project`.
+
+2. From the Generators list on the left, select ![Jakarta EE logo](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.java.ultimate.icons.icons.javaee.newui.jakartaEE.svg) Jakarta EE.
+
+![First step of the Jakarta EE project wizard](https://resources.jetbrains.com/help/img/idea/2026.3/jakarta_new_project_step_1_web.png)
+
+3. Select the Web application template and set up the rest of the
+
+[Jakarta EE project settings](https://www.jetbrains.com/help/idea/new-project-wizard.html.md#java-ee).
+
+When you are ready, click Next.
+
+4. From the Version drop-down list, select
+
+the Jakarta EE version you want to use.
+
+5. From the Dependencies list, select XML Web Services (JAX-WS) and any additional specifications or implementations you want to include in your project. Because of the web application template, the Servlet specification is already selected.
+
+![Add Web Services dependency to new project](https://resources.jetbrains.com/help/img/idea/2026.3/jakarta_new_project_step_2_jax_ws.png)
+
+6. Click Create.
+
+For more information about creating Jakarta EE projects, such as how to set up an application server, refer to [Tutorial: Your first Jakarta EE application](https://www.jetbrains.com/help/idea/creating-and-running-your-first-jakarta-ee-application.html.md).
+
+<a id="add-to-existing-project"></a>
+
+Procedure: Add JAX-WS to an existing project
+
+1. Open the build file in the editor (`pom.xml` or `build.gradle` depending on the [build tool](https://www.jetbrains.com/help/idea/build-tools.html.md) used in your project).
+
+2. Add the JAX-WS library, and make sure its version matches the rest of your project:
+
+Maven:
+
+Jakarta EE
+: ```XML
+: <dependency>
+: <groupId>jakarta.xml.ws</groupId>
+: <artifactId>jakarta.xml.ws-api</artifactId>
+: <version>4.0.2</version>
+: </dependency>
+: ```
+
+Java EE
+: ```XML
+: <dependency>
+: <groupId>javax.xml.ws</groupId>
+: <artifactId>jaxws-api</artifactId>
+: <version>2.3.1</version>
+: </dependency>
+: <dependency>
+: <groupId>javax.jws</groupId>
+: <artifactId>javax.jws-api</artifactId>
+: <version>1.1</version>
+: </dependency>
+: ```
+
+Gradle (Groovy):
+
+Jakarta EE
+: ```GROOVY
+: implementation 'jakarta.xml.ws:jakarta.xml.ws-api:4.0.2'
+: ```
+
+Java EE
+: ```GROOVY
+: implementation 'javax.xml.ws:jaxws-api:2.3.1'
+: implementation 'javax.jws:javax.jws-api:1.1'
+: ```
+
+Gradle (Kotlin):
+
+Jakarta EE
+: ```KOTLIN
+: implementation("jakarta.xml.ws:jakarta.xml.ws-api:4.0.2")
+: ```
+
+Java EE
+: ```KOTLIN
+: implementation("javax.xml.ws:jaxws-api:2.3.1")
+: implementation("javax.jws:javax.jws-api:1.1")
+: ```
+
+3. Press `Ctrl+Shift+O` to import the changes.
+
+For more information about working with build tools, refer to [Maven](https://www.jetbrains.com/help/idea/maven-support.html.md) or [Gradle](https://www.jetbrains.com/help/idea/gradle.html.md).
+
+<a id="enable_for_any_web_service_engine"></a>
+
+Procedure: Enable support for any web service engine
+
+IntelliJ IDEA uses facets to enable support for the most common web service engines. However, you can enable any web service engine or implementation version, even if it is not supported by IntelliJ IDEA facets.
+
+1. Download the desired web service engine implementation.
+
+2. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Tools | Web Services`.  Specify the path to the external web service engine, desired server name and port, and other options For more information, refer to [Web Services](https://www.jetbrains.com/help/idea/web-services-settings.html.md).
+
+## See also
+
+### Concepts
+
+[Web services](https://www.jetbrains.com/help/idea/web-services.html.md)  [Web service clients](https://www.jetbrains.com/help/idea/web-service-clients.html.md)
+
+### Procedures
+
+[Web service clients](https://www.jetbrains.com/help/idea/web-service-clients.html.md)  [Web services](https://www.jetbrains.com/help/idea/web-services.html.md)
+
+### Reference
+
+[Web Services Reference](https://www.jetbrains.com/help/idea/web-services-reference.html.md)
+

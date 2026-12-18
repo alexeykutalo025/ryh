@@ -1,0 +1,162 @@
+# Maven goals
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+The list of all goals available in your project is located in the Maven tool window inside the Lifecycle node. By default, the node displays the list of basic goals that you can run, debug, and manage.
+
+To see the extended list of goals, click ![Mor Options](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.moreVertical.svg) and remove the check mark against the Show Basic Phases Only. For more information about Maven Lifecycle, see [Maven Lifecycle Reference](https://maven.apache.org/guides/introduction/introduction-to-the-lifecycle.html#lifecycle-reference).
+
+> **Note:**
+> For the Maven tool window reference, refer to [Maven tool window](https://www.jetbrains.com/help/idea/maven-projects-tool-window.html.md).
+
+<a id="run_goal"></a>
+
+## Run Maven goals
+
+You can use several ways to run Maven goals, such as using the Run Anything window, using the context menu in the Maven tool window, or creating a [run configuration](https://www.jetbrains.com/help/idea/run-debug-configuration.html.md) for one or several Maven goals.
+
+<a id="run_maven_command_line"></a>
+
+Procedure: Run a Maven goal from the Run Anything window
+
+1. In the Maven tool window, on the toolbar, click the ![Execute Maven Goal](https://resources.jetbrains.com/help/img/idea/2026.3/maven.images.executeMavenGoal_dark.svg) button. Alternatively, press `Ctrl` twice to open the Run Anything window.
+
+![Run Anything dialog](https://resources.jetbrains.com/help/img/idea/2026.3/maven_run_anything.png)
+
+2. In the Run Anything window, start typing a name of the goal you want to execute. The window also displays a list of recent Maven goal entries.
+
+If you have a multi-module project and need to execute a goal from the specific module then in the Run Anything window, in the top-right corner, from the Project list, select a module or a directory you need and in the search field enter the goal's name.
+
+> **Note:**
+> If you have options such as `offline mode`, [profiles](https://www.jetbrains.com/help/idea/work-with-maven-profiles.html.md), or [skip test](https://www.jetbrains.com/help/idea/work-with-tests-in-maven.html.md#skip_test) configured for the project, IntelliJ IDEA will automatically include the configuration into the running scope.
+
+3. IntelliJ IDEA runs the selected goal and displays the result in the Run tool window.
+
+![Maven Run tool window](https://resources.jetbrains.com/help/img/idea/2026.3/mvn_run_tool_window.png)
+
+<a id="run_maven_goal_context_menu"></a>
+
+Procedure: Run a Maven goal from the context menu
+
+1. In the Maven tool window, click Lifecycle to open a list of Maven goals.
+
+2. Right-click the desired goal and from the context menu select Run 'name of the goal'. IntelliJ IDEA runs the specified goal and adds it to the Run Configurations node.
+
+<a id="run_maven_goal_run_config"></a>
+
+Procedure: Run a Maven goal or a set of goals via Run configuration
+
+IntelliJ IDEA lets you create a run configuration for one specific goal or a set of several goals.
+
+1. In the Maven tool window, click Lifecycle to open a list of Maven goals.
+
+2. Right-click a goal for which you want to create a Run configuration. (To select several Maven goals, press `Ctrl` and highlight the desired goals.)
+
+3. From the list, select Modify Run Configuration.
+
+4. In the Create Run/Debug Configuration: 'goal name' dialog, specify the goal settings (you can specify any Maven commands and arguments) and click OK.
+
+![the context menu](https://resources.jetbrains.com/help/img/idea/2026.3/maven_tool_window_context_menu.png)
+
+IntelliJ IDEA displays the goal under the Run Configurations node.
+
+![the Run Configurations node](https://resources.jetbrains.com/help/img/idea/2026.3/maven_runConfigurations_display.png)
+
+5. Double-click the goal to run it or right-click the goal and from the context menu select Run.
+
+<a id="trigger_goal"></a>
+
+## Configure triggers for Maven goals
+
+IntelliJ IDEA lets you run Maven goals before your project's execution or set other conditions using the goal activation configuration.
+
+Procedure:
+
+1. In the Maven tool window, click Lifecycle to open a list of goals.
+
+2. In the list that opens, right-click the goal for which you want to set a trigger.
+
+3. From the context menu, select an activation phase.
+
+For example, when you use the Execute Before Build action as a trigger, the goal with such trigger is executed before you run the project's build action (`Build | Build Project`). If the [build action is delegated to Maven](https://www.jetbrains.com/help/idea/delegate-build-and-run-actions-to-maven.html.md#delegate_to_maven), then the Maven `install` command is executed.
+
+When you use Execute Before Rebuild, the goal with such a trigger is executed before you run the project's rebuild action (`Build | Rebuild Project`). If the [rebuild action is delegated to
+Maven](https://www.jetbrains.com/help/idea/delegate-build-and-run-actions-to-maven.html.md#delegate_to_maven), then the Maven `clean,install` commands are executed.
+
+![the Execute Before Build option](https://resources.jetbrains.com/help/img/idea/2026.3/maven_context_menu_trigger.png)
+
+The name of the activation is added to the selected goal in the Maven tool window.
+
+![Maven goal with the trigger](https://resources.jetbrains.com/help/img/idea/2026.3/maven_added_trigger.png)
+
+> **Note:**
+> If you have independent modules and some of these modules have Execute Before Build triggers on their goals, the Build Module action will execute only the module on which the build action was invoked.
+
+You can also create a run/debug configuration that would depend on a Maven goal.
+
+Procedure:
+
+1. In the main menu, go to `Run | Edit Configurations` to open the run/debug configuration for your project.
+
+2. In the Run/Debug Configurations dialog, click Modify options.
+
+3. In the Before Launch section, select Add before launch task.
+
+4. In the list of tasks, select Run Maven Goal.
+
+![the Run/Debug configuration: Before Launch](https://resources.jetbrains.com/help/img/idea/2026.3/maven_run_config_run_goal.png)
+
+5. In the Select Maven Goal dialog, specify a project and a goal that you want to execute before launching the project.
+
+![Select Maven Goal](https://resources.jetbrains.com/help/img/idea/2026.3/maven_select_goal.png)
+
+6. Click OK.
+
+<a id="goal_shortcut"></a>
+
+## Associate Maven goals with keyboard shortcuts
+
+You can associate a Maven goal with a keyboard shortcut and execute goals with a single key.
+
+Procedure:
+
+1. In the Maven tool window, right-click the desired goal.
+
+2. From the context menu, select `Assign Shortcut`. The [Keymap](https://www.jetbrains.com/help/idea/settings-keymap.html.md) dialog opens.
+
+3. In the Keymap dialog, under the Maven node navigate to your goal.
+
+4. Right-click the goal and from the list that opens, select a type of the shortcut you want to assign.
+
+![the Keymap dialog](https://resources.jetbrains.com/help/img/idea/2026.3/maven_shortcut_keymap.png)
+
+5. In the dialog that opens, depending on the shortcut's type, configure your shortcut and click OK.
+
+![the Keyboard Shortcut dialog](https://resources.jetbrains.com/help/img/idea/2026.3/maven_keyboard_shortcut_dialog.png) The shortcut is displayed against your goal in the Maven tool window.
+
+While in the Keymap dialog, you can add a new goal to which you want to assign a shortcut.
+
+Procedure:
+
+1. In the Keymap dialog, under the Maven node, click Choose a phase/goal to assign a shortcut.
+
+2. In the dialog that opens, select a goal you need and click OK.
+
+![the Choose Maven Goal dialog](https://resources.jetbrains.com/help/img/idea/2026.3/maven_choose_goal.png) The goal is added to the list under the Maven node. Now you can [configure the shortcut](#goal_shortcut).
+
+<a id="debug_goal"></a>
+
+## Debug Maven goals
+
+You can [create a regular debug configuration](https://www.jetbrains.com/help/idea/run-debug-configuration.html.md#createExplicitly) for one or several Maven goals. You can also select a goal in the Maven tool window and start a [debugging session](https://www.jetbrains.com/help/idea/debugging-code.html.md).
+
+Procedure: Debug a Maven goal
+
+You can start a debugging session for a single Maven goal or a Maven run configuration that may contain more than one Maven goal.
+
+1. Open the Maven tool window.
+
+2. Under the Lifecycle node, select a goal for which you want to start a debugging session. (Look for existing Maven run configurations under the Run Configurations node to start a debugging session for the created configuration.)
+
+3. Right-click the goal and from the context menu select Debug [name of the goal]. IntelliJ IDEA starts a debugging session.
+

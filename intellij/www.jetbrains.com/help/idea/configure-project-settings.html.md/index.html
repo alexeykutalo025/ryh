@@ -1,0 +1,93 @@
+# Project settings
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+Project settings apply to the current project only. They are stored in the `.xml` format together with other project files in the `.idea` directory. Project settings can include VCS configuration, code style options, the list of language inspections, and other settings.
+
+To configure project settings, select `IntelliJ IDEA | Settings` on macOS or `File | Settings` on Windows and Linux from the main menu. Alternatively, you can press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to show the IDE settings.
+
+In the Settings dialog, project settings that apply only to the current project are marked with the ![Project settings](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.projectConfigurable.svg) icon. Other settings are [global](https://www.jetbrains.com/help/idea/configuring-project-and-ide-settings.html.md) and apply to all existing projects.
+
+![the Settings dialog](https://resources.jetbrains.com/help/img/idea/2026.3/sett-pref-dialog.png)
+
+For the detailed description of every option in the settings, refer to [Settings](https://www.jetbrains.com/help/idea/settings-preferences-dialog.html.md).
+
+<a id="new-default-settings"></a>
+
+## Default settings for new projects
+
+You can configure project settings not only for the current project, but for all projects that you will create later. This means that you can set the new default settings for your projects.
+
+<a id="access-default-settings"></a>
+
+Procedure: Access default settings for new projects
+
+* In the main menu, go to `File | New Projects Setup | Settings for New Projects`.
+
+If you want to share project settings between already existing projects, you can use the [Backup and Sync](https://www.jetbrains.com/help/idea/sharing-your-ide-settings.html.md#IDE_settings_sync) plugin. You can also [export the settings to a ZIP archive](https://www.jetbrains.com/help/idea/sharing-your-ide-settings.html.md#import-export-settings) and import it later to other IDE instances.
+
+<a id="share-project-through-vcs"></a>
+
+## Share project settings through VCS
+
+> **Warning:**
+> This information is valid for Git and Mercurial. If you use another version control system, refer to [How to manage projects under Version Control Systems](https://intellij-support.jetbrains.com/hc/en-us/articles/206544839) for information on how to share projects manually.
+
+Project settings are stored in the project directory as a set of XML files under the `.idea` folder. This folder contains both user-specific settings that should not be placed under version control and project settings that are normally shared among developers working in a team, for example, the code style configuration.
+
+When you [enable version control in your project](https://www.jetbrains.com/help/idea/enabling-version-control.html.md#associate_directory_with_VCS), IntelliJ IDEA automatically moves the `workspace.xml` file with your personal settings to the .gitignore list to avoid conflicts with other developers' settings.
+
+> **Warning:**
+> If you use [Git worktrees](https://www.jetbrains.com/help/idea/use-git-worktrees.html.md) and have already committed the `.idea/workspace.xml`, you need to delete this file from your newly created Git worktrees (or remove the `ProjectId` inside it), and reopen the project to avoid IDE conflicts.
+
+Configuration files are processed according to your choice. Once you modify the project settings, and a new configuration file is created, the IDE shows a notification at the bottom of the screen prompting you to select how you want to treat configuration files in this project:
+
+* View files: view the list of created configuration files and select which of them you want to place under version control. After that, the selected files will be scheduled for addition to VCS.
+
+* Always Add: silently schedule all configuration files created in the `.idea` directory for addition to VCS (applies only to the current project).
+
+* Don't Ask Again: never schedule configuration files for addition to VCS; they will have the unversioned status until you manually add them to VCS (applies only to the current project).
+
+If you close the notification without selecting any option, it will appear again after a new configuration file is created. The new file will also go to the list that will be there until you select one of the options even if you restart the IDE.
+
+![Notification prompting to select how to treat configuration files](https://resources.jetbrains.com/help/img/idea/2026.3/sharing-project-notification.png)
+
+> **Note:**
+> If the `misc.xml` or the `.ipr` file is already under version control, project configuration files are silently scheduled for addition to VCS.
+
+<a id="list-of-ignored-files"></a>
+
+### List of non-shareable configuration files
+
+IntelliJ IDEA identifies configuration files and adds them to the list of ignored files automatically. However, if you are sharing your project manually, we recommend that you avoid placing these files and folders under version control:
+
+* `.idea/workspace.xml`
+
+* `.idea/usage.statistics.xml`
+
+* `.idea/dictionaries` folder
+
+* `.idea/shelf` folder
+
+* `.idea/libraries` if they are generated from Gradle and Maven projects
+
+* `*.iml` and `.idea/modules.xml` files in Maven and Gradle projects
+
+* `gradle.xml`
+
+* `*.iws` file in file-based projects
+
+* `out` folder
+
+For the full list of files, refer to [How to manage projects under Version Control Systems](https://intellij-support.jetbrains.com/hc/en-us/articles/206544839) and [JetBrains.gitignore](https://github.com/github/gitignore/blob/master/Global/JetBrains.gitignore).
+
+<a id="share-global-settings"></a>
+
+### Copy global settings to the project level
+
+Global (IDE) settings are stored separately from projects. That is why these settings are not shared through version control together with the project.
+
+Some settings, however, can be copied to the project level. For example, you can create a copy of your  [code style configuration](https://www.jetbrains.com/help/idea/configuring-code-style.html.md#create-copy)   , [inspection profiles](https://www.jetbrains.com/help/idea/customizing-profiles.html.md), the list of classes and packages [excluded from code completion and auto-import](https://www.jetbrains.com/help/idea/creating-and-optimizing-imports.html.md#exclude-from-auto-import)  . If you do so, the IDE creates the corresponding configuration files in the `.idea` directory that you can share together with the project through VCS.
+
+IntelliJ IDEA also provides several ways of sharing settings between different IDE instances. For more information, refer to [IDE settings backup and sync](https://www.jetbrains.com/help/idea/sharing-your-ide-settings.html.md).
+

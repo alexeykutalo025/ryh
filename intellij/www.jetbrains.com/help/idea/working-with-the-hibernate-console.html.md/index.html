@@ -1,0 +1,85 @@
+# Hibernate console
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> Required plugins: [Jakarta EE: Persistence (JPA)](https://plugins.jetbrains.com/plugin/20202) and [Hibernate](https://plugins.jetbrains.com/plugin/20214) (both bundled)
+
+Use the Hibernate console to write and run HQL queries. It provides useful highlighting and completion for JPQL keywords, object, and property names.
+
+> **Note:**
+> Your project should use JDK 8 or later for the Hibernate console to be available.
+
+> **Note:**
+> A dedicated tool window, Hibernate Console is available if your project has the Hibernate facet. Otherwise, the [JPA Console](https://www.jetbrains.com/help/idea/using-jpa-console.html.md) is used for both JPQL and HQL queries.
+
+> **Tip:**
+> Associate your session factories with the corresponding [data sources](https://www.jetbrains.com/help/idea/managing-data-sources.html.md#data_sources). Otherwise, you will have to manually specify the database connection settings when using the JPA console. For more information, refer to [Associate persistence units with data sources](https://www.jetbrains.com/help/idea/persistence-tool-window.html.md#assign_data_source).
+>
+>
+>
+>
+>
+> If you are using custom entity class or database table name mappings PostgreSQL that are not fully reflected in your code and configuration files, specify the corresponding `NamingStrategy` implementation, refer to [Associate persistence units with naming strategies](https://www.jetbrains.com/help/idea/persistence-tool-window.html.md#assign_naming_strategy).
+
+<a id="open-hibernate-console"></a>
+
+Procedure: Open the Hibernate console
+
+* In the [Persistence](https://www.jetbrains.com/help/idea/persistence-tool-window.html.md) tool window, right-click a session factory or entity and select JPA Console. Alternatively, you can click ![The Console button](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.consoleRun.svg) in the toolbar or press [Open Console shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Console.Open").
+
+The Hibernate console input pane opens as a separate tab where you can write and execute HQL queries.
+
+The Hibernate console toolbar contains the following buttons:
+
+| ![Execute Query](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.run.run.svg) | [Execute Current Statement in Multiline Console shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Console.Execute.Multiline") | Run the current query. |
+| ![Open Database Settings](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.settings.svg) |  |  Open the [Database page](https://www.jetbrains.com/help/idea/settings-tools-database.html.md) of the Settings dialog [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings").  |
+| ![View Parameters](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.nodes.parameter.svg) |  |  Open the Parameters pane to see the parameters used in your queries and set their values.  |
+| ![Browse Query History](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.history.svg) | [Browse Query History shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Console.History.Browse") | Open the console history dialog that shows all the queries that you have run in this console. |
+| ![Restore Default Layout](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.layout.svg) |  | Restore the original tool window layout after layout changes. |
+|  ![Select Properties Source](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.actions.preview.svg)  |  | Select the source for properties (available if a persistence unit is configured outside of `persistence.xml`).  |
+| ![Terminate Process](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.stop.svg) | [Stop shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Stop") | Terminate the current console session. |
+| ![Close](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.close.svg) | [Close Active Tab shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "CloseActiveTab") | Close the current console. |
+
+<a id="run-queries"></a>
+
+Procedure: Run HQL queries
+
+After you write a query, do one of the following:
+
+* Press [Execute Current Statement in Multiline Console shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Console.Execute.Multiline").
+
+* Click ![The Execute Query button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.run.run.svg) in the toolbar.
+
+When you execute a query with parameters, you will need to enter their values. Alternatively, click ![The View Parameters button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.nodes.parameter.svg) to open the Parameters pane.
+
+IntelliJ IDEA stores all queries that you execute. Press [Up shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorUp") to see the previously executed commands, starting from the most recent one. To see the full history, click ![The Browse Query History button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.history.svg).
+
+<a id="nav_to_decl"></a>
+
+Procedure: Navigate to the declaration of a class or field
+
+When composing a query, it is useful to look at the declaration of the corresponding class or field.
+
+* Hold `Ctrl` and click the relevant object or property.
+
+* Place the caret at the name of the relevant object or property and press [Go to Declaration or Usages shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoDeclaration") or select `Navigate | Go to Declaration` from the main menu.
+
+<a id="custom-options"></a>
+
+## Run the Hibernate console with custom JVM options
+
+The Hibernate console is a Java process. If necessary, you can start it with custom JVM options:
+
+Procedure:
+
+1. Create an Application run configuration
+
+Go to `Run | Edit Configurations`, click ![the Add button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg), and select Application.
+
+2. In the VM options field, specify the options that you want to pass to the JVM when it starts. The rest of the run configuration settings don't matter, and you don't need to specify them.
+
+Click OK to save the run configuration.
+
+3. When you [open the Hibernate console](#open-hibernate-console), IntelliJ IDEA will display an additional VM and Env Configuration popup with the available run configurations. Select the one with the necessary JVM options or run with the default settings.
+

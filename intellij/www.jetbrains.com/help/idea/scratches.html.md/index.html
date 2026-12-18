@@ -1,0 +1,142 @@
+# Scratch files
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> Create: [Scratch File shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "NewScratchFile")
+
+Sometimes you may need to create temporary notes or draft up some code outside the project context. Instead of switching to a different application, you can use scratch files and scratch buffers.
+
+> **Note:**
+> Scratch files and buffers are not related to a specific project. They are available for any project that you open with the specific IDE instance.
+
+* Scratch files are fully functional, runnable, and debuggable files that support syntax highlighting, code completion, and all other features for the corresponding file type. For example, while working on one project, you may come up with an idea for a method that you could later use in another project. You can create a scratch file with a draft of the method, which is not stored in your project directory but can be opened when you're working on any other project. You can use scratch files to draft code constructs, [HTTP requests](https://www.jetbrains.com/help/idea/http-client-in-product-code-editor.html.md#creating-http-request-files), JSON documents, and so on.
+
+* Scratch buffers are simple text files without any coding assistance features. Scratch buffers can be used for simple task lists and notes to yourself. They are also not stored in the project directory and can be opened from any other project. You can create up to five scratch buffers with default names, which are rotated and reused by clearing the content.
+
+<a id="create-scratch-file"></a>
+
+Procedure: Create a scratch file
+
+1. Go to `File | New | Scratch File` or press [Scratch File shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "NewScratchFile").
+
+Alternatively, in the  Project tool window  ([ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow")), click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.add.svg) on the toolbar and select `Scratch File`.
+
+2. Select the  language of the scratch file.
+
+Scratch files of the same type are automatically numbered and added to the Scratches and Consoles directory of the Project view.
+
+When you create a Java scratch file, IntelliJ IDEA automatically adds a class declaration and a `main()` method. You can run it the same way you would run an ordinary Java file: either click the Run ![The Run icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.gutter.run.svg) icon in the gutter or press [Run shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Run"). For more information, refer to [Java Scratch run configuration](https://www.jetbrains.com/help/idea/run-debug-configuration-java-scratch.html.md).
+
+Alternatively, you can create a new scratch file with the contents of the current selection in the editor. Select some text or code, press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions") and then select Create new scratch file from selection. IntelliJ IDEA will attempt to detect the language of the selected fragment and use the appropriate type and extension. If it can't detect the language of the selection, IntelliJ IDEA will create the file with the same type and extension as the original file.
+
+> **Tip:**
+> IntelliJ IDEA numbers scratch files sequentially starting from 1. If you close a tab with an empty scratch file, IntelliJ IDEA deletes it.
+
+<a id="create-scratch-buffer"></a>
+
+Procedure: Create a scratch buffer
+
+* There is no dedicated menu item for the action to create a new scratch buffer, but you can use the Find Action popup [Find Action… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoAction") and run the New Scratch Buffer action.
+
+![The New Scratch Buffer action](https://resources.jetbrains.com/help/img/idea/2026.3/new_scratch_buffer.png)
+
+You can also add a shortcut for the New Scratch Buffer action as described in [Configure keyboard shortcuts](https://www.jetbrains.com/help/idea/configuring-keyboard-and-mouse-shortcuts.html.md).
+
+IntelliJ IDEA creates a text file named `buffer1.txt`.
+
+The next scratch buffer you create is named `buffer2.txt`, and so on up to `buffer5.txt`. When IntelliJ IDEA reaches that limit, it will recreate `buffer1.txt` and suggest clearing the content for it. If you want to make sure IntelliJ IDEA does not clear the scratch buffer after you have five, you can rename it.
+
+<a id="view_scratch_files"></a>
+
+Procedure: View all scratch files and buffers
+
+* Open the Project view and expand `Scratches and Consoles | Scratches`.
+
+![Scratch files in the Project tool window](https://resources.jetbrains.com/help/img/idea/2026.3/scratch_files_location.png)
+
+> **Tip:**
+> Query consoles are used to compose and execute SQL statements for databases defined in IntelliJ IDEA as data sources. This functionality is available only when the Database Tools and SQL plugin is enabled. For more information, refer to [Query consoles](https://www.jetbrains.com/help/idea/query-consoles.html.md).
+
+* Use the Find Action popup [Find Action… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoAction") to invoke the  Show Scratch Files  action and view all available scratch files in a popup:
+
+![The Scratch Files popup](https://resources.jetbrains.com/help/img/idea/2026.3/show-scratch-files-popup.png)
+
+<a id="use-dependency-in-scratch-file"></a>
+
+Procedure: Use dependencies in a scratch file
+
+1. [Add a dependency](https://www.jetbrains.com/help/idea/working-with-module-dependencies.html.md#add-a-new-dependency) to a module.
+
+2. In the Project tool window, right-click the scratch file and select `More Run/Debug | Modify Run Configuration…`.
+
+3. From the Use classpath of module list, select the module with the required dependency.
+
+4. Apply the changes and close the dialog.
+
+<a id="interactive-scratch-files"></a>
+
+## Interactive scratch files in Kotlin
+
+In Kotlin, scratch files support an Interactive mode. This feature allows you to see results instantly as you type and modify code, enabling a faster and more efficient feedback loop during experimentation and prototyping. You can leverage this mode directly in the scratch file editor without needing to compile or explicitly run the code. Learn more from [Scratches](https://www.jetbrains.com/help/idea/run-kotlin-interactively.html.md#scratches).
+
+<a id="scratch_files_location"></a>
+
+## Location of scratch files and buffers
+
+By default, IntelliJ IDEA stores scratch files and buffers in the [IDE configuration directory](https://www.jetbrains.com/help/idea/directories-used-by-the-ide-to-store-settings-caches-plugins-and-logs.html.md#config-directory) under `scratches`. They are available from any IDE and project that uses this configuration directory.
+
+Windows:
+
+Syntax
+: `%APPDATA%\JetBrains\<product><version>`
+
+Example
+: `C:\Users\JohnS\AppData\Roaming\JetBrains\IntelliJIdea2026.3`
+
+macOS:
+
+Syntax
+: `~/Library/Application Support/JetBrains/<product><version>`
+
+Example
+: `~/Library/Application Support/JetBrains/IntelliJIdea2026.3`
+
+Linux:
+
+Syntax
+: `~/.config/JetBrains/<product><version>`
+
+Example
+: `~/.config/JetBrains/IntelliJIdea2026.3`
+
+To change the location of the Scratches and Consoles directory, use the `idea.scratch.path` platform property. To change the location of just the Scratches directory, use the `idea.scratch.path/scratches` platform property. For more information, refer to [Advanced configuration](https://www.jetbrains.com/help/idea/tuning-the-ide.html.md).
+
+<a id="move_scratch"></a>
+
+Procedure: Include a scratch file into your project
+
+If a scratch file grows into something that you want to use in your project, move it into the desired directory of your project structure.
+
+* Open a scratch file in the editor or select it under the `Scratches and Consoles | Scratches` directory in the Project view, press [Move… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Move"), and select the target directory in your project.
+
+* Drag a scratch file from the `Scratches and Consoles | Scratches` directory in the Project view to the target directory in your project.
+
+* Select a scratch file in the `Scratches and Consoles | Scratches` directory in the Project view and press [Cut shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "$Cut"), then select the target directory in your project and press [Paste shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "$Paste").
+
+<a id="change-language"></a>
+
+Procedure: Change the language of a scratch file or buffer
+
+1. In the [Project](https://www.jetbrains.com/help/idea/project-tool-window.html.md)  tool window,
+
+open the `Scratches and Consoles | Scratches`.
+
+2. Right-click a scratch file or buffer and then click Change Language.
+
+3. Select the desired language. You can start typing the name of the language to narrow down the list.
+
+Procedure: View documentation for scratches
+
+* Select any scratch file or buffer in the  Project tool window  and press [Quick Documentation shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "QuickJavaDoc") to view quick documentation with the location, type, size, creation, and modification date of the file.
+

@@ -1,0 +1,192 @@
+# UML class diagrams
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> Right-click a class file or a package and select `Diagrams | Show Diagram` or `Diagrams | Show Diagram Popup`.
+
+Procedure: Enable the Diagrams plugin
+
+This functionality relies on the  Diagrams plugin, which  is bundled and enabled in IntelliJ IDEA   by default. If the relevant features are not available, make sure that you did not disable the plugin.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Plugins`.
+
+2. Find the Diagrams plugin and click Enable.
+
+IntelliJ IDEA lets you generate  a diagram on a package in your project. Such diagrams always reflect the structure of actual classes and methods in your application.
+
+> **Note:**
+> IntelliJ IDEA supports creating and managing UML class diagrams for Kotlin the same way it does for Java.
+
+<a id="view_class_diagram"></a>
+
+Procedure: View diagram on a package
+
+1. In the Project tool window, right-click a package  for which you want to create a diagram and select `Diagrams | Show Diagram` [ShowUmlDiagram shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowUmlDiagram") ).
+
+2. In the list that opens, select Java Class Diagram. IntelliJ IDEA generates a UML diagram for classes and their dependencies.
+
+> **Tip:**
+> You can view your VCS local changes as a diagram. Select `VCS | Uncommitted Changes| Show Local Changes as UML` [Show Local Changes as UML shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "UML.ShowChanges").
+
+<a id="analyze_class"></a>
+
+## Analyze class diagram
+
+> **Tip:**
+> You can press [File Structure shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "FileStructurePopup") on the element to view a list of diagram elements and navigate between them.
+
+To see the list of methods, fields, and other code elements, select the appropriate [icon](https://www.jetbrains.com/help/idea/class-diagram-toolbar-and-context-menu.html.md) on the diagram toolbar located on top of the diagram editor.
+
+![Diagram editor](https://resources.jetbrains.com/help/img/idea/2026.3/diagram_editor.png)
+
+The lists are displayed based on the selected visibility level, which you can change. For example, to view protected methods, click ![the Change Visibility Level button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.show.svg) on the diagram toolbar and select protected from the list. IntelliJ IDEA displays members with visibility not less than protected, such as public, package local, and protected ones. The protected methods are displayed with modifier icons ![key](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.nodes.accessProtected.png) next to them.
+
+![Visibility level](https://resources.jetbrains.com/help/img/idea/2026.3/ac_diagrams_visibility_level.png)
+
+You can click the ![the Show Dependencies icon](https://resources.jetbrains.com/help/img/idea/2026.3/uml-support.icons.dependencies.svg) icon to see class dependencies. IntelliJ IDEA follows the [UML conventions](https://en.wikipedia.org/wiki/Class_diagram#Relationships) in showing relationships between the classes.
+
+![class_dependencies.png](https://resources.jetbrains.com/help/img/idea/2026.3/class_dependencies.png)
+
+When you click through classes in the graph, IntelliJ IDEA greys out classes that do not reside in the same package. This might be helpful, when you generate a diagram on a package that contains inner packages.
+
+![different_packages.png](https://resources.jetbrains.com/help/img/idea/2026.3/different_packages.png)
+
+To save the diagram as a file, right-click the diagram editor and from the context menu, select `Export Diagram | Export to File` and then the file extension in which you want to save the diagram.
+
+<a id="manage_class_diagram"></a>
+
+## Manage class diagram
+
+When working with diagrams, use the context menu in the diagram editor to perform different tasks. You can view members of the class, add new, delete the existing ones, see implementations, check parent classes, perform basic refactoring, add notes, and so on.
+
+> **Tip:**
+> You can select the ![the Edge Creation mode button](https://resources.jetbrains.com/help/img/idea/2026.3/uml-support.icons.edgemode.svg) icon on the diagram toolbar to draw relationship links between elements in your graph. To delete the existing links, select the ones you don't need and press [Delete shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorDelete"). IntelliJ IDEA will update the source code accordingly.
+
+<a id="see_structure"></a>
+
+Procedure: View the diagram structure
+
+1. Generate a diagram.
+
+2. Click Structure in the left toolbar. IntelliJ IDEA opens the Structure tool window that displays a map of your diagram with a small preview of the selected block and its neighbors.
+
+![the Structure view](https://resources.jetbrains.com/help/img/idea/2026.3/diagram_structure.png)
+
+Use the context menu to zoom in and out, move canvas, change layout, and export part of the diagram into an image.
+
+![the context menu](https://resources.jetbrains.com/help/img/idea/2026.3/structure_context_menu.png)
+
+<a id="add_class"></a>
+
+Procedure: Add an existing class to a diagram
+
+1. Press `Space`.
+
+2. In the search field that opens, start typing a name of the class you want to add. Then, select the required class from the suggestion list.
+
+If you want to add a class that is out of the project scope, select the Include non-project items checkbox.
+
+Alternatively, select one or more elements in the Project tool window and drag them to the diagram.
+
+<a id="delete_node"></a>
+
+Procedure: Delete a node element from the diagram
+
+1. In the diagram editor, select a node element you want to delete.
+
+2. Right-click the element and from the context menu, select Delete [Delete shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorDelete").
+
+Alternatively, select `Refactor | Safe Delete` [Safe Delete… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "SafeDelete"). In this case, IntelliJ IDEA checks for [usages](https://www.jetbrains.com/help/idea/find-highlight-usages.html.md) before applying the changes.
+
+> **Tip:**
+> You can quickly search for usages by pressing [Find Usages shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "FindUsages") on a code element.
+
+<a id="add_members"></a>
+
+Procedure: Add new members to a class
+
+You can perform some forward engineering while in the diagram editor.
+
+1. In the diagram editor, right-click anywhere and from the context menu, select `Content | New`. Then select a code element you want to create.
+
+2. Depending on your selection, IntelliJ IDEA opens the appropriate dialog where you specify the necessary information for creating the new element.
+
+IntelliJ IDEA adds the item to your diagram as well as to your project tree  .
+
+<a id="parents_and_implementations"></a>
+
+Procedure: View implementations and parent classes
+
+You can view implementations and parent classes in your diagram. If IntelliJ IDEA finds more than one parent class or implementation, it displays a list of appropriate items. Select the one you need to see the connections between the parent and its children.
+
+1. In the diagram editor, select an item for which you want to see implementations or parent classes.
+
+2. Right-click the items and from the context menu, select the Show Implementations [Go to Implementation(s) shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoImplementation") or Show Parents [Introduce Parameter… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "IntroduceParameter") respectively.
+
+3. In the popup that opens, select items you need and press [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEnter"). To extend your selection up or down while in the popup, press [Up with Selection shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorUpWithSelection") or [Down with Selection shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorDownWithSelection") respectively.
+
+<a id="configure_uml_settings"></a>
+
+Procedure: Configure diagram settings
+
+You can configure the diagram settings so that you have certain options available by default when you create a diagram.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Tools | Diagrams`.
+
+2. In the right-hand pane, select the options that you want to see by default and click OK to apply your changes.
+
+<a id="analyze_graph"></a>
+
+## Analyze graph
+
+The Analyze Graph action group lets you analyze the graph in various ways such as perform auto clusterization, measure the node centrality, search cycles, filter path between two nodes, and so on.
+
+<a id="filter_path"></a>
+
+Procedure: Filter paths between two nodes
+
+Most of the time, generated diagrams are big and complicated. Typically, you want to concentrate only on the specific part of the diagram. IntelliJ IDEA lets you filter paths between two diagram elements.
+
+1. In the diagram editor, select two nodes on which you want to focus and right-click one of them to open the context menu.
+
+2. From the context menu, select `Analyze Graph | Focus On Paths Between Two Nodes`.
+
+> **Note:**
+> If you want to focus not only on just two nodes, but on how the selected node is connected with its neighbors, select the Focus on Node Neighborhood option from the context menu.
+
+3. In the dialog that opens, select additional options if needed and click Find.
+
+![the Focus on Paths between Two Nodes dialog](https://resources.jetbrains.com/help/img/idea/2026.3/focus_view_on_path_dialog.png)
+
+IntelliJ IDEA displays connections associated only with the selected nodes.
+
+![Paths between nodes](https://resources.jetbrains.com/help/img/idea/2026.3/paths_between_nodes.animated.gif)
+
+<a id="measurements"></a>
+
+Procedure: Measure diagram centrality
+
+You can use this action to identify the important nodes in the graph.
+
+1. In the diagram editor, right-click anywhere in the editor to open the context menu.
+
+2. From the context menu, select `Analyze Graph | Measure Centrality`.
+
+3. In the dialog that opens, select additional options if needed and click Measure.
+
+![Measure Centrality](https://resources.jetbrains.com/help/img/idea/2026.3/measure_centrality_dialog.png)
+
+The node "importance" is expressed via fractional value from 0.0 to 1.0 measurement, and the brightest node selection should be explored first.
+
+![Measure Nodes](https://resources.jetbrains.com/help/img/idea/2026.3/measurements.png)
+
+> **Tip:**
+> Press [Undo shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "$Undo") to cancel the actions.
+
+## See also
+
+### Reference
+
+[Diagram toolbar and context menu](https://www.jetbrains.com/help/idea/diagram-toolbar-and-context-menu.html.md) [Class diagram toolbar, context menu, and legend](https://www.jetbrains.com/help/idea/class-diagram-toolbar-and-context-menu.html.md)
+

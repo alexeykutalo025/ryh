@@ -1,0 +1,465 @@
+# Merge, rebase, or cherry-pick to apply changes
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+In Git, there are several ways to integrate changes from one branch into another:
+
+* [Merge branches](#merge)
+
+* [Rebase branches](#rebase-branch)
+
+* [Cherry-pick separate commits](#cherry-pick)
+
+* [Apply separate changes from a commit](#apply-separate-changes)
+
+* [Apply specific file to a branch](#copy-files-to-branch)
+
+<a id="merge"></a>
+
+## Merge branches
+
+Suppose you have created a feature branch to work on a specific task, and want to integrate the results of your work (`F1`, `F2`, `F3`) into the main code base after you have completed and tested your feature:
+
+```MERMAID
+gitGraph
+    commit id: "C1"
+    commit id: "C2"
+    commit id: "C3"
+    branch feature
+    checkout feature
+    commit id: "F1"
+    commit id: "F2"
+    commit id: "F3"
+```
+
+Merging your branch into `main` is the most common way to do this.
+
+It is very common that while you are working in your feature branch, your teammates continue to commit their work (`C4`, `C5`) to `main`:
+
+```MERMAID
+gitGraph
+    commit id: "C1"
+    commit id: "C2"
+    commit id: "C3"
+    branch feature
+    checkout feature
+    commit id: "F1"
+    commit id: "F2"
+    commit id: "F3"
+    checkout main
+    commit id: "C4"
+    commit id: "C5"
+```
+
+When you [merge](#merge-branches) your feature branch into `main`, the changes from your feature branch are integrated into the HEAD of the target branch:
+
+```MERMAID
+gitGraph
+    commit id: "C1"
+    commit id: "C2"
+    commit id: "C3"
+    branch feature
+    checkout feature
+    commit id: "F1"
+    commit id: "F2"
+    commit id: "F3"
+    checkout main
+    commit id: "C4"
+    commit id: "C5"
+    merge feature
+```
+
+Git creates a new commit that is referred to as a merge commit that results from combining the changes from your feature branch and `main` from the point where the two branches diverged.
+
+The major benefit of merging is full traceability, as commits merged into the `main` code base preserve their original hash and author, and all commits that are part of one feature can be grouped together.
+
+This workflow is good for projects where committing changes to the `main` code base involves [pull](https://www.jetbrains.com/help/idea/create-and-merge-github-pull-requests.html.md#create-pull-request) or [merge requests](https://www.jetbrains.com/help/idea/work-with-gitlab-merge-requests.html.md), or a hierarchical approval procedure, as existing branches are not changed in any way.
+
+The main drawback of this approach is that extraneous merge commits are created each time you need to incorporate changes, which intensely pollutes project history and makes it difficult to read.
+
+<a id="merge-branches"></a>
+
+Procedure: Merge branches
+
+1. In the [Branches](https://www.jetbrains.com/help/idea/manage-branches.html.md) popup (main menu `Git | Branches`) or in the  Branches pane of the Git tool window, select the target branch that you want to integrate the changes to, and choose Checkout from the context menu to switch to that branch.
+
+2. Do one of the following:
+
+* If you do not need to specify options for the merge, select the branch that you want to merge into the current branch and choose Merge <branch_name> into <target_branch> from the submenu. ![Merge branches](https://resources.jetbrains.com/help/img/idea/2026.3/merge_branches_popup.png)
+
+* If you need to specify merge options, from the main menu choose `Git | Merge` to open the Merge dialog: ![The Merge dialog](https://resources.jetbrains.com/help/img/idea/2026.3/merge_dialog.png) Select the branch that you want to merge into the current branch, click Modify options and choose from the following: * `--no-ff`: a merge commit will be created in all cases, even if the merge could be resolved as a fast-forward. * `--ff-only`: the merge will be resolved only if it is possible to fast-forward. * `--squash`: a single commit with all pulled changes will be created on top of the current branch. * `-m`: you will be able to edit the message for the merge commit. * `--no-commit`: a merge will be performed, but a merge commit will not be created so that you can inspect the result of the merge before committing. * `--no-verify`: performs the merge while bypassing the pre-merge and commit-message hooks that normally run by default. * `--allow-unrelated-histories`: performs a merge, overriding the safety rule that refuses to merge histories without a common ancestor.
+
+Click Merge.
+
+If your working tree is clean (which means you have no uncommitted changes), and no conflicts occur between your feature branch and the target branch, Git will merge the two branches, and the merge commit will appear in the  Log tab of the   Git tool window  [ActivateVersionControlToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateVersionControlToolWindow")  :
+
+![merge commit](https://resources.jetbrains.com/help/img/idea/2026.3/merge_commit.png)
+
+If conflicts occur between your branch and the target branch, you will be prompted to resolve them (refer to [Resolve conflicts](https://www.jetbrains.com/help/idea/resolve-conflicts.html.md)). If there are unresolved conflicts left after a merge, the Merge Conflicts node will appear in the corresponding changelist in the  Commit tool window ([Commit shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateCommitToolWindow") )  with a link to resolve them.
+
+If you have local changes that will be overwritten by merge, IntelliJ IDEA will suggest performing Smart merge. If you select this option, IntelliJ IDEA will [stash](https://www.jetbrains.com/help/idea/shelving-and-unshelving-changes.html.md#stash) uncommitted changes, perform merge, and then unstash the changes.
+
+> **Note:**
+> You can cancel an unfinished merge operation by selecting the Abort action from the VCS widget.
+
+<a id="rebase-branch"></a>
+
+## Rebase branches (git-rebase)
+
+When you `rebase` a branch onto another branch, you apply the commits from the first branch on top of the HEAD commit in the second branch.
+
+Suppose you have created a feature branch to work on a specific task and make several commits to that branch (`F1`, `F2`, `F3`):
+
+```MERMAID
+gitGraph
+    commit id: "C1"
+    commit id: "C2"
+    commit id: "C3"
+    branch feature
+    checkout feature
+    commit id: "F1"
+    commit id: "F2"
+    commit id: "F3"
+```
+
+While you develop in your branch, your teammates continue to commit their work (`C4`, `C5`) to `main`:
+
+```MERMAID
+gitGraph
+    commit id: "C1"
+    commit id: "C2"
+    commit id: "C3"
+    branch feature
+    checkout feature
+    commit id: "F1"
+    commit id: "F2"
+    commit id: "F3"
+    checkout main
+    commit id: "C4"
+    commit id: "C5"
+```
+
+To integrate the changes made by your teammates (`C4`, `C5`) to your feature branch, you can [rebase](#rebase-branch-onto-another-branch) your branch onto `main`. By doing this, you will apply your commits on top of the current HEAD commit in `main`:
+
+```MERMAID
+gitGraph
+    commit id: "C1"
+    commit id: "C2"
+    commit id: "C3"
+    commit id: "C4"
+    commit id: "C5"
+    branch feature
+    checkout feature
+    commit id: "F1'"
+    commit id: "F2'"
+    commit id: "F3'"
+```
+
+The major benefit of rebasing is that you get a clean project history that is easy for others to read and understand. Your log does not contain unnecessary merge commits produced by the `merge` operation, and you get linear history that is easy to navigate and search through.
+
+When deciding to adopt this workflow, you should keep in mind, however, that `rebase` rewrites project history as it creates new commits for each commit in the original feature branch (`F1'` instead of `F1`), so they will have different hashes, which obstructs traceability.
+
+<a id="rebase-branch-onto-another-branch"></a>
+
+Procedure: Rebase a branch on top of another branch
+
+1. From the main menu select  `Git | Rebase`
+
+![Git rebase dialog](https://resources.jetbrains.com/help/img/idea/2026.3/git_rebase_dialog.png)
+
+2. From the list, select the target branch onto which you want to rebase the current branch:
+
+![Choose target branch in the Git rebase dialog](https://resources.jetbrains.com/help/img/idea/2026.3/git_rebase_choose_target_branch_no_interactive.png)
+
+3. To change the upstream baseline of your current branch or move only a specific sequence of commits onto a new target, click Modify options and choose --onto.
+
+In the new base field, enter the branch name or commit hash on which you want to rebase the current branch.
+
+In the old base field, enter the branch name or commit hash that marks the cutoff point. Git will grab all commits after this base on your current branch and put them onto the new base.
+
+![Specify commit hash with --onto](https://resources.jetbrains.com/help/img/idea/2026.3/git_rebase_specify_commit_no_interactive.png)
+
+> **Tip:**
+> To copy a commit hash, select it in the Log, right-click it and choose Copy Revision Number.
+
+4. If the branch you want to rebase is not currently checked out, click Modify options, click Select another branch to rebase, and choose a branch from the list that appears:
+
+![Choose the branch you want to rebase](https://resources.jetbrains.com/help/img/idea/2026.3/git_rebase_choose_source_branch_no_interactive.png)
+
+IntelliJ IDEA will check out this branch before starting the rebase operation.
+
+5. Depending on your particular case, choose other options from the Modify options list:
+
+* `--rebase-merges`: preserve the branching structure within the commits that are to be rebased. Note that any resolved merge conflicts or manual amendments in these merge commits will have to be resolved or reapplied manually.
+
+* `--keep-empty`: keep empty commits, which are commits that do not change anything from their parent.
+
+* `--root`: rebase all commits reachable in the branch.
+
+* `--update-refs`: automatically force-update any branches that point to commits that are being rebased.
+
+* `--autosquash`: automatically squash commits marked for fixup or squash.
+
+> **Tip:**
+> For more information on these options, refer to [git-rebase](https://git-scm.com/docs/git-rebase)
+
+6. Click Rebase.
+
+> **Note:**
+> You can cancel an unfinished rebase operation or resume an interrupted rebase by selecting the Abort or Continue actions respectively from the top of the VCS widget.
+
+If you do not need to specify options for the rebase, you can initiate a rebase without invoking the rebase dialog. In the Branches popup or in the [Branches pane](https://www.jetbrains.com/help/idea/log-tab.html.md#branches_pane_context_menu) of the [Git](https://www.jetbrains.com/help/idea/version-control-tool-window.html.md) tool window select a branch and choose one of the following actions:
+
+![Rebase options](https://resources.jetbrains.com/help/img/idea/2026.3/rebase_options.png)
+
+* Checkout and Rebase onto <current_branch_name> (for both remote and local branches) to check out the selected branch and rebase it on top of the branch that is currently checked out. If the remote branch doesn't exist locally, IntelliJ IDEA will silently create a tracked local branch, checkout into it and rebase.
+
+* Rebase <current_branch_name> onto <selected_branch_name> (for both remote and local branches) to rebase the branch that is currently checked out on top of the selected.
+
+* Pull into <current_branch_name> Using Rebase (for remote branches) to [fetch](https://www.jetbrains.com/help/idea/sync-with-a-remote-repository.html.md#fetch) changes from the selected branch and rebase the current branch on top of these changes.
+
+Watch this video to get a better view on how rebase operation can be performed:
+
+[Video](https://www.youtube.com/v/wiU3TL3jM8I)
+
+<a id="interactive-rebase"></a>
+
+### Edit Git history by performing interactive rebase
+
+With Git integration in IntelliJ IDEA, you can edit history for the sake of making it linear and meaningful by performing interactive rebase. This allows you to clean up the history of commits by altering individual commits, changing their order, squashing commits into one, skipping commits that contain extraneous changes, and so on before you integrate changes from your feature branch to another branch.
+
+<a id="interactive-rebase-current-branch"></a>
+
+Procedure: Edit the history of the current branch
+
+IntelliJ IDEA allows you to edit the commits history in the current branch before you apply the changes to a different branch.
+
+> **Note:**
+> If you want to use advanced rebase options such as `-autosquash`, `--root`, or `--update-refs`, refer to [Edit a branch history and integrate it into another branch](#interactive-rebase-onto-branch).
+
+1. Open the   Git tool window  [ActivateVersionControlToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateVersionControlToolWindow")  and switch to the Log tab.
+
+2. Filter the log so that it only displays commits from the current branch:
+
+![Filter log by branch](https://resources.jetbrains.com/help/img/idea/2026.3/VCS_log_branch_filter.png)
+
+3. Select the oldest commit in the series of commits that you want to edit, right-click it and choose Interactively Rebase from Here.
+
+The Interactive Rebase dialog will be displayed containing the list of all commits in the current branch that were made after the selected commit:
+
+![Interactive Rebase dialog](https://resources.jetbrains.com/help/img/idea/2026.3/VCS_interactive_rebase_dialog.png)
+
+If the Interactively Rebase from Here option is disabled, this may be due to one of the following reasons:
+
+* the selected commit has several parents
+
+* the selected commit is not in the current branch
+
+* the selected commit is pushed to a [protected branch](https://www.jetbrains.com/help/idea/edit-project-history.html.md#protected-branch)
+
+To identify the reason, hover over the action in the context menu and look for the message in the status bar:
+
+![Status bar message](https://resources.jetbrains.com/help/img/idea/2026.3/VCS_interactive_rebase_disabled.png)
+
+> **Tip:**
+> To view the reason, right-click in the lower-right corner of the navigation bar to open the context menu and make sure that the Status Text widget is enabled.
+
+4. You can perform the following changes to the branch history:
+
+* Change the order in which commits should be applied: use the ![up arrow](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.moveUp.svg) and ![down arrow](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.moveDown.svg) buttons to move commits up and down the list.
+
+* Pick a commit: this is the default state for all commits. If you need to undo an action you've already taken on a commit, click Pick ![Pick](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.vcs.revert.svg) so that this commit is applied as is.
+
+* Edit: click Stop to Edit ![the Pause button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.pause.svg) so that when you start the rebase, you stop at this commit to be able to edit it. When rebase is stopped at a commit, a notification pops up in the bottom-right corner of the IntelliJ IDEA window letting you continue or abort the rebase: ![the rebase status notification](https://resources.jetbrains.com/help/img/idea/2026.3/continue_rebase_notification.png) You can modify this commit using the context actions (such as Revert, Undo, Amend, and so on before continuing the rebase. If you do not perform any actions, this commit will be applied as is. If you've closed the notification, from the main menu choose Git | Continue rebase to resume it.
+
+* Reword the commit message: click Reword or double-click a commit and edit the text in the mini-editor that opens.
+
+* Combine two commits into one: select the commit you want to meld into the previous one and click Squash or the arrow next to the Squash button and then Fixup. If you click Squash, by default the messages from the two commits will be combined, so if you do not modify the resulting commit message, this action will be reflected in the branch history. If you click Fixup, the commit message of the fixup commit will be discarded, so this change will be invisible in the branch history. In both cases, you will be able to edit the commit message in the mini editor that opens when you apply one of these actions. > **Tip:** > Note that automatic processing of `fixup!` and `squash!` commits is affected by `rebase.autoSquash` [Git config setting](https://git-scm.com/docs/git-rebase#Documentation/git-rebase.txt---autosquash). > > > > If you want to use `--autosquash` for this particular rebase without changing Git config, refer to [Edit a branch history and integrate it into another branch](#interactive-rebase-onto-branch).
+
+* Ignore a commit: click Drop so that the changes from the selected commit are not applied.
+
+* Undo all changes: click Reset to discard all actions you've applied to the commits.
+
+As a result, the Rebasing Commits dialog shows a graph illustrating all actions you've applied to commits in your branch so that you can review them before starting the rebase:
+
+![Interactive Rebase graph](https://resources.jetbrains.com/help/img/idea/2026.3/VCS_interactive_rebase_graph.png)
+
+5. Click Start Rebasing.
+
+<a id="interactive-rebase-onto-branch"></a>
+
+Procedure: Edit a branch history and integrate it into another branch
+
+IntelliJ IDEA allows you to [rebase](#rebase-branch) a branch on top of another branch and edit the source branch history before you apply the changes.
+
+1. From the main menu select  `Git | Rebase`
+
+![Git rebase dialog](https://resources.jetbrains.com/help/img/idea/2026.3/git_rebase_dialog.png)
+
+2. Click Modify options and choose --interactive.
+
+3. From the list, select the target branch onto which you want to rebase the current branch:
+
+![Choose target branch in the Git rebase dialog](https://resources.jetbrains.com/help/img/idea/2026.3/git_rebase_choose_branch.png)
+
+4. To change the upstream baseline of your current branch or move only a specific sequence of commits onto a new target, click Modify options and choose --onto.
+
+In the new base field, enter the branch name or commit hash on which you want to rebase the current branch.
+
+In the old base field, enter the branch name or commit hash that marks the cutoff point. Git will grab all commits after this base on your current branch and put them onto the new base.
+
+![Specify commit hash with --onto](https://resources.jetbrains.com/help/img/idea/2026.3/git_rebase_specify_commit.png)
+
+> **Tip:**
+> To copy a commit hash, select it in the Log, right-click it and choose Copy Revision Number.
+
+5. If the branch you want to rebase is not currently checked out, click Modify options, click Select another branch to rebase, and choose a branch from the list that appears:
+
+![Choose the branch you want to rebase](https://resources.jetbrains.com/help/img/idea/2026.3/git_rebase_choose_source_branch.png)
+
+IntelliJ IDEA will check out this branch before starting the rebase operation.
+
+6. Depending on your particular case, choose other options from the Modify options list:
+
+* `--rebase-merges`: preserve the branching structure within the commits that are to be rebased. Note that any resolved merge conflicts or manual amendments in these merge commits will have to be resolved or reapplied manually.
+
+* `--keep-empty`: keep empty commits, which are commits that do not change anything from their parent.
+
+* `--root`: rebase all commits reachable in the branch.
+
+* `--update-refs`: automatically force-update any branches that point to commits that are being rebased.
+
+* `--autosquash`: automatically squash commits marked for fixup or squash.
+
+> **Tip:**
+> For more information on these options, refer to [git-rebase](https://git-scm.com/docs/git-rebase)
+
+7. Click Rebase.
+
+The Interactive Rebase dialog will be displayed containing the list of all commits in the current branch that were made after the selected commit.
+
+![Interactive Rebase dialog](https://resources.jetbrains.com/help/img/idea/2026.3/VCS_interactive_rebase_dialog.png)
+
+8. You can perform the following changes to the branch history:
+
+* Change the order in which commits should be applied: use the ![up arrow](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.moveUp.svg) and ![down arrow](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.moveDown.svg) buttons to move commits up and down the list.
+
+* Pick a commit: this is the default state for all commits. If you need to undo an action you've already taken on a commit, click Pick ![Pick](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.vcs.revert.svg) so that this commit is applied as is.
+
+* Edit: click Stop to Edit ![the Pause button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.pause.svg) so that when you start the rebase, you stop at this commit to be able to edit it. When rebase is stopped at a commit, a notification pops up in the bottom-right corner of the IntelliJ IDEA window letting you continue or abort the rebase: ![the rebase status notification](https://resources.jetbrains.com/help/img/idea/2026.3/continue_rebase_notification.png) You can modify this commit using the context actions (such as Revert, Undo, Amend, and so on before continuing the rebase. If you do not perform any actions, this commit will be applied as is. If you've closed the notification, from the main menu choose Git | Continue rebase to resume it.
+
+* Reword the commit message: click Reword or double-click a commit and edit the text in the mini-editor that opens.
+
+* Combine two commits into one: select the commit you want to meld into the previous one and click Squash or the arrow next to the Squash button and then Fixup. If you click Squash, by default the messages from the two commits will be combined, so if you do not modify the resulting commit message, this action will be reflected in the branch history. If you click Fixup, the commit message of the fixup commit will be discarded, so this change will be invisible in the branch history. In both cases, you will be able to edit the commit message in the mini editor that opens when you apply one of these actions. > **Tip:** > Note that automatic processing of `fixup!` and `squash!` commits is affected by `rebase.autoSquash` [Git config setting](https://git-scm.com/docs/git-rebase#Documentation/git-rebase.txt---autosquash). > > > > If you want to use `--autosquash` for this particular rebase without changing Git config, refer to [Edit a branch history and integrate it into another branch](#interactive-rebase-onto-branch).
+
+* Ignore a commit: click Drop so that the changes from the selected commit are not applied.
+
+* Undo all changes: click Reset to discard all actions you've applied to the commits.
+
+As a result, the Rebasing Commits dialog shows a graph illustrating all actions you've applied to commits in your branch so that you can review them before starting the rebase:
+
+![Interactive Rebase graph](https://resources.jetbrains.com/help/img/idea/2026.3/VCS_interactive_rebase_graph.png)
+
+9. Click Start Rebasing.
+
+Watch this video to learn more on how to use Git Interactive Rebase:
+
+[Video](https://www.youtube.com/v/bPX9VHjviEM)
+
+<a id="cherry-pick"></a>
+
+## Cherry-pick separate commits
+
+Sometimes you only need to apply a single commit to a different branch instead of rebasing or merging an entire branch. This may be useful, for example, if you are working in a feature branch and want to integrate a hotfix from `main` that was committed after the two branches have diverged. Or you may want to backport a fix to a previous release branch. You can do so by using the Cherry-pick action.
+
+The status bar displays the current state of a cherry-pick operation. You can manage the cherry-pick process using the following actions:
+
+* Abort: to cancel an ongoing cherry-pick, select Abort Cherry-Pick in the VCS widget or click ![Abort Cherry-Pick](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.vcs.abort.svg) in the status bar.
+
+* Continue: if an ongoing cherry-pick was paused (for example, to resolve conflicts), select Continue Cherry-Pick in the VCS widget or click ![Continue Cherry-Pick](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.vcs.dvcs.impl.shared.icons.new.resolveContinue.svg) in the status bar to finish the process.
+
+![Cherry pick operation status](https://resources.jetbrains.com/help/img/idea/2026.3/cherry_pick_status.png)
+
+Procedure: Apply a commit to another branch
+
+1. In the [Branches](https://www.jetbrains.com/help/idea/manage-branches.html.md) popup (main menu `Git | Branches`), select the target branch that you want to integrate the changes to and choose Checkout from the popup menu to switch to that branch.
+
+2. Open the   Git tool window  [ActivateVersionControlToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateVersionControlToolWindow")  and switch to the Log tab.
+
+3. Locate the commit containing the changes you want to cherry-pick.
+
+You can filter commits by branch, user or date. You can also click ![View options](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.show.svg) on the toolbar and select Highlight | Non-Picked Commits option to grey out the commits that have already been applied to the current branch. If you know the commit hash, or are looking for a tagged commit, you can also use the Go to Hash / Branch / Tag action (press [Find… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Find") in the  Log tab of the   Git tool window  [ActivateVersionControlToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateVersionControlToolWindow")  , or click ![Search](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.toolwindow.find.svg) on the toolbar).
+
+4. Select the required commit. Use the information in the Commit Details area to make sure these are the changes you want to transfer to another branch.
+
+5. Click Cherry-pick ![the Cherry-Pick button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.vcs.cherryPick.svg) on the toolbar.  IntelliJ IDEA will apply and commit changes to the target branch.
+
+6. If the cherry-pick failed with conflicts, the selected changes will appear in the Changes area that you can see in the  Commit tool window ([Commit shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateCommitToolWindow") ) . You can review these changes and commit them later if necessary.
+
+If you want IntelliJ IDEA to create changelists automatically in case of cherry-pick fail, switch on the corresponding setting in `Settings | Version Control | Changelists`.
+
+7. Push the changes to the target branch.
+
+The following video will help you see how cherry-pick works:
+
+[Video](https://www.youtube.com/v/SkcvWURJkWQ)
+
+<a id="apply-separate-changes"></a>
+
+## Apply separate changes
+
+Imagine you've made some changes to a file that you want to apply to a different branch, but these changes were committed together with other modified files. IntelliJ IDEA lets you apply separate changes to a changelist without committing them right away instead of cherry-picking an entire commit.
+
+Procedure:
+
+1. In the [Branches](https://www.jetbrains.com/help/idea/manage-branches.html.md) popup (main menu `Git | Branches`), select the target branch that you want to integrate the changes to and choose Checkout from the popup menu to switch to that branch.
+
+2. Open the   Git tool window  [ActivateVersionControlToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateVersionControlToolWindow")  and switch to the Log tab.
+
+3. Locate the commit that contains the changes that you want to apply.
+
+You can filter commits by branch, user or date. You can also click ![eye icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.general.inspectionsEye.svg) on the toolbar and select Highlight | Non-Picked Commits option to grey out the commits that have already been applied to the current branch. If you know the commit hash, or are looking for a tagged commit, you can also use the Go to Hash / Branch / Tag action (press [Find… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Find") in the  Log tab of the   Git tool window  [ActivateVersionControlToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateVersionControlToolWindow")  , or click ![Search](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.toolwindow.find.svg) on the toolbar).
+
+4. In the Commit details pane on the right, select the files containing the changes you want to apply to the target branch and select Cherry-Pick Selected Changes from the context menu.
+
+5. In the dialog that opens, select an existing changelist or enter the name for a new changelist and click OK.
+
+6. Commit the changes and then push them to the target branch.
+
+<a id="copy-files-to-branch"></a>
+
+## Apply separate files
+
+In addition to applying separate changes to a single file, you can copy an entire file's contents to a different branch. This may be useful, for example, if the file you want to apply doesn't exist in the target branch, or if changes to it were made within several commits.
+
+Procedure:
+
+1. [Switch](https://www.jetbrains.com/help/idea/manage-branches.html.md#switch-branches) to the branch to which the changes will be applied.
+
+2. In the [Branches](https://www.jetbrains.com/help/idea/manage-branches.html.md) popup (main menu `Git | Branches`) or in the  Branches pane of the Git tool window, select the branch that contains the file you want to apply and choose Show Diff with Working Tree from the context menu.
+
+The Changes tool window that opens shows a list of all files that are different in the selected branch compared with the branch that is currently checked out:
+
+![Show diff between selected branch and current working tree](https://resources.jetbrains.com/help/img/idea/2026.3/git_branches_diff.png)
+
+* Files that exist in the selected branch and are missing in the current branch are marked with gray.
+
+* Files that exist in the current branch but are missing in the selected branch are marked with green.
+
+* Files that contain differences between the selected and the current branch are marked with blue.
+
+You can click the Swap Branches link to change which branch is considered as a base against which you are comparing the other branch.
+
+3. Select the file that you want to apply to the current branch, and choose Get from Branch from the context menu or click ![Get from Branch](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.download.svg) on the toolbar.
+
+4. Commit and push the changes. IntelliJ IDEA will copy the entire contents of the file to the current branch.
+
+> **Note:**
+> You can also apply a file to another branch from the Project view: select the folder containing the file you want to copy, and choose Git | Compare with Branch | <branch_name> from the context menu, then click the Get icon ![Get](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.download.svg) on the toolbar.
+
+## See also
+
+### External Links
+
+[git-rebase official documentation](https://git-scm.com/docs/git-rebase)
+

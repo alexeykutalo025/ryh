@@ -1,0 +1,299 @@
+# Migrate from NetBeans to IntelliJ IDEA
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+Switching from NetBeans to IntelliJ IDEA requires understanding of the differences between the two IDEs. This section covers some IntelliJ IDEA-specific aspects.
+
+<a id="how-do-i-open-a-netbeans-project"></a>
+
+## Import a project to IntelliJ IDEA
+
+Procedure:
+
+1. Launch IntelliJ IDEA.
+
+On the IntelliJ IDEA Home screen, click  Open. If you already have a project open, go to `File | Open` in the main menu.
+
+2. In the dialog that opens, select the directory in which your sources, libraries, and other assets are located and click Open.
+
+If you are using Maven with NetBeans, and you want to import a Maven project into IntelliJ IDEA, select your project's `pom.xml`.
+
+3. In the Open Project dialog that opens, click New Window.
+
+IntelliJ IDEA will add the `.idea` directory to your project. This is used to store the IntelliJ IDEA [project settings](https://www.jetbrains.com/help/idea/configure-project-settings.html.md) such as VCS settings, [inspection profiles](https://www.jetbrains.com/help/idea/customizing-profiles.html.md), or [code styles](https://www.jetbrains.com/help/idea/configuring-code-style.html.md). The NetBeans `.nbproject` directory and the `build.xml` file  will remain untouched, and you'll be able to use IntelliJ IDEA along with NetBeans.
+
+If you used NetBeans with Ant, keep in mind that the [Ant](https://www.jetbrains.com/help/idea/ant.html.md) plugin is unbundled.
+
+IntelliJ IDEA is fully integrated with Maven and Gradle. If you use one of these build tools, refer to [Maven](https://www.jetbrains.com/help/idea/maven.html.md) and [Gradle](https://www.jetbrains.com/help/idea/gradle.html.md) for more information about working with them in IntelliJ IDEA.
+
+<a id="user_interface"></a>
+
+## User Interface
+
+<a id="what-s-the-difference-between-projects-and-modules"></a>
+
+### Terminology differences
+
+NetBeans and IntelliJ IDEA use different names for similar entities. The following table maps the most important NetBeans concepts to IntelliJ IDEA ones.
+
+|  NetBeans  |  IntelliJ IDEA  |
+| --- | --- |
+|  Project  |  Module  |
+|  Global library  |  Global library  |
+|  Project library  |  Module library  |
+|  Project dependency  |  Module dependency  |
+
+<a id="projects"></a>
+
+### Projects
+
+IntelliJ IDEA creates a project for an entire code base and a module for each of its individual components. NetBeans projects are more like IntelliJ IDEA modules.
+
+Unlike NetBeans, IntelliJ IDEA cannot open multiple projects in the same window. When you open a project, you have to choose whether to open it in a new window or to close the current project and open a new one instead. For more information, refer to [Open, move, and close projects](https://www.jetbrains.com/help/idea/open-close-and-move-projects.html.md).
+
+> **Tip:**
+> If you want to work on multiple NetBeans projects at the same time, you can [import them as modules](https://www.jetbrains.com/help/idea/creating-and-managing-modules.html.md#import-module-from-sources).
+
+<a id="project-groups"></a>
+
+### Project groups
+
+In NetBeans, a project group is a way to organize projects you are currently working on. Projects of the same group are opened in the same window; you can switch between projects groups without leaving the IDE.
+
+In IntelliJ IDEA, you open one project per window, so you don't have an equivalent for NetBeans project groups.  You can encounter this term when you [group your recent projects](https://www.jetbrains.com/help/idea/open-close-and-move-projects.html.md#group-projects)  on the IntelliJ IDEA Home screen, but these groups do not appear on the Project tool window.
+
+<a id="modules"></a>
+
+### Modules
+
+Both NetBeans and IntelliJ IDEA had already had their modules before the Java 9 modular system was introduced. In NetBeans, a module is a type of project within a NetBeans Platform application. In IntelliJ IDEA, a module is an essential part of any project: when you create a project, you'll have at least one module. In NetBeans, a module is identified by its `MANIFEST.MF` file, while each IntelliJ IDEA module has the `.iml` file, which keeps its configuration.
+
+NetBeans modules can belong to a module suite. It is another type of project, which facilitates the deployment of multiple interdependent modules on top of NetBeans. In IntelliJ IDEA, you can also [group modules](https://www.jetbrains.com/help/idea/creating-and-managing-modules.html.md#group-by-qualified-names), but, unlike in NetBeans, a module group is not a project, it's just a way to organize your modules and quickly build them within the same project.
+
+<a id="where-is-the-options-dialog"></a>
+
+### Options dialog
+
+The equivalent of the NetBeans Options dialog is the `File | Settings` (for Windows and Linux) or `IntelliJ IDEA | Preferences` (for macOS) dialog. You can open it by pressing [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings"). This dialog is used to control behavior and appearance of IntelliJ IDEA.
+
+![Settings | Appearance & Behavior | Appearance](https://resources.jetbrains.com/help/img/idea/2026.3/ij-settings-appearance.png)
+
+You can also use the Project Structure dialog ([Project Structure… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowProjectStructureSettings")) to manage JDKs, libraries, module dependencies, and so on, similarly to the Project Properties dialog in NetBeans.
+
+<a id="can-i-use-the-netbeans-key-bindings"></a>
+
+### Use NetBeans key bindings
+
+IntelliJ IDEA includes several predefined keymaps, including NetBeans.
+
+Procedure:
+
+1. In the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")), select Keymap.
+
+2. In the right-hand part of the dialog, under Keymap, select NetBeans.
+
+If you want to customize some of the shortcuts of the predefined keymaps, refer to [IntelliJ IDEA keyboard shortcuts](https://www.jetbrains.com/help/idea/mastering-keyboard-shortcuts.html.md).
+
+<a id="working-with-projects"></a>
+
+## Work with Projects
+
+Most of the options available in the Project Properties dialog in NetBeans are available in `File | Project Structure | Project Settings | Project` in IntelliJ IDEA.
+
+<a id="how-do-i-change-jdk"></a>
+
+### Set the project JDK
+
+Setting the JDK for a project consists of two steps:
+
+Procedure:
+
+1. Register a JDK in the IDE so that the IDE knows in which folder on your computer the necessary JDK version is installed.
+
+* In NetBeans, this setting is available in `Tools | Java Platforms`.
+
+* In IntelliJ IDEA, you do it in `File | Project Structure | Platform Settings | SDKs`.
+
+2. Select a JDK for a project:
+
+* In NetBeans, this setting is available in the `Project Properties | Libraries` dialog.
+
+* In IntelliJ IDEA, you do it in `File | Project Structure | Project Settings | Project`.
+
+For more information about working with JDKs in IntelliJ IDEA, refer to [SDKs](https://www.jetbrains.com/help/idea/sdk.html.md).
+
+<a id="how-do-i-add-a-library"></a>
+
+### Define libraries
+
+Just like in NetBeans, in IntelliJ IDEA you can use global libraries, which are available for all projects, and project libraries. You can define global libraries in `File | Project Structure | Platform Settings | Global Libraries` and project libraries in `File | Project Structure | Project Settings | Libraries`. For detailed instructions, refer to [Libraries](https://www.jetbrains.com/help/idea/library.html.md).
+
+<a id="how-do-i-configure-a-web-framework"></a>
+
+### Add support for a web framework
+
+Framework support is enabled at the module level.
+
+> **Note:**
+> This information is valid for projects that are built with the native IntelliJ IDEA builder. If you're using a build tool, such as [Maven](https://www.jetbrains.com/help/idea/maven-support.html.md) or [Gradle](https://www.jetbrains.com/help/idea/gradle.html.md), make all changes using the build file.
+
+Procedure:
+
+1. In the   Project tool window  ([ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow")) , select the necessary module.
+
+2. Press [Find Action… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoAction") and type `Add Framework Support`.
+
+Once the action is found, click it to open the Add Framework Support dialog.
+
+3. In the dialog that opens, select Web Application and select a version of the Servlet specification.
+
+4. If you want the deployment descriptor `web.xml` file to be created, select the `Create web.xml` checkbox.
+
+Click OK.
+
+![Adding support for a framework](https://resources.jetbrains.com/help/img/idea/2026.3/ij_add_framework_support.png)
+
+You can also enable support for a web framework while creating a new project. For more information, refer to [Web applications](https://www.jetbrains.com/help/idea/developing-web-applications.html.md).
+
+<a id="how-to-run-app"></a>
+
+### Run applications
+
+In IntelliJ IDEA, you can run your application right from the editor by clicking ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.execute.svg) near the declaration of a class with the `main()` method and selecting Run '<CLassName>.main()'  .
+
+![Running a Java application](https://resources.jetbrains.com/help/img/idea/2026.3/run_quick_1.png)
+
+Similarly to NetBeans, you can also run it from the Project tool window by right-clicking a class and selecting  Run '<FileName>.main()'  .
+
+Additionally, if you want to pass arguments or environment variables to your program or otherwise customize its startup, you can use [run/debug configurations](https://www.jetbrains.com/help/idea/run-debug-configuration.html.md). A run/debug configuration is a named set of startup properties. You can run the same application with different configurations if you want to change its startup logic or output. When you run your application from the editor or from the Project tool window without selecting a configuration, IntelliJ IDEA creates a temporary configuration with default values. You can then edit and save it as a permanent configuration.
+
+![Save a temporary run configuration](https://resources.jetbrains.com/help/img/idea/2026.3/save_temporary.png)
+
+With IntelliJ IDEA, you can also create run/debug configurations based on existing configuration templates, share your configurations with teammates via XML files, and much more. For more information about running applications and managing run/debug configurations, refer to [Run applications](https://www.jetbrains.com/help/idea/running-applications.html.md).
+
+<a id="how-do-i-start-with-vcs-integration"></a>
+
+### Use Version Control
+
+The most popular Version Control Systems including Git, Subversion, Mercurial, Perforce, and more are supported by IntelliJ IDEA. VCS integration for your project can be configured in on the [Version Control](https://www.jetbrains.com/help/idea/settings-version-control.html.md) page of the Settings /Preferences dialog. For more information, refer to [Version control](https://www.jetbrains.com/help/idea/version-control-integration.html.md).
+
+<a id="working-with-the-code-editor"></a>
+
+## Code editor
+
+For an overview of the IntelliJ IDEA editor, refer to [Editor basics](https://www.jetbrains.com/help/idea/using-code-editor.html.md).
+
+<a id="how-does-code-completion-work"></a>
+
+### Code completion
+
+In IntelliJ IDEA, the list of code completion suggestions appears automatically after you type one or two characters. To narrow down this list, use:
+
+* [Basic shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "CodeCompletion"). Reduces the list to keywords and the names of classes, methods, and fields available in the current context. Note that the list changes when you press [Basic shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "CodeCompletion") for the second or third time.
+
+* [Type-Matching shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "SmartTypeCompletion"). Shows only the types appropriate for the current context (smart type-matching code completion).
+
+With IntelliJ IDEA, you can customize many of the code completion settings. For more information, refer to [Code completion](https://www.jetbrains.com/help/idea/auto-completing-code.html.md).
+
+<a id="code-templates"></a>
+
+### Code templates
+
+In NetBeans, code templates are pieces of code associated with abbreviations. In IntelliJ IDEA they are known as [live templates](https://www.jetbrains.com/help/idea/using-live-templates.html.md). Some templates are different; for example, `private static final` is abbreviated as `psf` in NetBeans while it is `prsf` in IntelliJ IDEA.
+
+![Example of using Live Templates](https://resources.jetbrains.com/help/img/idea/2026.3/LiveTemplatesExample.animated.gif)
+
+The list of available templates can be found in `Settings | Editor | Live Templates`. There you can also add your own templates or modify any existing ones.
+
+<a id="code-analysis"></a>
+
+### Code analysis
+
+IntelliJ IDEA can analyze dependencies, data flows, and stack traces, find duplicates, and evaluate code quality. You can check available options in the `Code | Analyze Code` menu.
+
+Just like in NetBeans, you can use code inspections to detect anomalous code. In IntelliJ IDEA, inspections are highly customizable: you can disable them, suppress them for a specific piece of code, change their severity levels, and create custom inspections. For more information, refer to [Code inspections](https://www.jetbrains.com/help/idea/code-inspection.html.md).
+
+![Changing inspection severity by scope](https://resources.jetbrains.com/help/img/idea/2026.3/severity_by_scope.png)
+
+Similarly to hints in NetBeans, you can use [intention actions](https://www.jetbrains.com/help/idea/intention-actions.html.md) and [quick-fixes](https://www.jetbrains.com/help/idea/resolving-problems.html.md#apply-quick-fixes) to quickly alter or correct your code.
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/inspection-fix.mp4)
+
+<a id="action-items"></a>
+
+### Action Items
+
+In NetBeans, the Action Items tab displays TODO comments, code problems, and compiler errors. In IntelliJ IDEA, you can get similar information using the following tool windows:
+
+* TODO: view TODO comments. For more information, refer to [TODO tool window](https://www.jetbrains.com/help/idea/todo-tool-window.html.md).
+
+* Problems: view errors and warnings found by IntelliJ IDEA inspections. For more information, refer to [Code inspections](https://www.jetbrains.com/help/idea/code-inspection.html.md).
+
+<a id="enable-mark-occurrences"></a>
+
+### Syntax highlighting
+
+Just like in NetBeans, when you place the caret at a symbol, IntelliJ IDEA highlights all usages of this symbol in the current file. In IntelliJ IDEA, you can use the Highlight on Caret Movement option to enable and disable highlighting matched braces, current scope, and usages of the element at the caret. For more information, refer to [Disable automatic highlighting of usages](https://www.jetbrains.com/help/idea/find-highlight-usages.html.md#disable-highlighting-usages).
+
+If you want to keep highlighting occurrences of a code element while moving the caret away from it (Keep Marks option in NetBeans), in IntelliJ IDEA you can press [Highlight Usages in File shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "HighlightUsagesInFile").
+
+![Keep marks](https://resources.jetbrains.com/help/img/idea/2026.3/keep_marks.animated.gif)
+
+If you have many variables or a function with many parameters, you can use [semantic highlighting](https://www.jetbrains.com/help/idea/configuring-colors-and-fonts.html.md#semantic-highlighting) to assign a different color to each parameter and local variable. Additionally, you can configure visibility-based code highlighting for public, protected, and private Java members (methods, fields, classes) in `Settings | Editor | Color Scheme | Java | Visibility`.
+
+![Importing a project from existing sources](https://resources.jetbrains.com/help/img/idea/2026.3/ij_visibility_color_settings.png)
+
+<a id="save-changes"></a>
+
+### Save changes
+
+Unlike NetBeans where you have to manually save your changes, IntelliJ IDEA saves them automatically. Saving is triggered by various events, such as compiling, running, debugging, performing version control operations, closing a file or a project, or quitting the IDE. Additionally, you can configure IntelliJ IDEA to trigger auto-save when switching to another application or if the IDE is idle for a specified period. Learn more from [Save and revert changes](https://www.jetbrains.com/help/idea/saving-and-reverting-changes.html.md)
+
+<a id="enable-compile-on-save"></a>
+
+### Compile on save and deploy on save
+
+In NetBeans, you can enable compilation and deployment on save. In separate settings, you can configure other on-save actions such as reformat code or remove unused imports. In IntelliJ IDEA, all these actions are available in `Settings | Tools | Actions on Save`.
+
+![Settings: Actions on save](https://resources.jetbrains.com/help/img/idea/2026.3/actions-on-save.png)
+
+For more information, refer to [Trigger actions when saving changes](https://www.jetbrains.com/help/idea/saving-and-reverting-changes.html.md#actions-on-save) .
+
+<a id="using-plugins"></a>
+
+## Plugins
+
+Although you cannot use NetBeans plugins in IntelliJ IDEA, a lot of functionality implemented in these plugins is available in IntelliJ IDEA out of the box. Besides, there are a lot of plugins for IntelliJ IDEA, so you can always find a plugin with functionality similar to that of your favorite NetBeans plugin. You can install plugins from [JetBrains Marketplace](https://plugins.jetbrains.com/) or from the disk.
+
+<a id="open-plugin-settings"></a>
+
+Procedure: Open plugin settings
+
+* [Open settings](jetbrains://tool/settings?name=Plugins) or press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") in your IDE and then select `Plugins`.
+
+Here you can find several categories of plugins:
+
+* Installed: additional plugins that have been installed from JetBrains Marketplace, a custom plugin repository, or a local archive.
+
+* Bundled: plugins that are included with IntelliJ IDEA by default. You can enable or disable most of them, but you cannot uninstall them.
+
+* Suggested: plugins that IntelliJ IDEA [recommends](https://www.jetbrains.com/help/idea/managing-plugins.html.md#suggested-plugins) based on the technologies detected in the current project.
+
+* Marketplace: plugins that are available for installation from JetBrains Marketplace. These plugins appear as search results when you look for plugins.
+
+* Plugins that come from your [custom repository](https://www.jetbrains.com/help/idea/managing-plugins.html.md#repos) if you use one.
+
+![Plugins settings showing plugins list; AI Agent Extension details on the right](https://resources.jetbrains.com/help/img/idea/2026.3/plugins_settings.png)
+
+If a plugin depends on some other plugin, you can find a list of the dependencies in the Additional Info tab. If your project depends on certain plugins, add them to the list of required plugins.
+
+For more information, refer [Plugins](https://www.jetbrains.com/help/idea/managing-plugins.html.md).
+
+If you want to write a plugin for IntelliJ IDEA, have a look at:
+
+* [IntelliJ Platform SDK Developer Guide](https://plugins.jetbrains.com/docs/intellij/welcome.html).
+
+* Information for Plugin Developers on the [IntelliJ IDEA Plugins page](https://www.jetbrains.com/idea/plugins/index.html)
+
+* [Open API and Plugin Development](https://devnet.jetbrains.com/community/idea/open_api_and_plugin_development)
+

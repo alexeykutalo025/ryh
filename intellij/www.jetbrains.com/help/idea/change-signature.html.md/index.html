@@ -1,0 +1,238 @@
+# Change signature
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> Shortcut for the action: [Change Signature… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ChangeSignature")
+>
+>
+>
+> General refactoring settings: `Settings | Editor | General`
+>
+>
+>
+> Access from [UML Class diagram](https://www.jetbrains.com/help/idea/class-diagram.html.md) is available
+>
+>
+>
+> [In-place](#inplace_change_signature)  refactoring is available
+>
+>
+>
+> Shortcut: [Change Signature… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ChangeSignature")
+>
+>
+>
+> Refactoring settings: `Settings | Editor | General`
+>
+>
+>
+> Access from [UML Class diagram](https://www.jetbrains.com/help/idea/class-diagram.html.md) is available
+>
+>
+>
+> [In-place](#inplace_change_signature)  refactoring is available
+
+The Change Signature refactoring combines several modifications that can be applied to a method signature or a class signature.
+
+For a class, this refactoring can turn a class into a generic and manipulate its type parameters. It automatically corrects all calls, implementations and overriding of the class.
+
+For a method, this refactoring can change the method name, add, remove, reorder, and rename parameters and exceptions, and propagate new parameters and exceptions through the hierarchy of calls.
+
+<a id="inplace_change_signature"></a>
+
+Procedure: Change signature in place
+
+1. In the editor, start adding or editing the parameter of a class or a method. IntelliJ IDEA will display the Change Signature inlay hint in the editor.
+
+![In-place change signature refactoring](https://resources.jetbrains.com/help/img/idea/2026.3/inplace_change_signature_refactoring.png)
+
+2. Click the inlay hint or press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions").
+
+If you are editing a parameter, IntelliJ IDEA will offer to update the usages for you. Click Next  to apply suggestions.
+
+![Update usages for parameter](https://resources.jetbrains.com/help/img/idea/2026.3/edit_parameter.png)
+
+If you are adding a new parameter, IntelliJ IDEA will offer you to add a default value for it as well as update the usages. Click Update to apply default values.
+
+![Add default value for a parameter](https://resources.jetbrains.com/help/img/idea/2026.3/add_a_new_parameter.png)
+
+Procedure: Invoke the Change Signature dialog
+
+1. Select method or a class for which you want to change signature.
+
+2. From the context menu, select `Refactor | Change Signature` ([Change Signature… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ChangeSignature")).
+
+3. In the dialog that opens depending on what you're changing signature for, specify the appropriate options and click Refactor. If you want to see a preview of your potential changes, click Preview.
+
+<a id="change_class_signature_refactoring"></a>
+
+## Change Class Signature example
+
+Let's add type parameters `Param1, Param2` to a class `MyClass`.
+
+> **Note:**
+> For [Kotlin](https://kotlinlang.org/docs/reference/), this refactoring works the same as for Java. You can press [Convert Java to Kotlin shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ConvertJavaToKotlin") to convert your Java code to Kotlin.
+
+String and Integer are default values that were specified in the Change Class Signature dialog for `Param1` and `Param2` respectively.
+
+You can also add a bounded value for a parameter to put some restrictions on what gets passed to the type parameter. For example, add `Param3` with default value `List` and bounded value `Collection`
+
+![Change a class signature](https://resources.jetbrains.com/help/img/idea/2026.3/change_class_signature.png)
+
+| Before | After |
+| --- | --- |
+|     ```JAVA  public class MyClass {      public class MyOtherClass {         MyClass myClass;          void myMethod(MyClass myClass) {          }     } } ```    |     ```JAVA  public class MyClass<Param1, Param2, Param3 extends Collection> {      public class MyOtherClass {         MyClass<String, Integer> myClass;          void myMethod(MyClass<String, Integer, List> myClass) {         }      } } ```    |
+
+> **Tip:**
+> The refactoring may be useful for changing the parameter order in the class signature as well as in all its usages.
+
+<a id="change_method_signature_refactoring"></a>
+
+## Change Method Signature example
+
+You can add parameters to a method and specify different options in the Change Method Signature dialog to have different results.
+
+You can also add exceptions to a method, and they will be propagated in a call hierarchy.
+
+> **Note:**
+> The Change Method Signature refactoring is applicable to a constructor. In this case, however, the name and the return type cannot be changed.
+
+> **Note:**
+> If the method contract is specified by the `@Contract` annotation, the Change Method Signature refactoring also tries to convert such methods. Yet, in some cases the refactoring might fail, and you will need to adjust the contract manually.
+
+![Change a method signature](https://resources.jetbrains.com/help/img/idea/2026.3/change_method_signature.png)
+
+<a id="adding_parameters"></a>
+
+### Add parameters
+
+Let's add a parameter with a name `price`, type `double`, and a default value `0.0`.
+
+IntelliJ IDEA adds parameters to the method, updates method calls and specifies the default parameter value.
+
+| Before | After |
+| --- | --- |
+|     ```JAVA  public class MyClass {      public void myMethod(int value) {      }      public class MyOtherClass {         public void myMethodCall(MyClass myClass) {             double d = 0.5;              myClass.myMethod(1);         }     } } ```    |     ```JAVA public class MyClass {      public void myMethod(int i, double price) {      }      public class MyOtherClass {         public void myMethodCall(MyClass myClass) {             double d = 0.5;              myClass.myMethod(1, 0.0);         }     } }   ```    |
+
+<a id="use_variable"></a>
+
+### Use any variable
+
+Let's update all the method calls and look for a variable of the appropriate type near the method call and pass it to the method. To achieve that check the Use Any Var option.
+
+As a result, IntelliJ IDEA finds the variable d which has the same type as the new parameter and uses it in the method call.
+
+| Before | After |
+| --- | --- |
+|     ```JAVA public class MyClass {      public void myMethod(int value) {      }      public class MyOtherClass {         public void myMethodCall(MyClass myClass) {             double d = 0.5;             myClass.myMethod(1);         }     } } ```    |     ```JAVA public class MyClass {      public void myMethod(int i, double price) {      }      public class MyOtherClass {         public void myMethodCall(MyClass myClass) {             double d = 0.5;             myClass.myMethod(1, d);         }     } } ```    |
+
+<a id="overload_method"></a>
+
+### Overloading method
+
+Let's ask IntelliJ IDEA to keep the method calls unchanged but create a new overloading method which will call the method with the new signature. To achieve that use the Delegate via overloading method option.
+
+Note that the new overloading method has the old signature. However, it calls the method with the new signature. `0.0` was specified as the default parameter value when performing the refactoring.
+
+| Before | After |
+| --- | --- |
+|     ```JAVA public class MyClass {     public void myMethod(int value) {      }      public class MyOtherClass {         public void myMethodCall(MyClass myClass) {             double d = 0.5;             myClass.myMethod(1);         }     } } ```    |     ```JAVA public class MyClass {     public void myMethod(int i) {         myMethod(i, 0.0);     }      public void myMethod(int i, double price) {      }      public class MyOtherClass {         public void myMethodCall(MyClass myClass) {             double d = 0.5;             myClass.myMethod(1);         }     } } ```    |
+
+<a id="propagate_parameters"></a>
+
+### Propagate parameters
+
+Let's propagate ![Propagate parameters](https://resources.jetbrains.com/help/img/idea/2026.3/propagateParameters.png) `Alt+G` the new parameter to the method call through the calling method `myMethodCall()`.
+
+As a result, the new parameter `price` propagates to the method call through the calling method and changes the method call accordingly.
+
+| Before | After |
+| --- | --- |
+|     ```JAVA public class MyClass {     public void myMethod(int value) {      }      public class MyOtherClass {         public void myMethodCall(MyClass myClass) {             double d = 0.5;             myClass.myMethod(1);         }     } } ```    |     ```JAVA public class MyClass {     public void myMethod(int i, double price) {      }       public class MyOtherClass {         public void myMethodCall(MyClass myClass, double price) {             double d = 0.5;             myClass.myMethod(1, price);         }     } } ```    |
+
+### Propagate exceptions
+
+Let's add a method `read` that throws an exception `IOException` to a class `MyClass`.
+
+Then let's create a new class `ExtendsMyClass` that will extend `MyClass` and override the original `read` method.
+
+Now if we go back to `MyClass` and decide to add another exception, for example, `TimeOutException` through this refactoring, the method `read` will be updated the sub class as well.
+
+| Before | After |
+| --- | --- |
+|     ```JAVA                             public class MyClass {                                 public void read() throws IOException {                                 }                                  public void myMethod(int value) {                                  }                                  public class MyOtherClass {                                     public void myMethodCall(MyClass myClass) {                                         double d = 0.5;                                         myClass.myMethod(1);                                     }                                 }                             } //Let's create a new class "ExtendsMyClass".                              public class ExtendsMyClass extends MyClass {                                 @Override                                 public void read() throws IOException {                                     super.read();                                 }                             }  ```    |     ```JAVA                             public class MyClass {                                 public void read() throws IOException, TimeOutException {                                 }                                  public void myMethod(int value) {                                 }                                  public class MyOtherClass {                                     public void myMethodCall(MyClass myClass) {                                         double d = 0.5;                                         myClass.myMethod(1);                                     }                                 }                             }  //As you see, "TimeOutException" was added.                              public class ExtendsMyClass extends MyClass {                                 @Override                                 public void read() throws IOException, TimeOutException {                                     super.read();                                 }                             }  ```    |
+
+> **Tip:**
+> To see the Change Method Signature refactoring examples for languages other than Java, refer to the following topics:
+>
+>
+>
+> [Change Signature for PHP](https://www.jetbrains.com/help/phpstorm/change-signature.html)
+>
+>
+>
+> [Change
+> Signature for TypeScript](https://www.jetbrains.com/help/idea/specific-typescript-refactorings.html.md#typescript_change_signature_proc)
+>
+>
+>
+> [Change
+> Signature for JavaScript](https://www.jetbrains.com/help/idea/specific-javascript-refactorings.html.md#javascript_change_signature_code_example)
+
+<a id="add_parameters"></a>
+
+Procedure: Add parameters
+
+1. Click the `return` value that is highlighted in red color.
+
+2. Press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions") and select Create parameter '<parameter_name>'.
+
+3. In the Change Signature dialog, adjust parameter settings or accept suggested settings.
+
+4. Click Refactor.
+
+<a id="change_signature_dialog"></a>
+
+## Change signature dialog
+
+> **TL;DR**
+> Shortcut for the action: [Change Signature… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ChangeSignature")
+>
+>
+>
+> General refactoring settings: `Settings | Editor | General`
+>
+>
+>
+> Access from [UML Class diagram](https://www.jetbrains.com/help/idea/class-diagram.html.md) is available
+>
+>
+>
+> [In-place](#inplace_change_signature)  refactoring is available
+>
+>
+>
+> Shortcut: [Change Signature… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ChangeSignature")
+>
+>
+>
+> Refactoring settings: `Settings | Editor | General`
+>
+>
+>
+> Access from [UML Class diagram](https://www.jetbrains.com/help/idea/class-diagram.html.md) is available
+>
+>
+>
+> [In-place](#inplace_change_signature)  refactoring is available
+
+| Item | Description |
+| --- | --- |
+|  Name | Name of a function, method, or a method specification. |
+|  Parameters |    List of parameters in the signature. In the Parameters field, you can perform the following actions with parameters:        * Add ![The Add icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg): Adds a new parameter. You can specify properties of the new parameter in the corresponding table row (a name, type, and a default value).    * Remove ![The Remove icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.remove.svg): Removes a parameter.    * Up ![The Up icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.moveUp.svg) and Down ![The Down icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.moveDown.svg) icons: Reorders parameters.    |
+
+[Java specific](https://www.jetbrains.com/help/idea/change-class-signature-dialog.html.md) and [Scala specific](https://www.jetbrains.com/help/idea/change-signature-for-scala.html.md) dialogs are available.
+
+## See also
+

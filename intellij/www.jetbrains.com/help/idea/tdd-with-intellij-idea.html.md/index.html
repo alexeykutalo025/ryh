@@ -1,0 +1,297 @@
+# Tutorial: Test-driven development
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+Whether you like to write your tests before writing production code, or like to create the tests afterwards, IntelliJ IDEA makes it easy to create and run unit tests. In this tutorial we’re going to show how to use IntelliJ IDEA to write tests first ([Test Driven Development or TDD](http://martinfowler.com/bliki/TestDrivenDevelopment.html)). Learn more in the [Kotlin documentation](https://kotlinlang.org/docs/jvm-test-using-junit.html).
+
+<a id="create-new-project"></a>
+
+## Create a project
+
+<a id="new-project"></a>
+
+Procedure: Create a new project
+
+1. Open the New Project wizard:
+
+* If you are on the Home screen, select `![Plus sign](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.icons.expui.general.add.svg) New | ![Folder icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.icons.expui.nodes.folder.svg) Project…`.
+
+* If you have another project open, go to `File | New | Project`.
+
+2. On the left side of the wizard, select ![Java logo](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.icons.expui.fileTypes.java.svg) Java.
+
+3. Name the new project, for example: `MoodAnalyser` and change its location if necessary.
+
+4. Select Gradle as a build tool and Groovy as a DSL.
+
+5. From the JDK  list, select the [JDK](https://www.jetbrains.com/help/idea/sdk.html.md#jdk) that you want to use in your project.
+
+* If the JDK is installed on your computer, but not defined in the IDE, select ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.nodes.jdk.png) Add JDK from Disk… and specify the path to the JDK home directory.
+
+* If you don't have the necessary JDK on your computer, select ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.download.svg) Download JDK .
+
+6. Click Create.
+
+IntelliJ IDEA creates a project with pre-configured structure and essential libraries. JUnit 5 will be added as a dependency to the `build.gradle` file.
+
+<a id="create-package"></a>
+
+Procedure: Create a new package
+
+1. Right-click the `main | java` folder in the Project tool window and select `New | Package`.
+
+2. Name the new package `com.example.demo` and press [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEnter").
+
+<a id="write-test-body"></a>
+
+## Write the test body
+
+<a id="first-test"></a>
+
+Procedure: Create your first test
+
+Given that we’re writing our tests first without necessarily having the code we’re testing available to us yet, we’ll create our first test via the project panel and place it in a package.
+
+1. Right-click the test root folder ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.nodes.testRoot.svg) and select `New | Java Class`.
+
+In the popup that opens, name the new package and test class: `com.example.demo.MoodAnalyserTest`.
+
+![Test class created](https://resources.jetbrains.com/help/img/idea/2026.3/ij_tdd_create_test.png)
+
+2. Place the caret inside the curly braces in the class, press [Generate… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Generate").
+
+3. Select Test Method from the menu to create a test method from the default template.
+
+Name the method `testMoodAnalysis` , press [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEnter"), and the caret will end up in the method body.
+
+![Creating your first
+test](https://resources.jetbrains.com/help/img/idea/2026.3/generate-method.png)
+
+You can alter the [default test method template](https://www.jetbrains.com/help/idea/using-file-and-code-templates.html.md) - for example, if you wish to change the start of the method name from `test` to `should`.
+
+<a id="create-class-from-test"></a>
+
+Procedure: Create a new class from the test
+
+It may seem counter-intuitive to write test code for classes and methods that don’t exist, but IntelliJ IDEA makes this straightforward while keeping the compiler happy. IntelliJ IDEA can create classes and methods for you if they don’t already exist.
+
+1. Type `new MoodAnalyser`, press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions"), and select Create class 'MoodAnalyser'.
+
+![Creating a new class from the test](https://resources.jetbrains.com/help/img/idea/2026.3/tdd-create-class.png)
+
+2. In the dialog that opens, select the `com.example.demo` package in the `main | java` folder and click OK.
+
+![Selecting a destination package](https://resources.jetbrains.com/help/img/idea/2026.3/tdd-class-in-target-package.png)
+
+<a id="create-variables"></a>
+
+Procedure: Create variables
+
+As always, you can use IntelliJ IDEA’s [refactoring tools](https://www.jetbrains.com/help/idea/refactoring-source-code.html.md) to create variables to store results in, and IntelliJ IDEA will import the most appropriate classes for you if the correct libraries are on the classpath.
+
+1. Switch back to the test class, place your cursor after `new MoodAnalyser`, type `()` and press [Introduce Variable… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "IntroduceVariable") to invoke the [Extract/Introduce Variable](https://www.jetbrains.com/help/idea/extract-variable.html.md) refactoring.
+
+2. Name the new variable `moodAnalyser`.
+
+![Tdd extract variable](https://resources.jetbrains.com/help/img/idea/2026.3/tdd-extract-variable.png)
+
+> **Tip:**
+> Place the caret at the test class or at the test subject in the source code and press [Go to Test shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoTest") to quickly navigate between them. Alternatively, use the [Split Screen mode](https://www.jetbrains.com/help/idea/using-code-editor.html.md#split_screen) to see both files at the same time.
+
+<a id="complete-test-body"></a>
+
+Procedure: Complete the test body
+
+Continue writing the test body, including names of methods that you need that don’t exist.
+
+1. In the test class, type the following statement:
+
+```JAVA
+moodAnalyser.analyseMood("This is a sad message");
+```
+
+`analyseMood` will be marked as an unresolved reference.
+
+2. Place the caret at `analyseMood`, press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions"), and click Create method 'analyseMood' in 'MoodAnalyser'.
+
+![Ij tdd create method](https://resources.jetbrains.com/help/img/idea/2026.3/ij-tdd-create-method.png)
+
+3. Make sure the `MoodAnalyser` class looks as follows:
+
+```JAVA
+public class MoodAnalyser {
+    public String analyseMood(String message) {
+        return null;
+    }
+}
+```
+
+![Write test body](https://resources.jetbrains.com/help/img/idea/2026.3/tdd-write-test-body.png)
+
+4. In the test class, place the caret at `analyseMood`, press [Introduce Variable… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "IntroduceVariable"), and type `mood`.
+
+![Introducing variable 'mood'](https://resources.jetbrains.com/help/img/idea/2026.3/tdd-introduce-variable-mood.png)
+
+<a id="add-assertion"></a>
+
+Procedure: Add an assertion statement
+
+1. Open the `build.gradle` file, add the following dependency and click ![Sync Gradle Changes](https://resources.jetbrains.com/help/img/idea/2026.3/gradle.icons.expui.gradleLoadChanges.svg) to import the changes:
+
+```GENERIC
+dependencies {
+    testImplementation(
+            'org.hamcrest:hamcrest-library:2.2'
+    )
+}
+```
+
+2. In `MoodAnalyserTest`, add the following statement:
+
+```JAVA
+assertThat(mood, CoreMatchers.is("SAD"));
+```
+
+Import the missing methods and classes by pressing [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions").
+
+<a id="code"></a>
+
+### Code
+
+At this point, your test and production classes should look as follows:
+
+MoodAnalyser:
+
+```JAVA
+package com.example.demo;
+
+public class MoodAnalyser {
+    public String analyseMood(String message) {
+        return null;
+    }
+}
+```
+
+MoodAnalyserTest:
+
+```JAVA
+package com.example.demo;
+
+import org.hamcrest.CoreMatchers;
+import org.junit.jupiter.api.Test;
+import static org.hamcrest.MatcherAssert.assertThat;
+
+
+public class MoodAnalyserTest {
+    @Test
+    void testMoodAnalysis() {
+        MoodAnalyser moodAnalyser = new MoodAnalyser();
+        String mood = moodAnalyser.analyseMood("This is a sad message");
+        assertThat(mood, CoreMatchers.is("SAD"));
+    }
+}
+```
+
+<a id="running-tests"></a>
+
+## Run the tests
+
+When following a TDD approach, typically you go through a cycle of [Red-Green-Refactor](http://martinfowler.com/articles/workflowsOfRefactoring/#tdd). You’ll run a test, see it fail (go red), implement the simplest code to make the test pass (go green), and then refactor the code so your test stays green and your code is sufficiently clean.
+
+The first step in this cycle is to run the test and see it fail.
+
+Given that we’ve used IntelliJ IDEA features to create the simplest empty implementation of the method we’re testing, we do not expect our test to pass.
+
+Procedure:
+
+* From inside the test, press [Run context configuration shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "RunClass") to run this individual test.
+
+The results will be shown in the [Run tool window](https://www.jetbrains.com/help/idea/viewing-and-exploring-test-results.html.md). The test name will have an icon next to it — either red for an exception or yellow for an assertion that fails. For either type of failure, a message stating what went wrong is also shown.
+
+![Running the test](https://resources.jetbrains.com/help/img/idea/2026.3/ij_tdd_run_failing_tests.png)
+
+<a id="implementing-code"></a>
+
+## Implement the code
+
+The next step is to make the tests pass, which means implementing the simplest thing that works. Often with TDD, the simplest thing that works might be hard-coding your expected value. We will see later how iterating over this process will lead to more realistic production code.
+
+<a id="fix-test"></a>
+
+Procedure: Fix the test
+
+1. In `MoodAnalyser`, replace `null` with the `SAD` return value: `return "SAD";`.
+
+2. Re-run the test, using [Run shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Run") to re-run the last test.
+
+See the test pass - the icon next to the test method should go green.
+
+![Rerunning tests](https://resources.jetbrains.com/help/img/idea/2026.3/rerun-test.png)
+
+<a id="iterate"></a>
+
+## Iterate
+
+Developing code is an iterative process. When following a TDD-style approach, this is even more true. In order to drive out more complex behaviour, we add tests for other cases.
+
+<a id="add-second-test-case"></a>
+
+Procedure: Add the second test case
+
+1. In your test class, use [Generate… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Generate") again to create a new test method. Name it `HappyMoods`.
+
+2. Add the following code to your class.
+
+```JAVA
+@Test
+void HappyMoods() {
+    MoodAnalyser moodAnalyser = new MoodAnalyser();
+    String mood = moodAnalyser.analyseMood("This is a happy message");
+    assertThat(mood, CoreMatchers.is("HAPPY"));
+}
+```
+
+![Adding a second test](https://resources.jetbrains.com/help/img/idea/2026.3/tdd-second-test-method.png)
+
+3. Run this second test case by pressing [Rerun Tests shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "RerunTests"), you will see that it fails.
+
+![Adding a second test](https://resources.jetbrains.com/help/img/idea/2026.3/tdd-run-tests-happy.png)
+
+<a id="fix-second-test"></a>
+
+Procedure: Fix the second test
+
+1. Change the code in the method being tested to make this test pass:
+
+```JAVA
+package com.example.demo;
+
+public class MoodAnalyser {
+    public String analyseMood(String message) {
+        if (message.contains(("sad"))) {
+            return "SAD";
+        } else {
+            return "HAPPY";
+        }
+    }
+}
+```
+
+2. Re-run both the tests by pressing [Run context configuration shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "RunClass") inside the test class, not inside a single method, and see that both tests now pass.
+
+![The second test passes](https://resources.jetbrains.com/help/img/idea/2026.3/test-successful.png)
+
+<a id="summary"></a>
+
+## Summary
+
+Writing your first test in a test-first style takes a small amount of setup – creating the test class, creating the test methods, and then creating empty implementations of the code that will eventually become production code. IntelliJ IDEA automates a lot of this initial setup.
+
+As you iterate through the process, creating tests and then making the changes required to get those tests to pass, you build up a comprehensive suite of tests for your required functionality, and the simplest solution that will meet these requirements.
+
+## See also
+
+### External Links
+
+[Statistics and Studies: The Benefits Of Test Driven Development](https://theqalead.com/general/statistics-studies-benefits-test-driven-development/)
+

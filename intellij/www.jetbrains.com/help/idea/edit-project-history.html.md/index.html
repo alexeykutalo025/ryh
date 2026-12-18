@@ -1,0 +1,125 @@
+# Edit Git project history
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+Git allows you to edit your project history. This is useful when you're working on a feature branch and want to clean it up and make it look the way you want before you [share](https://www.jetbrains.com/help/idea/apply-changes-from-one-branch-to-another.html.md) it with others. For example, you can edit commit messages, squash together smaller commits related to the same functionality, or split a commit that contains unrelated changes into separate commits, add changes to a previous commit, and so on.
+
+> **Warning:**
+> Avoid modifying the history for a remote branch with multiple contributors unless absolutely necessary, for example, if you accidentally pushed some sensitive data.
+>
+>
+>
+> Pushing modifications that rewrite a branch history to the remote repository will be rejected to prevent data loss, so you will have to use [force push](https://www.jetbrains.com/help/idea/commit-and-push-changes.html.md#force-push).
+>
+>
+>
+> You cannot modify the history for protected branches where `git push --force` is not allowed (configure protected branches in  the Version Control | Git settings page [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") . Note that if a branch is marked as protected on GitHub, IntelliJ IDEA will automatically mark it as protected when you check it out.
+>
+>
+>
+> Also, you cannot perform actions that modify a branch history for commits that are not contained in the branch currently checked out.
+
+<a id="reword-commit"></a>
+
+## Edit a commit message
+
+If the only thing you need to change is a commit message, you can edit it before you push this commit.
+
+Procedure:
+
+1. Right-click the commit whose message you want to edit in the  Log tab of the   Git tool window  [ActivateVersionControlToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateVersionControlToolWindow")   and select Edit Commit Message from the context menu, or press [Edit Commit Message… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Git.Reword.Commit").
+
+2. In the dialog that opens, enter a new commit message and click OK.
+
+> **Note:**
+> You can also modify the commit message right after committing by clicking Edit Commit Message in the notification about the successful commit.
+
+<a id="amend-commit"></a>
+
+## Amend local commits
+
+Sometimes you may commit too early and forget to add some files, or notice an error in one of your unpushed commits that you want to fix without creating a separate commit.
+
+You can do this by using the Amend commit option that appends staged changes to the chosen local commit. As a result, you end up with a single commit instead of two different ones.
+
+Procedure:
+
+1. In the Commit tool window [Commit shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateCommitToolWindow"), select the modified files containing the changes you want to add to one of your local commits.
+
+2. Select the Amend option and click ![the Down icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.chevronDownLarge.svg) to choose the local commit you want to modify.
+
+3. Click Amend Commit.
+
+<a id="amend-any-commit"></a>
+
+## Amend any earlier commit
+
+> **Tip:**
+> For amending local commits, refer to [Amend local commits](#amend-commit).
+
+If you need to add changes to any earlier commit that has already been pushed, you can do this by using the `fixup` or the `squash` action. Both commands append staged changes to the selected commit, but handle commit messages differently:
+
+* `squash` adds the new commit message to the original commit
+
+* `fixup` discards the new commit message, leaving only the message from the original commit
+
+> **Note:**
+> Both commands require a [rebase](https://www.jetbrains.com/help/idea/apply-changes-from-one-branch-to-another.html.md#rebase-branch) because they change the commit hashes.
+
+Procedure:
+
+1. In the Commit tool window [Commit shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateCommitToolWindow"), select the modified files containing the changes you want to append to an earlier commit.
+
+2. In the  Log tab of the   Git tool window  [ActivateVersionControlToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateVersionControlToolWindow")  , right-click the commit that you want to modify with your local changes and select Fixup or Squash Into from the context menu.
+
+> **Tip:**
+> You can also `fixup` or `squash` your changes when [reviewing file history](https://www.jetbrains.com/help/idea/investigate-changes.html.md#file-history) in the History tab of the   Version Control tool window  [ActivateVersionControlToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateVersionControlToolWindow") .
+
+3. Modify the commit message if you've chosen to squash changes.
+
+4. Click the arrow on the Commit button and choose Commit and Rebase.
+
+<a id="squash-commits"></a>
+
+## Squash commits
+
+If you need to meld any two commits related to the same functionality, you can squash them into one for the sake of cleaner branch history.
+
+Procedure:
+
+1. In the  Log tab of the   Git tool window  [ActivateVersionControlToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateVersionControlToolWindow")   select the commits that you want to combine into one and choose Squash Commits from the context menu.
+
+2. In the dialog that opens, edit the commit message (by default, it contains the messages from both commits) and click OK.
+
+3. Push [Push… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Vcs.Push") the changes to the remote branch.
+
+<a id="drop-commit"></a>
+
+## Drop a commit
+
+You can discard a pushed commit in the current branch without [creating an additional commit that reverts
+the changes](https://www.jetbrains.com/help/idea/undo-changes.html.md#revert-commit).
+
+Procedure:
+
+* Select a commit you want to discard in the Log view and choose Drop Commit from the context menu.
+
+<a id="extract-selected-changes"></a>
+
+## Extract selected changes
+
+If you want to split the already committed changes into several commits, you can extract the changes in selected files into a separate commit.
+
+Procedure:
+
+1. In the  Log tab of the   Git tool window  [ActivateVersionControlToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateVersionControlToolWindow")  , select the local branch and then the commit you want to split.
+
+2. In the Changed Files pane on the right, select the files with the changes you want to extract, right-click them, and select Extract Selected Changes to Separate Commit.
+
+3. In the dialog that opens, enter the new commit message if necessary.
+
+As a result, there will be two commits with new hashes.
+
+> **Tip:**
+> If the commit that you want to split was already pushed, it is still possible to split it. However, you will have to either [use force push](https://www.jetbrains.com/help/idea/commit-and-push-changes.html.md#force-push) (cannot be performed in protected branches) or [update your project](https://www.jetbrains.com/help/idea/sync-with-a-remote-repository.html.md#update-git-branch) first to sync the local branch with the remote tracked branch and then push the merge commit.
+

@@ -1,0 +1,133 @@
+# Agentic debugging
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+IntelliJ IDEA exposes its debugger to external AI agents through the integrated MCP server. With the debugger tools connected, an agent such as Claude, Codex, or Junie can drive an IntelliJ IDEA debug session on its own: start and stop it, manage breakpoints, step through code, inspect threads and variables, and evaluate expressions.
+
+Instead of stepping through the code yourself, you describe the problem in natural language and let the agent collect the runtime evidence. This helps when you need facts that the source code and logs do not reveal reliably, such as runtime values, branch decisions, call order, thread context, or whether the program ever runs a specific line.
+
+> **Note:**
+> The [debugger tools](https://www.jetbrains.com/help/idea/mcp-server.html.md#debugger-toolset) are available in IntelliJ IDEA 2026.1.3 and later. [Router mode](#router-mode) is available in IntelliJ IDEA 2026.2 and later.
+
+Procedure: Enable the Debugger MCP Toolset plugin
+
+This functionality relies on the  Debugger MCP Toolset plugin, which  is bundled and enabled in IntelliJ IDEA   by default. If the relevant features are not available, make sure that you did not disable the plugin.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Plugins`.
+
+2. Find the Debugger MCP Toolset plugin and click Enable.
+
+<a id="exposure-modes"></a>
+
+## How the debugger reaches agents
+
+IntelliJ IDEA provides the debugger functions to agents in two ways:
+
+Shared MCP server
+: The debugger tools are served over the MCP server together with the analysis, formatting, and other IDE tools. Their descriptions are part of the agent context at all times, even when you do not debug. The debugger tools are prefixed with `xdebug_` and `jvm_debug_`. This option is available in IntelliJ IDEA 2026.1.3 and later.
+
+Router mode
+: The MCP server exposes one universal tool, `execute_tool`, together with the `ij-debugger`  skill. All tools marked as router-only, including the debugger tools, are hidden from the agent and stay reachable only through `execute_tool`. The commands, parameters, and debugging scenarios live in the skill, and the agent loads them only when it needs the debugger. Because the debugger descriptions stay out of the agent context until then, router mode lowers token consumption.   This option is available in IntelliJ IDEA 2026.2 and later.
+
+<a id="connect-agent"></a>
+
+## Connect an agent to the debugger
+
+The debugger tools are served over the IntelliJ IDEA MCP server, so a client gains access to them as soon as the server is enabled.
+
+<a id="enable-server"></a>
+
+Procedure:
+
+1. Enable the MCP server and set up your client as described in [MCP Server](https://www.jetbrains.com/help/idea/mcp-server.html.md).
+
+2. Restart the client so that it picks up the IntelliJ IDEA tools, including the debugger tools prefixed with `xdebug_` and `jvm_debug_`.
+
+You can review the exposed tools and turn individual tools on or off in the [MCP Server](https://www.jetbrains.com/help/idea/mcp-server.html.md) settings.
+
+<a id="router-mode"></a>
+
+## Turn on router mode
+
+In router mode, IntelliJ IDEA keeps the  descriptions of router-only tools, including the debugger tools, out of the agent context until the agent needs them. The MCP server exposes one universal tool, `execute_tool`, and the agent loads the `ij-debugger` skill on demand. Router mode suits longer sessions, where the always-on tool descriptions take up context that the agent could spend on the task.
+
+<a id="enable-router-mode"></a>
+
+Procedure:
+
+1. In the main menu, go to `Settings | AI | MCP Server | Exposed Tools`.
+
+2. Select the Enable router-only mode checkbox. The debugger tools stay reachable through `execute_tool`, and the `ij-debugger` skill tells the agent when to use them. To turn router mode off, clear the checkbox.
+
+Router mode applies to the tools that have the Router-only option selected. By default, it is selected for the debugger tools.
+
+![Exposed Tools settings for MCP Server showing debugger tools with Enabled and Router-only checkboxes selected in IntelliJ IDEA.](https://resources.jetbrains.com/help/img/idea/2026.3/cl_agentic_debugging_tools.png)
+
+<a id="install-skill"></a>
+
+## Install the debugger skill
+
+To improve how external clients use the IDE's debugger tools, you can install a specific skill for them. This skill comes bundled with the IDE and guides an external client on when to apply the debugger tools.
+
+> **Note:**
+> The corresponding debugger skill is available if the [AI Assistant](https://www.jetbrains.com/help/idea/ai-assistant-in-jetbrains-ides.html.md) plugin is installed and enabled.
+
+To install the skill for an external client:
+
+Procedure:
+
+1. Go to `Settings | AI | Skills`.
+
+2. Navigate to the Bundled skills section and locate the `ij-debugger`    skill. It is enabled by default, but is available only to the agents inside the IDE.
+
+![The ij-debugger skill](https://resources.jetbrains.com/help/img/idea/2026.3/ai_bundled_skills_debugger.png)
+
+3. To use the skill in Claude Code or Codex outside the IDE, you need to install it for those clients explicitly. To do this, click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.chevronDownLarge.svg) and select Claude Agent (Global) or Codex (Global), depending on which client you want to use.
+
+![Install the ij-debugger skill for an external client](https://resources.jetbrains.com/help/img/idea/2026.3/ai_installing_debugger_skill.png)
+
+Depending on the target you select, the skill is installed into the following folders:
+
+* Claude Code: Windows: `%USERPROFILE%\.claude\skills\ij-debugger\` macOS: `~/.claude/skills/ij-debugger/` Linux: `~/.claude/skills/ij-debugger/`
+
+* Codex: Windows: `%USERPROFILE%\.codex\skills\ij-debugger\` macOS: `~/.codex/skills/ij-debugger/` Linux: `~/.codex/skills/ij-debugger/`
+
+To invoke the skill in the external client, use `/ij-debugger`, or let it activate automatically when relevant.
+
+<a id="debug-with-agent"></a>
+
+## Debug your code with an agent
+
+Through the debugger tools, the agent can:
+
+* Set, mute, and remove [logpoints](https://www.jetbrains.com/help/idea/logpoints.html.md) and [breakpoints](https://www.jetbrains.com/help/idea/using-breakpoints.html.md), set method and exception breakpoints, and run to a specific line.
+
+* Start a debug session for a run configuration or a source location, reuse a running session, or attach the debugger to a running local process.
+
+* Step through the code, and pause, resume, or stop the session.
+
+* Inspect threads, call stacks, and variables, capture thread dumps, evaluate expressions, and change variable values.
+
+* Read the output of the debugged process.
+
+The agent keeps track of the breakpoints that it sets and the ones that you set manually. When it finishes, it removes only its own breakpoints.
+
+To start, open your project and describe the problem to the agent. The agent applies the `ij-debugger` skill on its own when a task needs runtime evidence. To invoke the skill explicitly, start the prompt with `/ij-debugger` in Claude Code or with `$ij-debugger` in Codex.
+
+![The Claude Code prompt that starts with /ij-debugger to invoke the debugger skill for a runtime investigation in IntelliJ IDEA](https://resources.jetbrains.com/help/img/idea/2026.3/logpoints-skill.png)
+
+For example:
+
+```TEXT
+Adding a pet whose name only differs in case from one an owner
+already has is not rejected as a duplicate. Start a debug session,
+set a breakpoint in Owner.getPet(), and find out why the duplicate
+check misses it.
+```
+
+The agent sets the breakpoints it needs, starts the debug session, and waits for the program to pause. When execution stops, it reads the call stack, the local variables, and the expressions it needs to test its hypothesis, and then reports what it finds.
+
+![IntelliJ IDEA paused at a breakpoint in getPet(), with the Debug tool window showing the call stack and the mismatched name and compName variable values](https://resources.jetbrains.com/help/img/idea/2026.3/ij_agentic_debugging.png)
+
+The agent controls the standard IntelliJ IDEA debugger, so you can follow the session in the Debug tool window and take over at any point.
+

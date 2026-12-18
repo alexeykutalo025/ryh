@@ -1,0 +1,696 @@
+# Flyway
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> Required plugin: [Flyway](https://plugins.jetbrains.com/plugin/23740-flyway) (bundled)
+
+[Flyway](https://documentation.red-gate.com/fd/getting-started-with-flyway-184127223.html) is a database migration tool that lets you version, track, and apply database changes. IntelliJ IDEA provides the following support for Flyway:
+
+* Actions for generating [migrations](#flyway-migrations) and [callbacks](#flyway-callbacks)
+
+* [Quick navigation](#migrations-quick-navigation) between SQL migrations and entity classes
+
+* [Run configuration](#flyway-run-configuration) for executing SQL migrations and callbacks against the database
+
+* [Customization](#flyway-settings) of naming patterns for migration files
+
+Prior to IntelliJ IDEA version 2024.1, some Flyway features were only available with the [JPA Buddy plugin](https://www.jetbrains.com/help/idea/jpa-buddy.html.md). The following video demonstrates these features, which are now available with the Flyway plugin.
+
+[Video](https://www.youtube.com/v/9wEJ29QIDyM)
+
+<a id="add-to-existing-project"></a>
+
+Procedure: Add Flyway to an existing project
+
+> **Tip:**
+> If you want to use Flyway features in IntelliJ IDEA without adding a dependency to your build file, you can enable this in the [Reference: Flyway plugin settings](#flyway-settings).
+
+1. Open the build file in the editor (`pom.xml` or `build.gradle` depending on the [build tool](https://www.jetbrains.com/help/idea/build-tools.html.md) used in your project).
+
+2. Add the Flyway library, and make sure its version matches the rest of your project:
+
+Maven:
+
+```XML
+<dependency>
+    <groupId>org.flywaydb</groupId>
+    <artifactId>flyway-core</artifactId>
+    <version>13.1.0</version>
+</dependency>
+```
+
+Gradle (Groovy):
+
+```GROOVY
+implementation 'org.flywaydb:flyway-core:13.1.0'
+```
+
+Gradle (Kotlin):
+
+```KOTLIN
+implementation("org.flywaydb:flyway-core:13.1.0")
+```
+
+3. (Optional) If you want to run Flyway commands using Maven or Gradle, add the dedicated plugin:
+
+Maven:
+
+```XML
+<plugin>
+    <groupId>org.flywaydb</groupId>
+    <artifactId>flyway-maven-plugin</artifactId>
+    <version>13.1.0</version>
+
+    <configuration>
+        <url>${YOUR_DATABASE_URL}</url>
+        <user>${YOUR_DATABASE_USERNAME}</user>
+        <password>${YOUR_DATABASE_PASSWORD}</password>
+    </configuration>
+</plugin>
+```
+
+For more information about configuring the plugin, refer to the [official Flyway documentation](https://documentation.red-gate.com/fd/maven-goal-277579365.html).
+
+Gradle (Groovy):
+
+```GROOVY
+
+plugins {
+    id 'org.flywaydb.flyway' version '13.1.0'
+}
+
+flyway {
+    url = '<YOUR DATABASE URL>'
+    user = '<YOUR DATABASE USERNAME>'
+    password = '<YOUR DATABASE PASSWORD>'
+}
+ 
+```
+
+For more information about configuring the plugin, refer to the [official Flyway documentation](https://documentation.red-gate.com/fd/gradle-task-277579364.html).
+
+Gradle (Kotlin):
+
+```KOTLIN
+
+plugins {
+    id ("org.flywaydb.flyway") version "13.1.0"
+}
+
+flyway {
+    url = "<YOUR DATABASE URL>"
+    user = "<YOUR DATABASE USERNAME>"
+    password = "<YOUR DATABASE PASSWORD>"
+}
+
+```
+
+For more information about configuring the plugin, refer to the [official Flyway documentation](https://documentation.red-gate.com/fd/gradle-task-277579364.html).
+
+4. Press `Ctrl+Shift+O` to import the changes.
+
+For more information about working with build tools, refer to [Maven](https://www.jetbrains.com/help/idea/maven-support.html.md) or [Gradle](https://www.jetbrains.com/help/idea/gradle.html.md).
+
+<a id="flyway-migrations"></a>
+
+## Flyway migrations
+
+[Flyway
+migrations](https://documentation.red-gate.com/fd/migrations-271585107.html)  define changes to the database schema or data.  These are typically SQL files, but Flyway also supports Java-based and script migrations.
+
+IntelliJ IDEA provides built-in actions for generating the following types of Flyway migrations:
+
+* [Init migration](#initialize-schema): captures a selected data model (database, persistence unit, or mapping context) in its current form. The result is a DDL script that you can use to recreate that data model in an empty database.
+
+* [Diff migration](#generate-migration-script): captures the differences between two data models: for example, between the current database schema and the entity mappings in your code. The result is a DDL script that you can run against the target model to make it match the source.
+
+* [Empty migration](#generate-empty-file): creates an empty SQL file that follows Flyway's naming patterns.
+
+* [Java migration](#java-migration): creates a Java class that extends Flyway's [BaseJavaMigration class](https://javadoc.io/doc/org.flywaydb/flyway-core/latest/org/flywaydb/core/api/migration/BaseJavaMigration.html) and includes a stub of the [migrate() method](https://javadoc.io/doc/org.flywaydb/flyway-core/latest/org/flywaydb/core/api/migration/JavaMigration.html#migrate(org.flywaydb.core.api.migration.Context)). IntelliJ IDEA does not capture the data model or any schema changes when generating Java migrations.
+
+<a id="initialize-schema"></a>
+
+Procedure: Generate an init migration
+
+1. Open the [Persistence](https://www.jetbrains.com/help/idea/persistence-tool-window.html.md) tool window.
+
+2. In the tool window, right-click a persistence unit, mapping context, or entity, and select `![Plus icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.ide.expui.general.add.svg) New | ![Database icon with a blue plus](https://resources.jetbrains.com/help/img/idea/2026.3/jpa-model.icons.newui.initLiquibaseChangelog.svg) Flyway Init Migration…`
+
+.
+
+3. In the  Flyway Init Schema Migration   dialog that opens, select which data model the migration should be based on:
+
+* Model: entity mappings from one of the following: * [persistence unit](https://www.jetbrains.com/help/idea/persistence-tool-window.html.md#create-persistence-unit) (in JPA and Spring Data JPA projects) * [mapping context](https://www.jetbrains.com/help/idea/persistence-tool-window.html.md#create-mapping-context) (in Spring Data JDBC projects)
+
+* DB: schema from a [connected database](https://www.jetbrains.com/help/idea/connecting-to-a-database.html.md)
+
+![Flyway Init Schema Migration dialog](https://resources.jetbrains.com/help/img/idea/2026.3/flyway_init_migration_action.png)
+
+Based on your selection, IntelliJ IDEA automatically fills in the persistence unit, mapping context, or database connection, which you can change if needed.
+
+4. Click OK.
+
+5. In the [Flyway Migration Preview](#migration-preview-dialog)  dialog that opens, configure the migration and click Save.
+
+<a id="generate-migration-script"></a>
+
+Procedure: Generate a diff migration
+
+1. Make sure IntelliJ IDEA is [connected
+to your database](https://www.jetbrains.com/help/idea/managing-data-sources.html.md#create_a_data_source).
+
+> **Tip:**
+> If your project uses [Spring](https://www.jetbrains.com/help/idea/spring-support.html.md), [Micronaut](https://www.jetbrains.com/help/idea/micronaut.html.md), or [Quarkus](https://www.jetbrains.com/help/idea/quarkus.html.md), you can quickly create a database connection right from your configuration file (`application.properties` or `application.yml`).
+>
+>
+>
+>
+>
+> To do so, open the file in the editor and click ![Database connection icon](https://resources.jetbrains.com/help/img/idea/2026.3/javaee-persistence-impl.icons.expui.add-db-from-config.svg) Create new datasource from existing properties in the editor gutter.
+
+2. Open the [Database](https://www.jetbrains.com/help/idea/database-tool-window.html.md) tool window, right-click a database or table, and select  ![Database icon with two blue arrows](https://resources.jetbrains.com/help/img/idea/2026.3/jpa-model.icons.newui.diffLiquibaseChangelog.svg) Create Flyway Migration…   .
+
+* Alternatively, open the [Persistence](https://www.jetbrains.com/help/idea/persistence-tool-window.html.md) tool window, right-click a persistence unit, mapping context, or entity, and select `![Plus icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.ide.expui.general.add.svg) New | ![Database icon with two blue arrows](https://resources.jetbrains.com/help/img/idea/2026.3/jpa-model.icons.newui.diffLiquibaseChangelog.svg) Flyway Migration…` .
+
+3. In the  Flyway Diff Migration   dialog that opens, select which data models to compare:
+
+* Source (referenceURL) (current data model): * DB: schema from a connected database * Model: entity mappings from one of the following: * [persistence unit](https://www.jetbrains.com/help/idea/persistence-tool-window.html.md#create-persistence-unit) (in JPA and Spring Data JPA projects) * [mapping context](https://www.jetbrains.com/help/idea/persistence-tool-window.html.md#create-mapping-context) (in Spring Data JDBC projects)
+
+* Target (URL) (previous data model): * DB: schema from a connected database * Snapshot: schema from a [data model snapshot](https://www.jetbrains.com/help/idea/database-versioning.html.md#generate-data-model-snapshot)
+
+![Migration Script window](https://resources.jetbrains.com/help/img/idea/2026.3/flyway_migration_script_window.png)
+
+If you select DB or Model, IntelliJ IDEA automatically fills in the persistence unit, mapping context, or database connection, which you can change if needed.
+
+> **Tip:**
+> If you frequently generate diff migrations between the same database connection and persistence unit or mapping context, you can select Default connection for persistence unit so IntelliJ IDEA remembers this association in the future.
+
+4. Click OK.
+
+5. In the [Flyway Migration Preview](#migration-preview-dialog)  dialog that opens, configure the migration and click Save.
+
+<a id="generate-empty-file"></a>
+
+Procedure: Create an empty migration
+
+Apart from generating migrations that are already filled with  DDL scripts   , you can also create an empty  SQL  migration and fill it out yourself.
+
+1. Open the [Project](https://www.jetbrains.com/help/idea/project-tool-window.html.md) tool window ([ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow")).
+
+2. Right-click the folder with your SQL migrations and select `New | ![Purple database icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.liquibase.core.icons.newui.sqlFile.svg) Flyway Empty Migration`  .
+
+* Alternatively, select the folder, press [Generate… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Generate"), and select ![Purple database icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.liquibase.core.icons.newui.sqlFile.svg) Flyway Empty Migration .
+
+> **Note:**
+> If this action is not available, refer to [the
+> troubleshooting guide](#cannot-create-empty-migration).
+
+IntelliJ IDEA  fills in the prefix and version automatically based on the [Flyway
+plugin settings](#flyway-settings) and opens the new migration   in the editor.
+
+SQL migration files support quick navigation for table names. You can jump to a table's entity class, the migration that first introduced the table, or (if the database is connected in the Database tool window) the table's DDL definition in the database.
+
+To use quick navigation in a migration file, place the caret at a table name, press [Go to Declaration or Usages shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoDeclaration"), and select a destination from the Choose Declaration list. Note that you cannot invoke quick navigation on `CREATE TABLE` statements.
+
+![Navigating to table declarations options](https://resources.jetbrains.com/help/img/idea/2026.3/flyway_choose_declaration.png)
+
+<a id="migration-preview-dialog"></a>
+
+### Flyway Migration Preview dialog
+
+The Flyway Migration Preview dialog lets you review the generated DDL statements, organize them into migrations, and configure how to save them.
+
+![flyway-preview](https://resources.jetbrains.com/help/img/idea/2026.3/flyway_versioned_migration_preview.png)
+
+The left side of the dialog displays a tree of the generated migrations and the changes they contain. Each change is color-coded by its [danger level](https://www.jetbrains.com/help/idea/database-versioning.html.md#danger-level-settings) and marked with an icon that represents its type. The right side of the dialog displays the DDL statements for the selected tree item and, if you selected a migration, options that let you configure it.
+
+The icons in the toolbar let you manage the generated changes and migrations:
+
+![Add icon](https://resources.jetbrains.com/help/img/idea/2026.3/jpa-model.icons.newui.addChangelog.svg)
+: Add Migration
+:
+:
+:
+: Create an additional migration.
+
+![Remove icon](https://resources.jetbrains.com/help/img/idea/2026.3/jpa-model.icons.newui.removeDropDown.svg)
+: Remove from Migration
+:
+:
+:
+: Remove the selected  changes from the migration and, optionally, move them to the Ignored section so they are excluded from future migrations.
+
+![Restore icon](https://resources.jetbrains.com/help/img/idea/2026.3/jpa-model.icons.newui.restoreFromIgnore.svg)
+: Restore from Ignored
+:
+:
+:
+: Move the selected  changes from the Ignored section to a migration of your choice.
+
+![Move icon](https://resources.jetbrains.com/help/img/idea/2026.3/jpa-model.icons.newui.moveToAnotherChangelog.svg)
+: Move to Another Migration
+:
+: Move the selected  changes to another migration.
+:
+:
+:
+: If you select this option when there are no other migrations in the dialog, IntelliJ IDEA creates one automatically.
+
+![Gearwheel icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.inline.inlineSettings.svg)
+: Show Other Actions
+:
+:
+:
+: Interact with multiple changes at once: Select All with a specific danger level, Expand All, or Collapse All.
+
+> **Tip:**
+> You can also organize changes by dragging them between sections.
+
+If you select a migration (not an individual change) in the changes tree, the following options appear on the right side of the dialog:
+
+| Item | Description |
+| --- | --- |
+|  Save as  |  Choose whether to save the migration as  an SQL file, save it as a [scratch file](https://www.jetbrains.com/help/idea/scratches.html.md), copy it to the clipboard, or open it in a [query console](https://www.jetbrains.com/help/idea/query-consoles.html.md)   .  |
+|  Directory  |     Select a location where IntelliJ IDEA should save the SQL file.      |
+| File name |     Set the file name.                           > **Note:** > Migrations must follow established naming patterns so that Flyway can recognize how to process them. Learn more from [Flyway's official GitHub page](https://github.com/flyway/flywaydb.org/blob/gh-pages/documentation/concepts/migrations.md#naming).                           IntelliJ IDEA fills in the prefix and version  automatically based on the [Flyway plugin settings](#flyway-settings)  .                      |
+
+<a id="java-migration"></a>
+
+### Java-based migrations
+
+[Java-based
+migrations](https://documentation.red-gate.com/fd/java-based-migrations-273973387.html) are an alternative to SQL migrations for changes that cannot easily be expressed in SQL. They are Java classes that implement Flyway's `JavaMigration` interface (typically by extending the `BaseJavaMigration` class) and follow Flyway's [naming patterns](https://github.com/flyway/flywaydb.org/blob/gh-pages/documentation/concepts/migrations.md#naming-1).
+
+<a id="generate-java-migration"></a>
+
+Procedure: Generate a Java migration
+
+1. Press [Find Action… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoAction"), type `Flyway Java Migration`, and press [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "NavBar-return").
+
+2. In the Flyway Java Migration dialog that opens, set the file name. IntelliJ IDEA automatically fills in the prefix and version based on the [Flyway plugin settings](#flyway-settings).
+
+![flyway-java-migration](https://resources.jetbrains.com/help/img/idea/2026.3/flyway-java-migration.png)
+
+If needed, change the source root or package where the migration should be created.
+
+3. Click OK.
+
+IntelliJ IDEA opens the generated Java migration class in the editor.
+
+```JAVA
+package org.example.demoflyway;
+
+import org.flywaydb.core.api.migration.BaseJavaMigration;
+import org.flywaydb.core.api.migration.Context;
+import java.sql.PreparedStatement;
+
+public class V1__CreateTables extends BaseJavaMigration {
+
+    @Override
+    public void migrate(Context context) throws Exception {
+        try (PreparedStatement statement = context.getConnection()
+                .prepareStatement("")) {
+            statement.execute();
+        }
+
+    }
+}
+```
+
+<a id="flyway-callbacks"></a>
+
+## Flyway callbacks
+
+When you [run the migration process](#deploy-migrations), Flyway executes pending migrations one by one and finishes the process once all migrations are applied. While this flow suits most common scenarios, more complex projects may require running additional logic with each migration or at specific points in the migration lifecycle. Flyway supports such requirements through [callbacks](https://documentation.red-gate.com/fd/callbacks-275218509.html).
+
+IntelliJ IDEA provides built-in actions for generating the following types of Flyway callbacks:
+
+* [SQL callback](#generate-sql-callback): creates an empty SQL file with a name that matches one of the recognized callback events.
+
+* [Java callback](#generate-java-callback): generates a Java class that implements the [Callback interface](https://javadoc.io/doc/org.flywaydb/flyway-core/latest/org/flywaydb/core/api/callback/Callback.html) and includes initial implementations of [all its methods](https://javadoc.io/doc/org.flywaydb/flyway-core/latest/org/flywaydb/core/api/callback/GenericCallback.html).
+
+<a id="generate-sql-callback"></a>
+
+Procedure: Create an empty SQL callback
+
+1. Press [Find Action… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoAction"), type `Flyway SQL Callback`, and press [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "NavBar-return").
+
+2. The Flyway SQL Callback dialog opens. IntelliJ IDEA automatically fills in the source root and directory where the callback will be created, but you can change them if needed.
+
+![Flyway SQL Callback](https://resources.jetbrains.com/help/img/idea/2026.3/flyway-sql-callback.png)
+
+3. Click ![Button with three horizontal dots](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.ide.general.ellipsis.svg) next to the Callback event field. This opens the Choose Callback Event dialog, where you can select at which point in the migration lifecycle your callback will run.
+
+![Callback event](https://resources.jetbrains.com/help/img/idea/2026.3/flyway-choose-callback-event.png)
+
+The icon next to each callback event indicates if it is available in Flyway Community Edition (CE) or if it requires the Enterprise Edition (TE).
+
+4. (Optional) Include a callback description. This value will be appended to the file name.
+
+5. Click OK.
+
+The IDE opens the callback file in the editor. You can now add SQL statements that will be executed during the selected callback event.
+
+> **Note:**
+> For Flyway to recognize your SQL callbacks when it runs, you need to configure the [Flyway callback locations setting](https://documentation.red-gate.com/fd/flyway-callback-locations-setting-313492695.html).
+
+<a id="generate-java-callback"></a>
+
+Procedure: Generate a Java callback
+
+1. Press [Find Action… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoAction"), type `Flyway Java Callback`, and press [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "NavBar-return").
+
+2. The Flyway Java Callback dialog opens. Its options determine the callback class name, location, and initial implementations of the [interface methods](https://javadoc.io/doc/org.flywaydb/flyway-core/latest/org/flywaydb/core/api/callback/GenericCallback.html#method-detail).
+
+![Flyway Java Callback](https://resources.jetbrains.com/help/img/idea/2026.3/flyway-java-callback.png)
+
+Configure the callback options:
+
+| Item | Description |
+| --- | --- |
+| Name | Specify the class name. |
+| Callback name |  Specify the callback name. It will be the return value of the `getCallbackName()` method.  |
+| Callback event |     Specify at which points in the migration lifecycle Flyway will call the `handle()` method from this class. IntelliJ IDEA will automatically add them to the `supports()` method.       You can type the [event names](https://documentation.red-gate.com/flyway/reference/callback-events) manually or click ![Button with three horizontal dots](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.ide.general.ellipsis.svg) to select them from the Choose Callback Event dialog.     |
+| Can handle in transaction | If you want the `canHandleInTransaction()` method to return `true`, select this option.  |
+| Source root | Select the source root where you want to create the callback. |
+| Package |    Select the package where you want to create the callback.     > **Note:** > The default package where Flyway looks for Java callbacks is `db.callback`. Make sure to create your Java callbacks in this package or change the [Flyway callbacks setting](https://documentation.red-gate.com/fd/flyway-callbacks-setting-277578977.html).    |
+
+3. Click OK.
+
+IntelliJ IDEA opens the generated Java callback class in the editor.
+
+```JAVA
+package db.callback;
+
+import org.flywaydb.core.api.callback.Callback;
+import org.flywaydb.core.api.callback.Context;
+import org.flywaydb.core.api.callback.Event;
+
+public class FlywayCallback implements Callback {
+
+    @Override
+    public boolean supports(Event event, Context context) {
+        return event.equals(Event.BEFORE_MIGRATE);
+    }
+
+    @Override
+    public boolean canHandleInTransaction(Event event, Context context) {
+        return true;
+    }
+
+    @Override
+    public void handle(Event event, Context context) {
+        //TODO handle logic...
+    }
+
+    public String getCallbackName() {
+        return "Flyway";
+    }
+}
+```
+
+<a id="deploy-migrations"></a>
+
+## Deploy migrations
+
+Once your migrations and callbacks are ready, you can use a dedicated [Flyway run configuration](#flyway-run-configuration) to trigger the migration process and bring your database up to date with your code. You can launch this run configuration from the following places in IntelliJ IDEA:
+
+* [Run widget](#run-migrations-from-run-widget)
+
+* [Selected tool windows](#run-migrations-from-tw)
+
+* [Configuration file](#run-process-from-config-file)
+
+<a id="run-migrations-from-run-widget"></a>
+
+Procedure: Run the migration process from the run widget
+
+> **Note:**
+> To use this feature, you need to [create a Flyway run configuration](#create-run-configuration) first.
+
+* If the Flyway run configuration is already selected in the widget, click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.run.svg) Run.
+
+* Alternatively, press [Run shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Run").
+
+* If another configuration is selected in the widget, click its name. In the popup that opens, find the Flyway run configuration and click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.run.svg) Run next to it.
+
+* Alternatively, press [Run… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ChooseRunConfiguration"). In the popup that opens, select the Flyway run configuration.
+
+IntelliJ IDEA launches the run configuration in the [Run](https://www.jetbrains.com/help/idea/run-tool-window.html.md) tool window.
+
+<a id="run-migrations-from-tw"></a>
+
+Procedure: Run the migration process from a tool window
+
+> **Note:**
+> If there are no existing Flyway  run configurations when you use this feature, the IDE will try to create one based on your configuration file (`flyway.conf`, `application.properties`, or `application.yml`).
+
+You can launch the Flyway run configuration from the following tool windows:
+
+* [Persistence](https://www.jetbrains.com/help/idea/persistence-tool-window.html.md) tool window:
+
+* Right-click anywhere in the tool window and select ![](https://resources.jetbrains.com/help/img/idea/2026.3/jpa-model.icons.newui.liquibaseUpdate.svg) Run Flyway Migrate… .
+
+* [Database](https://www.jetbrains.com/help/idea/database-tool-window.html.md) tool window:
+
+* Go to the toolbar and select ![](https://resources.jetbrains.com/help/img/idea/2026.3/jpa-model.icons.newui.liquibaseUpdate.svg) Run Flyway Migrate… .
+
+* Right-click a database, schema, or table, and select ![](https://resources.jetbrains.com/help/img/idea/2026.3/jpa-model.icons.newui.liquibaseUpdate.svg) Run Flyway Migrate… .
+
+* [Project](https://www.jetbrains.com/help/idea/project-tool-window.html.md) tool window:
+
+* Right-click the directory with your SQL migration files and select `![](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.ide.expui.run.run.svg) Run | ![](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.flyway.core.icons.flyway.svg) Flyway`. > **Note:** > If a Flyway run configuration already exists, this action will be available under ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.run.run.svg) Run '<Configuration Name>' instead.
+
+IntelliJ IDEA launches the run configuration in the [Run](https://www.jetbrains.com/help/idea/run-tool-window.html.md) tool window.
+
+<a id="run-process-from-config-file"></a>
+
+Procedure: Run the migration process from the configuration file
+
+You can launch the Flyway  run configuration from the following files:
+
+* Flyway configuration file (`flyway.conf`)
+
+* Spring Boot configuration file (`application.properties` or `application.yml`)
+
+1. Open the configuration file in the editor.
+
+2. In the [gutter](https://www.jetbrains.com/help/idea/editor-gutter.html.md), click ![Green triangle pointing to the right icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.ide.expui.run.run.svg)   Run Flyway Migrate…    .
+
+> **Note:**
+> If this icon is not displayed in your configuration file, refer to [the
+> troubleshooting guide](#cannot-run-migrations-from-config-file).
+
+IntelliJ IDEA launches the run configuration in the [Run](https://www.jetbrains.com/help/idea/run-tool-window.html.md) tool window.
+
+> **Tip:**
+> If the migration process fails, the Run tool window provides a link to the migration where the error occurred.
+>
+>
+>
+> ![Name of the migration that caused the error highlighted in the Run tool window](https://resources.jetbrains.com/help/img/idea/2026.3/flyway_migrate_error_location.png)
+>
+> If you click the link, the IDE opens the migration in the editor and places the caret at the SQL statement that caused the error.
+
+<a id="status-icons"></a>
+
+### Migration statuses
+
+Typically, if you want to check which migrations were already executed and with what result
+
+, you need to either run
+
+Flyway's [info command](https://documentation.red-gate.com/fd/info-277578881.html) or inspect its [schema history table](https://documentation.red-gate.com/fd/flyway-schema-history-table-273973417.html)
+
+in your database. IntelliJ IDEA provides a faster alternative by displaying the statuses of your
+
+SQL migrations
+
+directly in the IDE.
+
+Statuses of whole migration files are displayed in the Project tool window ([ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow")).
+
+![Flyway icons in the Project tool window with a checkmark for applied migration, exclamation mark for a failed migration](https://resources.jetbrains.com/help/img/idea/2026.3/flyway_status_icons.png)
+
+Each migration is represented by the  Flyway logo (![Flyway logo icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.flyway.core.icons.flyway.svg)),   and its status is reflected by a small icon in the logo's lower-right corner:
+
+| Icon | Status |
+| --- | --- |
+| ![Green checkmark icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.ide.expui.status.success.svg) |  The migration was  successfully applied to the database.  |
+| ![Red exclamation mark icon](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.platform.ide.expui.status.error.svg) |      The migration was executed, but one of its SQL statements failed.          If a failed migration is additionally underlined in red, you   can find out more about the error by hovering over the file name.                               ![Red exclamation mark in the editor gutter next to an SQL statement](https://resources.jetbrains.com/help/img/idea/2026.3/flyway_error_details.png)                                                       To check which SQL statement  caused the error, open the underlined migration in the editor and look for a red exclamation mark in the gutter.      ![Red exclamation mark in the editor gutter next to an SQL statement](https://resources.jetbrains.com/help/img/idea/2026.3/flyway_error_gutter_icon.png)    You can click the gutter icon to view the error details again.     > **Note:** > The underline and the gutter icon  can only appear when you run the migration process  from the IDE by doing one of the following: > > > > > > * [Launching a Flyway run configuration](#deploy-migrations) > > * [Launching a Spring Boot application](https://www.jetbrains.com/help/idea/spring-boot.html.md#run-a-spring-boot-application) > > * [Running a flyway:migrate Maven goal](https://www.jetbrains.com/help/idea/work-with-maven-goals.html.md#run_goal) > > * [Running a flywayMigrate Gradle task](https://www.jetbrains.com/help/idea/work-with-gradle-tasks.html.md#gradle_tasks) > > > > > > When you restart the IDE, both the underline and the icon  are cleared.    |
+| (None) |     The migration was not executed yet.       > **Note:** > If status icons are not displayed for any migrations, refer to [the troubleshooting guide](#no-status-icons).    |
+
+<a id="flyway-run-configuration"></a>
+
+## Flyway run configuration
+
+The Flyway [run
+configuration](https://www.jetbrains.com/help/idea/run-debug-configuration.html.md) lets you execute your SQL migration files and callbacks against a connected database without having to run the whole application or use the terminal. Under the hood, this configuration runs the [Flyway migrate command](https://documentation.red-gate.com/fd/migrate-277578887.html).
+
+<a id="create-run-configuration"></a>
+
+Procedure: Create a Flyway run configuration
+
+1. Open the Run/Debug Configurations dialog:
+
+* In the main toolbar, click the [run widget](https://www.jetbrains.com/help/idea/guided-tour-around-the-user-interface.html.md#toolbar) and select Edit Configurations….
+
+* Alternatively, go to `Run | Edit Configurations…`.
+
+2. On the left side of the dialog, select `![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) Add New Configuration | ![](https://resources.jetbrains.com/help/img/idea/2026.3/intellij.flyway.core.icons.flyway.svg) Flyway`  .
+
+3. Set up the [run configuration options.](#run-configuration-options)
+
+![Flyway run configuration options](https://resources.jetbrains.com/help/img/idea/2026.3/flyway_run_configuration.png)
+
+<a id="run-configuration-options"></a>
+
+### Reference: Run configuration options
+
+| Item | Description |
+| --- | --- |
+| Name | Specify a name for the run configuration to quickly identify it among others when editing or running. |
+| Store as project file |     Save the run configuration settings to a file that you can share with other team members. The default location is `.idea/runConfigurations`. However, if you do not want to share the `.idea` directory, you can save the configuration to any other directory within the project.                           By default, this option is disabled, and IntelliJ IDEA stores run configuration settings in `.idea/workspace.xml`.    |
+
+<a id="required-options"></a>
+
+#### Required options
+
+| Item | Description |
+| --- | --- |
+| DB connection | Specify which database Flyway should target when running the migrations.      You need to select an existing [data source](https://www.jetbrains.com/help/idea/managing-data-sources.html.md) from the Database tool window or create a new one by clicking ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.add.svg).   |
+| Directories |    Specify the paths to the directories with your SQL migrations.     Learn more about this setting from the [official Flyway documentation](https://documentation.red-gate.com/fd/flyway-locations-setting-277579008.html).    |
+
+<a id="additional-options"></a>
+
+#### Additional options
+
+To add these options to your run configuration, select Modify options on the right side of the dialog.
+
+| Item | Description |
+| --- | --- |
+| Baseline on migrate |    Decide how Flyway will behave if you try to execute migrations against a non-empty database schema that does not have a schema history table:       * If you select this option, Flyway will create the history table, mark the existing schema as baseline, and only execute migrations with a version of 2 and higher.    * If you clear this option, Flyway will throw an error and not execute the migrations.     Learn more about this setting from the [official Flyway documentation](https://documentation.red-gate.com/fd/flyway-baseline-on-migrate-setting-277578974.html).    |
+| Schemas |    Specify which database schema Flyway should target when running the migrations.     In case of multiple values, separate them with commas.     Learn more about this setting from the [official Flyway documentation](https://documentation.red-gate.com/fd/environment-schemas-setting-277578932.html).    |
+
+<a id="flyway-settings"></a>
+
+## Reference: Flyway plugin settings
+
+The Flyway plugin settings in IntelliJ IDEA let you configure the naming patterns that the IDE uses when generating migrations.
+
+> **Note:**
+> The default values in the plugin settings match the default values recognized by Flyway. If you change any of these values in IntelliJ IDEA, make sure to update the [corresponding Flyway
+> settings](https://documentation.red-gate.com/fd/flyway-namespace-277578913.html#FlywayNamespace-Migrationlocationandnamingsettings). Otherwise, your migrations may be processed incorrectly.
+
+To access the Flyway plugin settings, open Settings ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")) and go to `Tools | Database Versioning | Flyway`.
+
+[Open in the IDE](jetbrains://tool/settings?name=Tools--Database+Versioning--Flyway&tool=IU)
+
+![Flyway settings in the Settings dialog](https://resources.jetbrains.com/help/img/idea/2026.3/flyway-settings.png)
+
+You can configure the following settings:
+
+| Item | Description |
+| --- | --- |
+| Migration prefix |    Specify what prefix the IDE should use when generating migration file names.      > **Warning:** > In addition to versioned migrations that you can generate in IntelliJ IDEA, Flyway also supports [other types of migrations](https://documentation.red-gate.com/fd/migrations-271585107.html). Each type is mapped to a different prefix. By default, Flyway uses the following mappings: > > > > * B: baseline migrations > > * R: repeatable migrations > > * U: undo migrations > > * V: versioned migrations > > > > If you want to use different prefixes, make sure to update the [Flyway prefix > settings](https://documentation.red-gate.com/fd/flyway-namespace-277578913.html#FlywayNamespace-Migrationlocationandnamingsettings). Otherwise, your migrations may be processed incorrectly.    |
+| Version pattern |    Specify a pattern the IDE should use when setting the file version. You can include the following macros:       * `#increment(<start>, <step>, <decimalFormat>)`: numeric sequence. * `start`: first number * `step`: value to increase each number by * `decimalFormat`: [DecimalFormat](https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/text/DecimalFormat.html) pattern used to format the number    * `#date(<simpleDateFormat>)`: current system date. * `simpleDateFormat`: [SimpleDateFormat](https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/text/SimpleDateFormat.html) pattern used to format the date    * `${semVer.<getterMethod>}`: [semantic version](https://en.wikipedia.org/wiki/Software_versioning#Semantic_versioning) from the project's build file. * `getterMethod`: method that extracts a specific segment of the semantic version. Here are examples for a `1.2.3-SNAPSHOT+build4` version: * `${semVer.getRawVersion()}`: 1.2.3-SNAPSHOT+build4 * `${semVer.getMajor()}`: 1 * `${semVer.getMinor()}`: 2 * `${semVer.getPatch()}`: 3 * `${semVer.getPreRelease()}`: SNAPSHOT    |
+| Migration separator |    Specify the separator between the file version and description.     > **Note:** > If you change this value, make sure to update the [Flyway migration separator > setting](https://documentation.red-gate.com/fd/flyway-sql-migration-separator-setting-277579038.html) accordingly.    |
+| Migration description | Specify the description that will be added after the separator in each file name. |
+| Use Flyway without dependency | If you want to use Flyway features in IntelliJ IDEA without adding the dependency to your build files, select this option. |
+
+<a id="troubleshooting"></a>
+
+## Troubleshooting
+
+Spring projects:
+
+Cannot create an empty migration
+: Make sure that:
+:
+:
+:
+: * You [added the Flyway dependency](#add-to-existing-project) to your project's build file.
+:
+: * You [connected to the corresponding database](https://www.jetbrains.com/help/idea/connecting-to-a-database.html.md), and the connection is active in the Database tool window.
+:
+: * Your configuration file (`application.properties` or `application.yml`) meets the following criteria: * `spring.flyway.locations` points to either the directory where you are invoking the action or its parent directory. * `spring.flyway.url` or `spring.datasource.url` matches the URL you used to connect to the database.
+
+Cannot run the migration process from the configuration file
+: Make sure that:
+:
+:
+:
+: * You [added the Flyway dependency](#add-to-existing-project) to your project's build file.
+:
+: * You [connected to the corresponding database](https://www.jetbrains.com/help/idea/connecting-to-a-database.html.md), and the connection is active in the Database tool window.
+:
+: * Your configuration file (`application.properties` or `application.yml`) meets the following criteria: * `spring.flyway.locations` points to the directories with your migration files. * `spring.flyway.url` or `spring.datasource.url` matches the URL you used to connect to the database.
+
+Migrations are displayed without status icons
+: Make sure that:
+:
+:
+:
+: * You [added the Flyway dependency](#add-to-existing-project) to your project's build file.
+:
+: * You [connected to the corresponding database](https://www.jetbrains.com/help/idea/connecting-to-a-database.html.md), and the connection is active in the Database tool window.
+:
+: * Your configuration file (`application.properties` or `application.yml`) meets the following criteria: * `spring.flyway.locations` points to the directories with your migration files. * `spring.flyway.url` or `spring.datasource.url` matches the URL you used to connect to the database. * `spring.flyway.default-schema` matches the database schema you migrated.
+:
+: * You already [ran the migration process](#deploy-migrations), and its results were recorded in the [schema history table](https://documentation.red-gate.com/fd/flyway-schema-history-table-273973417.html).
+
+Non-Spring projects:
+
+Cannot create an empty migration
+: Make sure that:
+:
+:
+:
+: * You [added the Flyway dependency](#add-to-existing-project) to your project's build file.
+:
+: * You [connected to the corresponding database](https://www.jetbrains.com/help/idea/connecting-to-a-database.html.md), and the connection is active in the Database tool window.
+:
+: * Your configuration file (`flyway.conf`) meets the following criteria: * `flyway.locations` points to either the directory where you are invoking the action or its parent directory. * `flyway.url` matches the URL you used to connect to the database.
+
+Cannot run the migration process from the configuration file
+: Make sure that:
+:
+:
+:
+: * You [added the Flyway dependency](#add-to-existing-project) to your project's build file.
+:
+: * You [connected to the corresponding database](https://www.jetbrains.com/help/idea/connecting-to-a-database.html.md), and the connection is active in the Database tool window.
+:
+: * Your configuration file (`flyway.conf`) meets the following criteria: * `flyway.locations` points to the directories with your migration files. * `flyway.url` matches the URL you used to connect to the database.
+
+Migrations are displayed without status icons
+: Make sure that:
+:
+:
+:
+:
+:
+: * You [added the Flyway dependency](#add-to-existing-project) to your project's build file.
+:
+: * You [connected to the corresponding database](https://www.jetbrains.com/help/idea/connecting-to-a-database.html.md), and the connection is active in the Database tool window.
+:
+: * Your configuration file (`flyway.conf`) meets the following criteria: * `flyway.locations` points to the directories with your migration files. * `flyway.url` matches the URL you used to connect to the database. * `flyway.defaultSchema` matches the database schema you migrated.
+:
+: * You already [ran the migration process](#deploy-migrations), and its results were recorded in the [schema history table](https://documentation.red-gate.com/fd/flyway-schema-history-table-273973417.html).
+
+## See also
+
+### JetBrains Blog Posts
+
+[How to Use Flyway for Database Migrations in Spring Boot Applications](https://blog.jetbrains.com/idea/2024/11/how-to-use-flyway-for-database-migrations-in-spring-boot-applications/) [Database Migrations in the Real World](https://blog.jetbrains.com/idea/2025/02/database-migrations-in-the-real-world/)
+
+### External Links
+
+[Jakarta EE: Entities](https://jakarta.ee/learn/docs/jakartaee-tutorial/current/persist/persistence-intro/persistence-intro.html#_entities) [Jakarta EE: Persistence Units](https://jakarta.ee/learn/docs/jakartaee-tutorial/current/persist/persistence-intro/persistence-intro.html#_persistence_units)
+
+### How tos
+
+[Connect to a database](https://www.jetbrains.com/help/idea/connecting-to-a-database.html.md) [Create a persistence
+unit manually](https://www.jetbrains.com/help/idea/persistence-tool-window.html.md#create-persistence-unit)
+

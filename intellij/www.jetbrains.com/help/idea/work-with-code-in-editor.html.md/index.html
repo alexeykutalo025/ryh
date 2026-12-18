@@ -1,0 +1,363 @@
+# Tutorial: Work with code in the editor
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+This tutorial covers the essential shortcuts and tips for working with code in the editor, which will speed up your workflow.
+
+You will learn how to quickly copy, duplicate, and delete lines, split and join strings, move lines and code statements, and use multiple carets to edit several places at once. In this tutorial, we will explore these features using Java code.
+
+By the end of the tutorial, you will be able to navigate your files and handle routine editing tasks faster using various editor shortcuts.
+
+<a id="create-new-project"></a>
+
+## Create a new project
+
+Let's create a new project that we will use to complete the tasks of this tutorial.
+
+Procedure:
+
+1. Launch IntelliJ IDEA.
+
+On the IntelliJ IDEA Home screen, click `New | Project`. If you already have a project open, select `File | New Project` from the main menu.
+
+2. In the New Project wizard, select Java from the New Project list.
+
+3. Name the project (for example, `EditorTips`) and change the default location if necessary.
+
+4. Select IntelliJ as the Build system.
+
+5. From the JDK list, select the latest available Oracle OpenJDK version.
+
+If the JDK is installed on your computer, but not defined in the IDE, select Add JDK and specify the path to the JDK home directory.
+
+If you do not have the necessary JDK on your computer, select Download JDK.
+
+6. Leave the Add sample code option disabled. Click Create.
+
+![Creating a new Java project](https://resources.jetbrains.com/help/img/idea/2026.3/editor-tips-new-project.png)
+
+7. In the   Project tool window  ([ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow")) , make sure the `src` folder is selected.
+
+Click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.add.svg) New File or Directory on the tool window toolbar ([New… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "NewElement")) and select Java Class.
+
+8. Name the file (for example, `EditorTips`) and press [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEnter").
+
+9. Open the newly created file in the editor and add the following code to it:
+
+```JAVA
+public class EditorTips {
+    //This is an extra line that needs to be deleted
+    public void editorTipsStrings() {
+        //Press Enter to insert a line break
+        //Press Ctrl+Shift+J (Windows) or ⌃Control+⇧Shift+J (Mac) to join lines
+        String multipleLines = "This code can be written on a single line or across multiple lines, " +
+                "and you can press to automatically insert a line break with '+' sign.";
+
+        String copyPasteLines = "Let's " +
+                "copy this line," +
+                "and paste lines before this line." +
+                "then cut this line," +
+                "This is the end.";
+
+        String duplicateLines = "Let's " +
+                "duplicate this line," +
+                "and move to the next one.";
+
+        String orderList = "Here is a list of items:" +
+                "Item 1" +
+                "Item 3" +
+                "Item 2" +
+                "Item 4";
+
+    }
+}
+```
+
+Now you have a file which you will use through the entire tutorial.
+
+<a id="maximize-editor-pane"></a>
+
+## Maximize editor pane
+
+To fully focus on working with code, it is useful to maximize the editor pane so that other panes and tool windows do not take up workspace. Let's open the file that we will work with and maximize the editor pane.
+
+Procedure:
+
+1. Open the `EditorTips.java` class file in the editor.
+
+2. Press [Hide All Tool Windows shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "HideAllWindows").
+
+IntelliJ IDEA hides all windows except the active editor.
+
+<a id="work-with-lines"></a>
+
+## Work with lines of code
+
+<a id="copy-paste-line"></a>
+
+Procedure: Copy and paste lines
+
+You can use the standard shortcuts to copy [Copy shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "$Copy"), cut [Cut shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "$Cut") and paste [Paste shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "$Paste") any selected code fragment. If nothing is selected, IntelliJ IDEA automatically copies or cuts the entire line where the caret is located.
+
+1. In `EditorTips.java`, find the `copyPasteLines` variable.
+
+2. Place the caret anywhere on a line you want to copy (for example, `"copy this line," +`) and press [Copy shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "$Copy").
+
+3. Move the caret to the line where you want to insert the copied line (for example, `"and paste lines before this line." +`) and press [Paste shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "$Paste").
+
+IntelliJ IDEA pastes the copied line above current position of the caret.
+
+![Copy and paste line in the editor](https://resources.jetbrains.com/help/img/idea/2026.3/editor-tips-copy-paste-line.gif)
+
+4. Place the caret on the line you want to cut (for example, `"then cut this line" +`) and press [Cut shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "$Cut").
+
+5. Move the caret to the target line (for example, `"and paste lines before this line." +`) and press [Paste shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "$Paste").
+
+IntelliJ IDEA pastes the cut line.
+
+![Cut and paste line in the editor](https://resources.jetbrains.com/help/img/idea/2026.3/editor-tips-cut-paste-line.gif)
+
+> **Tip:**
+> IntelliJ IDEA keeps track of everything you copy to the clipboard. To paste from history, right-click in the editor and select `Copy/Paste Special | Paste from History` ([Paste from History… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "PasteMultiple")). In the dialog that opens, select the entry you need and click Paste. To learn more about advanced copy-paste features, refer to [Copy and paste code](https://www.jetbrains.com/help/idea/working-with-source-code.html.md#copy_paste).
+
+<a id="duplicate-line"></a>
+
+Procedure: Duplicate a line
+
+You can use the standard shortcut [Duplicate Line or Selection shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorDuplicate") to duplicate any selected code fragment. If nothing is selected, IntelliJ IDEA automatically duplicates the entire line where the caret is located.
+
+1. In `EditorTips.java`, find the `duplicateLines` variable.
+
+2. Place the caret on the line you want to duplicate (for example, `"duplicate this line," +`) and press [Duplicate Line or Selection shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorDuplicate").
+
+IntelliJ IDEA creates an exact copy of the line directly below it.
+
+![Duplicate line in the editor](https://resources.jetbrains.com/help/img/idea/2026.3/editor-tips-duplicate-line.gif)
+
+<a id="delete-line"></a>
+
+Procedure: Delete a line
+
+In IntelliJ IDEA, you can quickly remove an entire line of code without selecting it first.
+
+1. In `EditorTips.java`, find the line you want to delete (for example, the `//This is an extra line that needs to be deleted` comment).
+
+2. Press [Delete Line shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorDeleteLine").
+
+IntelliJ IDEA deletes the line and moves the caret to the beginning of the next one.
+
+![Delete an entire line in the editor](https://resources.jetbrains.com/help/img/idea/2026.3/editor-tips-delete-line.gif)
+
+<a id="split-line"></a>
+
+Procedure: Split lines
+
+IntelliJ IDEA supports smart splitting for strings. If you press [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEnter") in the middle of a string, the IDE automatically closes the quotes on the current line, adds a plus sign (+) for concatenation, and reopens the quotes on the new line.
+
+1. In `EditorTips.java`, find the line you want to split (for example, `String multipleLines`), place the caret where you want the split to begin (for example, before `or across` words), and then press [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEnter").
+
+IntelliJ IDEA splits the string and moves the caret to the beginning of the new line.
+
+![Split a line in the editor](https://resources.jetbrains.com/help/img/idea/2026.3/editor-tips-split-line.png)
+
+2. Sometimes you need to split a string but stay on the current line to continue typing. Let's use the shortcut [Split Line shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Console.SplitLine") to split our `multipleLines` string and complete it with the missing name of key.
+
+In the same `multipleLines` variable, place the caret after the `press` word and press [Split Line shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Console.SplitLine").
+
+IntelliJ IDEA splits the line but leaves the caret on the current line, right before the closing quotation marks.
+
+3. Type `Enter`.
+
+![Split a line in the editor](https://resources.jetbrains.com/help/img/idea/2026.3/editor-tips-smart-split.gif)
+
+The string is now properly formatted and complete.
+
+<a id="join-line"></a>
+
+Procedure: Join lines
+
+In IntelliJ IDEA, you can quickly join lines using a single shortcut. This is helpful for formatting multiple strings or laying out block comments.
+
+1. In `EditorTips.java`, place the caret on the line where you want to join next lines (for example, the first line of the `multipleLines` variable) and press [Join Lines shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorJoinLines").
+
+IntelliJ IDEA adds the next line to the end of the current one, removes the concatenation (+) and quotes, merges everything into a single string, and puts the caret at the beginning of the joined part.
+
+2. Keep pressing the shortcut until the entire `multipleLines` variable is joined into one line.
+
+![Join lines in the editor](https://resources.jetbrains.com/help/img/idea/2026.3/editor-tips-join.gif)
+
+<a id="move-code"></a>
+
+## Move the code
+
+<a id="move-statements"></a>
+
+Procedure: Move statements
+
+A code statement is a complete instruction, such as a variable assignment or a function call. In IntelliJ IDEA you can move an entire statement through the file with a single shortcut. If a statement spans multiple lines, moving a statement declaration line will move the entire block.
+
+1. In the editor, place the caret inside the code statement you want to move (for example, the `copyPasteLines` variable declaration).
+
+2. Press [Move Statement Up shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "MoveStatementUp") to move a statement up or [Move Statement Down shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "MoveStatementDown") to move it down.
+
+IntelliJ IDEA moves the statement while performing a syntax check to ensure it stays within the method.
+
+3. Move the selected code statement to the end of the method.
+
+![Move the whole statement in the editor](https://resources.jetbrains.com/help/img/idea/2026.3/editor-tips-move-statement.gif)
+
+> **Note:**
+> If moving of the statement is not allowed in the current context, the actions will be disabled.
+
+To learn more about working with code statements, refer to [Code statements](https://www.jetbrains.com/help/idea/working-with-source-code.html.md#editor_statement_select).
+
+<a id="move-lines"></a>
+
+Procedure: Move lines
+
+You can also move a single or multiple lines regardless of the code syntax.
+
+1. In the editor, place the caret on the line you want to move (for example, the `Item 2` string in the `orderList` variable).
+
+2. Press [Move Line Up shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "MoveLineUp") to move the line up or [Move Line Down shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "MoveLineDown") to move it down.
+
+IntelliJ IDEA moves the line without performing a syntax check.
+
+3. Use these shortcuts to fix the order of items in the `orderList` variable.
+
+![Move a line in the editor](https://resources.jetbrains.com/help/img/idea/2026.3/editor-tips-move-line.gif)
+
+<a id="work-with-multiple-carets-and-selection-ranges"></a>
+
+## Work with multiple carets and selection ranges
+
+When typing, copying, or pasting in IntelliJ IDEA editor, you can toggle multiple cursors so that your actions apply in several places simultaneously.
+
+<a id="add-multiple-carets"></a>
+
+Procedure: Add multiple carets
+
+You can add the same text in several places at once using multiple carets. For example, you can quickly add all missing spaces in several strings at the same time.
+
+1. In the editor, place the caret where you want to add content (for example, after the `duplicate this line,` text inside quotes).
+
+2. Use [Add or Remove Caret shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorAddOrRemoveCaret") at other locations to add additional carets. Place carets before all places with missing spaces.
+
+3. Press `Space` to type spaces.
+
+IntelliJ IDEA inserts a typed text at every caret position simultaneously.
+
+![Add multiple carets in the editor](https://resources.jetbrains.com/help/img/idea/2026.3/editor-tips-add-multiple-carets.gif)
+
+4. Press [Escape shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEscape") to remove all extra carets, leaving only the most recent one.
+
+<a id="use-column-selection-mode"></a>
+
+Procedure: Use column selection mode
+
+Column selection mode allows you to edit code in a rectangular block rather than a continuous flow. It is useful for modifying lists or structured data quickly.
+
+Let's add markers to our list using column selection mode.
+
+1. In the main menu, go to `Edit | Column Selection Mode` ([Column Selection Mode shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorToggleColumnMode")) to toggle column selection mode.
+
+2. Place the caret inside the quotes before one of the items in the `orderList` variable (for example, before `Item 2`).
+
+3. Press [Up with Selection shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorUpWithSelection")/[Down with Selection shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorDownWithSelection") to add new carets above or below the current one. Press shortcuts to place carets at the beginning of each string with list items.
+
+4. Type a hyphen (`-`). IntelliJ IDEA inserts a typed text at every caret position simultaneously.
+
+![Type text in column selection mode](https://resources.jetbrains.com/help/img/idea/2026.3/editor-tips-column-selection-mode.gif)
+
+5. Press [Escape shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEscape") to remove all extra carets, leaving only the recently added one.
+
+6. In the main menu, go to `Edit | Column Selection Mode` ([Column Selection Mode shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorToggleColumnMode")) again to disable column selection mode and return to the default editing mode.
+
+<a id="clone-carets"></a>
+
+Procedure: Clone carets
+
+In IntelliJ IDEA, you can also clone your caret to the lines above or below. Let's add line break characters to our list using this feature.
+
+1. In the editor, place the caret at the first place where you want to add content (for example, before `- Item 1`).
+
+2. Press `Ctrl` twice and hold it down on the second press. While holding the key, press up or down arrow keys.
+
+If [column selection mode](#use-column-selection-mode) is enabled, new carets will be added exactly above or below the current caret position. Otherwise, if a line is shorter than the current position, the cloned caret will move to the end of that line.
+
+3. Type `\n`. IntelliJ IDEA inserts a typed text at every caret position simultaneously.
+
+![Clone carets in the editor](https://resources.jetbrains.com/help/img/idea/2026.3/editor-tips-clone-carets.gif)
+
+4. Press [Escape shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEscape") to remove all extra carets, leaving only the recently added one.
+
+Procedure: Select multiple occurrences of the text
+
+You can select and edit all matching words in a file one by one or simultaneously.
+
+1. Place the caret at a word you want to select (for example, `Item`).
+
+2. Do one of the following:
+
+* Press [Find Next / Move to Next Occurrence shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "FindNext") to find and select the next occurrence of matching word or text range.
+
+* Press [Add Selection for Next Occurrence shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "SelectNextOccurrence") to find and add to current selection the next occurrence of matching word or text range.
+
+* Press [Select All Occurrences shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "SelectAllOccurrences") to select all matching words or text ranges in the file.
+
+3. Using multiple selections, replace some or all the occurrences of the word with another text.
+
+Find next:
+
+![Find the next occurrence of the text in the editor](https://resources.jetbrains.com/help/img/idea/2026.3/editor-tips-find-next.gif)
+
+Add selection for next:
+
+![Find the next occurrence of the text in the editor](https://resources.jetbrains.com/help/img/idea/2026.3/editor-tips-select-next.gif)
+
+Select all:
+
+![Find the next occurrence of the text in the editor](https://resources.jetbrains.com/help/img/idea/2026.3/editor-tips-select-all.gif)
+
+To learn more about working with multiple carets and selection ranges, refer to [Multiple cursors and selection ranges](https://www.jetbrains.com/help/idea/multicursor.html.md).
+
+<a id="summary"></a>
+
+## Summary
+
+In this tutorial, you have learned how to:
+
+* [Maximize editor pane](#maximize-editor-pane)
+
+* [Copy and paste](#copy-paste-line), [duplicate](#duplicate-line), and [delete lines](#delete-line).
+
+* [Split](#split-line) and [join lines](#join-line).
+
+* [Move code statements](#move-statements) and [lines](#move-lines).
+
+* [Work with multiple carets and selection ranges](#work-with-multiple-carets-and-selection-ranges)
+
+<a id="next-steps"></a>
+
+## Next steps
+
+Learn how to set up your environment and create simple applications in IntelliJ IDEA from these tutorials:
+
+* [Tutorial: Customize Editor](https://www.jetbrains.com/help/idea/customize-editor.html.md)
+
+* [Create your first Java application](https://www.jetbrains.com/help/idea/creating-and-running-your-first-java-application.html.md)
+
+* [Tutorial: Run a Java application](https://www.jetbrains.com/help/idea/run-java-applications.html.md)
+
+* [Tutorial: Debug your first Java application](https://www.jetbrains.com/help/idea/debugging-your-first-java-application.html.md)
+
+* [Tutorial: Getting started with Git in IntelliJ IDEA](https://www.jetbrains.com/help/idea/working-with-git-tutorial.html.md)
+
+For a full list of available tutorials, refer to [IntelliJ IDEA tutorials](https://www.jetbrains.com/help/idea/instance-tutorials.html.md).
+
+## See also
+
+### Related
+
+[Editor basics](https://www.jetbrains.com/help/idea/using-code-editor.html.md) [Write and edit source code](https://www.jetbrains.com/help/idea/working-with-source-code.html.md) [Multiple cursors and selection ranges](https://www.jetbrains.com/help/idea/multicursor.html.md)
+

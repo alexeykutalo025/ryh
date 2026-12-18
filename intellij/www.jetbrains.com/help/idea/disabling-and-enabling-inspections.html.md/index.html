@@ -1,0 +1,155 @@
+# Disable and suppress inspections
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+Some inspections may report problems that you currently do not want to see. In this case, you can disable or suppress them.
+
+<a id="disable-inspections"></a>
+
+## Disable inspections
+
+When you disable an inspection, you turn it off. It means that the code analysis engine stops searching project files for the problem that this inspection is designed to detect. Note that when you disable an inspection, you disable it in the current inspection profile; it remains enabled in other profiles.
+
+Most inspections in IntelliJ IDEA can be disabled. However, some inspections will keep highlighting your code regardless of the settings. For example, syntax errors are always highlighted.
+
+<a id="disable_inspection_in_settings"></a>
+
+Procedure: Disable an inspection in settings
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Editor | Inspections`.
+
+2. Locate the inspection you want to disable and clear the checkbox next to it.
+
+3. Apply the changes and close the dialog.
+
+You can quickly disable a triggered inspection directly in the editor using a context action.
+
+<a id="disable_in_editor"></a>
+
+Procedure: Disable an inspection from the editor
+
+1. Place the caret at the highlighted line and press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions") (or click ![the Show Context Actions icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.codeInsight.intentionBulb.svg)) to invoke a list of available context actions.
+
+2. Click ![the More Actions button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.moreVertical.svg) next to the inspection you want to disable and select Disable inspection.
+
+<a id="disable_in_report"></a>
+
+Procedure: Disable an inspection from the Problems tool window
+
+1. In the Inspection Results tab of the Problems tool window (appears once you run code analysis), right-click the inspection you want to disable and select Disable inspection.
+
+2. Click ![the View Options button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.show.svg) on the toolbar and select Filter resolved items to hide the disabled inspection alerts.
+
+<a id="re-enable-inspections"></a>
+
+Procedure: Re-enable inspections
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Editor | Inspections`.
+
+You can also press [Configure Current File Analysis… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "PopupHector") and select Configure Inspections.
+
+2. Locate the disabled inspection in the list and select the checkbox next to it.
+
+Modified inspections are written in blue. You can also click ![the Filter Inspection button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.filter.svg) and select Show Only Modified Inspections to display only the inspections with changed settings.
+
+3. Click OK to apply the changes.
+
+<a id="suppress-inspections"></a>
+
+## Suppress inspections
+
+When you suppress an inspection, the code analysis engine does not highlight the problem found by this inspection in a specific piece of code(class, method, field, or statement). You can also suppress all inspections in the current class.
+
+Most inspections in IntelliJ IDEA can be suppressed. However, some inspections do not have this option. For example, syntax errors are always highlighted in the editor regardless of the settings. To learn whether a specific inspection can be suppressed, see [Inspectopedia](https://www.jetbrains.com/help/inspectopedia/JavaScript-and-TypeScript.html).
+
+<a id="suppress-in-editor"></a>
+
+Procedure: Suppress an inspection from the editor
+
+1. Place the caret at the highlighted line and press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions") (or click ![the Intention action icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.codeInsight.intentionBulb.svg) to use the intention action).
+
+2. Click the ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.moreVertical.svg) button next to the inspection you want to suppress and select an action according to the required scope.
+
+![Suppressing an inspection](https://resources.jetbrains.com/help/img/idea/2026.3/suppress-inspection.png)
+
+<a id="suppress-inspection-results"></a>
+
+Procedure: Suppress an inspection from the Problems tool window
+
+* In the Inspection Results tab of the Problems tool window (appears once you run code analysis), right-click the inspection you want to suppress and select the necessary suppress action.
+
+After you suppress an inspection, IntelliJ IDEA adds a new element before the selected symbol.
+
+For example in Java, if you suppress an inspection for a class, a method, or a field, the IDE adds the `@SuppressWarnings` annotation. For statements, the `//noinspection` comment is added.
+
+In other languages, the IDE adds other elements. For example, in PHP, IntelliJ IDEA adds the `/** @noinspection */` comment. In Python, the `# noinspection` comment is added. In JavaScript, inspections are suppressed with the `// noinspection` comment.
+
+> **Note:**
+> Do not manually type annotations and comments to suppress inspections. Use the dedicated [context action](#suppress-in-editor) instead.
+
+<a id="enable-suppressed-inspections"></a>
+
+Procedure: Enable suppressed inspections
+
+* To re-enable a suppressed inspection, delete the annotation or the comment that the IDE has added before the selected symbol.
+
+![A comment and annotation that indicate suppressed inspections in Java code](https://resources.jetbrains.com/help/img/idea/2026.3/enable-suppressed-inspection.png)
+
+<a id="disable_highlighting_keep_fix"></a>
+
+## Disable highlighting, but keep the fix
+
+Inspections have [severities](https://www.jetbrains.com/help/idea/configuring-inspection-severities.html.md) according to which they highlight code problems in the editor. You can quickly disable code highlighting for an inspection without opening the settings. In this case, the inspection remains enabled and provides a fix, but the severity changes to No highlighting (fix available).
+
+<a id="disable_highlighting_keep_fix_steps"></a>
+
+Procedure:
+
+1. Place the caret at a code element highlighted by an inspection in the editor and press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions").
+
+A list with available fixes and context actions opens. Locate the inspection fix that is marked with ![Intention action icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.codeInsight.intentionBulb.png).
+
+2. Click the ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.moreVertical.svg) button next to the fix to open the inspection's options and select Disable highlighting, keep fix.
+
+![Disable highlighting, keep the fix](https://resources.jetbrains.com/help/img/idea/2026.3/ij_disable_highlight_keep_fix.png)
+
+The name of the inspection for which you are changing the severity is written above the inspection's options.
+
+If you want to restore the highlighting, press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open the IDE settings and select `Editor | Inspections`. Find the necessary inspection in the list and change its severity as you like. For more information, refer to [Change inspection severity in all scopes](https://www.jetbrains.com/help/idea/configuring-inspection-severities.html.md#change-severity).
+
+<a id="change-highlighting-level-for-file"></a>
+
+## Change the highlighting level for a file
+
+<a id="change-highlighting-level-for-file_steps"></a>
+
+Procedure:
+
+* By default, IntelliJ IDEA highlights all detected code problems. Hover over the widget in the top-right corner of the editor and select another level from the Highlight list:
+
+* None: turn highlighting off.
+
+* Syntax: highlight syntax problems only.
+
+* Essential: highlight only essential problems as you type and show all detected problems when the file is saved.
+
+* All Problems: (default) highlight syntax problems and problems found by inspections.
+
+![Changing highlighting level for a file](https://resources.jetbrains.com/help/img/idea/2026.3/change-highlighting-level.png)
+
+* You can also change the highlighting level  from the main menu. Select `Code | Analyze Code | Configure Current File Analysis…` or press [Configure Current File Analysis… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "PopupHector")  .
+
+## See also
+
+### Concepts
+
+[Code inspections](https://www.jetbrains.com/help/idea/code-inspection.html.md)
+
+### Procedures
+
+[Run inspections](https://www.jetbrains.com/help/idea/running-inspections.html.md) [Intention actions](https://www.jetbrains.com/help/idea/intention-actions.html.md)
+
+### Reference
+
+[Problems tool window](https://www.jetbrains.com/help/idea/problems-tool-window.html.md) [Inspections](https://www.jetbrains.com/help/idea/inspections-settings.html.md)
+

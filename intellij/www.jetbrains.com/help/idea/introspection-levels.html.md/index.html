@@ -1,0 +1,106 @@
+# Introspection levels
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> `Database   tool window  | Context menu of a database object | Introspection Level | <level>`
+
+Database users might experience a long [introspection](https://www.jetbrains.com/help/idea/introspection.html.md#introspection) time if there are lots of objects (tables, schemas, databases, and so on). For some databases, system catalogs are relatively slow, and the introspection is even slower if a user has no permissions for accessing fast catalogs.
+
+Usually, for daily work and coding assistance, there is no need to load sources of all the objects. In many cases, having database names will be enough for proper code completion and navigation.
+
+IntelliJ IDEA uses introspection levels to automatically adjust the amount of metadata loaded for a database based on its size. You can also manually select the level that works best for your task.
+
+Introspection levels are supported for the following databases:
+
+* Oracle
+
+* MySQL
+
+* MariaDB
+
+* Microsoft SQL Server
+
+* PostgreSQL
+
+* Amazon Redshift
+
+IntelliJ IDEA has the following introspection levels:
+
+| Level | Level set manually | Level inherited | Description |
+| --- | --- | --- | --- |
+| Level 1 | ![the Level 1 icon](https://resources.jetbrains.com/help/img/idea/2026.3/icons.expui.levelOneDeclared.svg) | ![the Level 1 icon](https://resources.jetbrains.com/help/img/idea/2026.3/icons.expui.levelOneInherited.svg) |     Names of all supported objects and their signatures, except for names of index columns and names of private package variables.      Column data types are loaded as `unknown`.    |
+| Level 2 | ![the Level 2 icon](https://resources.jetbrains.com/help/img/idea/2026.3/icons.expui.levelTwoDeclared.svg) | ![the Level 2 icon](https://resources.jetbrains.com/help/img/idea/2026.3/icons.expui.levelTwoInherited.svg) |     Everything except the source code of the database object. For example, on this level, if you open a routine, you will see its declaration but not its body.       |
+| Level 3 | ![the Level 3 icon](https://resources.jetbrains.com/help/img/idea/2026.3/icons.expui.levelThreeDeclared.svg) | ![the Level 3 icon](https://resources.jetbrains.com/help/img/idea/2026.3/icons.expui.levelThreeInherited.svg) | Everything. |
+
+Icons represent the introspection level: the more the pill is filled, the higher the level. Also, color matters: a blue icon means that the introspection level is set directly, grey means that it is inherited.
+
+For some of the databases available in IntelliJ IDEA, the IDE supports [fragment introspection](https://www.jetbrains.com/help/idea/introspection.html.md#fragment_introspection). It is the ability to retrieve metadata for one single object. This helps in situations where the metadata (usually, the source code) is explicitly requested. For example, if you double-click a view, but the introspection level is low, IntelliJ IDEA requests the source code at the same moment.
+
+<a id="refresh_source_code_of_a_single_object"></a>
+
+Procedure: Refresh source code of a single object
+
+* Right-click an object and select ![the Refresh icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.refresh.svg) Refresh. Alternatively, press [Refresh shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Refresh").
+
+![Refresh the source code of a single object in %db_tw_full](https://resources.jetbrains.com/help/img/idea/2026.3/refresh_source_code_of_an_object_in_database_explorer.png)
+
+<a id="introspection_level_defaults"></a>
+
+## Introspection level defaults
+
+By default, IntelliJ IDEA automatically sets the default introspection level for each schema based on the schema type and number of objects. For each schema the introspector counts objects and selects the introspection level using the following thresholds, where N is the number of objects:
+
+| Schema | Level 3 | Level 2 | Level 1 |
+| --- | --- | --- | --- |
+| Current | N <= 1000 | N <= 3000 | Otherwise |
+| Non-current | Never | N <= 3000 | Otherwise |
+| System | Never | N <= 100 | Otherwise |
+
+The [current schema](https://www.jetbrains.com/help/idea/schemas.html.md#set_default_schema_query_console) is the one the [session](https://www.jetbrains.com/help/idea/managing-connection-sessions.html.md) is connected to.
+
+To change the defaults, open the   Data Sources and Drivers  dialog (  [Data Source Properties shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "DatabaseView.PropertiesAction") ) , navigate to `Options | Introspection | Default level`, and select the default introspection level for your data source.
+
+![Change the introspection level defaults](https://resources.jetbrains.com/help/img/idea/2026.3/db_oracle_introspection_level_defaults.png)
+
+<a id="changing-introspection-levels"></a>
+
+## Changing introspection levels
+
+> **Note:**
+> The lower the level, the faster the introspection.
+
+You can set the introspection level either for the whole database or for a particular schema. Schemas inherit their introspection level from the database, but you can set the level independently for each schema.
+
+For the other database objects, the Introspection Level context submenu displays the current introspection level of the object.
+
+By default, introspection level icons are disabled. You can enable them separately: for schemas and their children (tables, views, routines, and so on).
+
+<a id="enable_introspection_level_icons"></a>
+
+Procedure: Enable introspection level icons
+
+* On the    Database   tool window    toolbar, click ![the Show Options Menu icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.show.svg) View Options and select Introspection Level Icons.
+
+Enabled:
+
+![Introspection level icons are enabled](https://resources.jetbrains.com/help/img/idea/2026.3/enable_introspection_level_icons.png)
+
+Disabled:
+
+![Introspection level icons are disabled](https://resources.jetbrains.com/help/img/idea/2026.3/enable_introspection_level_icons_disabled.png)
+
+<a id="change_the_introspection_level"></a>
+
+Procedure: Change the introspection level
+
+1. Right-click an object in the    Database   tool window    and select the Introspection Level menu.
+
+2. In the Introspection Level menu, select a level you want to apply.
+
+Children inherit a level that is set for a parent.
+
+Note that if you have the Auto sync option enabled in data source settings, the introspection will run as soon as you change the introspection level.  For more information about the option, refer to  [Auto sync in the Data Source and Drivers dialog](https://www.jetbrains.com/help/idea/data-sources-and-drivers-dialog.html.md#auto_sync).
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/change_the_introspection_level.mp4)
+

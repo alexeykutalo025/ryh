@@ -1,0 +1,219 @@
+# Set up a Git repository
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> Git Settings: `Settings | Version Control | Git`
+>
+>
+>
+> Required plugin: Git (bundled and enabled by default)
+
+When you [clone](#clone-repo) an existing Git repository or [put an existing project under Git version control](#put-existing-project-under-Git), IntelliJ IDEA automatically detects if Git is installed on your computer. If the IDE can't locate a Git executable, it suggests downloading it.
+
+IntelliJ IDEA supports Git from the Windows Subsystem for Linux 2 (WSL2), which is available in [Windows 10 version 2004](https://devblogs.microsoft.com/commandline/wsl2-will-be-generally-available-in-windows-10-version-2004/).
+
+If Git is not installed on Windows, IntelliJ IDEA searches for Git in WSL and uses it from there. Also, IntelliJ IDEA automatically switches to Git from WSL for projects that are opened when you use the `\\wsl$` path.
+
+If you need to manually configure IntelliJ IDEA to use Git from WSL, go to  the Version Control | Git settings page [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") , click the Browse icon in the Path to Git executable field, and select Git from WSL via the `\wsl$` path, for example, `\\wsl$\debian\usr\bin\git`.
+
+<a id="clone-repo"></a>
+
+## Check out a project from a remote host (git clone)
+
+IntelliJ IDEA allows you to check out (in Git terms, clone) an existing repository and create a new project based on the data you've downloaded.
+
+Procedure:
+
+1. To start cloning a Git repository, do one of the following:
+
+* If the version control integration is already enabled, go to `Git | Clone`.
+
+* If the version control integration is not enabled yet, go to `VCS | Get from Version Control`. Alternatively, go to `File | New | Project from Version Control`.
+
+* If no project is currently open, click Clone Repository on the IntelliJ IDEA Home screen.
+
+2. In the Clone Repository dialog, specify the URL of the remote repository you want to clone or select one of the VCS hosting services on the left.
+
+If you are already logged in to the selected hosting service, completion will suggest the list of available repositories that you can clone.
+
+![Getting a project from GitHub](https://resources.jetbrains.com/help/img/idea/2026.3/get-from-vc-git.png)
+
+If you want to perform [shallow clone](https://git-scm.com/docs/git-clone#Documentation/git-clone.txt-code--depthcodeemltdepthgtem) with a limited history, select the Shallow clone with a history truncated to checkbox and specify the number of commits that you want to clone.
+
+You can fetch the rest of the history later by selecting Git | Unshallow Repository in the main menu.
+
+3. Click Clone. If you want to create a project based on the sources you have cloned, click Yes in the confirmation dialog. Git root mapping will be automatically set to the project root directory.
+
+If your project contains [submodules](https://git-scm.com/book/en/v2/Git-Tools-Submodules), they will also be cloned and automatically registered as project roots.
+
+4. In the Trust and Open Project '<project_name>'? [project security dialog](https://www.jetbrains.com/help/idea/project-security.html.md), select the way you want to open the project: Trust Project or Preview in Safe Mode.
+
+5. When you import or clone a project for the first time, IntelliJ IDEA analyzes it. If the IDE detects more than one configuration (for example, Eclipse and Gradle), it prompts you to select which configuration you want to use.
+
+> **Note:**
+> If the project that you are importing uses a build tool, such as [Maven](https://www.jetbrains.com/help/idea/maven-support.html.md) or [Gradle](https://www.jetbrains.com/help/idea/gradle.html.md), we recommend that you select the build tool configuration.
+
+Select the necessary configuration and click OK.
+
+The IDE pre-configures the project according to your choice. For example, if you select Gradle, IntelliJ IDEA executes its build scripts, loads dependencies, and so on.
+
+<a id="put-existing-project-under-Git"></a>
+
+## Put an existing project under Git version control
+
+You can create a local Git repository based on the existing project sources.
+
+<a id="add-project-to-git"></a>
+
+Procedure: Associate the entire project with a single Git repository
+
+1. Open the project that you want to put under Git.
+
+2. Press [VCS Operations Popup… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Vcs.QuickListPopupAction") to open the VCS Operations Popup and select Enable Version Control Integration.
+
+Alternatively, go to `VCS | Enable Version Control Integration`.
+
+3. Choose Git as the version control system and click OK.
+
+The entire project will then be associated with a single Git directory. After that, [add the files you want to be tracked by Git](#add-new-files) to the local repository.
+
+4. After VCS integration is enabled, IntelliJ IDEA will ask you whether you want to share project settings files via VCS. You can choose Always Add to synchronize project settings with other repository users who work with IntelliJ IDEA.
+
+![Notification prompting to select how to treat configuration files](https://resources.jetbrains.com/help/img/idea/2026.3/sharing-project-notification.png)
+
+> **Note:**
+> If there is no Enable Version Control Integration option available in the VCS Operations Popup, it means that Git version control is already enabled for the project.
+
+<a id="associate"></a>
+
+Procedure: Associate different directories within the project with different Git repositories
+
+1. Open  the directory that you want to put under Git.
+
+2. In the main menu, go to `VCS | Create Git Repository`.
+
+3. In the dialog that opens, specify the directory where a new Git repository will be created.
+
+Git does not support external paths, so if you choose a directory that is outside your project root, make sure that the folder where the repository is going to be created also contains the project root.
+
+4. If you are creating multiple Git repositories inside the project structure, repeat the previous steps for each directory.
+
+After you have [initialized a Git repository](#put-existing-project-under-Git) for your project, you need to add project files to the repository.
+
+<a id="add-new-files"></a>
+
+Procedure: Add files to the local repository
+
+1. In the  Commit tool window ([Commit shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateCommitToolWindow") ) , expand the Unversioned Files node.
+
+2. Select the files you want to add to Git or the entire changelist and press [Add to VCS shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ChangesView.AddUnversioned") or choose Add to VCS from the context menu.
+
+You can also add files to your local Git repository from the   Project tool window  ([ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow")) : select the files you want to add, and press [Add to VCS shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ChangesView.AddUnversioned") or choose Git | Add from the context menu.
+
+When Git integration is enabled in your project, IntelliJ IDEA suggests adding each newly created file under Git, even if it was added from outside IntelliJ IDEA. You can change this behavior in  the Version Control | Confirmation settings page [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") . If you want certain files to always remain unversioned, you can [ignore them](#ignore-files).
+
+> **Note:**
+> If you attempt to add a file that's on the `.gitignore` list, IntelliJ IDEA will suggest force-adding it. Clicking Cancel in the confirmation dialog only cancels force-adding ignored files – all other files will be added to the Git repository.
+
+<a id="ignore-files"></a>
+
+## Exclude files from version control (ignore)
+
+Sometimes you may need to leave certain files unversioned. These can be VCS administration files, artifacts of utilities, backup copies, and so on. You can ignore files through IntelliJ IDEA, and the IDE will not suggest adding them to Git and will highlight them as ignored.
+
+You can only ignore unversioned files, that is, files that you see in the Unversioned Files changelist. If a file is [added to Git](#add-new-files) but not [committed](https://www.jetbrains.com/help/idea/commit-and-push-changes.html.md), you can right-click it in the  Commit window  and choose Rollback.
+
+Git lets you list ignored file patterns in two kinds of configuration files:
+
+* `.git/info/exclude` file. Patterns listed in this file only apply to the local copy of the repository. This file is created automatically when you initialize or check out a Git repository.
+
+* One or more `.gitignore` files in the VCS root directory and its subdirectories. These files are checked into the repository so that the ignore patterns in them are available to the entire team. Therefore, it is the most common place to store the ignored file patterns. If there is no `.gitignore` file in the VCS root directory, you can right-click anywhere in the Project tool window, choose `New | File` , and type `.gitignore` in the New File dialog. > **Tip:** > To create a `.gitignore` file in Windows Explorer, create a file named `.gitignore.` and Windows will rename it automatically to `.gitignore`.
+
+<a id="git_ignore"></a>
+
+Procedure: Add files to .gitignore or .git/info/exclude
+
+1. Decide what [kind of Git configuration file](#add-gitignore) you are going to use to ignore files. If in doubt, use `.gitignore`.
+
+2. Locate the unversioned file or folder you want to ignore in the  Commit window  or in the   Project tool window  ([ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow")) . [File colors in these views](https://www.jetbrains.com/help/idea/adding-files-to-version-control.html.md#file_status) help you identify the status of the file.
+
+3. Right-click the selection and choose Git | Add to .gitignore or Git | Add to .git/info/exclude.
+
+[File colors in these views](https://www.jetbrains.com/help/idea/adding-files-to-version-control.html.md#file_status) help you identify the status of the file.
+
+If you need to exclude files by a certain pattern or type, you can edit the `.gitignore` or `.git/info/exclude` file directly. See [.gitignore patterns format](https://git-scm.com/docs/gitignore?origin_team=T0288D531).
+
+> **Tip:**
+> If you want [ignored files](#ignore-files) to be also displayed in the  Commit window , click ![eye icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.show.svg) on the toolbar and select Show Ignored Files.
+
+<a id="add-remote"></a>
+
+## Add a remote repository
+
+If you [created a Git repository](#put-existing-project-under-Git) based on local sources, you need to add a remote repository to be able to collaborate on your Git project, as well as to eliminate the risks of storing your whole codebase locally. You [push](https://www.jetbrains.com/help/idea/commit-and-push-changes.html.md#push) changes to a remote repository when you need to share your work and [pull](https://www.jetbrains.com/help/idea/sync-with-a-remote-repository.html.md#pull) data from it to integrate changes made by other contributors into your local repository version.
+
+If you have [cloned a remote Git repository](#clone-repo), for example, from [GitHub](https://github.com/), the remote is configured automatically, and you do not have to specify it when you want to [sync](https://www.jetbrains.com/help/idea/sync-with-a-remote-repository.html.md) with it. The default name Git gives to the remote you've cloned from is origin.
+
+For more information about sharing project settings for different project formats, refer to  [Share project settings through VCS](https://www.jetbrains.com/help/idea/configure-project-settings.html.md#share-project-through-vcs).
+
+<a id="define-remote"></a>
+
+Procedure: Define a remote
+
+1. Create an empty repository on any Git hosting, such as [Bitbucket](https://bitbucket.org/), [GitHub](https://github.com/), or [GitLab](https://about.gitlab.com/). You can create a repository on GitHub or GitLab without leaving IntelliJ IDEA: see [Share a project on GitHub](https://www.jetbrains.com/help/idea/manage-projects-hosted-on-github.html.md#share-on-GitHub) and [Share a project on GitLab](https://www.jetbrains.com/help/idea/clone-gitlab-project.html.md#share-a-project-on-gitlab).
+
+2. Invoke the Push dialog when you are ready to push your commits by selecting  `Git | Push`  from the main menu, or press [Push… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Vcs.Push").
+
+3. If you haven't added any remotes so far, the Define remote link will appear instead of a remote name. Click it to add a remote.
+
+4. In the dialog that opens, specify the remote name and the URL where it will be hosted.
+
+Select the Fetch remote option to also [fetch](https://www.jetbrains.com/help/idea/sync-with-a-remote-repository.html.md#fetch) the branch list and commit history right away.
+
+<a id="add-second-remote"></a>
+
+Procedure: Add a second remote
+
+In some cases, you also need to add a second remote repository. This may be useful, for example, if you have cloned a repository that you do not have write access to and are going to push changes to your own [fork](https://www.jetbrains.com/help/idea/fork-github-projects.html.md#fork) of the original project. Another common scenario is that you have cloned your own repository, which is somebody else's project fork, and you need to synchronize with the original project and fetch changes from it.
+
+1. In the main menu, go to  `Git | Manage Remotes` . The Git Remotes dialog will open.
+
+2. Click the Add ![add](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) button on the toolbar or press [New… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "NewElement").
+
+3. In the dialog that opens, specify the remote name and URL and click OK.
+
+* To edit a remote (for example, to change the name of the original project that you have cloned), right-click the remote branch in the [Branches pane of the Git Log tool window](https://www.jetbrains.com/help/idea/log-tab.html.md#BranchesPane) and select Edit Remote from the context menu. You can also edit a remote from the [Push Dialog](https://www.jetbrains.com/help/idea/commit-and-push-changes.html.md#push) by clicking its name.
+
+* To remove a repository that is no longer valid, right-click it in the [Branches pane of the Git Log tool window](https://www.jetbrains.com/help/idea/log-tab.html.md#BranchesPane), and select Remove Remote from the context menu.
+
+Learn more from this video:
+
+[Video](https://www.youtube.com/v/lyiBnyPPnG4)
+
+<a id="set-passwords-for-git-remotes"></a>
+
+## Set passwords for Git remotes
+
+Every time you interact with a remote Git repository (for example, during a [pull](https://www.jetbrains.com/help/idea/sync-with-a-remote-repository.html.md#pull), [update](https://www.jetbrains.com/help/idea/sync-with-a-remote-repository.html.md#update), or [push](https://www.jetbrains.com/help/idea/commit-and-push-changes.html.md) operation), it requires authorization. You can [configure IntelliJ IDEA to remember your passwords](#password-policy) so that you do not have to specify your credentials each time authorization is required.
+
+<a id="password-policy"></a>
+
+Procedure: Configure a password policy
+
+1. In the Settings dialog [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings"), select Appearance and Behavior | System Settings | Passwords on the left.
+
+2. Select how you want IntelliJ IDEA to process passwords for Git remote repositories:
+
+* In native Keychain: select this option to use native Keychain to store your passwords. This setting is only available for macOS and Linux.
+
+* In KeePass: select this option to use the [KeePass password manager](http://keepass.info/) to store your passwords. When you use the KeePass password manager, a master password will be used to access the file that stores individual passwords. Once IntelliJ IDEA remembers your passwords, it will not ask for them unless you need to access the password database. Enter the password that will be used to access the `c.kdbx` file in the MasterPassword field. You can change the default location of the `c.kdbx` file in the Database field. To import a `c.kdbx` file, click ![the Settings icon](https://resources.jetbrains.com/help/img/idea/2026.3/icon_viewMode.png) and select Import from the drop-down menu or click ![the Browse button](https://resources.jetbrains.com/help/img/idea/2026.3/app.general.ellipsis.svg) and specify the path to a local file containing your passwords. If you want to remove the existing passwords from the database, select Clear.
+
+* Do not save, forget passwords after restart: select this option if you want your passwords to be reset after you close IntelliJ IDEA.
+
+## See also
+
+### External Links
+
+[JetBrains.gitignore on GitHub](https://github.com/github/gitignore/blob/master/Global/JetBrains.gitignore)
+

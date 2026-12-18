@@ -1,0 +1,284 @@
+# Manage tasks
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+When you work on a project, you can organize your work in smaller tasks that you need to complete.
+
+These can be tasks that you set yourself. In IntelliJ IDEA, you can divide a large piece of work into smaller tasks and associate them with changelists.
+
+These also can be tasks coming from your issue tracker. For example, you can work with tasks and bugs assigned to you directly from IntelliJ IDEA. To be able to do so, connect the IDE and your tracker account.
+
+Procedure: Install the Issue Trackers plugin
+
+This functionality relies on the [Issue Trackers](https://plugins.jetbrains.com/plugin/11545-issue-trackers)  plugin, which   you need to install and enable.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Plugins`.
+
+2. Find the Issue Trackers plugin, and click Install. Restart the IDE if prompted.
+
+<a id="issue_tracker_integration"></a>
+
+## Configure integration with issue trackers
+
+IntelliJ IDEA supports integration with:
+
+* [Jira](https://www.atlassian.com/software/jira)
+
+* [YouTrack](https://www.jetbrains.com/youtrack/)
+
+* [Lighthouse](https://lighthouseapp.com/)
+
+* [PivotalTracker](https://www.pivotaltracker.com/)
+
+* [Redmine](https://www.redmine.org/)
+
+* [Trac](https://trac.edgewall.org/)
+
+* [FogBugz](https://www.fogbugz.com/)
+
+* [Mantis](https://www.mantisbt.org/)
+
+* [Asana](https://asana.com/)
+
+* [Assembla](https://www.assembla.com/features/bug-tracking)
+
+* [Sprint.ly](https://sprint.ly/)
+
+* [Trello](https://trello.com/)
+
+* [GitLab](https://about.gitlab.com/)
+
+* [Bugzilla](https://www.bugzilla.org/)
+
+* [GitHub](https://github.com/)
+
+* [Generic server](https://www.jetbrains.com/help/idea/tutorial-configuring-generic-task-server.html.md)
+
+<a id="connect-to-tracker"></a>
+
+Procedure: Connect the IDE to your tracker
+
+1. In the Settings dialog [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings"), select `Tools | Tasks | Servers`.
+
+2. Click ![the Add button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) and select the necessary issue tracker from the list.
+
+3. Enter connection details. Note that settings differ depending on your issue tracker.
+
+Normally, you have to specify the server URL and connection credentials: Username and Password.
+
+In some cases, you need to enter an API token instead of your password.
+
+For example, if you're connecting your IDE to YouTrack, the Password field is replaced with Token. Learn more from [Manage Permanent Tokens](https://www.jetbrains.com/help/youtrack/standalone/Manage-Permanent-Token.html).
+
+For Jira, enable the Use personal access token option to use a [token](https://confluence.atlassian.com/enterprise/using-personal-access-tokens-1026032365.html) instead of your user name and password.
+
+4. Select the Share URL option to allow access to the server for other members of your team. When this option is enabled, a server URL and its type are saved to the `.idea/misc.xml` file, which can be shared between development team members through version control.
+
+5. Click Proxy settings… if you want to access the server using a proxy server. You can find more information on proxy settings in the [HTTP Proxy](https://www.jetbrains.com/help/idea/settings-http-proxy.html.md) section.
+
+![Setting on the General tab of the Servers page](https://resources.jetbrains.com/help/img/idea/2026.3/tasks-connect-server.png)
+
+6. On the Commit Message tab, you can enable adding a commit message for a changelist and configure a message template.
+
+7. On the Server Configuration tab, configure advanced [parameters](#server-configuration-tab-controls) for connecting to your issue tracker.
+
+This tab is only available for some trackers (for example, for [trackers that are not supported
+out of the box](https://www.jetbrains.com/help/idea/tutorial-configuring-generic-task-server.html.md)).
+
+> **Tip:**
+> Code completion is available in the fields on this tab.
+
+<a id="server-configuration-tab-controls"></a>
+
+### Server Configuration tab parameters
+
+| Item | Description |
+| --- | --- |
+| Login URL |    The resource for authentication. The IDE sends requests to this resource every time before retrieving the list of issues from the server, for example: `{serverUrl}/rest/user/login?login={username}&password={password}`.     The field is disabled if you have selected the Use HTTP authentication checkbox on the General tab.    |
+| Tasks List URL |  The resource for retrieving the list of issues from the server, for example: `{serverUrl}/rest/api/2/search`.  |
+| Single Task URL |    The resource for retrieving detailed information about an issue by its ID, for example: `{serverUrl}/rest/api/2/issue/{id}`.     This field is optional unless you select the Each task in separate request checkbox.    |
+| GET or POST | Select the necessary type of HTTP requests. |
+| Each task in separate request |    Enabling this option allows the IDE to send several requests to retrieve the list of issues with their IDs first and then to get detailed information on each issue separately using the resource specified in the Single Task URL field.     This option is for issue trackers with restricted REST APIs that cannot send all the required information in a single response.    |
+| Response type | Select the format in which your issue tracker responses: XML for XPath, JSON for [JSONPath](https://goessner.net/articles/JsonPath/), or Text for regular expressions. |
+| The table of selectors | Selectors allow you to specify which information about an issue is going to be retrieved from the server response. |
+| `tasks` | The path to the list of issues in the server response. This field is mandatory. |
+| `id` | The path to the issue ID in the server response. This field is mandatory. |
+| `summary` | The path to the issue title in the server response. This field is mandatory. |
+
+> **Tip:**
+> For more information about configuring these parameters, refer to [Tutorial: Configure a generic task server](https://www.jetbrains.com/help/idea/tutorial-configuring-generic-task-server.html.md).
+
+<a id="additional-options"></a>
+
+Procedure: Specify additional integration options
+
+1. In the Settings dialog [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings"), select `Tools | Tasks`.
+
+2. Configure the necessary options:
+
+* Changelist name format: when you open or create a new task, IntelliJ IDEA [prompts you to create a new changelist](#changelist) associated with this task. In this field, you can specify a template that will be used for generating names for new changelists. Click ![the Add placeholder button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) to select placeholders from the list.
+
+* Feature branch name format: when you create or open a new task, IntelliJ IDEA prompts you to create a new feature branch. In this field, you can configure the template for generating names of new feature branches. Click ![the Add placeholder button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) to select placeholders from the list. Use the Lowercased and Replace spaces with options to configure prompted feature branch names. These settings are useful if your IDE is integrated with an issue tracker. For example, the `DSGN-0001 Add new icon` task name is going to be converted to the `dsgn-0001add-new-icon` feature branch name. > **Tip:** > You can always modify a feature branch name before creating it if the generated name doesn't work for you.
+
+* Task history length: the number of tasks that IntelliJ IDEA stores.
+
+* Save context on commit: every time you commit changes, IntelliJ IDEA creates a new closed local task that keeps files, bookmarks, and breakpoints that you have worked with. This way, you can quickly restore all tabs associated with the task any time in the future.
+
+* Enable issue cache: optimize synchronization between IntelliJ IDEA and your issue tracker. Synchronization is especially recommended if you work with "slow" issue tracking systems. IntelliJ IDEA caches the list of issues loaded from the tracker and updates them repeatedly. You can specify how many issues should be cached and how often IntelliJ IDEA should update information about them. ![Task settings](https://resources.jetbrains.com/help/img/idea/2026.3/tasks_settings.png)
+
+<a id="work-with-tasks"></a>
+
+## Tasks
+
+In IntelliJ IDEA, there are two types of tasks:
+
+* Tasks that were loaded to IntelliJ IDEA from your issue tracker. These are tracker tasks. Tracker tasks are linked with the corresponding issues in your issue tracker. This allows you to monitor and update them directly from IntelliJ IDEA.
+
+* Tasks that were originally created in IntelliJ IDEA. These are local tasks. Local tasks are not related to an issue tracker.
+
+If you have created at least one task of either type, a drop-down list for switching between tasks appears on the toolbar.
+
+<a id="open-tracker-tasks"></a>
+
+Procedure: Open tracker tasks
+
+Tracker tasks are loaded to your IntelliJ IDEA once you connect it to your issue tracker.
+
+1. In the main menu, go to `Tools | Tasks & Contexts | Open Task` .
+
+2. Select the necessary task from the list.
+
+3. In the Open Task dialog, you can update the issue state.
+
+> **Note:**
+> The Update issue state option is available for YouTrack, JIRA, GitHub, Trello, Pivotal, and Bugzilla.
+
+If you want to close all tabs that are currently opened in the editor, select the Clear current context checkbox.
+
+4. In the VCS operations section, you can create a new changelist, select an existing branch to which you want to contribute, or create a new one.
+
+You can also [shelve the current changes](https://www.jetbrains.com/help/idea/shelving-and-unshelving-changes.html.md) to return to them later.
+
+![Opening a tracker task](https://resources.jetbrains.com/help/img/idea/2026.3/tasks_open_tracker_task.png)
+
+<a id="create-local-tasks"></a>
+
+Procedure: Create local tasks
+
+In IntelliJ IDEA, you can create local tasks that do not originate from your issue tracker.
+
+1. In the main menu, go to `Tools | Tasks & Contexts | Open Task`.
+
+2. In the Enter task name dialog, select Create New Task.
+
+3. Enter a name for the new task.
+
+If you want to close all tabs that are currently opened in the editor, select the Clear current context checkbox.
+
+4. In the VCS operations section, you can [create a new changelist](https://www.jetbrains.com/help/idea/managing-changelists.html.md), select an existing branch to which you want to contribute, or create a new branch.
+
+You can also [shelve the current changes](https://www.jetbrains.com/help/idea/shelving-and-unshelving-changes.html.md) to return to them later.
+
+<a id="view-task-description"></a>
+
+Procedure: View task description
+
+When you are choosing a task to switch to, the list of tasks shows only task IDs. This information is not always enough because it reflects neither the steps that lead to the problem nor the related discussion.
+
+1. In the main menu, go to `Tools | Tasks & Contexts | Open Task`.
+
+2. Open the necessary task and press [Quick Documentation shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "QuickJavaDoc") to open the task description in IntelliJ IDEA.
+
+Alternatively, go to `Tools | Tasks & Contexts` and click Show 'task ID' Description or Open 'task ID' in Browser.
+
+<a id="view-closed-tasks"></a>
+
+Procedure: View closed tasks
+
+A closed local task is a task not associated with a changelist if the entire project or the affected directory is under a version control.
+
+A closed tracker task is a task that has the closed status in your issue tracker.
+
+1. In the main menu, go to `Tools | Tasks & Contexts | Open Task`.
+
+2. Select the Include closed tasks checkbox.
+
+<a id="close_delete_tasks"></a>
+
+Procedure: Close tasks
+
+* In the main menu, go to `Tools | Tasks & Contexts` and click Close Active Task.
+
+This will close the current context in the IntelliJ IDEA. Select the necessary checkboxes to commit changes and, optionally, merge the branch that was created.
+
+For tracker tasks, you can also change their state. The new state will be propagated to your issue tracker.
+
+<a id="delete-tasks"></a>
+
+Procedure: Delete tasks
+
+If you do not need a task to appear in IntelliJ IDEA, you can remove it from the list of tasks.
+
+1. In the main menu, go to `Tools | Tasks & Contexts | Switch Task`.
+
+2. Select one or more tasks you want to delete.
+
+Use `Shift` (for adjacent items) or `Ctrl` (for non-adjacent items) keys for multiple selection.
+
+3. Click the right-arrow button and select Remove.
+
+When you are deleting tracker tasks, you remove them from the IDE. They will remain in your issue tracker. Local tasks in this case will be completely removed since they are not connected to your issue tracker.
+
+<a id="time_tracking"></a>
+
+## Time tracking
+
+With IntelliJ IDEA, you can track the amount of time you spend on a task working in the editor. For local tasks, this information might be helpful if you want to know how much time exactly you need to compete a task as you work on a project.
+
+For tracker tasks, this option is useful if your issue tracker configuration requires that you log the time you spend on tasks. In this case, you can send your time log from IntelliJ IDEA to the tracker.
+
+Procedure: Install the Time Tracking plugin
+
+This functionality relies on the [Time Tracking](https://plugins.jetbrains.com/plugin/11546-time-tracking)  plugin, which   you need to install and enable.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Plugins`.
+
+2. Find the Time Tracking plugin, and click Install. Restart the IDE if prompted.
+
+<a id="enable-time-tracking"></a>
+
+Procedure: Enable time tracking
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Tools | Tasks | Time Tracking`.
+
+2. Select the Enable Time Tracking checkbox.
+
+3. (Optionally) Change the Suspend delay value.
+
+Here you can specify how long you have to stay inactive before the task will be considered suspended.
+
+<a id="track-time"></a>
+
+Procedure: Track time
+
+* Click ![Auto Mode](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.run.resume.svg) for automatic time logging.
+
+For manual time tracking, click ![Start time for the active task](https://resources.jetbrains.com/help/img/idea/2026.3/tasks-core.icons.expui.startTimer.svg). To stop manual time tracking, click ![Stop time for the active task](https://resources.jetbrains.com/help/img/idea/2026.3/tasks-core.icons.expui.stopTimer.svg).
+
+> **Tip:**
+> To reopen the Time Tracking tool window, select `View | Tool Windows | Time Tracking`.
+
+<a id="send-time-log-to-tracker"></a>
+
+Procedure: Send time log to the tracker
+
+1. Click Post work item to bugtracker ![Export an item to the bug tracker](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.export.svg) in the Time Tracking tool window.
+
+2. Specify the time interval you want to log and add a comment if necessary. Click OK.
+
+## See also
+
+### Tutorials and Examples
+
+[Tutorial: Configure a generic task server](https://www.jetbrains.com/help/idea/tutorial-configuring-generic-task-server.html.md)
+

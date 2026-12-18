@@ -1,0 +1,155 @@
+# WireMock
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+IntelliJ IDEA provides support for [WireMock](https://www.wiremock.io/what-is-wiremock), a tool for stubbing HTTP services. Stubbing involves creating stubs or set responses to API calls that mimic real API behavior without the need for actual server communication.
+
+Procedure: Install the WireMock plugin
+
+This functionality relies on the [WireMock](https://plugins.jetbrains.com/plugin/23695-wiremock)  plugin, which   you need to install and enable.
+
+> **Note:**
+> The WireMock plugin is not available in IntelliJ IDEA without the Ultimate subscription.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Plugins`.
+
+2. Find the WireMock plugin, and click Install. Restart the IDE if prompted.
+
+<a id="create-wiremock-stubs"></a>
+
+## Create WireMock stubs
+
+<a id="create-basic-wiremock-stub"></a>
+
+Procedure: Create basic WireMock stub from scratch
+
+If a JSON file is placed in the mappings folder or contains the `"mappings"` key, IntelliJ IDEA recognizes it as a WireMock stub file and provides appropriate coding assistance.
+
+1. In the Project tool window, right-click a folder (or press [New… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "NewElement")) and select `New | File`.
+
+2. In the New File dialog that opens, enter a name of the file. For example, you can enter `mappings/my-stub.json`, and IntelliJ IDEA will create the mappings folder and place the new file within it.
+
+3. Start typing a key to get suggestions for applicable keys and their quick documentation.
+
+![Wiremock Coding Assistance](https://resources.jetbrains.com/help/img/idea/2026.3/wiremock_coding_assistance.png)
+
+<a id="create-wiremock-stubs-from-endpoints-tool-window"></a>
+
+Procedure: Create WireMock stubs from Endpoints tool window
+
+1. Open the Endpoints tool window (`View | Tool Windows | Endpoints`).
+
+2. Right-click an endpoint and select Generate WireMock Stubs.
+
+![Creating WireMock stub from Endpoints](https://resources.jetbrains.com/help/img/idea/2026.3/wiremock_stub_from_endpoints.png)
+
+The new stub file is saved as a [scratch](https://www.jetbrains.com/help/idea/scratches.html.md) under `Scratches and Consoles | WireMock Stubs`.
+
+<a id="create-wiremock-stubs-from-openapi-specification"></a>
+
+Procedure: Create WireMock stubs from OpenAPI specification
+
+1. Open an OpenAPI specification file.
+
+2. Click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.gutter.run.svg) and select Generate WireMock Stubs.
+
+![Creating WireMock stub from Endpoints](https://resources.jetbrains.com/help/img/idea/2026.3/wiremock_stub_from_openapi_specification.png)
+
+The new stub file is saved as a [scratch](https://www.jetbrains.com/help/idea/scratches.html.md) under `Scratches and Consoles | WireMock Stubs`.
+
+<a id="run-wiremock-server"></a>
+
+Procedure: Run WireMock server
+
+1. Open your stub file.
+
+2. Click ![Run WireMock](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.webReferences.server.svg) in the upper-right part of the editor.
+
+![Run WireMock](https://resources.jetbrains.com/help/img/idea/2026.3/wiremock_start_from_stub.png)
+
+This will start the WireMock server, and you can see it running in the Services tool window (`View | Tool Windows | Services` or press [ActivateServicesToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateServicesToolWindow")).
+
+![WireMock in Services](https://resources.jetbrains.com/help/img/idea/2026.3/wiremock_running_in_services_tool_window.png)
+
+To customize how IntelliJ IDEA starts the WireMock server, you can [modify
+the WireMock run configuration](#wiremock-run-configuration) or create a new one.
+
+<a id="send-http-requests"></a>
+
+Procedure: Send HTTP requests
+
+Use the IntelliJ IDEA [HTTP Client](https://www.jetbrains.com/help/idea/http-client-in-product-code-editor.html.md) to send HTTP requests to the WireMock server and preview responses.
+
+1. [Run your WireMock server.](#run-wiremock-server)
+
+2. Open your stub JSON file.
+
+3. Place the caret at your endpoint URL, press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions") (Show Context Actions), and select Generate request in HTTP Client.
+
+You can view the stub response in the Services tool window.
+
+![HTTP request to WireMock stub](https://resources.jetbrains.com/help/img/idea/2026.3/wiremock_send_http_request.gif)
+
+<a id="handlebars-templates"></a>
+
+Procedure: Enable support for Handlebars templates
+
+IntelliJ IDEA provides coding assistance for templating language used in WireMock response templates. To use this feature, you need the [Handlebars/Mustache](https://plugins.jetbrains.com/plugin/6884-handlebars-mustache) plugin to be installed and enabled.
+
+1. Open your stub JSON file.
+
+2. In the upper-right part of the editor, click ![](https://resources.jetbrains.com/help/img/idea/2026.3/handlebarsJson.svg) (Use Handlebars Templates). If the [Handlebars/Mustache](https://plugins.jetbrains.com/plugin/6884-handlebars-mustache) plugin is not installed, the action will install it.
+
+This will make IntelliJ IDEA treat JSON files placed in the `__files` directory as response templates and provide appropriate Handlebars coding assistance including completion for [Handlebars helpers](https://wiremock.org/docs/response-templating/#handlebars-helpers).
+
+![Enable support for Handlebars templates](https://resources.jetbrains.com/help/img/idea/2026.3/wiremock_handlebars.png)
+
+<a id="wiremock-run-configuration"></a>
+
+## WireMock run configuration
+
+> **TL;DR**
+> Create: `Run | Edit Configurations |` ![Add New Configuration](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) `| WireMock`
+
+IntelliJ IDEA comes with a dedicated WireMock run configuration, which allows you to customize how to start the WireMock server.
+
+![WireMock run configuration](https://resources.jetbrains.com/help/img/idea/2026.3/wiremock_run_configuration.png)
+
+<a id="main-parameters"></a>
+
+### Main parameters
+
+Name
+: Specify a name for the run configuration.
+
+Stubs file
+: Location of the JSON file with WireMock stubs to run.
+
+Server port
+: HTTP port number for the WireMock server. Enter `0` to dynamically determine a port.
+
+<a id="modify-options"></a>
+
+### Modify options
+
+Verbose output
+: Turn on verbose logging to stdout (equivalent for the `--verbose` option).
+
+Enable global Handlebars templating
+: Render all response definitions using Handlebars templates by passing the `--global-response-templating` [Wiremock command line option](https://wiremock.org/docs/standalone/java-jar/#command-line-options).
+
+JRE
+: Select a JRE if you wish to run WireMock in a different runtime environment than JBR.
+
+<a id="logs"></a>
+
+#### Logs
+
+Specify which log files generated while running the application should be displayed in the console on the dedicated tabs of the [Run](https://www.jetbrains.com/help/idea/run-tool-window.html.md) tool window.
+
+<a id="before-launch"></a>
+
+#### Before launch
+
+Select tasks to be performed before starting the selected run/debug configuration.
+

@@ -1,0 +1,293 @@
+# Karma
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> Available in IntelliJ IDEA with the Ultimate subscription: [download](https://www.jetbrains.com/idea/download/) to try or [explore the features](https://www.jetbrains.com/products/compare/?product=idea&product=idea-ult).
+>
+>
+>
+>
+>
+> Required plugins:
+>
+>
+>
+> `JavaScript and TypeScript`, `Karma`:   the plugins are bundled with IntelliJ IDEA and enabled by default.
+
+[Karma](http://karma-runner.github.io/0.12/) is a tool for testing client-side JavaScript.   Karma executes tests against your application running in a real browser, which ensures correctness and trustworthiness of test results.  IntelliJ IDEA integrates with Karma, so you can run, debug, and monitor coverage of your tests from inside the IDE. You can see the test results in a treeview and easily navigate to the test source from there. Test status is shown next to the test in the editor with an option to quickly run it or debug it.
+
+<a id="ws_karma_before_you_start"></a>
+
+## Before you start
+
+<a id="ws_karma_before_you_start_steps"></a>
+
+Procedure:
+
+1. Download and install [Node.js](http://nodejs.org/#download).
+
+2. Make sure the JavaScript and TypeScript and Karma required plugins are enabled on the Settings | Plugins page. For more information, refer to [Plugins](https://www.jetbrains.com/help/idea/managing-plugins.html.md).
+
+<a id="ws_karma_installation"></a>
+
+## Install Karma
+
+Besides Karma itself, you need additional packages (plugins), for example karma-jasmine or jasmine-core. Learn more from the [Karma official website](https://karma-runner.github.io/1.0/intro/installation.html).
+
+Procedure:
+
+1. Open your command-line shell or  the embedded Terminal ([ActivateTerminalToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateTerminalToolWindow")) .
+
+2. Type one of the following commands:
+
+* `npm install` if Karma and all the required plugins are already defined in `package.json`.
+
+* To install Karma and plugins as [development dependencies](https://docs.npmjs.com/getting-started/using-a-package.json#specifying-packages): ``` npm install --save-dev karma npm install --save-dev <karma_plugin> <another_karma_plugin> ```
+
+<a id="karmaConfig"></a>
+
+## Generate a Karma configuration file
+
+Karma tests are run according to a `karma.conf.js` configuration file which is generated in the interactive mode. If you already have `karma.conf.js` in your project, just skip this step. For more information about Karma configuration, refer to [Karma official website](http://karma-runner.github.io/0.12/config/configuration-file.html).
+
+<a id="karmaConfig_create"></a>
+
+Procedure: Create a Karma configuration file
+
+1. Open the Terminal and start the `karma.conf.js` generation wizard by typing one of the following depending on your operating system:
+
+* For macOS and Linux: `./node_modules/karma/bin/karma init`
+
+* For Windows: ``` npm install -g karma-cli karma init ```
+
+2. Answering the questions of the wizard, specify the testing framework to use and the browsers to be captured automatically.
+
+See also [Karma Files: Pattern matching](http://karma-runner.github.io/0.12/config/files.html).
+
+<a id="ws_karma_running"></a>
+
+## Run tests
+
+With IntelliJ IDEA, you can quickly run a single Karma test right from the editor or create a run/debug configuration to execute some or all of your tests.
+
+<a id="run_single_test_from_editor"></a>
+
+Procedure: Run a single test from the editor
+
+* Click ![the Run button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.run.run.svg) or ![the Rerun button](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.rerun.svg) in the left gutter and select Run <test_name> from the list.
+
+You can also see whether a test has passed or failed right in the editor, thanks to the test status  icons ![Test passed](https://resources.jetbrains.com/help/img/idea/2026.3/app.runConfigurations.testState.green2.svg) and ![Test failed](https://resources.jetbrains.com/help/img/idea/2026.3/app.runConfigurations.testState.red2.svg) in the gutter.
+
+<a id="createRunConfigKarma"></a>
+
+Procedure: Create a Karma run configuration
+
+1. Open the [Run/Debug Configuration](https://www.jetbrains.com/help/idea/run-debug-configurations-dialog.html.md) dialog (`Run | Edit Configurations` in the main menu), click ![the Add button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) in the left-hand pane, and select Karma from the list.  The [Run/Debug Configuration: Karma](https://www.jetbrains.com/help/idea/run-debug-configuration-karma.html.md) dialog opens.
+
+> **Tip:**
+> Alternatively,   select a test file in the   Project tool window  ([ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow"))  and select Create <filename> from the context menu.
+
+2. Specify the Node.js runtime to use.
+
+If you choose the Project alias, IntelliJ IDEA will automatically use the project default interpreter from the Node runtime field on the [JavaScript Runtime](https://www.jetbrains.com/help/idea/javascript-runtime.html.md) page . In most cases, IntelliJ IDEA detects the project default runtime and fills in the field itself.
+
+You can also choose another configured local or remote interpreter or click ![the Browse button](https://resources.jetbrains.com/help/img/idea/2026.3/app.general.ellipsis.svg) and configure a new one.
+
+Optionally specify the [Node.js-specific option parameters](https://www.jetbrains.com/help/idea/run-debug-configuration-node-js.html.md#node_parameters) and the [environment variables](https://www.w3schools.com/nodejs/nodejs_environment.asp) to be passed to Node.js.
+
+The definitions of variables are displayed in the Environment variables field with semicolons (`;`) as separators, for example:
+
+* `NODE_PATH` A list of additional directories to search when resolving modules. To separate directories in a list, use colon (`:`) on macOS or Linux, use semicolon (`;`) on Windows.
+
+* `NODE_MODULE_CONTEXTS` Set to 1 to load modules in their own global contexts.
+
+* `NODE_DISABLE_COLORS` Set to 1 to disable colors in the REPL.
+
+![Environment variables](https://resources.jetbrains.com/help/img/idea/2026.3/nodeEnvironmentVariables.png)
+
+Alternatively, click Browse ![the Edit environment variables](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.inline.variables.svg) to the right of the field and configure a list of variables in the Environment Variables dialog, that opens:
+
+* Use ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg), ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.remove.svg), ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.copy.svg) and ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.paste.svg) buttons to manage the list of custom variables.
+
+* The dialog also shows a list of available system environment variables. Clear the Include system environment variables checkbox if you don't want to use the system environment variables for the current configuration.
+
+* Click OK, when ready.
+
+3. Specify the path to `karma.conf.js`.
+
+4. Specify the `karma` package to use. This can be one of the following:
+
+* The Karma installation home `/npm/node_modules/karma`. If you installed Karma regularly through the Node Package Manager, IntelliJ IDEA detects the Karma installation home itself.
+
+* Path to `node_modules/@angular/cli`.
+
+* Path to `node_modules/nx` if you are using [Nx](https://nx.dev/getting-started/intro).
+
+![Karma run/debug configuration - select Karma package](https://resources.jetbrains.com/help/img/idea/2026.3/karma_run_config_select_karma_package.png)
+
+5. Specify the  working directory of the application. By default, the Working directory field shows the project root folder. To change this predefined setting, specify the path to the desired folder.
+
+6. Specify the tests to run. This can be a specific test or suite, an entire test file, or a folder with test files.
+
+7. Optionally,  specify the command-line options that you want to pass to Karma to override the default settings from the `karma.conf.js` configuration file.
+
+For example, to run or debug tests in Headless Chrome, type `--browsers ChromeHeadless` in the Karma options field. For more information, refer to [Automated testing with Headless Chrome](https://developers.google.com/web/updates/2017/06/headless-karma-mocha-chai).
+
+> **Tip:**
+> Alternatively, add `'ChromeHeadless'` to the `browsers` option in `karma.conf.js`.
+
+To see all the available CLI options, type `karma start --help` in the Terminal [ActivateTerminalToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateTerminalToolWindow").
+
+<a id="karma_run_tests_via_run_configuration"></a>
+
+Procedure: Run tests via a run configuration
+
+1. Select the Karma run/debug configuration from the list of configurations and click ![the Run icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.run.svg) in the list or on the toolbar.
+
+2. Monitor test execution and analyze test results in the Test Runner tab of the Run tool window. For more information, refer to [Explore test results](https://www.jetbrains.com/help/idea/viewing-and-exploring-test-results.html.md).
+
+<a id="ws_js_test_rerun_failed_tests"></a>
+
+Procedure: Rerun failed tests
+
+* Click ![the Rerun Failed Tests icon](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.run.restartFailedTests.svg) on the test results toolbar. IntelliJ IDEA will execute all the tests that failed during the previous session.
+
+![Rerun a failed Karma test](https://resources.jetbrains.com/help/img/idea/2026.3/ws_rerun_failed_tests_karma_button.png)
+
+* To rerun a specific failed test, select `Run <test name>` on its context menu.
+
+![Rerun a single test](https://resources.jetbrains.com/help/img/idea/2026.3/ws_rerun_one_test.png)
+
+* To rerun all tests from the previous session, click ![the Rerun button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.rerun.svg) on the test results toolbar or press [Refresh shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Refresh").
+
+* To rerun tests automatically after you change the related source code, press ![the Rerun Automatically toggle button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.actions.rerunAutomatically.svg) on the test results toolbarю
+
+<a id="ws_karma_navigation"></a>
+
+## Navigation
+
+With IntelliJ IDEA, you can jump between a file and the related test file or from a test result in the Test Runner Tab to the test.
+
+> **Tip:**
+> Such navigation works only if the test file follows popular naming conventions, for example, has a `.test.`, `.spec.`, or `_spec.` suffix and is located either next to the source file or in a `test` folder.
+
+Procedure:
+
+* To jump between a test and its subject or vice versa, open the file in the editor and select `Go to | Test` or `Go to | Test Subject` from the context menu, or just press [Go to Test shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoTest").
+
+* To jump from a test result to the test definition, click the test name in the Test Runner tab twice, or select `Jump to Source` from the context menu, or just press [Jump to Source shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditSource"). The test file opens in the editor with the caret placed at the test definition.
+
+* For failed tests, IntelliJ IDEA brings you to the failure line in the test from the stack trace. If the exact line is not in the stack trace, you will be taken to the test definition.
+
+<a id="ws_karma_debugging"></a>
+
+## Debug tests
+
+With IntelliJ IDEA, you can quickly start debugging a single Karma test right from the editor or create a run/debug configuration to debug some or all of your tests.
+
+<a id="karma_debug_single_test_from_editor"></a>
+
+Procedure: Start debugging a single test from the editor
+
+1. [Set a breakpoint](https://www.jetbrains.com/help/idea/using-breakpoints.html.md) inside the test.
+
+2. Click ![the Run button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.run.run.svg) or ![the Rerun button](https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.rerun.svg) in the gutter and choose Debug <test_name> from the list.
+
+<a id="karma_debug_test_via_run_debug_configuration"></a>
+
+Procedure: Launch test debugging via a run/debug configuration
+
+1. [Set breakpoints](https://www.jetbrains.com/help/idea/using-breakpoints.html.md) where necessary.
+
+2. Create a Karma run/debug configuration [as described above](#createRunConfigKarma).
+
+3. Select the Karma run/debug configuration from the list of configurations and click ![the Debug icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.debug.svg) in the list or on the toolbar.
+
+4. In the [Debug tool window](https://www.jetbrains.com/help/idea/debug-tool-window.html.md) that opens,   proceed as usual: [step through the program](https://www.jetbrains.com/help/idea/stepping-through-the-program.html.md),  [stop
+and resume](https://www.jetbrains.com/help/idea/starting-the-debugger-session.html.md#pause-resume)  program execution, [examine it when suspended](https://www.jetbrains.com/help/idea/examining-suspended-program.html.md), explore the call stack and variables, set watches, evaluate variables, [view actual HTML DOM](https://www.jetbrains.com/help/idea/viewing-actual-html-dom.html.md), and so on.
+
+To ignore source maps and step through the actually executed code, press ![the Disable Source Maps toggle button](https://resources.jetbrains.com/help/img/idea/2026.3/sourceMapDisable.png) on the toolbar of the Debug tool window.
+
+<a id="ws_karma_code_coverage"></a>
+
+## Monitor code coverage
+
+With IntelliJ IDEA,    you can also monitor how much of your code is [covered with Karma tests](http://en.wikipedia.org/wiki/Code_coverage). IntelliJ IDEA displays this statistics in a dedicated Coverage tool window and marks covered and uncovered lines visually in the editor and in the   Project tool window  ([ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow")) .  To monitor coverage, you need to install the karma-coverage package and update `karma.conf.js`.
+
+<a id="switch_to_karma_home"></a>
+
+Procedure: Install karma-coverage
+
+* In your command-line shell or in the embedded Terminal ([ActivateTerminalToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateTerminalToolWindow")) , type:
+
+`npm install  --save-dev karma-coverage`
+
+<a id="karma_add_karma_coverage_definition"></a>
+
+Procedure: Add karma-coverage definition to the configuration file
+
+1. Open `karma.conf.js` in the editor.
+
+2. Locate the `reporters` definition and add `coverage` to the list of values in the format:
+
+```JAVASCRIPT
+reporters: ['progress', 'coverage']
+```
+
+3. Add a `preprocessors` definition and specify the coverage scope in the format:
+
+```JAVASCRIPT
+preprocessors: {'**/*.js': ['coverage']}
+```
+
+<a id="karma_launch_tests_with_coverage"></a>
+
+Procedure: Launch tests with coverage
+
+1. Create a Karma run/debug configuration [as described above](#createRunConfigKarma).
+
+2. Select the Karma run/debug configuration from the list of configurations and click ![the Run with Coverage icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.general.runWithCoverage.svg) in the list or on the toolbar.
+
+Alternatively, use the test icons in the editor to quickly run a specific suite or a test with coverage.
+
+![Run a Karma test from the editor with coverage](https://resources.jetbrains.com/help/img/idea/2026.3/ws_karma_run_test_from_editor_with_coverage.png)
+
+3. Monitor the code coverage in the Coverage tool window.
+
+Every time Karma tests are run, a coverage report is actually generated on the disk. The format of a coverage report can be configured in the configuration file, for example:
+
+```
+// karma.conf.js
+module.exports = function(config) {
+config.set({ ...
+// optionally, configure the reporter
+coverageReporter: { type : 'html', dir : 'coverage/' }
+...
+});};
+```
+
+The following `type` values are acceptable:
+
+* `html` produces a bunch of HTML files with annotated source code.
+
+* `lcovonly` produces an `lcov.info` file.
+
+* `lcov` produces HTML + `.lcov` files. This format is applied by default.
+
+* `cobertura` produces a `cobertura-coverage.xml` file for easy Hudson integration.
+
+* `text-summary` produces a compact text summary of coverage, typically to the console.
+
+* `text` produces a detailed text table with coverage for all files.
+
+## See also
+
+### Procedures
+
+[Testing frameworks](https://www.jetbrains.com/help/idea/testing-frameworks.html.md)
+
+### Reference
+
+[Run/Debug Configuration: Karma](https://www.jetbrains.com/help/idea/run-debug-configuration-karma.html.md)
+

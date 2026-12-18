@@ -1,0 +1,174 @@
+# Run inspections
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+IntelliJ IDEA [analyzes code](https://www.jetbrains.com/help/idea/file-and-project-wide-analysis.html.md) in the files that are opened in the editor and highlights problematic code as you type. Additionally, you can run the necessary inspection or a set of inspections on the selected scope of files [manually](#run-inspections-manually). In this case, you will get a comprehensive report of all problems detected in the files.
+
+<a id="run-inspections-manually"></a>
+
+## Run inspections manually
+
+Some inspections require global code analysis, and that is why they are disabled in the editor. These inspections are listed in `Settings | Editor | Inspections`. Click ![Filter Inspections](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.filter.svg) and select Show only batch-mode inspections.
+
+If you want to get a full report of all problems in your code, run inspections manually. In this case, the IDE runs all inspections enabled in your [inspection profile](https://www.jetbrains.com/help/idea/customizing-profiles.html.md) and shows you the result in a dedicated tool window. The time required to finish the analysis depends on the number of enabled inspections and the size of the scope that you're analyzing.
+
+<a id="run-all-inspections"></a>
+
+Procedure: Run all inspections
+
+1. In the main menu, go to `Code | Inspect Code…`.
+
+2. Select the [scope](#Specify-inspection-scope) of files that you want to analyze.
+
+Click the ![the Browse button](https://resources.jetbrains.com/help/img/idea/2026.3/app.general.ellipsis.svg) icon to configure a new scope.
+
+3. Select the [inspection profile](https://www.jetbrains.com/help/idea/customizing-profiles.html.md) that you want to apply.
+
+To create a new profile or modify one of the existing profiles, click Configure….
+
+4. Click Analyze to start the analysis.
+
+![The Specify Inspection Scope dialog](https://resources.jetbrains.com/help/img/idea/2026.3/inspection_scope.png)
+
+<a id="Specify-inspection-scope"></a>
+
+### Specify Inspection Scope dialog
+
+|  Item  | Description |
+| --- | --- |
+|  Whole project  |  Inspect the whole project.  |
+|  Module <name>  |  Inspect the module that is currently selected in the   Project tool window  ([ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow")) .  |
+|  File <name>  |  Inspect the file that is currently selected in the Project tool window or opened in the editor.  |
+|  Selected files |  Inspect the files that are currently selected in the Project tool window.  |
+|  Uncommitted files  |     This scope is only available for the projects under version control.       Inspect only the files that have not been committed to the version control system.     |
+| Directory | Inspect the directory that is currently selected in the Project tool window. |
+|  Custom scope  |     Inspect a custom scope of files. Select a pre-defined scope from the list, or click ![the Browse button](https://resources.jetbrains.com/help/img/idea/2026.3/app.general.ellipsis.svg) and define the scope in the [Scopes dialog](https://www.jetbrains.com/help/idea/settings-scopes.html.md) that opens.      > **Tip:** > Use a special [language](https://www.jetbrains.com/help/idea/scope-language-syntax-reference.html.md) to define a scope.    |
+| Include test sources | Inspect the test sources included in the analysis scope. |
+| Inspect injected code | Inspect [pieces of code in other languages](https://www.jetbrains.com/help/idea/using-language-injections.html.md) embedded in your code. |
+| Inspection profile |    Select a [profile](https://www.jetbrains.com/help/idea/customizing-profiles.html.md) that you want to use to inspect your code.      If the required profile is not in the list, click Configure and create a new profile.     |
+
+<a id="run-one-inspection"></a>
+
+Procedure: Run a single inspection
+
+Running a single inspection is useful in case you want to track a specific problem. If you find a warning in a file, you can inspect your entire project, or the necessary scope of files, to ensure that there are no more such warnings in your code base.
+
+1. Press [Run Inspection by Name… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "RunInspection") or go to `Code  | Analyze Code | Run Inspection by Name…` in the main menu.
+
+2. Type the inspection name in the popup. Use CamelHumps to match camel case words and white spaces with initial letters of the words. The suggestion list will show you inspections that match your search request.
+
+If you are not sure that you are selecting the correct inspection, you can view its description. To do so, select an inspection in the popup and press [Quick Documentation shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "QuickJavaDoc").
+
+3. Double-click the necessary inspection.
+
+4. In the dialog that opens, select the scope of files that you want to analyze.
+
+Optionally, enable the File mask(s) checkbox.  The File mask(s) option helps you narrow down the files to process. Specify one or more file name patterns using wildcards to match the files you want to include. Separate multiple file masks with commas.  Learn more from [Search in the specific file types](https://www.jetbrains.com/help/idea/finding-and-replacing-text-in-project.html.md#exclude_type).
+
+5. Some inspections might have additional options that you will be prompted to configure.
+
+These settings will only be applied to this run and will not affect this inspection's configuration in your current profile.
+
+The IDE will show you the inspection results in the dedicated  tool window tool window. There you can examine and fix detected problems.
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/run-one-inspection.mp4)
+
+<a id="run-before-commit"></a>
+
+## Analyze code on commit
+
+If your project is under Git or Mercurial version control, you can configure the IDE to analyze modified files before committing them.
+
+> **Note:**
+> This feature is only available for [Git](https://www.jetbrains.com/help/idea/using-git-integration.html.md) and [Mercurial](https://www.jetbrains.com/help/idea/using-mercurial-integration.html.md).
+
+Procedure:
+
+1. Press [Commit shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateCommitToolWindow") to open the Commit tool window and click Show Commit Options ![the Settings button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.settings.svg).
+
+2. In the Commit Checks area, select the Analyze code checkbox.
+
+3. Click Choose profile and select the required [inspection profile](https://www.jetbrains.com/help/idea/customizing-profiles.html.md) from which the IDE will run inspections.
+
+![Commit tool window](https://resources.jetbrains.com/help/img/idea/2026.3/analyze-code-before-commit-tw.png)
+
+4. Click Commit.
+
+IntelliJ IDEA analyzes the code from the modified files by running inspections from the selected profile.
+
+If any errors or warnings are detected, you will see a notification.
+
+![Notification on detected problems](https://resources.jetbrains.com/help/img/idea/2026.3/analyze-code-before-commit-notification.png)
+
+5. In the notification, click Review code analysis to see the list of the detected problems in the Messages tool window. Click Ignore to commit your changes without fixing the detected problems.
+
+<a id="run-inspections-with-qodana"></a>
+
+## Run code inspection with Qodana
+
+This functionality relies on the [Qodana](https://plugins.jetbrains.com/plugin/16938-qodana)  plugin, which  is bundled and enabled in IntelliJ IDEA   by default. If the relevant features are not available, make sure that you did not disable the plugin.     For more information, refer to [Open plugin settings](https://www.jetbrains.com/help/idea/managing-plugins.html.md#open-plugin-settings).
+
+You can inspect your code locally or remotely using [Qodana](https://www.jetbrains.com/qodana/). The main use case for Qodana is to perform resource-intensive code analysis remotely, on a CI/CD server. However, you can also run the same analysis in the IDE to make sure that you have the same results, and to be able to locate the detected issues in your source code.
+
+Procedure:
+
+1. In the main menu, go to `Tools | Qodana | Try Code Analysis with Qodana`.
+
+2. Select where you want to run inspections: locally or on your CI/CD server.
+
+To run inspections on the server, you need to set up Qodana on your CI first.
+
+3. The [Qodana configuration file](https://www.jetbrains.com/help/qodana/qodana-yaml.html) opens. In this file, you can specify a Qodana inspection profile, enable or disable specific inspections, and specify a list of plugins that should be installed before the analysis.
+
+Click Run.
+
+Once the analysis is finished, the report will be displayed in the Problems tool window on the Qodana tab. You can work with the results locally or send them to [Qodana Cloud](https://qodana.cloud/).
+
+![Qodana results](https://resources.jetbrains.com/help/img/idea/2026.3/qodana_problems_tw.png)
+
+The reports of all local runs of Qodana analysis are saved and available from the main menu: `Tools | Qodana | [report name]`. The currently opened report has a checkmark next to it, you can click it to close the report.
+
+For more information about Qodana, refer to its [documentation](https://www.jetbrains.com/help/qodana/qodana-ide-plugin.html).
+
+<a id="run-offline"></a>
+
+## Run inspections offline
+
+In addition to running code inspections from the IDE, you can launch inspections from the command line without actually running IntelliJ IDEA. The inspection results will be stored in an XML file. For more information, refer to [Run code inspections from the command line](https://www.jetbrains.com/help/idea/command-line-code-inspector.html.md).
+
+<a id="scopes_order"></a>
+
+## Change the order of scopes
+
+By default, all enabled code inspections analyze all files in your project. Depending on your needs, you can run the same inspection in more than one scope of files with different settings.
+
+If a file is included in multiple scopes, and you enable inspection in these scopes, IntelliJ IDEA will process them based on their order in the list. The scope at the top has the highest priority and will be analyzed first.
+
+Procedure:
+
+1. In the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")), select `Editor | Inspections`.
+
+2. Select any inspection from the list.
+
+3. From the In All Scopes list, select Edit Scopes Order.
+
+4. Select the necessary scope, and use  ![the Up button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.moveUp.svg) and ![the Down button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.moveDown.svg) to move it up and down the list.
+
+![Changing the order of scopes](https://resources.jetbrains.com/help/img/idea/2026.3/scopes_order_ij.png)
+
+5. If needed, create a new scope. To do so, click ![the Edit button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.edit.svg) (Edit Scopes…), specify scope settings, and select the files and folders that you want to include in it.
+
+## See also
+
+### Concepts
+
+[Code inspections](https://www.jetbrains.com/help/idea/code-inspection.html.md)
+
+### Procedures
+
+[Export results](https://www.jetbrains.com/help/idea/resolving-problems.html.md#export-inspection-results) [Get results and fix problems](https://www.jetbrains.com/help/idea/resolving-problems.html.md) [Command-line interface](https://www.jetbrains.com/help/idea/working-with-the-ide-features-from-command-line.html.md)
+
+### Reference
+
+[Problems tool window](https://www.jetbrains.com/help/idea/problems-tool-window.html.md)  [Inspections](https://www.jetbrains.com/help/idea/inspections-settings.html.md) [Scopes](https://www.jetbrains.com/help/idea/settings-scopes.html.md)
+

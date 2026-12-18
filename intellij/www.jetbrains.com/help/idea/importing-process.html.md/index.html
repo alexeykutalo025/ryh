@@ -1,0 +1,74 @@
+# Build tools importing process
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+As a developer, you often use build tools to manage and organize your builds. The bigger the project is the more important build tools become for your work.
+
+IntelliJ IDEA has its own native build system, or you can use an external build tool such as [Maven](https://maven.apache.org), [Gradle](https://gradle.org), [Ant](https://ant.apache.org), [Gant](https://github.com/Gant/Gant), or [sbt](https://www.scala-sbt.org) (for the [Scala](https://www.jetbrains.com/help/idea/get-started-with-scala.html.md) plugin) to build and deploy your project.
+
+The integration for the majority of the build tools that IntelliJ IDEA supports is bundled and enabled by default. The most popular and widely used build tools are [Maven](https://www.jetbrains.com/help/idea/maven-support.html.md) and [Gradle](https://www.jetbrains.com/help/idea/gradle.html.md) with which IntelliJ IDEA provides full integration.
+
+<a id="import_project"></a>
+
+## Project import
+
+A common scenario of working with a build tools project is that you already have an existing project stored somewhere and want to work with such project inside the IDE.
+
+First, you need to ensure that you trust the source from which you open your project. If you don't trust the source, IntelliJ IDEA opens the project in the preview mode that contains limited information about your project. For more information about project security, refer to [Project security](https://www.jetbrains.com/help/idea/project-security.html.md).
+
+If you open that project from a trusted source inside the IDE, IntelliJ IDEA "imports" it. It means that IntelliJ IDEA not only opens your project, but also performs actions that integrate that project into the IDE.
+
+Let's see what actually happens during the importing process:
+
+* IntelliJ IDEA executes code from build scripts in a separate Java process which is created with the selected [Maven](https://www.jetbrains.com/help/idea/maven-support.html.md#maven_importer) or [Gradle](https://www.jetbrains.com/help/idea/gradle-jvm-selection.html.md) JVM
+
+* Based on the build tool configuration files, IntelliJ IDEA configures the project structure. For example, it sets the `source/resource/test source/test` resource directories, and for each module it sets the Java compiler source and target levels
+
+* IntelliJ IDEA adds libraries to [module dependencies](https://www.jetbrains.com/help/idea/working-with-module-dependencies.html.md) based on dependencies configured in the build configuration files, resolves dependencies between project modules, and synchronizes dependencies across the project;
+
+* IntelliJ IDEA sets the language level for the project;
+
+* For Gradle projects, IntelliJ IDEA also creates the IDE module for each [Gradle source set](https://docs.gradle.org/current/userguide/building_java_projects.html#sec:java_source_sets)
+
+* For Java Web modules, IntelliJ IDEA enables [Web Application Support](https://www.jetbrains.com/help/idea/enabling-web-application-support.html.md) and creates the [Web Application artifacts](https://www.jetbrains.com/help/idea/enabling-web-application-support.html.md#manage_app_artifacts)
+
+<a id="import_cases"></a>
+
+## What triggers project import
+
+IntelliJ IDEA performs a lot of actions during the import, and it is done not only when you open a project.
+
+Check the following cases in which the importing process is triggered:
+
+* [Open](https://www.jetbrains.com/help/idea/set-up-a-git-repository.html.md#clone-repo) a project from VCS – the import process gets started when you clone your project from one of the version control systems such as Git, Mercurial, and so on.
+
+* [Open](https://www.jetbrains.com/help/idea/import-project-or-module-wizard.html.md#import-with-settings) a project from an external model – when you are not sure which build tool is used in a project or when there are more than one tool used, you can select from which model you want to import your project. ![Import Project](https://resources.jetbrains.com/help/img/idea/2026.3/ImportProjectExternalModel.png)
+
+* [Open](https://www.jetbrains.com/help/idea/import-project-or-module-wizard.html.md#open-project) a project from a local directory – this is a simple case when your project resides on your machine.
+
+* [Open](https://www.jetbrains.com/help/idea/how-to-use-wsl-development-environment-in-product.html.md#open-a-project-in-wsl) a project from the WSL file system – this is the case when your project is stored in WSL but IntelliJ IDEA lets you open it in the same way as you would from a local file system.
+
+* [Add a project](https://www.jetbrains.com/help/idea/delegate-build-and-run-actions-to-maven.html.md#link_unlink_maven_project) to an already opened project – this is the case when you are adding or, in the case of Gradle, [linking](https://www.jetbrains.com/help/idea/gradle.html.md#link_gradle_project) a project to an already opened one in the IDE using one of the build tools' tool windows. Maven: ![Add Maven Project](https://resources.jetbrains.com/help/img/idea/2026.3/AddMavenProject.png) Gradle: ![Link Gradle Project](https://resources.jetbrains.com/help/img/idea/2026.3/LinkGradleProject.png)
+
+* Load changes when build script changes – in this case you trigger the import process when you click the load changes icon in the editor or select the reload action on a project in one of the build tools windows such as [Gradle](https://www.jetbrains.com/help/idea/work-with-gradle-projects.html.md#gradle_refresh_project) or [Maven](https://www.jetbrains.com/help/idea/delegate-build-and-run-actions-to-maven.html.md#maven_reimport).
+
+* Reload all projects – in this case you trigger the import process when you click the Reload icon in one of the build tool's tool windows. Maven: ![Reload All Maven Projects](https://resources.jetbrains.com/help/img/idea/2026.3/ReloadAllMavenProjects.png) Gradle: ![Reload All Gradle Projects](https://resources.jetbrains.com/help/img/idea/2026.3/ReloadAllGradleProjects.png)
+
+For more information on working with build tools, refer to the following sections:
+
+* [Gradle](https://www.jetbrains.com/help/idea/gradle.html.md)
+
+* [Maven](https://www.jetbrains.com/help/idea/maven-support.html.md)
+
+* [Ant](https://www.jetbrains.com/help/idea/ant.html.md)
+
+* [Gant](https://www.jetbrains.com/help/idea/gant.html.md)
+
+* [sbt](https://www.jetbrains.com/help/idea/sbt.html.md) for the [Scala](https://www.jetbrains.com/help/idea/get-started-with-scala.html.md) plugin
+
+## See also
+
+### Build Tools
+
+[Gradle JVM selection](https://www.jetbrains.com/help/idea/gradle-jvm-selection.html.md)
+

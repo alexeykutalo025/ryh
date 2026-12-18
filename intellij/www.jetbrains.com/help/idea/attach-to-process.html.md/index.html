@@ -1,0 +1,238 @@
+# Attach to process
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> `Run | Attach to Process` [Attach to Process… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "XDebugger.AttachToProcess")
+
+IntelliJ IDEA provides a way to attach the debugger to both local and remote processes.
+
+The steps to attach to a process depend on how and where the process was launched.
+
+> **Note:**
+> If you want to debug a program that can be started from IntelliJ IDEA, the best way to do it is to [start a local debugging session](https://www.jetbrains.com/help/idea/starting-the-debugger-session.html.md).  This gives you the full debugger functionality while sparing you the overhead of extra configuration.
+
+While IntelliJ IDEA debugger is capable of attaching to any  process, it is recommended to prefer a simpler way when there is one. You don't want to remotely attach to a 'hello world' running on the same machine.
+
+Options described in this topic are useful in more complicated cases, such as when we need to debug a process that is running remotely, or a process that has been started in a way that does not allow for debugging.
+
+<a id="prerequisites"></a>
+
+## Prerequisites
+
+While not absolutely required to attach, the following prerequisites have to be met to enable full-fledged debugging:
+
+* The remote process should be started with the [debug agent](#debug-agent).
+
+* The application needs to be compiled with [debugging information](#debug-info).
+
+* You need to have the [application's source code](#sources).
+
+Debugging is still possible even when none of these are met, however, there are limitations associated with each of them. These requirements are described in more detail in subsequent chapters.
+
+<a id="debug-agent"></a>
+
+### Debug agent
+
+Processes intended to allow debugger connections are started with the debug agent. Debug agent is a component of a host application that is responsible for communicating with the debugger. The communication happens over a socket connection, irrespective of whether the process is local or remote.
+
+Procedure: Start a process with the debug agent
+
+* When starting the process, add the following line to its VM options:
+
+Attach:
+
+```
+-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005
+```
+
+The option has the following parameters:
+
+* `address` – the port that will be used for debugging
+
+* `server=y` – specifies that the process should listen for incoming debugger connections (act as a server).
+
+* `suspend` – specifies whether the VM should wait until the debugger has connected or start executing the application's code immediately
+
+Listen:
+
+```
+-agentlib:jdwp=transport=dt_socket,server=n,address=192.168.1.178:5005,suspend=y,onthrow=<FQ exception class name>,onuncaught=<y/n>
+```
+
+The option has the following parameters:
+
+* `address` – the IP address and the port of the server end. Both IPv4 and IPv6 are supported.
+
+* `server=n` – specifies that the process should connect to the debugger (act as a client)
+
+* `suspend=y` – specifies that the VM should wait until the debugger has connected before executing the application code.
+
+* `onthrow` – optionally delays the connection until the specified exception is thrown. Use the exception's fully-qualified name as the value.
+
+* `onuncaught` – optionally delays the connection until an uncaught exception is thrown. Use the exception's fully-qualified name as the value.
+
+The format may differ depending on the JDK version.  To get an appropriately formatted string for your JDK, you can select the required JDK version in the [Remote JVM debug](#create-rc) run/debug configuration and copy it from there.
+
+If the process is launched through another process, for example, a web container like Apache Tomcat, the debug agent VM option may need to be specified indirectly. For example, the other process may use a configuration file for passing the option to the host VM. In case of popular web servers and frameworks, IntelliJ IDEA provides [run/debug configurations](https://www.jetbrains.com/help/idea/list-of-run-debug-configurations.html.md) that do this for you.
+
+<a id="add-idea-agent"></a>
+
+Procedure: Add IntelliJ IDEA's debug agent
+
+You can use advanced IntelliJ IDEA's functionality, such as [Async stack traces](https://www.jetbrains.com/help/idea/debug-asynchronous-code.html.md), when debugging a process launched outside IntelliJ IDEA. For this you need to load the IntelliJ IDEA's debug agent to the process.
+
+* Add `debugger-agent.jar` from IntelliJ IDEA's installation directory using the `javaagent` VM option. For example:
+
+```
+java -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=\*:5005
+-javaagent:"/Users/me.user/Applications/IntelliJ IDEA Ultimate 2024.3.app/Contents/plugins/java/lib/rt/debugger-agent.jar" Alphabet
+```
+
+If a local process doesn't use the debug agent, you can still attach to it in the read-only mode. The debugger functionality will be limited to viewing the call stack and examining the related local variables.
+
+An example of the situation when it can be useful is when your program hung while batch-processing some files. Using the read-only mode, you can figure out what method caused the program to hang, and which file it is processing at the moment.
+
+<a id="debug-info"></a>
+
+### Debug information
+
+Debug information is a special kind of information in the application bytecode. The debugger uses this information to identify local variables, line numbers, and so on. The bytecode of an application may or may not have debugging information included.
+
+The debug information is provided to the program at compile-time. This is controlled with the `-g` compiler flag. By default, the compiler includes most of the information required for debugging, but if it was not you, who compiled the application, it may happen that the program that you are going to debug was compiled without this information.
+
+If the bytecode of the application does not include debug information, the debugger will still be able to attach, however, some of the debugger functionality may be unavailable. For example, it is not possible to view line numbers or stop at breakpoints without line number information:
+
+![debug_line_numbers_unavailable.png](https://resources.jetbrains.com/help/img/idea/2026.3/debug_line_numbers_unavailable.png)
+
+The bare minimum that is always available regardless of whether the debug information is present:
+
+* Class names, unless the code is obfuscated
+
+* Static and instance variables
+
+* Call stack
+
+For more information about configuring debug info generation, refer to [Java
+compiler documentation](https://docs.oracle.com/javase/7/docs/technotes/tools/windows/javac.html).
+
+<a id="sources"></a>
+
+### Application sources
+
+It is recommended that you have the access to the sources of the project you are debugging. IntelliJ IDEA matches debugging events with the sources and displays information relevant to the debugging session in the editor. This allows you to view the debugging session as if it was the source code that is being executed.
+
+![debug_in_editor.png](https://resources.jetbrains.com/help/img/idea/2026.3/debug_in_editor.png)
+
+For IntelliJ IDEA to find the source files, they must be included in the classpath.
+
+<a id="attach-to-remote"></a>
+
+## Attach to a remote process
+
+Attaching to a remote process consists of two steps:
+
+* [Create a run/debug configuration](#create-rc) – the run/debug configuration specifies how the connection should be established. Once you create a run/debug configuration, it can be reused for other connections at the same host and port.
+
+* [Start the run/debug configuration](#start-rc) – when you start the run/debug configuration, IntelliJ IDEA starts and connects the debugger according to the setup defined in the run/debug configuration.
+
+> **Tip:**
+> Both local and remote sessions use a socket connection, the address being the only difference. Thus, you can attach to any application that uses a debug agent using the steps below.
+
+<a id="create-rc"></a>
+
+Procedure: Create a run/debug configuration
+
+1. Go to `Run | Edit Configurations`. Alternatively, press [Run… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ChooseRunConfiguration"), then `0`.
+
+2. In the [Run/Debug Configuration](https://www.jetbrains.com/help/idea/run-debug-configurations-dialog.html.md) dialog, click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) on the toolbar or press [New… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "NewElement"). Select Remote JVM debug from the list.
+
+3. In Debugger mode, specify whether the debugger should connect to the remote JVM or listen for incoming connections.
+
+> **Note:**
+> Make sure that the selected Debugger mode is consistent with the VM option for the remote JVM. For example, if the remote JVM is listening (acts as a server), the debugger has to attach (act as a client).
+
+If you choose Listen to remote JVM, specify whether you want to automatically restart the debugger after the remote JVM has disconnected. This way, the debugger will always be ready to handle incoming connections.
+
+4. (for Windows) Optionally, specify the desired [transport](https://docs.oracle.com/javase/7/docs/technotes/guides/jpda/conninv.html#Transports). IntelliJ IDEA selects the appropriate transport automatically, so you don't need to configure it unless you have special requirements regarding the communication method.
+
+5. Specify the host and the port of the remote JVM. Both IPv4 and IPv6 are supported. Make sure that the port is specified correctly, is not in use, and not blocked by a firewall.
+
+6. Specify the module to look for the sources. IntelliJ IDEA will first check the selected module, then the other modules, if any. Sources are matched using fully-qualified class names. If there is no match by the fully-qualified name, IntelliJ IDEA tries to find a match by the file name.
+
+7. Optionally, configure logging. For log settings, refer to [Logs](https://www.jetbrains.com/help/idea/setting-log-options.html.md).
+
+8. If you haven't yet configured the debug agent for the debuggee JVM, you can copy the required VM option from the Command line arguments for remote JVM field.
+
+![debug-agent-option.png](https://resources.jetbrains.com/help/img/idea/2026.3/debug-agent-option.png)
+
+<a id="start-rc"></a>
+
+Procedure: Start the run/debug configuration
+
+1. Make sure that the host application is up and running and has been started with the [VM option that adds the debug agent](#debug-agent).
+
+2. [Launch](https://www.jetbrains.com/help/idea/starting-the-debugger-session.html.md) the run/debug configuration [you created
+earlier](#create-rc).
+
+![debug_select_rc.png](https://resources.jetbrains.com/help/img/idea/2026.3/debug_select_rc.png)
+
+<a id="attach-to-local"></a>
+
+## Browse available processes
+
+Procedure:
+
+1. Press [Attach to Process… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "XDebugger.AttachToProcess") or select `Run | Attach to Process` from the main menu.
+
+2. IntelliJ IDEA will show the list of the running  processes.  If the process you want to attach to is not listed, try refreshing the list ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.inline.refresh.svg).  Select the process to attach to.
+
+> **Tip:**
+> When there are too many processes, you can narrow down the list by typing the first letters of the process name or PID.
+>
+>
+>
+> Additionally, you can filter processes by type. The processes launched with the [debug agent](#debug-agent) are shown under Java. Those that don't use a [debug agent](#debug-agent) are listed under Java Read Only. More on read-only mode [here](#read-only).
+
+<a id="attach-to-current"></a>
+
+## Attach to the current process
+
+If you run the process with the debug agent from IntelliJ IDEA, you can attach to it right from the console.
+
+Procedure:
+
+1. Run the process from IntelliJ IDEA with the debug agent.
+
+2. When the console appears, click the Attach debugger inlay hint.
+
+![A button that attaches the debugger to the process is shown in the console](https://resources.jetbrains.com/help/img/idea/2026.3/debug_attach_to_current.png)
+
+<a id="detach-from-process"></a>
+
+## Detach from the process
+
+The steps to detach from a remote process are the same as for stopping a local debug session. However, unlike local sessions, the target process continues to run after the debugger detaches.
+
+<a id="detach"></a>
+
+Procedure:
+
+* Click the Stop ![the Stop button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.stop.svg) button on the Debug tool window's toolbar on in the [Debug tool window](https://www.jetbrains.com/help/idea/debug-tool-window.html.md).
+
+![The Stop button on the Debug tool window's toolbar](https://resources.jetbrains.com/help/img/idea/2026.3/debug_stop.png)
+
+* Alternatively, click Stop ![the Stop button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.stop.svg) on the main toolbar or press [Stop shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Stop"), then select the session to be closed.
+
+![debug_stop_select.png](https://resources.jetbrains.com/help/img/idea/2026.3/debug_stop_select.png)
+
+<a id="terminate_the_remote_process"></a>
+
+## Terminate the remote process
+
+When you do not need the remote process anymore, you can terminate it by closing the corresponding debugger tab. By default, IntelliJ IDEA asks whether you want to terminate the process or disconnect from it:
+
+![The dialog asking whether to terminate the process or disconnect from it](https://resources.jetbrains.com/help/img/idea/2026.3/debug-terminate-or-disconnect.png)
+
+You can customize the default choice on the  the Appearance & Behavior | System Settings settings page [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") .
+

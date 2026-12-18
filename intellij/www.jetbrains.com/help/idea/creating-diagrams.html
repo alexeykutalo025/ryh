@@ -1,0 +1,540 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="soft" data-primary-color="#307FFF" data-link-color="#4F86EA">
+<!-- Mirrored from www.jetbrains.com/help/idea/creating-diagrams.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 16 Dec 2026 10:13:11 GMT -->
+<head><link rel="canonical" href="creating-diagrams.html" data-react-helmet="true"/><meta charset="UTF-8"></meta><meta name="built-on" content="2026-12-07T14:54:53.554466097"><meta name="build-number" content="3089"><link rel="describedby" href="llms.txt/index.html"><link rel="alternate" type="text/markdown" href="creating-diagrams.html.md/index.html"><title>Database diagrams | IntelliJ&nbsp;IDEA Documentation</title><script type="application/json" id="virtual-toc-data">[{"id":"uh94zp_22","level":0,"title":"Enable the Database Tools and SQL plugin","anchor":"#uh94zp_22"},{"id":"uh94zp_24","level":0,"title":"Enable the Diagrams plugin","anchor":"#uh94zp_24"},{"id":"db_diagrams","level":0,"title":"Generate a diagram for a database object","anchor":"#db_diagrams"},{"id":"add_tables_to_a_diagram","level":0,"title":"Add tables to a diagram","anchor":"#add_tables_to_a_diagram"},{"id":"view_and_manage_diagrams","level":0,"title":"View and manage diagrams","anchor":"#view_and_manage_diagrams"},{"id":"pan_and_zoom","level":1,"title":"Pan and zoom","anchor":"#pan_and_zoom"},{"id":"enable-column-comments","level":1,"title":"Enable column comments","anchor":"#enable-column-comments"},{"id":"apply-colors-to-diagram-objects","level":1,"title":"Apply colors to diagram objects","anchor":"#apply-colors-to-diagram-objects"},{"id":"find_diagram_elements","level":1,"title":"Find diagram elements","anchor":"#find_diagram_elements"},{"id":"undo_changes_to_a_diagram","level":1,"title":"Undo changes to a diagram","anchor":"#undo_changes_to_a_diagram"},{"id":"export_diagrams","level":0,"title":"Export diagrams","anchor":"#export_diagrams"},{"id":"open_diagrams_in_web_editors","level":1,"title":"Open diagrams in web editors","anchor":"#open_diagrams_in_web_editors"},{"id":"copy_diagrams_to_clipboard","level":1,"title":"Copy diagrams to clipboard","anchor":"#copy_diagrams_to_clipboard"},{"id":"export_diagrams_to_files","level":1,"title":"Export diagrams to files","anchor":"#export_diagrams_to_files"},{"id":"export_diagrams_as_images_in_png_format","level":1,"title":"Export diagrams as images in PNG format","anchor":"#export_diagrams_as_images_in_png_format"},{"id":"reference","level":0,"title":"Reference","anchor":"#reference"},{"id":"icons","level":1,"title":"Icons","anchor":"#icons"},{"id":"diagram-configuration-settings","level":1,"title":"Diagram configuration settings","anchor":"#diagram-configuration-settings"},{"id":"toolbar_and_context_menu","level":1,"title":"Toolbar and context menu","anchor":"#toolbar_and_context_menu"}]</script><script type="application/json" id="topic-shortcuts">{"$Undo":{"Windows":{"keystrokes":[{"keys":["mod-Control","char-Z"]}],"platform":"PC"},"GNOME":{"keystrokes":[{"keys":["mod-Control","char-Z"]}],"platform":"PC"},"KDE":{"keystrokes":[{"keys":["mod-Control","char-Z"]}],"platform":"PC"},"XWin":{"keystrokes":[{"keys":["mod-Control","char-Z"]}],"platform":"PC"},"Emacs":{"keystrokes":[{"keys":["mod-Control","mod-Shift","char--"]}],"platform":"PC"},"NetBeans":{"keystrokes":[{"keys":["mod-Control","char-Z"]}],"platform":"PC"},"Eclipse":{"keystrokes":[{"keys":["mod-Control","char-Z"]}],"platform":"PC"},"Sublime Text":{"keystrokes":[{"keys":["mod-Control","char-Z"]}],"platform":"PC"},"Visual Studio":{"keystrokes":[{"keys":["mod-Control","char-Z"]}],"platform":"PC"},"macOS":{"keystrokes":[{"keys":["mod-Command","char-Z"]}],"platform":"MAC"},"macOS System Shortcuts":{"keystrokes":[{"keys":["mod-Command","char-Z"]}],"platform":"MAC"},"IntelliJ IDEA Classic (macOS)":{"keystrokes":[{"keys":["mod-Command","char-Z"]}],"platform":"MAC"},"Eclipse (macOS)":{"keystrokes":[{"keys":["mod-Command","char-Z"]}],"platform":"MAC"},"Sublime Text (macOS)":{"keystrokes":[{"keys":["mod-Command","char-Z"]}],"platform":"MAC"},"Visual Studio (macOS)":{"keystrokes":[{"keys":["mod-Command","char-Z"]}],"platform":"MAC"}},"AltOption":{"Windows":{"keystrokes":[{"keys":["mod-Alt"]}],"platform":"PC"},"GNOME":{"keystrokes":[{"keys":["mod-Alt"]}],"platform":"PC"},"KDE":{"keystrokes":[{"keys":["mod-Alt"]}],"platform":"PC"},"XWin":{"keystrokes":[{"keys":["mod-Alt"]}],"platform":"PC"},"Emacs":{"keystrokes":[{"keys":["mod-Alt"]}],"platform":"PC"},"NetBeans":{"keystrokes":[{"keys":["mod-Alt"]}],"platform":"PC"},"Eclipse":{"keystrokes":[{"keys":["mod-Alt"]}],"platform":"PC"},"Sublime Text":{"keystrokes":[{"keys":["mod-Alt"]}],"platform":"PC"},"Visual Studio":{"keystrokes":[{"keys":["mod-Alt"]}],"platform":"PC"},"macOS":{"keystrokes":[{"keys":["mod-Alt"]}],"platform":"MAC"},"macOS System Shortcuts":{"keystrokes":[{"keys":["mod-Alt"]}],"platform":"MAC"},"IntelliJ IDEA Classic (macOS)":{"keystrokes":[{"keys":["mod-Alt"]}],"platform":"MAC"},"Eclipse (macOS)":{"keystrokes":[{"keys":["mod-Alt"]}],"platform":"MAC"},"Sublime Text (macOS)":{"keystrokes":[{"keys":["mod-Alt"]}],"platform":"MAC"},"Visual Studio (macOS)":{"keystrokes":[{"keys":["mod-Alt"]}],"platform":"MAC"}},"SearchEverywhere.SelectItem":{"Windows":{"keystrokes":[{"keys":["key-Enter"]}],"platform":"PC"},"GNOME":{"keystrokes":[{"keys":["key-Enter"]}],"platform":"PC"},"KDE":{"keystrokes":[{"keys":["key-Enter"]}],"platform":"PC"},"XWin":{"keystrokes":[{"keys":["key-Enter"]}],"platform":"PC"},"Emacs":{"keystrokes":[{"keys":["key-Enter"]}],"platform":"PC"},"NetBeans":{"keystrokes":[{"keys":["key-Enter"]}],"platform":"PC"},"Eclipse":{"keystrokes":[{"keys":["key-Enter"]}],"platform":"PC"},"Sublime Text":{"keystrokes":[{"keys":["key-Enter"]}],"platform":"PC"},"Visual Studio":{"keystrokes":[{"keys":["key-Enter"]}],"platform":"PC"},"macOS":{"keystrokes":[{"keys":["key-Enter"]}],"platform":"MAC"},"macOS System Shortcuts":{"keystrokes":[{"keys":["key-Enter"]}],"platform":"MAC"},"IntelliJ IDEA Classic (macOS)":{"keystrokes":[{"keys":["key-Enter"]}],"platform":"MAC"},"Eclipse (macOS)":{"keystrokes":[{"keys":["key-Enter"]}],"platform":"MAC"},"Sublime Text (macOS)":{"keystrokes":[{"keys":["key-Enter"]}],"platform":"MAC"},"Visual Studio (macOS)":{"keystrokes":[{"keys":["key-Enter"]}],"platform":"MAC"}},"Shift":{"Windows":{"keystrokes":[{"keys":["mod-Shift"]}],"platform":"PC"},"GNOME":{"keystrokes":[{"keys":["mod-Shift"]}],"platform":"PC"},"KDE":{"keystrokes":[{"keys":["mod-Shift"]}],"platform":"PC"},"XWin":{"keystrokes":[{"keys":["mod-Shift"]}],"platform":"PC"},"Emacs":{"keystrokes":[{"keys":["mod-Shift"]}],"platform":"PC"},"NetBeans":{"keystrokes":[{"keys":["mod-Shift"]}],"platform":"PC"},"Eclipse":{"keystrokes":[{"keys":["mod-Shift"]}],"platform":"PC"},"Sublime Text":{"keystrokes":[{"keys":["mod-Shift"]}],"platform":"PC"},"Visual Studio":{"keystrokes":[{"keys":["mod-Shift"]}],"platform":"PC"},"macOS":{"keystrokes":[{"keys":["mod-Shift"]}],"platform":"MAC"},"macOS System Shortcuts":{"keystrokes":[{"keys":["mod-Shift"]}],"platform":"MAC"},"IntelliJ IDEA Classic (macOS)":{"keystrokes":[{"keys":["mod-Shift"]}],"platform":"MAC"},"Eclipse (macOS)":{"keystrokes":[{"keys":["mod-Shift"]}],"platform":"MAC"},"Sublime Text (macOS)":{"keystrokes":[{"keys":["mod-Shift"]}],"platform":"MAC"},"Visual Studio (macOS)":{"keystrokes":[{"keys":["mod-Shift"]}],"platform":"MAC"}},"ShowSettings":{"Windows":{"keystrokes":[{"keys":["mod-Control","mod-Alt","char-S"]}],"platform":"PC"},"GNOME":{"keystrokes":[{"keys":["mod-Control","mod-Alt","char-S"]}],"platform":"PC"},"KDE":{"keystrokes":[{"keys":["mod-Control","mod-Alt","char-S"]}],"platform":"PC"},"XWin":{"keystrokes":[{"keys":["mod-Control","mod-Alt","char-S"]}],"platform":"PC"},"Emacs":{"keystrokes":[{"keys":["mod-Control","mod-Alt","char-S"]}],"platform":"PC"},"NetBeans":{"keystrokes":[{"keys":["mod-Control","mod-Alt","char-S"]}],"platform":"PC"},"Eclipse":{"keystrokes":[{"keys":["mod-Control","mod-Alt","char-S"]}],"platform":"PC"},"Sublime Text":{"keystrokes":[{"keys":["mod-Control","mod-Alt","char-S"]}],"platform":"PC"},"Visual Studio":{"keystrokes":[{"keys":["mod-Control","mod-Alt","char-S"]}],"platform":"PC"},"macOS":{"keystrokes":[{"keys":["mod-Command","char-,"]}],"platform":"MAC"},"macOS System Shortcuts":{"keystrokes":[{"keys":["mod-Command","char-,"]}],"platform":"MAC"},"IntelliJ IDEA Classic (macOS)":{"keystrokes":[{"keys":["mod-Command","char-,"]}],"platform":"MAC"},"Eclipse (macOS)":{"keystrokes":[{"keys":["mod-Command","char-,"]}],"platform":"MAC"},"Sublime Text (macOS)":{"keystrokes":[{"keys":["mod-Command","char-,"]}],"platform":"MAC"},"Visual Studio (macOS)":{"keystrokes":[{"keys":["mod-Command","char-,"]}],"platform":"MAC"}},"UML.Find":{"Windows":{"keystrokes":[{"keys":["mod-Control","char-F"]}],"platform":"PC"},"GNOME":{"keystrokes":[{"keys":["mod-Control","char-F"]}],"platform":"PC"},"KDE":{"keystrokes":[{"keys":["mod-Control","char-F"]}],"platform":"PC"},"XWin":{"keystrokes":[{"keys":["mod-Control","char-F"]}],"platform":"PC"},"Emacs":{"keystrokes":[{"keys":["mod-Control","mod-Alt","char-S"]}],"platform":"PC"},"NetBeans":{"keystrokes":[{"keys":["mod-Control","char-F"]}],"platform":"PC"},"Eclipse":{"platform":"PC"},"Sublime Text":{"keystrokes":[{"keys":["mod-Control","char-F"]}],"platform":"PC"},"Visual Studio":{"keystrokes":[{"keys":["mod-Control","char-F"]}],"platform":"PC"},"macOS":{"keystrokes":[{"keys":["mod-Command","char-F"]}],"platform":"MAC"},"macOS System Shortcuts":{"keystrokes":[{"keys":["mod-Command","char-F"]}],"platform":"MAC"},"IntelliJ IDEA Classic (macOS)":{"keystrokes":[{"keys":["mod-Command","char-F"]}],"platform":"MAC"},"Eclipse (macOS)":{"platform":"MAC"},"Sublime Text (macOS)":{"keystrokes":[{"keys":["mod-Command","char-F"]}],"platform":"MAC"},"Visual Studio (macOS)":{"keystrokes":[{"keys":["mod-Command","char-F"]}],"platform":"MAC"}}}</script><link href="../../../resources.jetbrains.com/writerside/apidoc/6.32/app.css" rel="stylesheet"><meta name="description" content="Generate, view, manage, analyze, and export database diagrams."><link rel="manifest" href="https://www.jetbrains.com/site.webmanifest"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="../../favicon-32x32.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content="https://resources.jetbrains.com/storage/products/intellij-idea/img/meta/preview.png"><!-- Open Graph --><meta property="og:title" content="Database diagrams | IntelliJ&nbsp;IDEA"><meta property="og:description" content=""><meta property="og:image" content="https://resources.jetbrains.com/storage/products/intellij-idea/img/meta/preview.png"><meta property="og:site_name" content="IntelliJ&nbsp;IDEA Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="https://www.jetbrains.com/help/idea/creating-diagrams.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@IntelliJIDEA"><meta name="twitter:title" content="Database diagrams | IntelliJ&nbsp;IDEA"><meta name="twitter:description" content=""><meta name="twitter:creator" content="@IntelliJIDEA"><meta name="twitter:image:src" content="https://resources.jetbrains.com/storage/products/intellij-idea/img/meta/preview.png"><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "https://www.jetbrains.com/help/idea/creating-diagrams.html#webpage",
+    "url": "https://www.jetbrains.com/help/idea/creating-diagrams.html",
+    "name": "Database diagrams | IntelliJ IDEA",
+    "description": "",
+    "image": "https://resources.jetbrains.com/storage/products/intellij-idea/img/meta/preview.png",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "https://www.jetbrains.com/help/idea/#website",
+    "url": "https://www.jetbrains.com/help/idea/",
+    "name": "IntelliJ IDEA Help"
+}</script><!-- End Schema.org --><script>
+    (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        var f = d.getElementsByTagName(s)[0], j = d.createElement(s), dl = l != 'dataLayer' ? '&amp;l=' + l : '';
+        j.async = true;
+        j.src = '../../../www.googletagmanager.com/gtm5445.html?id=' + i + dl;
+        f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-5P98');
+</script>
+<script src="../../../resources.jetbrains.com/storage/help-app/v6/analytics.js"></script>
+</head><body data-id="Creating_diagrams" data-main-title="Database diagrams" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="Relational_Databases.topic|Database Tools and SQL///Database_objects.topic|Database objects"><div style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0"><a href="llms.txt/index.html">llms.txt</a>: machine-readable documentation index. <a href="creating-diagrams.html.md/index.html">Markdown version of this page</a> is also available.</div><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>IntelliJ&nbsp;IDEA 2026.3 Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="Creating_diagrams" data-label-id="ultimate" id="Creating_diagrams.topic">Database diagrams</h1><div class="micro-format" data-content="{&quot;microFormat&quot;:[&quot;<p id=\&quot;uh94zp_34\&quot;>In the <span class=\&quot;control\&quot; id=\&quot;uh94zp_42\&quot;>Database</span> tool window, right-click a database object and select <span class=\&quot;menupath\&quot; id=\&quot;uh94zp_36\&quot;>Diagrams | Show Diagram</span></p>&quot;]}"></div><section class="procedure-steps"><h3 id="uh94zp_22" data-toc="uh94zp_22">Enable the Database Tools and SQL plugin</h3><p id="uh94zp_53">This functionality relies on the  Database Tools and SQL plugin, which  is bundled and enabled in IntelliJ&nbsp;IDEA by default. If the relevant features are not available, make sure that you did not disable the plugin. </p><aside class="prompt" data-type="note" data-title="" id="uh94zp_49"><p id="uh94zp_65">Database Tools and SQL functionality support is limited in IntelliJ&nbsp;IDEA without the Ultimate subscription.</p></aside><ol class="list _decimal"><li class="list__item" id="uh94zp_57"><p>Press <kbd id="uh94zp_69" data-key="ShowSettings">Ctrl+Alt+S</kbd> to open settings and then select <span class="menupath" id="uh94zp_70">Plugins</span>.</p></li><li class="list__item" id="uh94zp_51"><p>Find the <span class="emphasis" id="uh94zp_71">Database Tools and SQL</span> plugin and click <span class="control" id="uh94zp_72">Enable</span>.</p></li></ol></section><section class="procedure-steps"><h3 id="uh94zp_24" data-toc="uh94zp_24">Enable the Diagrams plugin</h3><p id="uh94zp_83">This functionality relies on the  Diagrams plugin, which  is bundled and enabled in IntelliJ&nbsp;IDEA by default. If the relevant features are not available, make sure that you did not disable the plugin. </p><ol class="list _decimal"><li class="list__item" id="uh94zp_87"><p>Press <kbd id="uh94zp_98" data-key="ShowSettings">Ctrl+Alt+S</kbd> to open settings and then select <span class="menupath" id="uh94zp_99">Plugins</span>.</p></li><li class="list__item" id="uh94zp_81"><p>Find the <span class="emphasis" id="uh94zp_100">Diagrams</span> plugin and click <span class="control" id="uh94zp_101">Enable</span>.</p></li></ol></section><p id="uh94zp_8">Database diagrams graphically show the structure of the database and relations between database objects. You can generate a diagram for a data source, a schema, or a table. To create relations between database objects, consider using <a href="primary-keys.html" id="uh94zp_102">primary</a> and <a href="foreign-keys.html" id="uh94zp_103">foreign</a> keys.</p><p id="uh94zp_9">You can save the generated diagrams in two formats: UML and PNG. The UML format is an internal format developed specifically for IntelliJ&nbsp;IDEA. It is not supported by other products. If you want to share the created diagram, consider using PNG.</p><p id="uh94zp_10">Also, you can build execution plans. An execution plan is a set of steps that were used to access data in a database. For more information about creating an execution plan, refer to <a href="query-execution-plan.html#visualize_query_plan" id="uh94zp_104">Visualize a query plan</a>.</p><section class="procedure-steps"><h3 id="db_diagrams" data-toc="db_diagrams">Generate a diagram for a database object</h3><ul class="list _bullet"><li class="list__item" id="uh94zp_105"><p>In the <span class="control" id="uh94zp_117">Database</span> tool window,  right-click a database object and select <span class="menupath" id="uh94zp_109">Diagrams | Show Diagram</span>.</p></li></ul><figure id="uh94zp_106"><img alt="Generate a diagram for a database object" src="../../../resources.jetbrains.com/help/img/idea/2026.3/create_diagram_for_schema.png" class="article__bordered-element" title="Generate a diagram for a database object" data-dark-src="https://resources.jetbrains.com/help/img/idea/2026.3/create_diagram_for_schema_dark.png" width="706" height="638"></figure><figure id="uh94zp_107"><img alt="Generate a diagram for a database object" src="../../../resources.jetbrains.com/help/img/idea/2026.3/create_diagram_for_database.png" class="article__bordered-element" title="Generate a diagram for a database object" data-dark-src="https://resources.jetbrains.com/help/img/idea/2026.3/create_diagram_for_database_dark.png" width="706" height="575"></figure></section><section class="procedure-steps"><h3 id="add_tables_to_a_diagram" data-toc="add_tables_to_a_diagram">Add tables to a diagram</h3><p id="uh94zp_118">You can more tables to a generated database diagram.</p><ul class="list _bullet"><li class="list__item" id="uh94zp_119"><p id="uh94zp_121">In the <span class="control" id="uh94zp_130">Database</span> tool window,  drag the table you want to add to your diagram to the diagram area.</p></li></ul><div class="video-player" id="uh94zp_120"><object class="article__bordered-element" width="706" height="610" data-theme="light" data="https://resources.jetbrains.com/help/img/idea/2026.3/add_table_to_db_diagram.mp4" data-dark="https://resources.jetbrains.com/help/img/idea/2026.3/add_table_to_db_diagram_dark.mp4"><param name="cover" value="../../../resources.jetbrains.com/help/img/idea/2026.3/add_table_to_db_diagram.png"><param name="cover-dark" value="../../../resources.jetbrains.com/help/img/idea/2026.3/add_table_to_db_diagram_dark.png"></object></div></section><section class="chapter"><h2 id="view_and_manage_diagrams" data-toc="view_and_manage_diagrams">View and manage diagrams</h2><section class="procedure-steps"><h3 id="pan_and_zoom" data-toc="pan_and_zoom">Pan and zoom</h3><ul class="list _bullet"><li class="list__item" id="uh94zp_136"><p>To pan and zoom the diagram, use your touchpad, scroll bars or the mouse wheel for vertical scrolling and <kbd id="uh94zp_138" data-key="Shift">Shift</kbd> + mouse wheel for horizontal scrolling. You can also use <kbd id="uh94zp_139" data-key="Shift">Shift</kbd> + mouse wheel for zooming.</p></li><li class="list__item" id="uh94zp_137"><p>To use the magnifier tool, keep the <kbd id="uh94zp_140" data-key="AltOption">Alt</kbd> key pressed and hover over the desired areas of the diagram. Use the mouse wheel to extra zoom the diagram area within the magnifier tool. </p><figure id="uh94zp_141"><img alt="Magnifier tool" src="../../../resources.jetbrains.com/help/img/idea/2026.3/db_magn_tool.png" class="article__bordered-element" title="Magnifier tool" data-dark-src="https://resources.jetbrains.com/help/img/idea/2026.3/db_magn_tool_dark.png" width="706" height="606"></figure></li></ul></section><section class="procedure-steps"><h3 id="enable-column-comments" data-toc="enable-column-comments">Enable column comments</h3><ol class="list _decimal"><li class="list__item" id="uh94zp_142"><p>Generate a diagram. For more information about generating a diagram, refer to <a href="#db_diagrams" id="uh94zp_144">Generate a diagram for a database object</a>.</p></li><li class="list__item" id="uh94zp_143"><p id="uh94zp_145">Click the <span class="control" id="uh94zp_147">Comments</span> button (<img src="https://resources.jetbrains.com/help/img/idea/2026.3/app.general.balloon.svg" class="inline-icon-" data-dark-src="https://resources.jetbrains.com/help/img/idea/2026.3/app.general.balloon_dark.svg" id="uh94zp_148" title="the Comments button" alt="the Comments button" width="16" height="16">).</p><figure id="uh94zp_146"><img alt="Enable column comments" src="../../../resources.jetbrains.com/help/img/idea/2026.3/db_enable_column_comments.png" class="article__bordered-element" title="Enable column comments" data-dark-src="https://resources.jetbrains.com/help/img/idea/2026.3/db_enable_column_comments_dark.png" width="460" height="431"></figure></li></ol></section><section class="procedure-steps"><h3 id="apply-colors-to-diagram-objects" data-toc="apply-colors-to-diagram-objects">Apply colors to diagram objects</h3><ol class="list _decimal"><li class="list__item" id="uh94zp_149"><p>In the <span class="control" id="uh94zp_160">Database</span> tool window,  right-click an object and select <span class="control" id="uh94zp_152">Set Color…</span>.</p></li><li class="list__item" id="uh94zp_150"><p id="uh94zp_161">Select a color and click <span class="control" id="uh94zp_163">OK</span>. Refresh the diagram to apply the color by clicking the <span class="control" id="uh94zp_164">Refresh</span> button ().</p><figure id="uh94zp_162"><img alt="Display of table colors" src="../../../resources.jetbrains.com/help/img/idea/2026.3/display_of_table_colors.png" class="article__bordered-element" title="Display of table colors" data-dark-src="https://resources.jetbrains.com/help/img/idea/2026.3/display_of_table_colors_dark.png" width="706" height="638"></figure></li></ol></section><section class="procedure-steps"><h3 id="find_diagram_elements" data-toc="find_diagram_elements">Find diagram elements</h3><p id="uh94zp_165">To locate your element on the diagram, do the following:</p><ol class="list _decimal"><li class="list__item" id="uh94zp_166"><p>Press <kbd id="uh94zp_169" data-key="UML.Find">Ctrl+F</kbd> to open the <span class="control" id="uh94zp_170">Diagram Elements</span> popup window.</p></li><li class="list__item" id="uh94zp_167"><p>Start typing the name of the element, select it, and press <kbd id="uh94zp_171" data-key="SearchEverywhere.SelectItem">Enter</kbd>.</p></li></ol><figure id="uh94zp_168"><img alt="Find a diagram element" src="../../../resources.jetbrains.com/help/img/idea/2026.3/db_diagrams_find_element.png" class="article__bordered-element" title="Find a diagram element" data-dark-src="https://resources.jetbrains.com/help/img/idea/2026.3/db_diagrams_find_element_dark.png" width="706" height="376"></figure></section><section class="procedure-steps"><h3 id="undo_changes_to_a_diagram" data-toc="undo_changes_to_a_diagram">Undo changes to a diagram</h3><p id="uh94zp_172">You can undo some changes to the diagram’s appearance.</p><ul class="list _bullet"><li class="list__item" id="uh94zp_173"><p>To undo a change, click in the diagram editor and press <kbd id="uh94zp_176" data-key="$Undo">Ctrl+Z</kbd>, or select <span class="menupath" id="uh94zp_177">Edit | Undo</span> from the main menu.</p></li></ul><p id="uh94zp_174">Undoing changes to the diagram does not revert changes already applied to the database through the <span class="control" id="uh94zp_178">Modify</span> dialog.</p><div class="video-player" id="uh94zp_175"><object class="article__bordered-element" width="706" height="638" data-theme="light" data="https://resources.jetbrains.com/help/img/idea/2026.3/db_diagrams_undo_action.mp4" data-dark="https://resources.jetbrains.com/help/img/idea/2026.3/db_diagrams_undo_action_dark.mp4"><param name="cover" value="../../../resources.jetbrains.com/help/img/idea/2026.3/db_diagrams_undo_action.png"><param name="cover-dark" value="../../../resources.jetbrains.com/help/img/idea/2026.3/db_diagrams_undo_action_dark.png"></object></div></section></section><section class="chapter"><h2 id="export_diagrams" data-toc="export_diagrams">Export diagrams</h2><p id="uh94zp_179">In IntelliJ&nbsp;IDEA, you can export a diagram in various formats to a file, to clipboard, and open it in a web editor. You can also print a diagram and save it as an image. To do that, use the corresponding actions in the context menu of your diagram. For more information about the database diagram context menu, refer to <a href="diagram-toolbar-and-context-menu.html#context" id="uh94zp_191">Context menu</a>. </p><section class="procedure-steps"><h3 id="open_diagrams_in_web_editors" data-toc="open_diagrams_in_web_editors">Open diagrams in web editors</h3><ul class="list _bullet"><li class="list__item" id="uh94zp_192"><p id="uh94zp_193">To export your diagram to a third-party editor in web browser, right-click the diagram, navigate to <span class="menupath" id="uh94zp_206">Export Diagram | Open in Web Editor</span>, and select the editor.</p><p id="uh94zp_194">Alternatively, click the <span class="control" id="uh94zp_213">Export Diagram</span> button (<img src="https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.export.svg" class="inline-icon-" data-dark-src="https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.export_dark.svg" id="uh94zp_214" title="Export Diagram icon" alt="Export Diagram icon" width="16" height="16">) on the diagram toolbar, and select the editor in the corresponding submenu.</p><p id="uh94zp_201">The supported editors are as follows:</p><ul class="list _bullet" id="uh94zp_202"><li class="list__item" id="uh94zp_218"><p><a href="https://www.yworks.com/yed-live/" id="uh94zp_224" data-external="true" rel="noopener noreferrer" target="_blank">yEd Live</a></p></li><li class="list__item" id="uh94zp_219"><p><a href="https://app.diagrams.net/" id="uh94zp_225" data-external="true" rel="noopener noreferrer" target="_blank">diagrams.net</a></p></li><li class="list__item" id="uh94zp_220"><p><a href="https://dreampuf.github.io/GraphvizOnline/" id="uh94zp_226" data-external="true" rel="noopener noreferrer" target="_blank">Graphviz Online</a></p></li><li class="list__item" id="uh94zp_221"><p><a href="https://dreampuf.github.io/GraphvizOnline/" id="uh94zp_227" data-external="true" rel="noopener noreferrer" target="_blank">Graphviz Online with Positions</a></p></li><li class="list__item" id="uh94zp_222"><p><a href="https://mermaid.live/" id="uh94zp_228" data-external="true" rel="noopener noreferrer" target="_blank">Mermaid Live</a></p></li><li class="list__item" id="uh94zp_223"><p><a href="http://www.plantuml.com/" id="uh94zp_229" data-external="true" rel="noopener noreferrer" target="_blank">PlantUML Web Server</a></p></li></ul><figure id="uh94zp_198"><img alt="Open diagrams in web editors via context menu" src="../../../resources.jetbrains.com/help/img/idea/2026.3/db_database_diagrams_open_in_web_editors.png" class="article__bordered-element" title="Open diagrams in web editors via context menu" data-dark-src="https://resources.jetbrains.com/help/img/idea/2026.3/db_database_diagrams_open_in_web_editors_dark.png" width="706" height="395"></figure></li></ul></section><section class="procedure-steps"><h3 id="copy_diagrams_to_clipboard" data-toc="copy_diagrams_to_clipboard">Copy diagrams to clipboard</h3><ul class="list _bullet"><li class="list__item" id="uh94zp_230"><p id="uh94zp_231">To  copy your diagram to clipboard, right-click the diagram, navigate to <span class="menupath" id="uh94zp_244">Export Diagram |  Copy to Clipboard</span>, and select the  format.</p><p id="uh94zp_232">Alternatively, click the <span class="control" id="uh94zp_251">Export Diagram</span> button (<img src="https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.export.svg" class="inline-icon-" data-dark-src="https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.export_dark.svg" id="uh94zp_252" title="Export Diagram icon" alt="Export Diagram icon" width="16" height="16">) on the diagram toolbar, and select the  format in the corresponding submenu.</p><p id="uh94zp_239">The supported formats are as follows:</p><ul class="list _bullet" id="uh94zp_240"><li class="list__item" id="uh94zp_256"><p id="uh94zp_260">Mermaid</p><div class="code-collapse" data-lang="none" data-is-expanded="false" data-synopsis="classDiagram">
+                                classDiagram
+                                  direction BT
+                                  class actor {
+                                     varchar(45) first_name
+                                     varchar(45) last_name
+                                     timestamp last_update
+                                     smallint unsigned actor_id
+                                  }
+                                  class node19 {
+                                     smallint unsigned actor_id
+                                     varchar(45) first_name
+                                     varchar(45) last_name
+                                     timestamp last_update
+                                     blob column_nameimg
+                                  }
+                                  class actor_info {
+                                     smallint unsigned actor_id
+                                     varchar(45) first_name
+                                     varchar(45) last_name
+                                     text film_info
+                                  }
+                                  class address {
+                                     varchar(50) address
+                                     varchar(50) address2
+                                     varchar(20) district
+                                     smallint unsigned city_id
+                                     varchar(10) postal_code
+                                     varchar(20) phone
+                                     timestamp last_update
+                                     smallint unsigned address_id
+                                  }
+                                  class category {
+                                     varchar(25) name
+                                     timestamp last_update
+                                     tinyint unsigned category_id
+                                  }
+                                  class city {
+                                     varchar(50) city
+                                     smallint unsigned country_id
+                                     timestamp last_update
+                                     smallint unsigned city_id
+                                  }
+                                  class country {
+                                     varchar(50) country
+                                     timestamp last_update
+                                     smallint unsigned country_id
+                                  }
+                                  class customer {
+                                     tinyint unsigned store_id
+                                     varchar(45) first_name
+                                     varchar(45) last_name
+                                     varchar(50) email
+                                     smallint unsigned address_id
+                                     tinyint(1) active
+                                     datetime create_date
+                                     timestamp last_update
+                                     smallint unsigned customer_id
+                                  }
+                                  class customer_list {
+                                     smallint unsigned ID
+                                     varchar(91) name
+                                     varchar(50) address
+                                     varchar(10) zip code
+                                     varchar(20) phone
+                                     varchar(50) city
+                                     varchar(50) country
+                                     varchar(6) notes
+                                     tinyint unsigned SID
+                                  }
+                                  class film {
+                                     varchar(255) title
+                                     text description
+                                     year release_year
+                                     tinyint unsigned language_id
+                                     tinyint unsigned original_language_id
+                                     tinyint unsigned rental_duration
+                                     decimal(4,2) rental_rate
+                                     smallint unsigned length
+                                     decimal(5,2) replacement_cost
+                                     enum('g', 'pg', 'pg-13', 'r', 'nc-17') rating
+                                     set('trailers', 'commentaries', 'deleted scenes', 'behind the scenes') special_features
+                                     timestamp last_update
+                                     smallint unsigned film_id
+                                  }
+                                  class film_actor {
+                                     timestamp last_update
+                                     smallint unsigned actor_id
+                                     smallint unsigned film_id
+                                  }
+                                  class film_category {
+                                     timestamp last_update
+                                     smallint unsigned film_id
+                                     tinyint unsigned category_id
+                                  }
+                                  class film_text {
+                                     varchar(255) title
+                                     text description
+                                     smallint film_id
+                                  }
+                                  class inventory {
+                                     smallint unsigned film_id
+                                     tinyint unsigned store_id
+                                     timestamp last_update
+                                     mediumint unsigned inventory_id
+                                  }
+                                  class language {
+                                     char(20) name
+                                     timestamp last_update
+                                     tinyint unsigned language_id
+                                  }
+                                  class payment {
+                                     smallint unsigned customer_id
+                                     tinyint unsigned staff_id
+                                     int rental_id
+                                     decimal(5,2) amount
+                                     datetime payment_date
+                                     timestamp last_update
+                                     smallint unsigned payment_id
+                                  }
+                                  class pet {
+                                     varchar(150) pet
+                                     varchar(150) name
+                                     varchar(150) owner
+                                  }
+                                  class rental {
+                                     datetime rental_date
+                                     mediumint unsigned inventory_id
+                                     smallint unsigned customer_id
+                                     datetime return_date
+                                     tinyint unsigned staff_id
+                                     timestamp last_update
+                                     int rental_id
+                                  }
+                                  class sales_by_film_category {
+                                     varchar(25) category
+                                     decimal(27,2) total_sales
+                                  }
+                                  class sales_by_store {
+                                     varchar(101) store
+                                     varchar(91) manager
+                                     decimal(27,2) total_sales
+                                  }
+                                  class staff {
+                                     varchar(45) first_name
+                                     varchar(45) last_name
+                                     smallint unsigned address_id
+                                     blob picture
+                                     varchar(50) email
+                                     tinyint unsigned store_id
+                                     tinyint(1) active
+                                     varchar(16) username
+                                     varchar(40) password
+                                     timestamp last_update
+                                     tinyint unsigned staff_id
+                                  }
+                                  class staff_list {
+                                     tinyint unsigned ID
+                                     varchar(91) name
+                                     varchar(50) address
+                                     varchar(10) zip code
+                                     varchar(20) phone
+                                     varchar(50) city
+                                     varchar(50) country
+                                     tinyint unsigned SID
+                                  }
+                                  class store {
+                                     tinyint unsigned manager_staff_id
+                                     smallint unsigned address_id
+                                     timestamp last_update
+                                     tinyint unsigned store_id
+                                  }
+
+                                  address  --&gt;  city : city_id
+                                  city  --&gt;  country : country_id
+                                  customer  --&gt;  address : address_id
+                                  customer  --&gt;  store : store_id
+                                  film  --&gt;  language : original_language_id:language_id
+                                  film  --&gt;  language : language_id
+                                  film_actor  --&gt;  actor : actor_id
+                                  film_actor  --&gt;  film : film_id
+                                  film_category  --&gt;  category : category_id
+                                  film_category  --&gt;  film : film_id
+                                  inventory  --&gt;  film : film_id
+                                  inventory  --&gt;  store : store_id
+                                  payment  --&gt;  customer : customer_id
+                                  payment  --&gt;  rental : rental_id
+                                  payment  --&gt;  staff : staff_id
+                                  rental  --&gt;  customer : customer_id
+                                  rental  --&gt;  inventory : inventory_id
+                                  rental  --&gt;  staff : staff_id
+                                  staff  --&gt;  address : address_id
+                                  staff  --&gt;  store : store_id
+                                  store  --&gt;  address : address_id
+                                  store  --&gt;  staff : manager_staff_id:staff_id
+                            </div></li><li class="list__item" id="uh94zp_257"><p id="uh94zp_262">PlantUML</p><div class="code-collapse" data-lang="none" data-is-expanded="false" data-synopsis="@startuml">
+                                @startuml
+
+                                  !theme plain
+                                  top to bottom direction
+                                  skinparam linetype ortho
+
+                                  class actor {
+                                     first_name: varchar(45)
+                                     last_name: varchar(45)
+                                     last_update: timestamp
+                                     actor_id: smallint unsigned
+                                  }
+                                  class node16 as "actor_1  /* backup table */" {
+                                     actor_id: smallint unsigned
+                                     first_name: varchar(45)
+                                     last_name: varchar(45)
+                                     last_update: timestamp
+                                     column_nameimg: blob
+                                  }
+                                  class actor_info {
+                                     actor_id: smallint unsigned
+                                     first_name: varchar(45)
+                                     last_name: varchar(45)
+                                     film_info: text
+                                  }
+                                  class address {
+                                     address: varchar(50)
+                                     address2: varchar(50)
+                                     district: varchar(20)
+                                     city_id: smallint unsigned
+                                     postal_code: varchar(10)
+                                     phone: varchar(20)
+                                     last_update: timestamp
+                                     address_id: smallint unsigned
+                                  }
+                                  class category {
+                                     name: varchar(25)
+                                     last_update: timestamp
+                                     category_id: tinyint unsigned
+                                  }
+                                  class city {
+                                     city: varchar(50)
+                                     country_id: smallint unsigned
+                                     last_update: timestamp
+                                     city_id: smallint unsigned
+                                  }
+                                  class country {
+                                     country: varchar(50)
+                                     last_update: timestamp
+                                     country_id: smallint unsigned
+                                  }
+                                  class customer {
+                                     store_id: tinyint unsigned
+                                     first_name: varchar(45)
+                                     last_name: varchar(45)
+                                     email: varchar(50)
+                                     address_id: smallint unsigned
+                                     active: tinyint(1)
+                                     create_date: datetime
+                                     last_update: timestamp
+                                     customer_id: smallint unsigned
+                                  }
+                                  class customer_list {
+                                     ID: smallint unsigned
+                                     name: varchar(91)
+                                     address: varchar(50)
+                                     zip code: varchar(10)
+                                     phone: varchar(20)
+                                     city: varchar(50)
+                                     country: varchar(50)
+                                     notes: varchar(6)
+                                     SID: tinyint unsigned
+                                  }
+                                  class film {
+                                     title: varchar(255)
+                                     description: text
+                                     release_year: year
+                                     language_id: tinyint unsigned
+                                     original_language_id: tinyint unsigned
+                                     rental_duration: tinyint unsigned
+                                     rental_rate: decimal(4,2)
+                                     length: smallint unsigned
+                                     replacement_cost: decimal(5,2)
+                                     rating: enum('g', 'pg', 'pg-13', 'r', 'nc-17')
+                                     special_features: set('trailers', 'commentaries', 'deleted scenes', 'behind the scenes')
+                                     last_update: timestamp
+                                     film_id: smallint unsigned
+                                  }
+                                  class film_actor {
+                                     last_update: timestamp
+                                     actor_id: smallint unsigned
+                                     film_id: smallint unsigned
+                                  }
+                                  class film_category {
+                                     last_update: timestamp
+                                     film_id: smallint unsigned
+                                     category_id: tinyint unsigned
+                                  }
+                                  class film_text {
+                                     title: varchar(255)
+                                     description: text
+                                     film_id: smallint
+                                  }
+                                  class inventory {
+                                     film_id: smallint unsigned
+                                     store_id: tinyint unsigned
+                                     last_update: timestamp
+                                     inventory_id: mediumint unsigned
+                                  }
+                                  class language {
+                                     name: char(20)
+                                     last_update: timestamp
+                                     language_id: tinyint unsigned
+                                  }
+                                  class payment {
+                                     customer_id: smallint unsigned
+                                     staff_id: tinyint unsigned
+                                     rental_id: int
+                                     amount: decimal(5,2)
+                                     payment_date: datetime
+                                     last_update: timestamp
+                                     payment_id: smallint unsigned
+                                  }
+                                  class pet {
+                                     pet: varchar(150)
+                                     name: varchar(150)
+                                     owner: varchar(150)
+                                  }
+                                  class rental {
+                                     rental_date: datetime
+                                     inventory_id: mediumint unsigned
+                                     customer_id: smallint unsigned
+                                     return_date: datetime
+                                     staff_id: tinyint unsigned
+                                     last_update: timestamp
+                                     rental_id: int
+                                  }
+                                  class sales_by_film_category {
+                                     category: varchar(25)
+                                     total_sales: decimal(27,2)
+                                  }
+                                  class sales_by_store {
+                                     store: varchar(101)
+                                     manager: varchar(91)
+                                     total_sales: decimal(27,2)
+                                  }
+                                  class staff {
+                                     first_name: varchar(45)
+                                     last_name: varchar(45)
+                                     address_id: smallint unsigned
+                                     picture: blob
+                                     email: varchar(50)
+                                     store_id: tinyint unsigned
+                                     active: tinyint(1)
+                                     username: varchar(16)
+                                     password: varchar(40)
+                                     last_update: timestamp
+                                     staff_id: tinyint unsigned
+                                  }
+                                  class staff_list {
+                                     ID: tinyint unsigned
+                                     name: varchar(91)
+                                     address: varchar(50)
+                                     zip code: varchar(10)
+                                     phone: varchar(20)
+                                     city: varchar(50)
+                                     country: varchar(50)
+                                     SID: tinyint unsigned
+                                  }
+                                  class store {
+                                     manager_staff_id: tinyint unsigned
+                                     address_id: smallint unsigned
+                                     last_update: timestamp
+                                     store_id: tinyint unsigned
+                                  }
+
+                                  address                 -[#595959,plain]-^  city                   : "city_id"
+                                  city                    -[#595959,plain]-^  country                : "country_id"
+                                  customer                -[#595959,plain]-^  address                : "address_id"
+                                  customer                -[#595959,plain]-^  store                  : "store_id"
+                                  film                    -[#595959,plain]-^  language               : "language_id"
+                                  film                    -[#595959,plain]-^  language               : "original_language_id:language_id"
+                                  film_actor              -[#595959,plain]-^  actor                  : "actor_id"
+                                  film_actor              -[#595959,plain]-^  film                   : "film_id"
+                                  film_category           -[#595959,plain]-^  category               : "category_id"
+                                  film_category           -[#595959,plain]-^  film                   : "film_id"
+                                  inventory               -[#595959,plain]-^  film                   : "film_id"
+                                  inventory               -[#595959,plain]-^  store                  : "store_id"
+                                  payment                 -[#595959,plain]-^  customer               : "customer_id"
+                                  payment                 -[#595959,plain]-^  rental                 : "rental_id"
+                                  payment                 -[#595959,plain]-^  staff                  : "staff_id"
+                                  rental                  -[#595959,plain]-^  customer               : "customer_id"
+                                  rental                  -[#595959,plain]-^  inventory              : "inventory_id"
+                                  rental                  -[#595959,plain]-^  staff                  : "staff_id"
+                                  staff                   -[#595959,plain]-^  address                : "address_id"
+                                  staff                   -[#595959,plain]-^  store                  : "store_id"
+                                  store                   -[#595959,plain]-^  address                : "address_id"
+                                  store                   -[#595959,plain]-^  staff                  : "manager_staff_id:staff_id"
+                                  @enduml
+                            </div></li><li class="list__item" id="uh94zp_258"><p id="uh94zp_264">Graphviz DOT</p><div class="code-collapse" data-lang="none" data-is-expanded="false" data-synopsis="digraph &quot;sakila&quot; {">
+                                digraph "sakila" {
+
+                                  splines  = ortho;
+                                  fontname = "Inconsolata";
+
+                                  node [colorscheme = ylgnbu4];
+                                  edge [colorscheme = dark28, dir = both];
+
+                                  actor                         [shape = record, label = "{ actor |  first_name : varchar(45)\l  last_name : varchar(45)\l  last_update : timestamp\l| actor_id : smallint unsigned\l }"];
+                                  "actor_1  /* backup table */" [shape = record, label = "{ actor_1  /* backup table */ |  actor_id : smallint unsigned\l  first_name : varchar(45)\l  last_name : varchar(45)\l  last_update : timestamp\l  column_nameimg : blob\l }"];
+                                  actor_info                    [shape = record, label = "{ actor_info |  actor_id : smallint unsigned\l  first_name : varchar(45)\l  last_name : varchar(45)\l  film_info : text\l }"];
+                                  address                       [shape = record, label = "{ address |  address : varchar(50)\l  address2 : varchar(50)\l  district : varchar(20)\l  city_id : smallint unsigned\l  postal_code : varchar(10)\l  phone : varchar(20)\l  last_update : timestamp\l| address_id : smallint unsigned\l }"];
+                                  category                      [shape = record, label = "{ category |  name : varchar(25)\l  last_update : timestamp\l| category_id : tinyint unsigned\l }"];
+                                  city                          [shape = record, label = "{ city |  city : varchar(50)\l  country_id : smallint unsigned\l  last_update : timestamp\l| city_id : smallint unsigned\l }"];
+                                  country                       [shape = record, label = "{ country |  country : varchar(50)\l  last_update : timestamp\l| country_id : smallint unsigned\l }"];
+                                  customer                      [shape = record, label = "{ customer |  store_id : tinyint unsigned\l  first_name : varchar(45)\l  last_name : varchar(45)\l  email : varchar(50)\l  address_id : smallint unsigned\l  active : tinyint(1)\l  create_date : datetime\l  last_update : timestamp\l| customer_id : smallint unsigned\l }"];
+                                  customer_list                 [shape = record, label = "{ customer_list |  ID : smallint unsigned\l  name : varchar(91)\l  address : varchar(50)\l  zip code : varchar(10)\l  phone : varchar(20)\l  city : varchar(50)\l  country : varchar(50)\l  notes : varchar(6)\l  SID : tinyint unsigned\l }"];
+                                  film                          [shape = record, label = "{ film |  title : varchar(255)\l  description : text\l  release_year : year\l  language_id : tinyint unsigned\l  original_language_id : tinyint unsigned\l  rental_duration : tinyint unsigned\l  rental_rate : decimal(4,2)\l  length : smallint unsigned\l  replacement_cost : decimal(5,2)\l  rating : enum('g', 'pg', 'pg-13', 'r', 'nc-17')\l  special_features : set('trailers', 'commentaries', 'deleted scenes', 'behind the scenes')\l  last_update : timestamp\l| film_id : smallint unsigned\l }"];
+                                  film_actor                    [shape = record, label = "{ film_actor |  last_update : timestamp\l| actor_id : smallint unsigned\l  film_id : smallint unsigned\l }"];
+                                  film_category                 [shape = record, label = "{ film_category |  last_update : timestamp\l| film_id : smallint unsigned\l  category_id : tinyint unsigned\l }"];
+                                  film_text                     [shape = record, label = "{ film_text |  title : varchar(255)\l  description : text\l| film_id : smallint\l }"];
+                                  inventory                     [shape = record, label = "{ inventory |  film_id : smallint unsigned\l  store_id : tinyint unsigned\l  last_update : timestamp\l| inventory_id : mediumint unsigned\l }"];
+                                  language                      [shape = record, label = "{ language |  name : char(20)\l  last_update : timestamp\l| language_id : tinyint unsigned\l }"];
+                                  payment                       [shape = record, label = "{ payment |  customer_id : smallint unsigned\l  staff_id : tinyint unsigned\l  rental_id : int\l  amount : decimal(5,2)\l  payment_date : datetime\l  last_update : timestamp\l| payment_id : smallint unsigned\l }"];
+                                  pet                           [shape = record, label = "{ pet |  pet : varchar(150)\l  name : varchar(150)\l  owner : varchar(150)\l }"];
+                                  rental                        [shape = record, label = "{ rental |  rental_date : datetime\l  inventory_id : mediumint unsigned\l  customer_id : smallint unsigned\l  return_date : datetime\l  staff_id : tinyint unsigned\l  last_update : timestamp\l| rental_id : int\l }"];
+                                  sales_by_film_category        [shape = record, label = "{ sales_by_film_category |  category : varchar(25)\l  total_sales : decimal(27,2)\l }"];
+                                  sales_by_store                [shape = record, label = "{ sales_by_store |  store : varchar(101)\l  manager : varchar(91)\l  total_sales : decimal(27,2)\l }"];
+                                  staff                         [shape = record, label = "{ staff |  first_name : varchar(45)\l  last_name : varchar(45)\l  address_id : smallint unsigned\l  picture : blob\l  email : varchar(50)\l  store_id : tinyint unsigned\l  active : tinyint(1)\l  username : varchar(16)\l  password : varchar(40)\l  last_update : timestamp\l| staff_id : tinyint unsigned\l }"];
+                                  staff_list                    [shape = record, label = "{ staff_list |  ID : tinyint unsigned\l  name : varchar(91)\l  address : varchar(50)\l  zip code : varchar(10)\l  phone : varchar(20)\l  city : varchar(50)\l  country : varchar(50)\l  SID : tinyint unsigned\l }"];
+                                  store                         [shape = record, label = "{ store |  manager_staff_id : tinyint unsigned\l  address_id : smallint unsigned\l  last_update : timestamp\l| store_id : tinyint unsigned\l }"];
+
+                                  address                       -&gt; city                          [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "city_id", headlabel = ""];
+                                  city                          -&gt; country                       [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "country_id", headlabel = ""];
+                                  customer                      -&gt; address                       [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "address_id", headlabel = ""];
+                                  customer                      -&gt; store                         [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "store_id", headlabel = ""];
+                                  film                          -&gt; language                      [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "language_id", headlabel = ""];
+                                  film                          -&gt; language                      [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "original_language_id:language_id", headlabel = ""];
+                                  film_actor                    -&gt; actor                         [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "actor_id", headlabel = ""];
+                                  film_actor                    -&gt; film                          [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "film_id", headlabel = ""];
+                                  film_category                 -&gt; category                      [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "category_id", headlabel = ""];
+                                  film_category                 -&gt; film                          [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "film_id", headlabel = ""];
+                                  inventory                     -&gt; film                          [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "film_id", headlabel = ""];
+                                  inventory                     -&gt; store                         [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "store_id", headlabel = ""];
+                                  payment                       -&gt; customer                      [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "customer_id", headlabel = ""];
+                                  payment                       -&gt; rental                        [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "rental_id", headlabel = ""];
+                                  payment                       -&gt; staff                         [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "staff_id", headlabel = ""];
+                                  rental                        -&gt; customer                      [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "customer_id", headlabel = ""];
+                                  rental                        -&gt; inventory                     [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "inventory_id", headlabel = ""];
+                                  rental                        -&gt; staff                         [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "staff_id", headlabel = ""];
+                                  staff                         -&gt; address                       [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "address_id", headlabel = ""];
+                                  staff                         -&gt; store                         [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "store_id", headlabel = ""];
+                                  store                         -&gt; address                       [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "address_id", headlabel = ""];
+                                  store                         -&gt; staff                         [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "manager_staff_id:staff_id", headlabel = ""];
+
+                                  }
+                            </div></li><li class="list__item" id="uh94zp_259"><p id="uh94zp_266">Graphviz DOT with Positions</p><div class="code-collapse" data-lang="none" data-is-expanded="false" data-synopsis="digraph &quot;sakila&quot; {">
+                                digraph "sakila" {
+
+                                  splines  = ortho;
+                                  fontname = "Inconsolata";
+
+                                  node [colorscheme = ylgnbu4];
+                                  edge [colorscheme = dark28, dir = both];
+
+                                  actor                         [shape = record, pos = "4.333,20.917!"    , label = "{ actor |  first_name : varchar(45)\l  last_name : varchar(45)\l  last_update : timestamp\l| actor_id : smallint unsigned\l }"];
+                                  "actor_1  /* backup table */" [shape = record, pos = "-4.111,4.681!"    , label = "{ actor_1  /* backup table */ |  actor_id : smallint unsigned\l  first_name : varchar(45)\l  last_name : varchar(45)\l  last_update : timestamp\l  column_nameimg : blob\l }"];
+                                  actor_info                    [shape = record, pos = "-0.611,4.681!"    , label = "{ actor_info |  actor_id : smallint unsigned\l  first_name : varchar(45)\l  last_name : varchar(45)\l  film_info : text\l }"];
+                                  address                       [shape = record, pos = "-2.564,26.375!"   , label = "{ address |  address : varchar(50)\l  address2 : varchar(50)\l  district : varchar(20)\l  city_id : smallint unsigned\l  postal_code : varchar(10)\l  phone : varchar(20)\l  last_update : timestamp\l| address_id : smallint unsigned\l }"];
+                                  category                      [shape = record, pos = "15.972,20.750!"   , label = "{ category |  name : varchar(25)\l  last_update : timestamp\l| category_id : tinyint unsigned\l }"];
+                                  city                          [shape = record, pos = "-2.550,28.972!"   , label = "{ city |  city : varchar(50)\l  country_id : smallint unsigned\l  last_update : timestamp\l| city_id : smallint unsigned\l }"];
+                                  country                       [shape = record, pos = "-2.550,31.236!"   , label = "{ country |  country : varchar(50)\l  last_update : timestamp\l| country_id : smallint unsigned\l }"];
+                                  customer                      [shape = record, pos = "-0.681,16.458!"   , label = "{ customer |  store_id : tinyint unsigned\l  first_name : varchar(45)\l  last_name : varchar(45)\l  email : varchar(50)\l  address_id : smallint unsigned\l  active : tinyint(1)\l  create_date : datetime\l  last_update : timestamp\l| customer_id : smallint unsigned\l }"];
+                                  customer_list                 [shape = record, pos = "19.694,31.236!"   , label = "{ customer_list |  ID : smallint unsigned\l  name : varchar(91)\l  address : varchar(50)\l  zip code : varchar(10)\l  phone : varchar(20)\l  city : varchar(50)\l  country : varchar(50)\l  notes : varchar(6)\l  SID : tinyint unsigned\l }"];
+                                  film                          [shape = record, pos = "7.486,22.417!"    , label = "{ film |  title : varchar(255)\l  description : text\l  release_year : year\l  language_id : tinyint unsigned\l  original_language_id : tinyint unsigned\l  rental_duration : tinyint unsigned\l  rental_rate : decimal(4,2)\l  length : smallint unsigned\l  replacement_cost : decimal(5,2)\l  rating : enum('g', 'pg', 'pg-13', 'r', 'nc-17')\l  special_features : set('trailers', 'commentaries', 'deleted scenes', 'behind the scenes')\l  last_update : timestamp\l| film_id : smallint unsigned\l }"];
+                                  film_actor                    [shape = record, pos = "9.174,15.458!"    , label = "{ film_actor |  last_update : timestamp\l| actor_id : smallint unsigned\l  film_id : smallint unsigned\l }"];
+                                  film_category                 [shape = record, pos = "14.592,15.458!"   , label = "{ film_category |  last_update : timestamp\l| film_id : smallint unsigned\l  category_id : tinyint unsigned\l }"];
+                                  film_text                     [shape = record, pos = "2.889,4.681!"     , label = "{ film_text |  title : varchar(255)\l  description : text\l| film_id : smallint\l }"];
+                                  inventory                     [shape = record, pos = "2.889,15.625!"    , label = "{ inventory |  film_id : smallint unsigned\l  store_id : tinyint unsigned\l  last_update : timestamp\l| inventory_id : mediumint unsigned\l }"];
+                                  language                      [shape = record, pos = "10.731,25.542!"   , label = "{ language |  name : char(20)\l  last_update : timestamp\l| language_id : tinyint unsigned\l }"];
+                                  payment                       [shape = record, pos = "-1.459,8.208!"    , label = "{ payment |  customer_id : smallint unsigned\l  staff_id : tinyint unsigned\l  rental_id : int\l  amount : decimal(5,2)\l  payment_date : datetime\l  last_update : timestamp\l| payment_id : smallint unsigned\l }"];
+                                  pet                           [shape = record, pos = "9.028,4.681!"     , label = "{ pet |  pet : varchar(150)\l  name : varchar(150)\l  owner : varchar(150)\l }"];
+                                  rental                        [shape = record, pos = "1.321,11.833!"    , label = "{ rental |  rental_date : datetime\l  inventory_id : mediumint unsigned\l  customer_id : smallint unsigned\l  return_date : datetime\l  staff_id : tinyint unsigned\l  last_update : timestamp\l| rental_id : int\l }"];
+                                  sales_by_film_category        [shape = record, pos = "11.917,4.681!"    , label = "{ sales_by_film_category |  category : varchar(25)\l  total_sales : decimal(27,2)\l }"];
+                                  sales_by_store                [shape = record, pos = "5.583,4.681!"     , label = "{ sales_by_store |  store : varchar(101)\l  manager : varchar(91)\l  total_sales : decimal(27,2)\l }"];
+                                  staff                         [shape = record, pos = "-4.111,16.792!"   , label = "{ staff |  first_name : varchar(45)\l  last_name : varchar(45)\l  address_id : smallint unsigned\l  picture : blob\l  email : varchar(50)\l  store_id : tinyint unsigned\l  active : tinyint(1)\l  username : varchar(16)\l  password : varchar(40)\l  last_update : timestamp\l| staff_id : tinyint unsigned\l }"];
+                                  staff_list                    [shape = record, pos = "22.666,31.236!"   , label = "{ staff_list |  ID : tinyint unsigned\l  name : varchar(91)\l  address : varchar(50)\l  zip code : varchar(10)\l  phone : varchar(20)\l  city : varchar(50)\l  country : varchar(50)\l  SID : tinyint unsigned\l }"];
+                                  store                         [shape = record, pos = "-2.638,20.917!"   , label = "{ store |  manager_staff_id : tinyint unsigned\l  address_id : smallint unsigned\l  last_update : timestamp\l| store_id : tinyint unsigned\l }"];
+
+                                  address                       -&gt; city                          [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "city_id", headlabel = ""];
+                                  city                          -&gt; country                       [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "country_id", headlabel = ""];
+                                  customer                      -&gt; address                       [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "address_id", headlabel = ""];
+                                  customer                      -&gt; store                         [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "store_id", headlabel = ""];
+                                  film                          -&gt; language                      [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "language_id", headlabel = ""];
+                                  film                          -&gt; language                      [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "original_language_id:language_id", headlabel = ""];
+                                  film_actor                    -&gt; actor                         [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "actor_id", headlabel = ""];
+                                  film_actor                    -&gt; film                          [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "film_id", headlabel = ""];
+                                  film_category                 -&gt; category                      [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "category_id", headlabel = ""];
+                                  film_category                 -&gt; film                          [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "film_id", headlabel = ""];
+                                  inventory                     -&gt; film                          [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "film_id", headlabel = ""];
+                                  inventory                     -&gt; store                         [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "store_id", headlabel = ""];
+                                  payment                       -&gt; customer                      [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "customer_id", headlabel = ""];
+                                  payment                       -&gt; rental                        [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "rental_id", headlabel = ""];
+                                  payment                       -&gt; staff                         [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "staff_id", headlabel = ""];
+                                  rental                        -&gt; customer                      [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "customer_id", headlabel = ""];
+                                  rental                        -&gt; inventory                     [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "inventory_id", headlabel = ""];
+                                  rental                        -&gt; staff                         [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "staff_id", headlabel = ""];
+                                  staff                         -&gt; address                       [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "address_id", headlabel = ""];
+                                  staff                         -&gt; store                         [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "store_id", headlabel = ""];
+                                  store                         -&gt; address                       [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "address_id", headlabel = ""];
+                                  store                         -&gt; staff                         [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "manager_staff_id:staff_id", headlabel = ""];
+
+                                  }
+                            </div></li></ul><figure id="uh94zp_237"><img alt="Copy diagrams to clipboard via context menu" src="../../../resources.jetbrains.com/help/img/idea/2026.3/db_database_diagrams_copy_to_clipboard.png" class="article__bordered-element" title="Copy diagrams to clipboard via context menu" data-dark-src="https://resources.jetbrains.com/help/img/idea/2026.3/db_database_diagrams_copy_to_clipboard_dark.png" width="706" height="406"></figure></li></ul></section><section class="procedure-steps"><h3 id="export_diagrams_to_files" data-toc="export_diagrams_to_files">Export diagrams to files</h3><ul class="list _bullet"><li class="list__item" id="uh94zp_268"><p id="uh94zp_269">To  export your diagram to a file, right-click the diagram, navigate to <span class="menupath" id="uh94zp_282">Export Diagram |  Export to File</span>, and select the  format.</p><p id="uh94zp_270">Alternatively, click the <span class="control" id="uh94zp_289">Export Diagram</span> button (<img src="https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.export.svg" class="inline-icon-" data-dark-src="https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.export_dark.svg" id="uh94zp_290" title="Export Diagram icon" alt="Export Diagram icon" width="16" height="16">) on the diagram toolbar, and select the  format in the corresponding submenu.</p><p id="uh94zp_277">The supported formats are as follows:</p><ul class="list _bullet" id="uh94zp_278"><li class="list__item" id="uh94zp_294"><p>YEd <span class="filepath" id="uh94zp_301">.graphml</span></p></li><li class="list__item" id="uh94zp_295"><p>JGraph <span class="filepath" id="uh94zp_302">.drawio</span></p></li><li class="list__item" id="uh94zp_296"><p>Graphviz <span class="filepath" id="uh94zp_303">.dot</span></p></li><li class="list__item" id="uh94zp_297"><p>Graphviz <span class="filepath" id="uh94zp_304">.dot</span> with Positions</p></li><li class="list__item" id="uh94zp_298"><p>Mermaid <span class="filepath" id="uh94zp_305">.md</span></p></li><li class="list__item" id="uh94zp_299"><p>PlantUML</p></li><li class="list__item" id="uh94zp_300"><p id="uh94zp_306">IDEA <span class="filepath" id="uh94zp_308">.uml</span>: The UML format is an internal format supported only by IntelliJ&nbsp;IDEA. To open the saved diagram, drag the UML file to the editor.</p><p id="uh94zp_307">Note that the UML file scope is limited to the original project. It can only be opened and used within the same project it was created.</p></li></ul><figure id="uh94zp_276"><img alt="Export diagrams to files via context menu" src="../../../resources.jetbrains.com/help/img/idea/2026.3/db_database_diagrams_export_to_files.png" class="article__bordered-element" title="Export diagrams to files via context menu" data-dark-src="https://resources.jetbrains.com/help/img/idea/2026.3/db_database_diagrams_export_to_files_dark.png" width="706" height="395"></figure></li></ul></section><section class="procedure-steps"><h3 id="export_diagrams_as_images_in_png_format" data-toc="export_diagrams_as_images_in_png_format">Export diagrams as images in PNG format</h3><ul class="list _bullet"><li class="list__item" id="uh94zp_309"><p id="uh94zp_310">To export your diagram as an image in PNG format, right-click the diagram and select <span class="menupath" id="uh94zp_312">Export Diagram | Export to Image…</span>.</p><p id="uh94zp_311">Alternatively, click the <span class="control" id="uh94zp_313">Export Diagram</span> button (<img src="https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.export.svg" class="inline-icon-" data-dark-src="https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.export_dark.svg" id="uh94zp_314" title="Export Diagram icon" alt="Export Diagram icon" width="16" height="16">) on the diagram toolbar, and select <span class="control" id="uh94zp_315">Export to Image…</span>.</p></li></ul></section></section><section class="chapter"><h2 id="reference" data-toc="reference">Reference</h2><section class="chapter"><h3 id="icons" data-toc="icons">Icons</h3><p id="uh94zp_319">Possible icon combinations for columns in diagrams:</p><div class="table-wrapper"><table class="wide" id="icons_columns_table"><thead><tr class="ijRowHead" id="uh94zp_322"><th id="uh94zp_339"><p>Icon</p></th><th id="uh94zp_340"><p>Foreign key</p></th><th id="uh94zp_341"><p>Primary key</p></th><th id="uh94zp_342"><p>Indexed</p></th><th id="uh94zp_343"><p>NOT NULL</p></th></tr></thead><tbody><tr id="uh94zp_323"><td id="uh94zp_344"><p><img src="https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.column.svg" class="inline-icon-" data-dark-src="https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.column_dark.svg" id="uh94zp_349" title="Column" alt="Column" width="16" height="16"></p></td><td id="uh94zp_345"></td><td id="uh94zp_346"></td><td id="uh94zp_347"></td><td id="uh94zp_348"></td></tr><tr id="uh94zp_324"><td id="uh94zp_350"><p><img src="https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.columnBlueKey.svg" class="inline-icon-" data-dark-src="https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.columnBlueKey_dark.svg" id="uh94zp_355" title="Column with a foreign key" alt="Column with a foreign key" width="16" height="16"></p></td><td id="uh94zp_351"><p><img src="https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.checked.svg" class="inline-icon-" id="uh94zp_356" title="Has a foreign key" alt="Has a foreign key" width="16" height="16"></p></td><td id="uh94zp_352"></td><td id="uh94zp_353"></td><td id="uh94zp_354"></td></tr><tr id="uh94zp_325"><td id="uh94zp_357"><p><img src="https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.columnGoldKey.svg" class="inline-icon-" data-dark-src="https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.columnGoldKey_dark.svg" id="uh94zp_362" title="Column with a primary key" alt="Column with a primary key" width="16" height="16"></p></td><td id="uh94zp_358"></td><td id="uh94zp_359"><p><img src="https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.checked.svg" class="inline-icon-" id="uh94zp_363" title="Has a primary key" alt="Has a primary key" width="16" height="16"></p></td><td id="uh94zp_360"></td><td id="uh94zp_361"></td></tr><tr id="uh94zp_326"><td id="uh94zp_364"><p><img src="https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.columnIndex.svg" class="inline-icon-" data-dark-src="https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.columnIndex_dark.svg" id="uh94zp_369" title="Indexed column" alt="Indexed column" width="16" height="16"></p></td><td id="uh94zp_365"></td><td id="uh94zp_366"></td><td id="uh94zp_367"><p><img src="https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.checked.svg" class="inline-icon-" id="uh94zp_370" title="Indexed" alt="Indexed" width="16" height="16"></p></td><td id="uh94zp_368"></td></tr><tr id="uh94zp_327"><td id="uh94zp_371"><p><img src="https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.columnDot.svg" class="inline-icon-" data-dark-src="https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.columnDot_dark.svg" id="uh94zp_376" title="Column that does not accept NULL values" alt="Column that does not accept NULL values" width="16" height="16"></p></td><td id="uh94zp_372"></td><td id="uh94zp_373"></td><td id="uh94zp_374"></td><td id="uh94zp_375"><p><img src="https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.checked.svg" class="inline-icon-" id="uh94zp_377" title="Has the NOT NULL constraint" alt="Has the NOT NULL constraint" width="16" height="16"></p></td></tr><tr id="uh94zp_328"><td id="uh94zp_378"><p><img src="https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.columnDotIndex.svg" class="inline-icon-" data-dark-src="https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.columnDotIndex_dark.svg" id="uh94zp_383" title="Indexed column that does not accept NULL values" alt="Indexed column that does not accept NULL values" width="16" height="16"></p></td><td id="uh94zp_379"></td><td id="uh94zp_380"></td><td id="uh94zp_381"><p><img src="https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.checked.svg" class="inline-icon-" id="uh94zp_384" title="Indexed" alt="Indexed" width="16" height="16"></p></td><td id="uh94zp_382"><p><img src="https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.checked.svg" class="inline-icon-" id="uh94zp_385" title="Has the NOT NULL constraint" alt="Has the NOT NULL constraint" width="16" height="16"></p></td></tr><tr id="uh94zp_329"><td id="uh94zp_386"><p><img src="https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.columnGoldBlueKeyDotIndex.svg" class="inline-icon-" data-dark-src="https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.columnGoldBlueKeyDotIndex_dark.svg" id="uh94zp_391" title="Indexed column with primary and foreign keys that does not accept NULL values" alt="Indexed column with primary and foreign keys that does not accept NULL values" width="16" height="16"></p></td><td id="uh94zp_387"><p><img src="https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.checked.svg" class="inline-icon-" id="uh94zp_392" title="Has a foreign key" alt="Has a foreign key" width="16" height="16"></p></td><td id="uh94zp_388"><p><img src="https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.checked.svg" class="inline-icon-" id="uh94zp_393" title="Has a primary key" alt="Has a primary key" width="16" height="16"></p></td><td id="uh94zp_389"><p><img src="https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.checked.svg" class="inline-icon-" id="uh94zp_394" title="Indexed" alt="Indexed" width="16" height="16"></p></td><td id="uh94zp_390"><p><img src="https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.checked.svg" class="inline-icon-" id="uh94zp_395" title="Has the NOT NULL constraint" alt="Has the NOT NULL constraint" width="16" height="16"></p></td></tr><tr id="uh94zp_330"><td id="uh94zp_396"><p><img src="https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.columnGoldBlueKeyIndex.svg" class="inline-icon-" data-dark-src="https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.columnGoldBlueKeyIndex_dark.svg" id="uh94zp_401" title="Indexed column with primary and foreign keys" alt="Indexed column with primary and foreign keys" width="16" height="16"></p></td><td id="uh94zp_397"><p><img src="https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.checked.svg" class="inline-icon-" id="uh94zp_402" title="Has a foreign key" alt="Has a foreign key" width="16" height="16"></p></td><td id="uh94zp_398"><p><img src="https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.checked.svg" class="inline-icon-" id="uh94zp_403" title="Has a primary key" alt="Has a primary key" width="16" height="16"></p></td><td id="uh94zp_399"><p><img src="https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.checked.svg" class="inline-icon-" id="uh94zp_404" title="Indexed" alt="Indexed" width="16" height="16"></p></td><td id="uh94zp_400"></td></tr><tr id="uh94zp_331"><td id="uh94zp_405"><p><img src="https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.columnGoldBlueKeyDot.svg" class="inline-icon-" data-dark-src="https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.columnGoldBlueKeyDot_dark.svg" id="uh94zp_410" title="Column with primary and foreign keys that does not accept NULL values" alt="Column with primary and foreign keys that does not accept NULL values" width="16" height="16"></p></td><td id="uh94zp_406"><p><img src="https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.checked.svg" class="inline-icon-" id="uh94zp_411" title="Has a foreign key" alt="Has a foreign key" width="16" height="16"></p></td><td id="uh94zp_407"><p><img src="https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.checked.svg" class="inline-icon-" id="uh94zp_412" title="Has a primary key" alt="Has a primary key" width="16" height="16"></p></td><td id="uh94zp_408"></td><td id="uh94zp_409"><p><img src="https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.checked.svg" class="inline-icon-" id="uh94zp_413" title="Has the NOT NULL constraint" alt="Has the NOT NULL constraint" width="16" height="16"></p></td></tr><tr id="uh94zp_332"><td id="uh94zp_414"><p><img src="https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.columnGoldBlueKey.svg" class="inline-icon-" data-dark-src="https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.columnGoldBlueKey_dark.svg" id="uh94zp_419" title="Column with primary and foreign keys" alt="Column with primary and foreign keys" width="16" height="16"></p></td><td id="uh94zp_415"><p><img src="https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.checked.svg" class="inline-icon-" id="uh94zp_420" title="Has a foreign key" alt="Has a foreign key" width="16" height="16"></p></td><td id="uh94zp_416"><p><img src="https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.checked.svg" class="inline-icon-" id="uh94zp_421" title="Has a primary key" alt="Has a primary key" width="16" height="16"></p></td><td id="uh94zp_417"></td><td id="uh94zp_418"></td></tr><tr id="uh94zp_333"><td id="uh94zp_422"><p><img src="https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.columnBlueKeyDotIndex.svg" class="inline-icon-" data-dark-src="https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.columnBlueKeyDotIndex_dark.svg" id="uh94zp_427" title="Indexed column with a foreign key that does not accept NULL values" alt="Indexed column with a foreign key that does not accept NULL values" width="16" height="16"></p></td><td id="uh94zp_423"><p><img src="https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.checked.svg" class="inline-icon-" id="uh94zp_428" title="Has a foreign key" alt="Has a foreign key" width="16" height="16"></p></td><td id="uh94zp_424"></td><td id="uh94zp_425"><p><img src="https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.checked.svg" class="inline-icon-" id="uh94zp_429" title="Indexed" alt="Indexed" width="16" height="16"></p></td><td id="uh94zp_426"><p><img src="https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.checked.svg" class="inline-icon-" id="uh94zp_430" title="Has the NOT NULL constraint" alt="Has the NOT NULL constraint" width="16" height="16"></p></td></tr><tr id="uh94zp_334"><td id="uh94zp_431"><p><img src="https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.columnBlueKeyDot.svg" class="inline-icon-" data-dark-src="https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.columnBlueKeyDot_dark.svg" id="uh94zp_436" title="Column with a foreign key that does not accept NULL values" alt="Column with a foreign key that does not accept NULL values" width="16" height="16"></p></td><td id="uh94zp_432"><p><img src="https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.checked.svg" class="inline-icon-" id="uh94zp_437" title="Has a foreign key" alt="Has a foreign key" width="16" height="16"></p></td><td id="uh94zp_433"></td><td id="uh94zp_434"></td><td id="uh94zp_435"><p><img src="https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.checked.svg" class="inline-icon-" id="uh94zp_438" title="Has the NOT NULL constraint" alt="Has the NOT NULL constraint" width="16" height="16"></p></td></tr><tr id="uh94zp_335"><td id="uh94zp_439"><p><img src="https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.columnBlueKeyIndex.svg" class="inline-icon-" data-dark-src="https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.columnBlueKeyIndex_dark.svg" id="uh94zp_444" title="Indexed column with a foreign key that accepts NULL values" alt="Indexed column with a foreign key that accepts NULL values" width="16" height="16"></p></td><td id="uh94zp_440"><p><img src="https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.checked.svg" class="inline-icon-" id="uh94zp_445" title="Has a foreign key" alt="Has a foreign key" width="16" height="16"></p></td><td id="uh94zp_441"></td><td id="uh94zp_442"><p><img src="https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.checked.svg" class="inline-icon-" id="uh94zp_446" title="Indexed" alt="Indexed" width="16" height="16"></p></td><td id="uh94zp_443"></td></tr><tr id="uh94zp_336"><td id="uh94zp_447"><p><img src="https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.columnGoldKeyDotIndex.svg" class="inline-icon-" data-dark-src="https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.columnGoldKeyDotIndex_dark.svg" id="uh94zp_452" title="Indexed column with a primary key that does not accept NULL values" alt="Indexed column with a primary key that does not accept NULL values" width="16" height="16"></p></td><td id="uh94zp_448"></td><td id="uh94zp_449"><p><img src="https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.checked.svg" class="inline-icon-" id="uh94zp_453" title="Has a primary key" alt="Has a primary key" width="16" height="16"></p></td><td id="uh94zp_450"><p><img src="https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.checked.svg" class="inline-icon-" id="uh94zp_454" title="Indexed" alt="Indexed" width="16" height="16"></p></td><td id="uh94zp_451"><p><img src="https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.checked.svg" class="inline-icon-" id="uh94zp_455" title="Has the NOT NULL constraint" alt="Has the NOT NULL constraint" width="16" height="16"></p></td></tr><tr id="uh94zp_337"><td id="uh94zp_456"><p><img src="https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.columnGoldKeyDot.svg" class="inline-icon-" data-dark-src="https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.columnGoldKeyDot_dark.svg" id="uh94zp_461" title="Column with a primary key that does not accept NULL values" alt="Column with a primary key that does not accept NULL values" width="16" height="16"></p></td><td id="uh94zp_457"></td><td id="uh94zp_458"><p><img src="https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.checked.svg" class="inline-icon-" id="uh94zp_462" title="Has a primary key" alt="Has a primary key" width="16" height="16"></p></td><td id="uh94zp_459"></td><td id="uh94zp_460"><p><img src="https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.checked.svg" class="inline-icon-" id="uh94zp_463" title="Has the NOT NULL constraint" alt="Has the NOT NULL constraint" width="16" height="16"></p></td></tr><tr id="uh94zp_338"><td id="uh94zp_464"><p><img src="https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.columnGoldKeyIndex.svg" class="inline-icon-" data-dark-src="https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.columnGoldKeyIndex_dark.svg" id="uh94zp_469" title="Indexed column with a primary key" alt="Indexed column with a primary key" width="16" height="16"></p></td><td id="uh94zp_465"></td><td id="uh94zp_466"><p><img src="https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.checked.svg" class="inline-icon-" id="uh94zp_470" title="Has a primary key" alt="Has a primary key" width="16" height="16"></p></td><td id="uh94zp_467"><p><img src="https://resources.jetbrains.com/help/img/idea/2026.3/app.actions.checked.svg" class="inline-icon-" id="uh94zp_471" title="Indexed" alt="Indexed" width="16" height="16"></p></td><td id="uh94zp_468"></td></tr></tbody></table></div></section><section class="chapter"><h3 id="diagram-configuration-settings" data-toc="diagram-configuration-settings">Diagram configuration settings</h3><p id="uh94zp_472">To configure the default visibility settings and layout for diagrams, Open settings by pressing <kbd id="uh94zp_477" data-key="ShowSettings">Ctrl+Alt+S</kbd> and navigate to <span class="menupath" id="uh94zp_478">Tools | Diagrams</span>..</p><p id="uh94zp_473">For more information about database diagrams configuration settings, refer to the <a href="diagrams.html" id="uh94zp_479">Diagrams</a> reference topic.</p><figure id="uh94zp_474"><img alt="the Diagrams menu" src="../../../resources.jetbrains.com/help/img/idea/2026.3/database_diagrams_settings.png" class="article__bordered-element" title="the Diagrams menu" data-dark-src="https://resources.jetbrains.com/help/img/idea/2026.3/database_diagrams_settings_dark.png" width="706" height="421"></figure></section><section class="chapter"><h3 id="toolbar_and_context_menu" data-toc="toolbar_and_context_menu">Toolbar and context menu</h3><p id="uh94zp_481">For more information about database diagrams toolbar and context menu, refer to the <a href="diagram-toolbar-and-context-menu.html" id="uh94zp_483">Diagram toolbar and context menu</a> reference topic.</p><figure id="uh94zp_482"><img alt="Database diagrams toolbar and context menu" src="../../../resources.jetbrains.com/help/img/idea/2026.3/db_diagrams_toolbar_and_context_menu.png" class="article__bordered-element" title="Database diagrams toolbar and context menu" data-dark-src="https://resources.jetbrains.com/help/img/idea/2026.3/db_diagrams_toolbar_and_context_menu_dark.png" width="706" height="449"></figure></section></section><div class="last-modified">29 September 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="working-with-ddl-definitions.html" class="navigation-links__prev">Working with DDL definitions</a><a href="run-queries-and-files.html" class="navigation-links__next">Run queries and files</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="../../../resources.jetbrains.com/writerside/apidoc/6.32/app.js"></script></body>
+<!-- Mirrored from www.jetbrains.com/help/idea/creating-diagrams.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 16 Dec 2026 10:13:19 GMT -->
+</html>

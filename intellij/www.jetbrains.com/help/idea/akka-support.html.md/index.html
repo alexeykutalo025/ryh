@@ -1,0 +1,179 @@
+# Akka support
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> Required plugin: Scala: [how to install](https://www.jetbrains.com/help/idea/get-started-with-scala.html.md#scala_plugin)
+
+[Akka](https://akka.io) is a toolkit for building highly concurrent, distributed, and resilient message-driven applications for Scala. IntelliJ IDEA supports the [latest stable Akka version](https://akka.io/docs/other-releases.html).
+
+<a id="add_akka_to_sbt"></a>
+
+Procedure: Add the Akka support to a project
+
+The easiest way to add the Akka support to IntelliJ IDEA is to use the [sbt](https://www.jetbrains.com/help/idea/sbt-support.html.md) project.
+
+1. [Create](https://www.jetbrains.com/help/idea/get-started-with-scala.html.md#new-scala-project-sbt) or [open](https://www.jetbrains.com/help/idea/sbt-support.html.md#import_sbt) an sbt project in IntelliJ IDEA.
+
+2. Open the `build.sbt` file in the editor.
+
+3. Add the following code to `build.sbt`:
+
+```
+libraryDependencies += "com.typesafe.akka" %% "akka-actor" % "2.6.20"
+```
+
+4. If you need, [reimport](https://www.jetbrains.com/help/idea/sbt-support.html.md) the changes made to the `build.sbt` file.
+
+After you finish setting up the Akka support,  you can develop your application further the same way you do with any other project.
+
+<a id="akka_code"></a>
+
+## Work with Akka code in the editor
+
+Besides basic code completion, code generation, and code navigation support, IntelliJ IDEA supports Akka inspections, find usages with Akka context, and specific code generation actions for Akka.
+
+<a id="akka_inspections"></a>
+
+Procedure: Use Akka code inspections
+
+You can check the list of available Akka inspections and their descriptions in  the Editor | Inspections settings page [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") .
+
+![the Inspections settings](https://resources.jetbrains.com/help/img/idea/2026.3/akka_inspections.png)
+
+In the editor, IntelliJ IDEA displays suggestion hints where the inspections could work, and you can check the following examples with suggested changes that might improve your code:
+
+* Replace dynamic invocation with a constructor invocation: part of code could be simplified with a replacement.
+
+![Active editor](https://resources.jetbrains.com/help/img/idea/2026.3/factory_method_simplified.png)
+
+Code example:
+
+Before:
+
+```SCALA
+import akka.actor._
+
+  abstract class Foo extends AbstractActor
+
+  object Foo {
+      def props: Props = Props(classOf[Foo])
+  }
+```
+
+After:
+
+```SCALA
+import akka.actor._
+
+    abstract class Foo extends AbstractActor
+
+    object Foo {
+        def props: Props = Props(new Foo())
+    }
+```
+
+* Replace with a factory method call: dynamic constructor call could be safely replaced with a factory method call.
+
+![Intention Action](https://resources.jetbrains.com/help/img/idea/2026.3/replace_with_factory_methodcall.png)
+
+Code example:
+
+Before:
+
+```SCALA
+import akka.actor._
+
+class Foo(foo: String, bar: Int) extends AbstractActor {
+    override def createReceive(): AbstractActor.Receive = ???
+}
+
+object Foo {
+    def props(foo: String, bar: Int): Props = Props(new Foo(foo, bar))
+}
+
+Props(classOf[Foo], "foo", 42)
+```
+
+After:
+
+```SCALA
+import akka.actor._
+
+class Foo(foo: String, bar: Int) extends AbstractActor {
+    override def createReceive(): AbstractActor.Receive = ???
+}
+
+object Foo {
+    def props(foo: String, bar: Int): Props = Props(new Foo(foo, bar))
+}
+
+Foo.props("foo", 42)
+```
+
+* Appropriate actor constructor not found: the inspection will work in a place where a constructor with inappropriate arguments is called.
+
+![Actor constructor not found](https://resources.jetbrains.com/help/img/idea/2026.3/akka_actor_constructor.png)
+
+* Akka mutable state: the inspection detects if the Actor has a mutable state.
+
+Code example:
+
+Before:
+
+```SCALA
+import scala.collection.mutable
+
+class MyActor extends Actor {
+    val isInSet = mutable.Set.empty[String]
+
+    def receive = {
+        case Add(key) =>
+            isInSet += key
+
+        case Contains(key) =>
+            sender() ! isInSet(key)
+    }
+}
+```
+
+After:
+
+```SCALA
+import collection.immutable.Set
+
+class MyActor extends Actor {
+    def receive = active(Set.empty)
+
+    def active(isInSet: Set[String]): Receive = {
+        case Add(key) =>
+            context become active(isInSet + key)
+
+        case Contains(key) =>
+            sender() ! isInSet(key)
+    }
+}
+```
+
+<a id="akka_intentions"></a>
+
+Procedure: Use intentions in Akka
+
+You can check the list of available intention actions for Scala and Akka in  the Editor | Inspections settings page [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") .
+
+![Akka intentions settings](https://resources.jetbrains.com/help/img/idea/2026.3/akka_intentions.png)
+
+In the editor, IntelliJ IDEA displays the ![the Intention action icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.codeInsight.intentionBulb.png) popup with suggestions to improve your code. Check the following examples of the related intentions for Akka:
+
+* Generate actor factory methods: IntelliJ IDEA supports the automatic generation of factory methods. In the editor, place the caret inside the companion object of an `Actor`, press [Generate… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Generate") and select the intention.
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/generate_factory_method.mp4)
+
+* Create a corresponding factory method: IntelliJ IDEA supports the automatic generation of the corresponding factory methods.
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/create_corresponding_method.mp4)
+
+* IntelliJ IDEA supports intentions for refactorings. For example, when you extract variable [Introduce Variable… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "IntroduceVariable"), IntelliJ IDEA will suggest a name and a type for the inline refactoring.
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/akka_extract_var.mp4)
+

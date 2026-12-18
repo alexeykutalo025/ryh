@@ -1,0 +1,250 @@
+# JavaScript API supported by HTTP Client
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+<a id="console"></a>
+
+## console.log
+
+The HTTP Client supports the `console.log()` method to print the text value (or multiple values separated by commas) to the output of the response handler or pre-request handler scripts. You can also use [client.log](https://www.jetbrains.com/help/idea/http-client-reference.html.md) for the same purpose. Example:
+
+```HTTP_REQUEST_FULL
+GET example.org
+
+> {%
+    console.log(response.status)
+%}
+```
+
+You can also pass a JavaScript object (for example, `console.log(response.body)`), and it will be displayed in the output in JSON format with proper syntax highlighting.
+
+<a id="dom-methods"></a>
+
+## DOM methods and properties
+
+The HTTP Client supports some of the DOM tree methods and properties that allow you to parse and manipulate XML and HTML documents received as part of the response body (or created using [DOMParser](#DOMParser)). Supported methods include:
+
+[getElementsByTagName()](https://developer.mozilla.org/en-US/docs/Web/API/Document/getElementsByTagName)
+: Returns a collection of elements with the given tag name. For example:
+:
+:
+:
+:
+: ```HTTP_REQUEST_FULL
+: GET https://examples.http-client.intellij.net/xml
+:
+: > {%
+: const slide = response.body.getElementsByTagName("slide")[0]
+: console.log(slide)
+: %}
+: ```
+
+[getElementsByName()](https://developer.mozilla.org/en-US/docs/Web/API/Document/getElementsByName)
+: Returns a collection of nodes with a given `name` attribute. For example:
+
+[getElementById()](https://developer.mozilla.org/en-US/docs/Web/API/Document/getElementById)
+: Retrieves an Element object by its `id`.
+
+[getElementsByClassName()](https://developer.mozilla.org/en-US/docs/Web/API/Document/getElementsByClassName)
+: Returns an array-like object of all child elements with the given class name.
+
+[DOMParser](https://developer.mozilla.org/en-US/docs/Web/API/DOMParser)
+: Parse XML or HTML source code from a string into a DOM Document using the `parseFromString()` method. For example:
+:
+:
+:
+:
+: ```HTTP_REQUEST_FULL
+:
+: GET example.org
+:
+: > {%
+: const xmlStr = '<q id="a"><span class="test" id="b">hey!</span><span id="bar">world</span><foo class="test" id="x-foo"/><bar name="x-foo"/></q>';
+: const doc = new DOMParser().parseFromString(xmlStr, "application/xml");
+:
+: console.log(doc.getElementById("a"))
+: console.log(doc.getElementById("b"))
+: console.log(doc.getElementsByClassName("test"))
+: console.log(doc.getElementsByTagName("span"))
+: console.log(doc.getElementsByName("x-foo"))
+: %}
+:
+: ```
+
+[createElement(tagName)](https://developer.mozilla.org/en-US/docs/Web/API/Document/createElement)
+: Creates the HTML element specified by `tagName`.
+:
+:
+:
+:
+: ```HTTP_REQUEST_FULL
+:
+: GET example.org
+:
+: > {%
+: const xmlStr = '<q id="a"><span class="test" id="b">hey!</span><span id="bar">world</span><foo class="test" id="x-foo"/><bar name="x-foo"/></q>';
+: const doc = new DOMParser().parseFromString(xmlStr, "application/xml");
+: const bodyElement = doc.createElement("body");
+: %}
+:
+: ```
+
+Start typing a method name to get completion for supported methods. Hover over it to get quick documentation. To view all supported DOM methods and properties, expand the sections below:
+
+<a id="supported-dom-methods"></a>
+
+### Supported methods
+
+|  `Node` methods  |  `Document` methods  |
+| --- | --- |
+|      * `[cloneNode()](https://developer.mozilla.org/en-US/docs/Web/API/Node/cloneNode)`    * `[compareDocumentPosition()](https://developer.mozilla.org/en-US/docs/Web/API/Node/compareDocumentPosition)`    * `[contains()](https://developer.mozilla.org/en-US/docs/Web/API/Node/contains)`    * `[getRootNode()](https://developer.mozilla.org/en-US/docs/Web/API/Node/getRootNode)`    * `[hasChildNodes()](https://developer.mozilla.org/en-US/docs/Web/API/Node/hasChildNodes)`    * `[insertBefore()](https://developer.mozilla.org/en-US/docs/Web/API/Node/insertBefore)`    * `[isConnected()](https://developer.mozilla.org/en-US/docs/Web/API/Node/isConnected)`    * `[isDefaultNameSpace()](https://developer.mozilla.org/en-US/docs/Web/API/Node/isDefaultNamespace)`    * `[isEqualNode()](https://developer.mozilla.org/en-US/docs/Web/API/Node/isEqualNode)`    * `[isSameNode()](https://developer.mozilla.org/en-US/docs/Web/API/Node/isSameNode)`    * `[lookupNamespaceURI()](https://developer.mozilla.org/en-US/docs/Web/API/Node/lookupNamespaceURI)`    * `[lookupPrefix()](https://developer.mozilla.org/en-US/docs/Web/API/Node/lookupPrefix)`    * `[nextSibling()](https://developer.mozilla.org/en-US/docs/Web/API/Node/nextSibling)`    * `[normalize()](https://developer.mozilla.org/en-US/docs/Web/API/Node/normalize)`    * `[removeChild()](https://developer.mozilla.org/en-US/docs/Web/API/Node/removeChild)`    * `[replaceChild()](https://developer.mozilla.org/en-US/docs/Web/API/Node/replaceChild)`    |      * `[createElement(tagName)](https://developer.mozilla.org/en-US/docs/Web/API/Document/createElement)`    * `[getElementById()](https://developer.mozilla.org/en-US/docs/Web/API/Document/getElementById)`    * `[getElementsByClassName()](https://developer.mozilla.org/en-US/docs/Web/API/Document/getElementsByClassName)`    * `[getElementsByName()](https://developer.mozilla.org/en-US/docs/Web/API/Document/getElementsByName)`    * `[getElementsByTagName()](https://developer.mozilla.org/en-US/docs/Web/API/Document/getElementsByTagName)`    |
+
+<a id="supported-dom-properties"></a>
+
+### Supported properties
+
+|  `Element` properties  |  `Node` properties  |
+| --- | --- |
+|      * `[className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className)`    * `[id](https://developer.mozilla.org/en-US/docs/Web/API/Element/id)`    * `[tagName](https://developer.mozilla.org/en-US/docs/Web/API/Element/tagName)`    |      * `[isConnected](https://developer.mozilla.org/en-US/docs/Web/API/Node/isConnected)`    * `[firstChild](https://developer.mozilla.org/en-US/docs/Web/API/Node/firstChild)`    * `[lastChild](https://developer.mozilla.org/en-US/docs/Web/API/Node/lastChild)`    * `[nextSibling](https://developer.mozilla.org/en-US/docs/Web/API/Node/nextSibling)`    * `[nodeName](https://developer.mozilla.org/en-US/docs/Web/API/Node/nodeName)`    * `[nodeType](https://developer.mozilla.org/en-US/docs/Web/API/Node/nodeType)`    * `[nodeValue](https://developer.mozilla.org/en-US/docs/Web/API/Node/nodeValue)`    * `[ownerDocument](https://developer.mozilla.org/en-US/docs/Web/API/Node/ownerDocument)`    * `[parentNode](https://developer.mozilla.org/en-US/docs/Web/API/Node/parentNode)`    * `[previousSibling](https://developer.mozilla.org/en-US/docs/Web/API/Node/previousSibling)`    * `[textContent](https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent)`    |
+
+<a id="urlsearchparams"></a>
+
+## URLSearchParams
+
+`URLSearchParams` is a JavaScript object that makes it easy to work with the query string part of a URL. `URLSearchParams` accepts parameters in the following formats:
+
+* Query string: `URLSearchParams("key=value&key2=value2");`
+
+* Key-value pairs representing URL parameters: `URLSearchParams({ key1: "value1", key2: "value2" })`
+
+* Array of key-value pairs: `URLSearchParams([["key1", "value1"], ["key2", "value2"]])`
+
+The HTTP Client supports [all known
+URLSearchParams methods](https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams#instance_methods). Example:
+
+```HTTP_REQUEST_FULL
+< {%
+
+      client.global.set('query', 'foo=1&bar=2')
+
+      const params = new URLSearchParams(client.global.get('query'));
+      const params2 = new URLSearchParams([["planet", "tatooine"], ["year", "2"]]);
+      const params3 = new URLSearchParams({key1: "value1", key2: "value2"});
+
+      console.log(params.has("bar")); // outputs true
+      console.log(params.has("param")); // outputs false
+      params.append("foo", 3);
+      console.log(params.getAll("foo")); // outputs ["1","3"]
+
+      for (let value of params.values()) {
+          console.log(value);  // outputs 1 2 3
+      }
+
+      for (let key of params2.keys()) {
+          console.log(key);  // outputs planet year
+      }
+
+      client.global.set("query",params.toString())
+   %}
+
+  GET example.org/{{query}}
+```
+
+<a id="btoa-and-atob"></a>
+
+## Base64 encoding: btoa and atob
+
+The HTTP Client supports the [btoa()](https://developer.mozilla.org/en-US/docs/Web/API/Window/btoa) and [atob()](https://developer.mozilla.org/en-US/docs/Web/API/Window/atob) methods.
+
+* Use `Window.btoa(stringToEncode)` or `btoa(stringToEncode)` to create a Base64-encoded ASCII string from a `stringToEncode` string.
+
+* Use `Window.atob(encodedData)` or `atob(encodedData)` to decode a string of data which has been encoded using Base64 encoding.
+
+For example:
+
+```HTTP_REQUEST_FULL
+GET https://examples.http-client.intellij.net/ip
+
+> {%
+    const encodedData = Window.btoa("Hello, world"); // encode a string
+    const decodedData = Window.atob(encodedData); // decode the string
+    console.log(decodedData); // prints "Hello, world"
+%}
+```
+
+<a id="exec-methods"></a>
+
+## Execute shell commands
+
+To let you interact with the operating system by running shell commands, the HTTP Client supports the following methods:
+
+[exec(command\[, options\]\[, callback\])](https://nodejs.org/api/child_process.html#child_processexeccommand-options-callback)
+: Spawns a shell and then executes the command within that shell, buffering any generated output.
+
+[execFile(file\[, args\]\[, options\]\[, callback\])](https://nodejs.org/api/child_process.html#child_processexecfilefile-args-options-callback)
+: Similar to `exec()` except that it does not spawn a shell by default.
+
+[execSync(command\[, options\])](https://nodejs.org/api/child_process.html#child_processexecsynccommand-options)
+: Identical to `exec()` with the exception that the method will not return until the child process has fully closed.
+
+[execFileSync(file\[, args\]\[, options\])](https://nodejs.org/api/child_process.html#child_processexecfilesyncfile-args-options)
+: identical to `execFile()` with the exception that the method will not return until the child process has fully closed.
+
+[spawn(command\[, args\]\[, options\])](https://nodejs.org/api/child_process.html#child_processspawncommand-args-options)
+: Spawns a shell, then executes the command within that shell, buffering any generated output.
+
+[spawnSync(command\[, args\]\[, options\])](https://nodejs.org/api/child_process.html#child_processspawnsynccommand-args-options)
+: Identical to `spawn()` with the exception that the function will not return until the child process has fully closed.
+
+The supported options include:
+
+cwd
+: Specifies the directory in which the command should be executed.
+
+env
+: Specifies a set of environment variables that should be available to the process.
+
+timeout
+: Maximum duration (in milliseconds) the process is allowed to run.
+
+maxBuffer
+: Sets a maximum limit (in characters) for the size of the output.
+
+shell
+: Specifies the shell to execute the command with.
+
+signal
+: Specifies the signal to be sent to the process when it needs to be terminated
+
+callback
+: Not an option, but a separate parameter, which can be passed to the asynchronous methods. The callback is a function that will be called when the process terminates.
+
+For example:
+
+```HTTP_REQUEST_FULL
+
+### List all directories in the specified folder
+
+GET https://examples.http-client.intellij.net
+
+> {%
+  const result = execSync("ls -l", {
+      cwd: '/Users/John.Doe/Docs/'
+  })
+  console.log(`result: ${result}`)
+%}
+
+
+### Pass an environment variable to the process
+
+< {%
+  const result = execSync('bash -c "set"', {
+    env : {
+      name: 'John'
+    }})
+  console.log(`result: ${result}`)
+ %}
+
+GET https://examples.http-client.intellij.net
+```
+

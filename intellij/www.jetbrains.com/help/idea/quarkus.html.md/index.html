@@ -1,0 +1,232 @@
+# Quarkus
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> Required plugin: Quarkus (bundled)
+
+[Quarkus](https://quarkus.io/) is a Kubernetes-native Java framework mainly aimed at building microservices.
+
+IntelliJ IDEA provides the following:
+
+* A dedicated project creation wizard based on [code.quarkus.io](https://code.quarkus.io/).
+
+* [A dedicated run configuration for Quarkus applications](https://www.jetbrains.com/help/idea/quarkus-run-configuration.html.md).
+
+* Coding assistance specific to Quarkus.
+
+* Integration with the [Beans](https://www.jetbrains.com/help/idea/beans-tool-window.html.md) and [Endpoints](https://www.jetbrains.com/help/idea/endpoints-tool-window.html.md) tool windows.
+
+<a id="new_microservice_project"></a>
+
+Procedure: Create a new Quarkus project
+
+1. Launch IntelliJ IDEA.
+
+On the IntelliJ IDEA Home screen, click `New | Project`. If you already have a project open, select `File | New Project` from the main menu.
+
+2. Select Quarkus from the left pane.
+
+* Click ![the Configure icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.settings.svg) to enter the URL of the service that you want to use, or leave the default one.
+
+* Specify a name and location for your project and configure project metadata: select a language, a build tool, and specify an artifact ID.
+
+* From the JDK list, select the [JDK](https://www.jetbrains.com/help/idea/sdk.html.md#jdk) that you want to use in your project. * If the JDK is installed on your computer, but not defined in the IDE, select ![](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.nodes.jdk.png) Add JDK from Disk… and specify the path to the JDK home directory. * If you don't have the necessary JDK on your computer, select ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.download.svg) Download JDK .
+
+* Select the Add sample code option to create a REST endpoint named `ExampleResource` together with the project.
+
+![New Quarkus project wizard](https://resources.jetbrains.com/help/img/idea/2026.3/quarkus-new-project.png)
+
+Click Next.
+
+3. On the next step of the wizard, from the Extensions list, select the necessary options  and click Create.
+
+If you have selected the Add sample code option in the New Project wizard, the generated project will contain a REST endpoint named `ExampleResource` with the following code:
+
+```JAVA
+package com.example;
+
+import javax.ws.rs.GET;
+import javax.ws.rs.Path;
+import javax.ws.rs.Produces;
+import javax.ws.rs.core.MediaType;
+
+@Path("/hello")
+public class ExampleResource {
+
+    @GET
+    @Produces(MediaType.TEXT_PLAIN)
+    public String hello() {
+        return "Hello from RESTEasy Reactive";
+    }
+}
+```
+
+You can open the [Endpoints](https://www.jetbrains.com/help/idea/endpoints-tool-window.html.md) tool window (`View | Tool Windows | Endpoints`) and see this endpoint:
+
+![ExampleResource endpoint in the Endpoints tool window](https://resources.jetbrains.com/help/img/idea/2026.3/quarkus-hello-endpoint.png)
+
+<a id="run-app"></a>
+
+Procedure: Run the Quarkus application
+
+IntelliJ IDEA creates a Quarkus run configuration that executes the necessary Maven goal or Gradle task.
+
+* Select the Quarkus run configuration in the main toolbar and click ![The Run icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.run.svg) or press [Run shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Run").
+
+Alternatively, you can press [Run… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ChooseRunConfiguration") and select the necessary run configuration.
+
+If successful, you should see the output log in the Run tool window.
+
+![Quarkus application running in the Run tool window](https://resources.jetbrains.com/help/img/idea/2026.3/quarkus-run-tool-window.png)
+
+By default, the application starts on [http://localhost:8080](http://localhost:8080). Open this address in a web browser to see the Quarkus landing page:
+
+![Quarkus application start page](https://resources.jetbrains.com/help/img/idea/2026.3/quarkus-start-page.png)
+
+If you open the [http://localhost:8080/hello](http://localhost:8080/hello) endpoint, you will see the string `Hello from RESTEasy Reactive`.
+
+The default configuration runs your Quarkus application in development mode, which enables background compilation. For example, you can change the string returned by the `hello()` method in the `ExampleResource` class to `Hello from a modified Quarkus endpoint` and you will see this new string after you refresh [http://localhost:8080/hello](http://localhost:8080/hello) without restarting your application.
+
+<a id="open-quarkus-dev-ui"></a>
+
+Procedure: Open Quarkus Dev UI
+
+You can open the [Quarkus Dev UI](https://quarkus.io/guides/dev-ui) right in the IDE.
+
+1. [Run a Quarkus application](#run-app).
+
+2. In the Run tool window, click ![Quarkus icon](https://resources.jetbrains.com/help/img/idea/2026.3/quarkus.icons.quarkus.svg) (Open Quarkus Dev UI).
+
+This will open the Quarkus Dev UI in a new editor tab.
+
+![Quarkus Dev UI](https://resources.jetbrains.com/help/img/idea/2026.3/quarkus_dev_ui.png)
+
+<a id="add-extension"></a>
+
+Procedure: Add extensions to existing Quarkus projects
+
+[Quarkus extensions](https://code.quarkus.io/) are pre-configured sets of your project dependencies.
+
+When you create a new Quarkus project with IntelliJ IDEA, you can add extensions in the [dedicated new project wizard](#new_microservice_project). You can also add them to existing projects using Add Extensions  inlay hints in your build files.
+
+1. Open your `pom.xml` or `build.gradle(.kts)` file.
+
+2. In the `dependencies` block, click  ![Quarkus Edit Extensions](https://resources.jetbrains.com/help/img/idea/2026.3/quarkus.icons.quarkusInlay.svg) Add Extensions.
+
+![Quarkus Edit Extensions inlay hint](https://resources.jetbrains.com/help/img/idea/2026.3/quarkus_edit_extensions.png)
+
+3. In the Add Extensions  dialog that opens, select extensions that you want to add.
+
+![Quarkus Edit Extensions dialog](https://resources.jetbrains.com/help/img/idea/2026.3/quarkus_edit_extensions_dialog.png)
+
+Your build file will be modified accordingly. When you add dependencies this way, IntelliJ IDEA considers your Quarkus version, saving you from the need to worry about compatible dependency versions.
+
+You can disable and enable this inlay hint in the IDE settings ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")), in `Editor | Inlay Hints | Other`, under Groovy, Kotlin, and XML.
+
+<a id="quickly-create-connection-to-a-database"></a>
+
+Procedure: Quickly create a connection to a database
+
+Using the Database Tools and SQL plugin, IntelliJ IDEA lets you create and manage [connections to databases](https://www.jetbrains.com/help/idea/connecting-to-a-database.html.md).
+
+In a Quarkus project, you can instantly create it from your application properties file.
+
+1. Open an `application.properties` or `application.yml` file. If it contains datasource-related properties  , the datasource icon ![Datasource icon](https://resources.jetbrains.com/help/img/idea/2026.3/javaee-persistence-impl.icons.expui.add-db-from-config.svg) will be displayed in the gutter.
+
+2. Click ![Datasource icon](https://resources.jetbrains.com/help/img/idea/2026.3/javaee-persistence-impl.icons.expui.add-db-from-config.svg). This will open the data source creation form with datasource parameters (such as URL, username, or database name) populated based on data from your configuration file.
+
+If the data source is already configured, the datasource icon ![](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.dbms.svg) is displayed instead. Click it to open the datasource in the Database tool window.
+
+![Create data source window](https://resources.jetbrains.com/help/img/idea/2026.3/quarkus_create_datasource_from_properties.png)
+
+Below is the list of databases for which this action is available:
+
+* Amazon Redshift
+
+* Apache Cassandra
+
+* Apache Derby
+
+* Couchbase
+
+* H2
+
+* HSQLDB
+
+* IBM Db2
+
+* MariaDB
+
+* Microsoft SQL Server
+
+* MongoDB
+
+* MySQL
+
+* Oracle Database
+
+* PostgreSQL
+
+* Redis
+
+* SQLite
+
+* Sybase
+
+For more details on data source parameters, refer to [Data sources](https://www.jetbrains.com/help/idea/managing-data-sources.html.md).
+
+<a id="debug"></a>
+
+Procedure: Debug the Quarkus application
+
+To debug a running Quarkus application, [attach the debugger](https://www.jetbrains.com/help/idea/attach-to-process.html.md#attach-to-local) to it.
+
+1. Set a [breakpoint](https://www.jetbrains.com/help/idea/using-breakpoints.html.md) in your code.
+
+For example, you can set it on the line with the `return` statement in the `hello()` method.
+
+2. In the main menu, go to `Run | Attach to Process…`.
+
+3. From the list of Java processes, select the process of your Quarkus application.
+
+If successful, IntelliJ IDEA will open the Debug tool window with the established debugger connection.
+
+4. Now open [http://localhost:8080/hello](http://localhost:8080/hello) to call the `hello()` method. The debugger should stop at the breakpoint just before returning the greeting string.
+
+5. In the Debug tool window, click ![the Resume button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.run.resume.svg) [Resume Program shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Resume") to continue the execution and return the string to the web browser.
+
+To detach the debugger, click ![the Stop button](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.run.stop.svg) [Stop shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Stop"). This does not stop the actual application process, only detaches the debugger from it.
+
+<a id="qute"></a>
+
+## Qute
+
+[Qute](https://quarkus.io/guides/qute) is a templating engine for Quarkus. IntelliJ IDEA provides support for Qute, such as code completion, syntax highlighting, finding usages, and more.
+
+For files to be recognized as Qute templates, they must have the `.html`, `.txt`, `.json`, or `.yaml` extension and must be located in the `src/main/resources/templates` folder. Additionally, `*.qute.*` can be used before the extenstion, for example `hello.qute.html`.
+
+Features provided by IntelliJ IDEA include:
+
+* Coding assistance for the Qute syntax. ![Qute syntax completion](https://resources.jetbrains.com/help/img/idea/2026.3/quarkus_qute_syntax_completion.png)
+
+* Completion for the names and methods of declared variables ([Basic shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "CodeCompletion")), and navigation to their declarations ([Go to Declaration or Usages shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoDeclaration")). ![Qute variable completion](https://resources.jetbrains.com/help/img/idea/2026.3/quarkus_qute_variable_completion.png)
+
+* Live templates: Type `q` and press [Basic shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "CodeCompletion") to view available Qute live templates. ![Qute live templates](https://resources.jetbrains.com/help/img/idea/2026.3/quarkus_qute_live_templates.png) To configure Qute [live templates](https://www.jetbrains.com/help/idea/using-live-templates.html.md) or create new ones, open the IDE settings ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")) and go to `Editor | Live Templates | Qute`.
+
+<a id="navigate-to-template"></a>
+
+Procedure: Navigate to Qute templates
+
+IntelliJ IDEA enables quick navigation to Qute templates from locations in your code where they are referenced.
+
+1. Open the section of code where you have referenced a Qute template.
+
+This can be a class annotated with `@CheckedTemplate`, a record that implements `io.quarkus.qute.TemplateInstance`, or an injected template.
+
+2. In the gutter, click ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.fileTypes.anyType.svg) (Navigate to Qute template).
+
+![Navigate to Qute](https://resources.jetbrains.com/help/img/idea/2026.3/quarkus_navigate_to_template.png)
+
+If the relevant Qute template exists, it will be opened in the new editor tab. IntelliJ IDEA takes into account the `@Location` annotation and the `basePath` attribute when determining the template location.
+

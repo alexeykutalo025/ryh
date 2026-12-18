@@ -1,0 +1,111 @@
+# Flow
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> Required plugin:
+>
+>
+>
+> `JavaScript and TypeScript` -    the plugin is bundled with IntelliJ IDEA and enabled by default.
+
+[Flow](https://flow.org/) is a static type checker that brings type annotations to JavaScript. IntelliJ IDEA recognizes Flow structures and provides syntax highlighting for them on all operating systems.
+
+<a id="ws_flow_before_you_start"></a>
+
+## Before you start
+
+Download and install [Node.js](http://nodejs.org/#download).
+
+<a id="ws_js_install_flow"></a>
+
+## Installing and configuring Flow
+
+<a id="ws_js_install_flow_procedure"></a>
+
+Procedure:
+
+* In your command-line shell or in the embedded Terminal ([ActivateTerminalToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateTerminalToolWindow")) , use one of the following commands:
+
+* To install Flow globally, run: ```BASH npm install --global flow-bin ```
+
+* To install Flow as a development dependency, run: ```BASH npm install --save-dev flow-bin ```
+
+Learn more from the [Flow official website](https://flow.org/en/docs/install/).
+
+To have IntelliJ IDEA recognize Flow structures, provide correct syntax highlighting, report errors properly, and avoid false-positive error highlighting, change the JavaScript language level in your project to Flow, add a `.flowconfig` configuration file to your project, and supply every file to be checked with a `// @flow` comment on top.
+
+<a id="ws_flow_change_language_level"></a>
+
+Procedure: Change the project language level to  Flow
+
+1. In the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")), go to `Languages & Frameworks | JavaScript`. The [JavaScript](https://www.jetbrains.com/help/idea/settings-languages-javascript.html.md) page opens.
+
+2. From the JavaScript Language Version list, choose Flow.
+
+3. In the Flow package or executable field,  specify the path to the `node_modules\flow-bin` package or the Flow binary executable file. To use `node_modules\.bin\flow`, make sure the path to Node.js is added to the `PATH` environment variable.
+
+4. In the Use Flow server for: area,  specify the basis for coding assistance by selecting or clearing the following checkboxes:
+
+* Type checking: When this checkbox is selected, syntax and error highlighting is provided based on the data received from the Flow server. When the checkbox is cleared, only the basic internal IntelliJ IDEA highlighting is available.
+
+* Navigation, code completion, and type hinting: When this checkbox is selected, suggestion lists for reference resolution and code completiong contain both suggestions retrieved from integration with Flow and suggestions calculated by IntelliJ IDEA. When the checkbox is cleared, references are resolved through IntelliJ IDEA calculation only.
+
+The checkboxes are available only when the path to the Flow executable file is specified.
+
+5. Keep the Save all modified files automatically checkbox selected to ensure that Flow is applied continuously because Flow checks the current files only after all the other modified files are saved.
+
+<a id="ws_enable_flow"></a>
+
+Procedure: Enable Flow
+
+1. To add a `.flowconfig`,    open your command-line shell or  the embedded Terminal ([ActivateTerminalToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateTerminalToolWindow"))  and type:
+
+`flow init`
+
+To add `.flowconfig` to a specific folder, type:
+
+`cd <path to the folder to check>`
+
+`flow init`
+
+2. To enable Flow in a file, add a `// @flow` comment at the top of the file: just type `flow`, press [Choose Lookup Item Replace shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorChooseLookupItemReplace"), and IntelliJ IDEA will expand it into `// @flow`.
+
+If you still don't have a `.flowconfig` yet, IntelliJ IDEA shows a tooltip prompting you to add a configuration file to the current folder.
+
+![Tooltip: Add .flowconfig to the current folder](https://resources.jetbrains.com/help/img/idea/2026.3/ws_add_flowconfig_tooltip_current_folder.png)
+
+To choose between the current folder and the project root, click More actions or press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions").
+
+![Tooltip: More actions](https://resources.jetbrains.com/help/img/idea/2026.3/ws_add_flowconfig_more_actions.png)
+
+<a id="ws_flow_monitor_errors"></a>
+
+## Monitoring errors
+
+IntelliJ IDEA lets you view errors detected by Flow in the [Problems](https://www.jetbrains.com/help/idea/problems-tool-window.html.md) tool window. To open the tool window, select `View | Tool Windows | Problems` from the main menu or click the widget in the right corner of the editor.
+
+![Inspection widget](https://resources.jetbrains.com/help/img/idea/2026.3/inspection-widget.png)
+
+The tool window consists of two panes.
+
+* The Errors pane shows a list of all the discrepancies detected in the file which is opened in the active editor tab. At the top the full path to the file is displayed. ![Errors pane](https://resources.jetbrains.com/help/img/idea/2026.3/ws_flow_errors_pane.png) To get more in formation about an error, select Show Error Details from the context menu of its description. ![Errors pane: details shown](https://resources.jetbrains.com/help/img/idea/2026.3/ws_flow_errors_pane_details.png)
+
+* The Project Errors pane shows a list of all the discrepancies detected in all the files in the current project. The error messages are grouped by files in which they were detected. ![Project Errors pane](https://resources.jetbrains.com/help/img/idea/2026.3/ws_flow_project_errors_pane.png)
+
+Learn more from [File and project-wide analysis](https://www.jetbrains.com/help/idea/file-and-project-wide-analysis.html.md) and [Get results and fix problems](https://www.jetbrains.com/help/idea/resolving-problems.html.md).
+
+## See also
+
+### Language and Framework-Specific Guidelines
+
+[JavaScript](https://www.jetbrains.com/help/idea/javascript-specific-guidelines.html.md)  [Configure JavaScript libraries](https://www.jetbrains.com/help/idea/configuring-javascript-libraries.html.md)
+
+### Reference
+
+[JavaScript](https://www.jetbrains.com/help/idea/settings-languages-javascript.html.md)
+
+### Web Resources
+
+[Using Flow in WebStorm](https://blog.jetbrains.com/webstorm/2016/11/using-flow-in-webstorm/)
+

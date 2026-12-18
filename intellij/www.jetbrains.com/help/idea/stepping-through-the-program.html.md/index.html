@@ -1,0 +1,363 @@
+# Step through the program
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> Step Over: [Step Over shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "StepOver")
+>
+>
+>
+> Step Into: [Step Into shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "StepInto")
+
+Stepping is the process of controlling step-by-step execution of the program.
+
+After you have [started](https://www.jetbrains.com/help/idea/starting-the-debugger-session.html.md) the debugging session and [suspended your program](https://www.jetbrains.com/help/idea/using-breakpoints.html.md),  IntelliJ IDEA provides you with a set of stepping actions. The choice of a particular stepping action depends on your strategy, such as whether you need to go directly to the next line or [inspect](https://www.jetbrains.com/help/idea/examining-suspended-program.html.md) the intermediate method calls as well.
+
+The stepping buttons are located on the Debug tool window [toolbar](https://www.jetbrains.com/help/idea/debug-tool-window.html.md#Toolbar).
+
+![Stepping buttons in the Debug tool window](https://resources.jetbrains.com/help/img/idea/2026.3/debug_examining_stepping_buttons.png)
+
+<a id="step-over"></a>
+
+## Step over
+
+> **TL;DR**
+> Click the Step Over button ![Step Over button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.stepOver.svg) or press [Step Over shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "StepOver").
+
+Steps over the current line of code and takes you to the next line even if the highlighted line has method calls in it. The implementation of the methods is skipped, and you move straight to the next line of the caller method.
+
+```JAVA
+public static void main(String[] args) {
+    // the program is suspended here
+    count(10);
+    System.out.printIn("Count complete!");
+}
+```
+
+In the example, line 5 is about to be executed. If you step over, the debugger will move straight to line 6 without visiting the `count()` method.
+
+```JAVA
+public static void main(String[] args) {
+    count(10);
+    // execution point moves here after Step Over
+    System.out.printIn("Count complete!");
+}
+```
+
+If there are breakpoints inside the skipped methods, the debugger will stop at them.  To skip any breakpoints on the way, use [Force step over](#force-step-over).
+
+<a id="step-into"></a>
+
+## Step into
+
+> **TL;DR**
+> Click the Step Into button ![Step Into button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.stepInto.svg) or press [Step Into shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "StepInto").
+
+Enters the method to show what happens inside it.
+
+```JAVA
+public static void main(String[] args) {
+    // the program is suspended here
+    count(10);
+    System.out.printIn("Count complete!");
+}
+```
+
+```JAVA
+private static void count(int to) {
+    // after Step Into, the program enters the count() method and
+    for (int i = 0; i < 10; i++) {
+        System.out.println(i);
+    }
+}
+```
+
+If there are several method calls on the line, IntelliJ IDEA asks you which method to enter. This feature is called [Smart step into](#smart-step-into).
+
+You can configure Smart Step Into to be automatically used every time when there are multiple method calls on the line. Alternatively, it can be invoked only when you [expressly do so](#smart-step-into). To configure this feature, go to `Settings | Build, Execution, Deployment | Debugger | Stepping` and set the Always do smart step into option as required.
+
+Some methods (for example, methods of standard Java classes like `System`)  are skipped by Step into as you normally might not need to debug them. This list can be fine-tuned on the `Build, Execution, Deployment | Debugger | Stepping` page   of the Settings dialog ([Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings")).
+
+<a id="smart-step-into"></a>
+
+## Smart step into
+
+Smart step into is helpful when there are several method calls on a line, and you want to be specific about which method to enter. This feature allows you to select the method call you are interested in.
+
+Procedure:
+
+1. Select Smart Step Into from the ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.moreVertical.svg) menu or press [Smart Step Into shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "SmartStepInto").
+
+2. Click the method. Alternatively, select the method using the arrow keys or the tab key, and then confirm the selection by pressing either [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEnter") or [Step Into shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "StepInto").
+
+![Smart Step into lets you decide which method to enter](https://resources.jetbrains.com/help/img/idea/2026.3/debug_examining_smart_step_into_1.png)
+
+You can configure Smart Step Into to be used instead of the regular Step Into every time there are multiple method calls on the line. This is done in `Settings | Build, Execution, Deployment | Debugger | Stepping`.
+
+<a id="step-out"></a>
+
+## Step out
+
+> **TL;DR**
+> Click the Step Out button ![Step Out button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.stepOut.svg) or press [Step Out shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "StepOut").
+
+Steps out of the current method and takes you to the caller method.
+
+```JAVA
+private static void count(int to) {
+    // the program is suspended here
+    for (int i = 0; i < 10; i++) {
+        System.out.println(i);
+    }
+}
+```
+
+```JAVA
+public static void main(String[] args) {
+    count(10);
+    // after Step Out, the program exits the count() method
+    System.out.printIn("Count complete!");
+}
+```
+
+<a id="step-out-of-code-block"></a>
+
+## Step out of code block
+
+> **TL;DR**
+> Select Step Out of Code Block from the ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.moreVertical.svg) menu.
+
+Steps out of the currently executed code block, such as an `if` statement or a `for` loop, without exiting the enclosing method.
+
+```JAVA
+static void count(int to) {
+    for (int i = 0; i < to; i++) {
+        // the program is suspended here
+        System.out.println(i);
+    }
+    System.out.println("Complete!");
+}
+```
+
+In the example, the action exits the `for` loop. Note that the loop is executed anyway, and it would print all the numbers to the console as if we had stepped through each iteration.
+
+```JAVA
+static void count(int to) {
+    for (int i = 0; i < to; i++) {
+        System.out.println(i);
+    }
+    // Step Out of Code Block takes us here
+    System.out.println("Complete!");
+}
+```
+
+<a id="run-to-cursor"></a>
+
+## Run to cursor
+
+Continues the execution until the position of the caret is reached.
+
+Procedure:
+
+1. Place the caret at the line where you want the program to pause.
+
+2. Select Run to Cursor from the ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.moreVertical.svg) menu or press [Run to Cursor shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "RunToCursor").
+
+Also,  you can Run to Cursor by  hovering over the line and clicking the Run to Cursor icon.
+
+![Run to Cursor with a single click](https://resources.jetbrains.com/help/img/idea/2026.3/inlay-run-to-cursor.png)
+
+You can configure whether you want Run to Cursor to work on clicking a line number in `Settings | Build, Execution, Deployment | Debugger`.
+
+In the example, Run to Cursor will continue the execution and stop after the `count()` method as if there were a breakpoint. If there are actual breakpoints in the skipped code, the program will be suspended upon reaching them.
+
+To skip any breakpoints on the way, use [Force run to cursor](#force-run-to-cursor).
+
+In the case of multithreaded execution, Run to Cursor attempts to keep stepping in the current thread or coroutine. If a different thread hits the target line before the original thread, IntelliJ IDEA will hold the later thread and wait 1 second for the original thread to catch up. After the timeout, IntelliJ IDEA will suspend the program in that later thread and notify you about it. If more threads or coroutines reach the destination, Run to Cursor defaults to waiting for the current thread and resumes the thread that was suspended earlier.
+
+<a id="measure_execution_time_with_run_to_cursor"></a>
+
+### Measure execution time with Run to Cursor
+
+Run to Cursor can measure the execution time of the code that it skips. You enable this feature separately for each [run/debug configuration](https://www.jetbrains.com/help/idea/run-debug-configuration.html.md): go to `Run | Edit Configurations`, select the configuration, click Modify options, and select the Record performance with Run to Cursor option in the Java section. Restart the debugging session for the change to take effect.
+
+When performance recording is enabled, Run to Cursor measures execution time and displays the results as labels in the gutter next to the corresponding lines. The labels remain visible until the next Run to Cursor operation or the end of the current debug session.
+
+You can click performance labels to navigate to method implementations. If the line calls several methods, select one from the list. The implementation's lines are also marked with performance labels from the same recording.
+
+![Performance statistics in the editor gutter](https://resources.jetbrains.com/help/img/idea/2026.3/record-with-run-to-cursor.png)
+
+> **Note:**
+> Performance recording requires a locally running HotSpot JDK for x86-64 or ARM64. OpenJ9, x86-64 JDKs running on Windows ARM64, and [run targets](https://www.jetbrains.com/help/idea/run-targets.html.md) are not supported. Run/debug configurations using an unsupported JDK can still run, but performance data is not recorded.
+
+> **Tip:**
+> Run to Cursor is a quick way to measure the performance of a code fragment. If you need to analyze the entire program, consider [attaching the profiler](https://www.jetbrains.com/help/idea/read-the-profiling-report.html.md#line-profiler).
+
+<a id="force-step-into"></a>
+
+## Force step into
+
+> **TL;DR**
+> Select Force Step Into from the ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.moreVertical.svg) menu or press [Force Step Into shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ForceStepInto").
+
+Steps in the method even if this method is [skipped](#configuring-skipped-list) by the regular Step Into.
+
+```JAVA
+static void count(int to) {
+    for (int i = 0; i < to; i++) {
+        // the program is suspended here
+            System.out.println(i);
+        }
+    System.out.println("Complete!");
+}
+```
+
+In the example, we jump right into the implementation of the `System.out.println()` method, while the regular Step Into would proceed to the next iteration of the loop.
+
+```JAVA
+public void println(String x) {
+    // Force Step Into enters the implementation of PrintStream.println()
+    if (getClass() == PrintStream.class) {
+        writeln(String.valueOf(x));
+    } else {
+        synchronized (this) {
+            print(x);
+            newLine();
+        }
+    }
+}
+```
+
+<a id="force-run-to-cursor"></a>
+
+## Force run to cursor
+
+[Continues the execution](#run-to-cursor) until the position of the caret is reached. All breakpoints on the way are ignored.
+
+<a id="force-run-to-cursor_steps"></a>
+
+Procedure:
+
+1. Place the caret at the line where you want the program to pause.
+
+2. Select Force Run to Cursor from the ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.moreVertical.svg) menu or press [Force Run to Cursor shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ForceRunToCursor").
+
+<a id="force-step-over"></a>
+
+## Force step over
+
+> **TL;DR**
+> Select Force Step Over from the ![](https://resources.jetbrains.com/help/img/idea/2026.3/app-client.expui.general.moreVertical.svg) menu or press [Force Step Over shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ForceStepOver").
+
+[Steps over](#step-over) the current line of code and takes you to the next line even if the current line has method calls in it. If there are breakpoints in the called methods, they are ignored.
+
+<a id="drop-frame"></a>
+
+## Reset frame
+
+Allows you to undo the last frame and restore the previous frame in the stack.  This can be useful, for example, if you've mistakenly stepped too far, or want to re-enter a function where you missed a critical spot.
+
+Note that this option only affects local variables and does not restore the overall program state in that it does not revert values for static and instance variables. This may result in an altered program flow.
+
+<a id="reset-frame"></a>
+
+Procedure:
+
+* In the Threads tab, hover over the frame you want to reset, then click the Reset Frame button that appears.
+
+![Reset frame button in the Threads tab](https://resources.jetbrains.com/help/img/idea/2026.3/reset-frame.png)
+
+```JAVA
+public static void main(String[] args) {
+    count(10);
+    System.out.println("Count complete!");
+}
+
+private static void count(int to) {
+    for (int i = 0; i < to; i++) {
+        // the program is suspended here
+        System.out.println(i);
+    }
+}
+```
+
+In the example, dropping the frame returns you to `main()` as if `count` has never been executed. There are no static or instance variables, which were affected, however the console output, which has been already produced and can be considered a side effect, stays.
+
+```JAVA
+public static void main(String[] args) {
+    // Reset Frame returns the execution to the line preceding the last method call
+    count(10);
+    System.out.println("Count complete!");
+}
+
+private static void count(int to) {
+    for (int i = 0; i < to; i++) {
+        System.out.println(i);
+    }
+}
+```
+
+> **Note:**
+> Reset Frame is not equivalent to going back in time. Keep this in mind when debugging your applications.
+
+<a id="troubleshooting-skipped-breakpoints"></a>
+
+## Troubleshoot skipped breakpoints
+
+IntelliJ IDEA may skip breakpoints under the following circumstances:
+
+* The breakpoint was hit in another thread while stepping or performing Run to Cursor
+
+* The breakpoint was hit within a code block evaluated by a feature such as auto-expressions or watches.
+
+If that happens to breakpoints that are critical for your debugging session, do the following to prevent IntelliJ IDEA from missing them:
+
+* Perform stepping or Run to Cursor from a breakpoint that [only pauses the current thread](https://www.jetbrains.com/help/idea/using-breakpoints.html.md#suspend_policy)
+
+* Turn off the following features: * [Auto-expressions in Variables view](https://www.jetbrains.com/help/idea/customizing-views.html.md#auto-expressions) * [Alternative view for Collections classes](https://www.jetbrains.com/help/idea/customizing-views.html.md#data-view-properties) * [toString() object view](https://www.jetbrains.com/help/idea/customizing-views.html.md#data-view-properties)
+
+> **Tip:**
+> You can configure the debugger notifications on  the Appearance & Behavior | Notifications settings page [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") . For more information, refer to [Notifications](https://www.jetbrains.com/help/idea/notifications.html.md).
+
+<a id="improve-stepping-speed"></a>
+
+## Improve stepping speed
+
+Debugger features consume resources and may impact stepping performance. If the performance is not satisfactory, follow the recommendations provided in this chapter to optimize it.
+
+Procedure:
+
+* Use the  [Overhead](https://www.jetbrains.com/help/idea/monitor-debugger-overhead.html.md) feature to identify the cause(s) of performance degradation.
+
+* Disable or minimize the use of the following features if they are not required for your project:
+
+* [Method breakpoints and field watchpoints](https://www.jetbrains.com/help/idea/using-breakpoints.html.md)
+
+* The Show Method Return Values option. You can access it under `More | Debugger Settings` on the debugger's toolbar.
+
+* The Alternate view for Collections classes option ( `Settings | Build, Execution, Deployment | Debugger | Data Views | Java` )
+
+* 'toString' object view ( `Settings | Build, Execution, Deployment | Debugger | Data Views | Java` )
+
+* Simplify the conditions for [breakpoints and watchpoints](https://www.jetbrains.com/help/idea/using-breakpoints.html.md), especially frequently hit ones.
+
+* During the debugging session, switch to a view with fewer elements.
+
+<a id="configure-stepping"></a>
+
+## Configure stepping behavior
+
+Procedure:
+
+* Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Build, Execution, Deployment | Debugger | Stepping`.
+
+| Option |  Description  |
+| --- | --- |
+| Skip synthetic methods | Select this checkbox to suppress stepping into synthetic methods (methods generated by the compiler) while debugging.  |
+| Skip constructors | Select this checkbox to suppress stepping into constructors while debugging. |
+| Skip class loaders | Select this checkbox to suppress stepping into class loaders while debugging. |
+| Skip simple getters | Select this checkbox to suppress stepping into simple getter methods (that is, methods designed just to return the necessary value) while debugging.  |
+| Do not step into the classes | Select this checkbox to suppress stepping into the specified classes while debugging. The list of classes contains entries of two types:     * Fully qualified class names.    * Regular expressions (either exact matches or patterns that begin or end with "*", for example, `java.*`).     By default, the list contains some standard Java SDK class patterns so that you do not have to waste your time stepping into Java class libraries. Use the checkboxes in the list to disable/enable particular patterns temporarily.      Use the ![Add class](https://resources.jetbrains.com/help/img/idea/2026.3/app.toolbarDecorator.addClass.svg),![Add pattern](https://resources.jetbrains.com/help/img/idea/2026.3/app.toolbarDecorator.addPattern.svg), and ![Remove](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.remove.svg) buttons to manage the list.     |
+| Evaluate finally blocks on pop frame | Select whether you want to evaluate `finally` blocks on pop frame or not, or you want to be notified before they are evaluated.  |
+| Resume only the current thread | Select this checkbox, if you need to resume only the active thread when stepping. |
+

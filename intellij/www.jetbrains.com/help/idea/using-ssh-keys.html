@@ -1,0 +1,50 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="soft" data-primary-color="#307FFF" data-link-color="#4F86EA">
+<!-- Mirrored from www.jetbrains.com/help/idea/using-ssh-keys.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 16 Dec 2026 10:25:40 GMT -->
+<head><link rel="canonical" href="using-ssh-keys.html" data-react-helmet="true"/><meta charset="UTF-8"></meta><meta name="built-on" content="2026-12-07T14:54:35.783047711"><meta name="build-number" content="3089"><link rel="describedby" href="llms.txt/index.html"><link rel="alternate" type="text/markdown" href="using-ssh-keys.html.md/index.html"><title>Using SSH keys | IntelliJ&nbsp;IDEA Documentation</title><script type="application/json" id="virtual-toc-data">[{"id":"Troubleshooting","level":0,"title":"Troubleshooting","anchor":"#Troubleshooting"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="../../../resources.jetbrains.com/writerside/apidoc/6.32/app.css" rel="stylesheet"><link rel="manifest" href="https://www.jetbrains.com/site.webmanifest"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="../../favicon-32x32.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content="https://resources.jetbrains.com/storage/products/intellij-idea/img/meta/preview.png"><!-- Open Graph --><meta property="og:title" content="Using SSH keys | IntelliJ&nbsp;IDEA"><meta property="og:description" content=""><meta property="og:image" content="https://resources.jetbrains.com/storage/products/intellij-idea/img/meta/preview.png"><meta property="og:site_name" content="IntelliJ&nbsp;IDEA Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="https://www.jetbrains.com/help/idea/using-ssh-keys.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@IntelliJIDEA"><meta name="twitter:title" content="Using SSH keys | IntelliJ&nbsp;IDEA"><meta name="twitter:description" content=""><meta name="twitter:creator" content="@IntelliJIDEA"><meta name="twitter:image:src" content="https://resources.jetbrains.com/storage/products/intellij-idea/img/meta/preview.png"><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "https://www.jetbrains.com/help/idea/using-ssh-keys.html#webpage",
+    "url": "https://www.jetbrains.com/help/idea/using-ssh-keys.html",
+    "name": "Using SSH keys | IntelliJ IDEA",
+    "description": "",
+    "image": "https://resources.jetbrains.com/storage/products/intellij-idea/img/meta/preview.png",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "https://www.jetbrains.com/help/idea/#website",
+    "url": "https://www.jetbrains.com/help/idea/",
+    "name": "IntelliJ IDEA Help"
+}</script><!-- End Schema.org --><script>
+    (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        var f = d.getElementsByTagName(s)[0], j = d.createElement(s), dl = l != 'dataLayer' ? '&amp;l=' + l : '';
+        j.async = true;
+        j.src = '../../../www.googletagmanager.com/gtm5445.html?id=' + i + dl;
+        f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-5P98');
+</script>
+<script src="../../../resources.jetbrains.com/storage/help-app/v6/analytics.js"></script>
+</head><body data-id="Using-SSH-keys" data-main-title="Using SSH keys" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="Dev-Containers-starting-page.topic|Dev Containers"><div style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0"><a href="llms.txt/index.html">llms.txt</a>: machine-readable documentation index. <a href="using-ssh-keys.html.md/index.html">Markdown version of this page</a> is also available.</div><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>IntelliJ&nbsp;IDEA 2026.3 Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="Using-SSH-keys" data-label-id="ultimate" id="Using-SSH-keys.topic">Using SSH keys</h1><p id="-3nkfbv_3">When you clone your project from a Git repository with SSH keys instead of a credential helper, you need to ensure that your local <a href="https://www.ssh.com/academy/ssh/agent" id="-3nkfbv_8" data-external="true" rel="noopener noreferrer" target="_blank">SSH agent</a> is running.</p><p id="-3nkfbv_4">If the SSH agent is running, you can add your local SSH keys to the agent using the <code class="code" id="-3nkfbv_9">ssh-add</code> command.</p><p id="-3nkfbv_5">Check the following example:</p><div class="code-block" data-lang="none">
+        ssh-add $HOME/.ssh/&lt;your ssh key&gt;
+    </div><section class="chapter"><h2 id="Troubleshooting" data-toc="Troubleshooting">Troubleshooting</h2><p id="-3nkfbv_10">You may receive an error on Linux and Windows since the SSH agent is not running by default on these systems. On macOS, the SSH agent is running by default.</p><p id="-3nkfbv_11">To resolve such issues, use the following steps:</p><div class="tabs" id="-3nkfbv_12" data-anchors="[-3nkfbv_13,-3nkfbv_14]"><div class="tabs__content" data-gtm="tab" id="-3nkfbv_13" data-title="Windows"><section class="procedure-steps" id="win_ssh_agent"><ol class="list _decimal"><li class="list__item" id="-3nkfbv_16"><p>Ensure that you are running your local PowerShell as an administrator.</p></li><li class="list__item" id="-3nkfbv_17"><p id="-3nkfbv_18">Enter the following command:</p><div class="code-block" data-lang="bash">
+                     Set-Service ssh-agent -StartupType Automatic
+                     Start-Service ssh-agent
+                     Get-Service ssh-agent
+                 </div></li></ol></section></div><div class="tabs__content" data-gtm="tab" id="-3nkfbv_14" data-title="Linux"><section class="procedure-steps" id="linux_ssh_agent"><ol class="list _decimal"><li class="list__item" id="-3nkfbv_21"><p id="-3nkfbv_23">Start the SSH agent with the following command:</p><div class="code-block" data-lang="bash">
+                   eval "$(ssh-agent -s)"
+               </div></li><li class="list__item" id="-3nkfbv_22"><p id="-3nkfbv_25">Add the following lines to <code class="code" id="-3nkfbv_28">~/.bash_profile</code> or <code class="code" id="-3nkfbv_29">~/.zprofile</code> if you prefer to use the <code class="code" id="-3nkfbv_30">Zsh</code> shell instead of <code class="code" id="-3nkfbv_31">bash</code>.</p><div class="code-block" data-lang="bash">
+                   if [ -z "$SSH_AUTH_SOCK" ]; then
+                   # Check for a currently running instance of the agent
+                   RUNNING_AGENT="`ps -ax | grep 'ssh-agent -s' | grep -v grep | wc -l | tr -d '[:space:]'`"
+                   if [ "$RUNNING_AGENT" = "0" ]; then
+                   # Launch a new instance of the agent
+                   ssh-agent -s &nbsp;&gt; $HOME/.ssh/ssh-agent
+                   fi
+                   eval `cat $HOME/.ssh/ssh-agent` &gt; /dev/null
+                   ssh-add $HOME/.ssh/&lt;your ssh key&gt; 2&gt; /dev/null
+                   fi
+               </div><p> On the last line of the suggested code, replace &lt;your ssh key&gt; with your specific ssh key. For example, <code class="code" id="-3nkfbv_27">ssh-add $HOME/.ssh/id_ed344 2&gt; /dev/null</code></p></li></ol></section></div></div></section><div class="last-modified">05 February 2025</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="forward-credentials.html" class="navigation-links__prev">Sharing credentials</a><a href="customizing-devcontainer-json-file.html" class="navigation-links__next">Customizing various Dev Container settings</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="../../../resources.jetbrains.com/writerside/apidoc/6.32/app.js"></script></body>
+<!-- Mirrored from www.jetbrains.com/help/idea/using-ssh-keys.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 16 Dec 2026 10:25:40 GMT -->
+</html>

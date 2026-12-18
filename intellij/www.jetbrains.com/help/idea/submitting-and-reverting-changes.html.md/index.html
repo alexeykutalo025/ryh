@@ -1,0 +1,78 @@
+# Submit changes to a database
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+A commit ends a transaction and makes all changes available to other users. In IntelliJ IDEA, you can select how you want to commit transactions: automatically or manually.
+
+For more information about transaction modes and how to commit transactions automatically, refer to  [Transaction mode](https://www.jetbrains.com/help/idea/configuring-database-connections.html.md#transaction-mode).
+
+To change the commit mode manually, use the Tx drop-down menu on the data editor toolbar.
+
+<a id="submit_revert"></a>
+
+Procedure: Submit changes manually
+
+By default, changes in tables are not submitted automatically. At first, you make changes in your local copy of the table, then you need to submit all changes to a database.
+
+* To submit changes to a database, click ![The Submit icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.submitDB.svg) Submit, or press [Execute Current Statement in Multiline Console shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "Console.Execute.Multiline").
+
+![Submit changes manually](https://resources.jetbrains.com/help/img/idea/2026.3/db_submit_changes_manually.png)
+
+<a id="preview_changes"></a>
+
+Procedure: Preview changes
+
+You can preview the DML script before submitting your changes.
+
+* To preview the DML script, click ![the Preview Pending Changes icon](https://resources.jetbrains.com/help/img/idea/2026.3/database-plugin.icons.expui.previewChanges.svg) Preview Pending Changes on the data editor toolbar.
+
+IntelliJ IDEA will display the generated DML script with all the changes in a DML Preview popup for you to review.
+
+![Preview DML script before submitting changes](https://resources.jetbrains.com/help/img/idea/2026.3/db_preview_dml_before_submitting_changes.png)
+
+<a id="revert-changes"></a>
+
+Procedure: Revert changes
+
+Before you submit the changes, you can revert them.
+
+The scope of the revert command is defined by the current selection in a table: the command is applied only to the changes within the selection. So you can revert an individual change, a group of changes or all the changes. If nothing is currently selected, the revert command is applied to the whole table.
+
+* To revert non-submitted changes, select and right-click a cell or a number of cells. Select Revert Selected [Rollback… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ChangesView.Revert").
+
+![Revert changes](https://resources.jetbrains.com/help/img/idea/2026.3/db_revert_changes.png)
+
+<a id="resolving-conflicts-when-submitting-changes"></a>
+
+Procedure: Resolving conflicts when submitting changes
+
+It might happen that someone has changed the piece of code that you have been editing. In this case, when you try to submit your code to a database, IntelliJ IDEA displays a notification that there is a conflict, and you can resolve it by using a three-way merge.
+
+1. Click Merge.
+
+2. In the diff dialog, review your local changes and changes that were received from a server.
+
+Use the Ignore (![the Ignore button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.closeSmall.svg)) button to reject the change. Or, Accept (![the Accept button](https://resources.jetbrains.com/help/img/idea/2026.3/app.diff.arrow.svg) or ![the Accept button](https://resources.jetbrains.com/help/img/idea/2026.3/app.diff.arrowRight.svg)) buttons to apply the change from the left or right pane. The middle pane shows the result of the merge operation.
+
+3. Click Save changes and finish merging.
+
+[Video](https://resources.jetbrains.com/help/img/idea/2026.3/db_resolve_conflict_on_submit_operation.mp4)
+
+<a id="productivity-tips"></a>
+
+## Productivity tips
+
+<a id="display-a-warning-when-you-edit-an-outdated-piece-of-ddl-code"></a>
+
+Procedure: Display a warning when you edit an outdated piece of DDL code
+
+To ensure that you are not deleting someone's work by submitting an outdated object, turn the Warn when editing outdated DDL option on.
+
+1. In the   Database   tool window ,  right-click a data source and select Properties.
+
+2. In the Data Sources and Drivers dialog, click the Options tab.
+
+3. In the Introspection section, select the Warn when editing outdated DDL checkbox.
+
+![Display a warning when you edit an outdated piece of DDL code](https://resources.jetbrains.com/help/img/idea/2026.3/db_warn_when_editing_outdated_ddl.png)
+

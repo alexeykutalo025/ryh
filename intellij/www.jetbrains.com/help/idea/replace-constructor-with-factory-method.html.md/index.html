@@ -1,0 +1,39 @@
+# Replace constructor with factory method
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions") | Replace constructor with factory method
+>
+>
+>
+> This refactoring is available only as an [intention action](https://www.jetbrains.com/help/idea/intention-actions.html.md).
+
+The Replace Constructor With Factory Method refactoring lets you hide a constructor and replace it with a static method which returns a new instance of a class.
+
+<a id="to_replace_constructor_factory_method"></a>
+
+Procedure:
+
+1. Place the caret at the class constructor in the editor and press [Show Context Actions shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowIntentionActions").
+
+2. From the list of available context actions, select Replace constructor with factory method.
+
+![Replace constructor with factory method](https://resources.jetbrains.com/help/img/idea/2026.3/replace_constructor_with_factory_method.png)
+
+3. In the editor, specify the name of the factory method.
+
+<a id="replace_constractorMethod_example"></a>
+
+## Example
+
+| Before | After |
+| --- | --- |
+|     ```JAVA // File Class.java public class Class {     public Class(String s) {         ...     } }  // File AnotherClass.java public class AnotherClass {     public void method() {         Class aClass = new Class("string");     } } ```    |     ```JAVA // File Class.java public class Class {     private Class(String s) {         ...     }     public static Class createClass(String s) {         return new Class(s);     } }  // File AnotherClass.java public class AnotherClass {     public void method() {         Class aClass = Class.createClass("string");     } } ```    |
+
+## See also
+
+### Refactoring
+
+[Code refactoring](https://www.jetbrains.com/help/idea/refactoring-source-code.html.md)
+

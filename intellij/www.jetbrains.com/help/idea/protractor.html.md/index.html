@@ -1,0 +1,125 @@
+# Protractor
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> Available in IntelliJ IDEA with the Ultimate subscription: [download](https://www.jetbrains.com/idea/download/) to try or [explore the features](https://www.jetbrains.com/products/compare/?product=idea&product=idea-ult).
+>
+>
+>
+>
+>
+> Required plugins:
+>
+>
+>
+> `JavaScript and TypeScript`, `Angular` -    the plugins are bundled with IntelliJ IDEA and enabled by default.
+>
+>
+>
+> The plugins are available only in IntelliJ IDEA with the Ultimate subscription.
+
+[Protractor](http://www.protractortest.org) is a test framework for [Angular](https://angular.io/) and [AngularJS](http://angularjs.org/) applications.   Protractor executes tests against your application running in a real browser, which ensures correctness and trustworthiness of test results.  IntelliJ IDEA integrates with Protractor, so you can run and debug your tests from inside the IDE. You can see the test results in a treeview and easily navigate to the test source from there.
+
+<a id="protractor_before_you_start"></a>
+
+## Before you start
+
+<a id="protractor_before_you_start_steps"></a>
+
+Procedure:
+
+1. Download and install [Node.js](http://nodejs.org/#download).
+
+2. Make sure the JavaScript and TypeScript and Angular required plugins are enabled on the Settings | Plugins page. For more information, refer to [Plugins](https://www.jetbrains.com/help/idea/managing-plugins.html.md).
+
+<a id="ws_protractor_installation"></a>
+
+## Install Protractor
+
+You can install Protractor locally, in your project, or globally. Global installation is preferable.
+
+<a id="install_protractor_procedure"></a>
+
+Procedure: Install Protractor globally
+
+1. In your command-line shell or in the embedded Terminal ([ActivateTerminalToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateTerminalToolWindow")) , type:
+
+`npm install -g protractor`
+
+2. To download the necessary binaries, type `webdriver-manager update`. See also [Getting Started on the Protractor official website](http://www.protractortest.org/#/).
+
+<a id="ws_protractor_running"></a>
+
+## Run tests
+
+Protractor tests are launched only through a run/debug configuration.
+
+<a id="createRunConfigProtractor"></a>
+
+Procedure: Create a Protractor run configuration
+
+1. Open the [Run/Debug Configuration](https://www.jetbrains.com/help/idea/run-debug-configurations-dialog.html.md) dialog (`Run | Edit Configurations` in the main menu), click ![the Add button](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.add.svg) in the left-hand pane, and select Protractor from the list.
+
+The [Run/Debug Configuration: Protractor](https://www.jetbrains.com/help/idea/run-debug-configuration-protractor.html.md) dialog opens.
+
+> **Tip:**
+> Alternatively, select a test file in the   Project tool window  ([ActivateProjectToolWindow shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateProjectToolWindow"))  and select Create <filename> from the context menu.
+
+2. Specify the Node.js runtime to use.
+
+If you choose the Project alias, IntelliJ IDEA will automatically use the project default interpreter from the Node runtime field on the [JavaScript Runtime](https://www.jetbrains.com/help/idea/javascript-runtime.html.md) page . In most cases, IntelliJ IDEA detects the project default runtime and fills in the field itself.
+
+You can also choose another configured local or remote interpreter or click ![the Browse button](https://resources.jetbrains.com/help/img/idea/2026.3/app.general.ellipsis.svg) and configure a new one.
+
+3. Specify the location of the  protractor package and the path to the `protractor.conf.js` configuration file. If you followed the standard installation, IntelliJ IDEA detects all these paths and displays them in the corresponding fields.
+
+4. Specify the tests to run. This can be a specific test or suite, an entire test file, or a folder with test files.
+
+<a id="ws_protractor_run_tests_via_run_configuration"></a>
+
+Procedure: Run tests via a run configuration
+
+1. Start the Selenium Server manually or configure it to start automatically in `protractor.conf.js`. For more information, refer to the [Protractor official website](https://www.protractortest.org/#/tutorial#setup).
+
+2. Select the Protractor run/debug configuration from the list of configurations and click ![the Run icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.run.svg) in the list or on the toolbar.
+
+3. View and analyze messages from the server in the <current_run_configuration_name> tab of the Run tool window.
+
+<a id="ws_protractor_navigation"></a>
+
+## Navigation
+
+With IntelliJ IDEA, you can jump between a file and the related test file or from a test result in the Test Runner Tab to the test.
+
+Procedure:
+
+* To jump between a test and its subject or vice versa, open the file in the editor and select `Go to | Test` or `Go to | Test Subject` from the context menu, or just press [Go to Test shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "GotoTest").
+
+* To jump from a test result to the test definition, click the test name in the Test Runner tab twice, or select `Jump to Source` from the context menu, or just press [Jump to Source shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditSource"). The test file opens in the editor with the caret placed at the test definition.
+
+<a id="ws_protractor_debugging"></a>
+
+## Debug tests
+
+A debugging session for Protractor tests is started only through a run/debug configuration.
+
+<a id="ws_protractor_start_debugging_tests"></a>
+
+Procedure: To start debugging tests
+
+1. Create a Protractor run/debug configuration [as described above](#createRunConfigProtractor).
+
+2. Select the Protractor run/debug configuration from the list of configurations and click ![Run with Coverage](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.run.debug.svg) in the list or on the toolbar.
+
+3. In the [Debug tool window](https://www.jetbrains.com/help/idea/debug-tool-window.html.md) that opens,   proceed as usual: [step through the program](https://www.jetbrains.com/help/idea/stepping-through-the-program.html.md),  [stop
+and resume](https://www.jetbrains.com/help/idea/starting-the-debugger-session.html.md#pause-resume)  program execution, [examine it when suspended](https://www.jetbrains.com/help/idea/examining-suspended-program.html.md), explore the call stack and variables, set watches, evaluate variables, [view actual HTML DOM](https://www.jetbrains.com/help/idea/viewing-actual-html-dom.html.md), and so on.
+
+To ignore source maps and step through the actually executed code, press ![the Disable Source Maps toggle button](https://resources.jetbrains.com/help/img/idea/2026.3/sourceMapDisable.png) on the toolbar of the Debug tool window.
+
+## See also
+
+### Reference
+
+[Run/Debug Configuration: Protractor](https://www.jetbrains.com/help/idea/run-debug-configuration-protractor.html.md)
+

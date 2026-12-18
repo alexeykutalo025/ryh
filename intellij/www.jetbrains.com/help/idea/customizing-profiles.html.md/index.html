@@ -1,0 +1,124 @@
+# Inspection profiles
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+Inspection profiles keep the information about enabled inspections, the [scope of files](https://www.jetbrains.com/help/idea/configuring-scopes-and-file-colors.html.md) that these inspections analyze, and inspection [severity](https://www.jetbrains.com/help/idea/configuring-inspection-severities.html.md) settings.
+
+In IntelliJ IDEA, there are two types of profiles:
+
+* Profiles Stored in IDE that are global and available in all projects (IDE level).
+
+* Profiles Stored in Project that are available only in one project (project level).
+
+Learn more from [Move profiles between levels](#move-profiles-between-levels).
+
+IntelliJ IDEA comes with two default profiles of each type (Default and Project Default) that you can customize or create new ones. You can also share, import, and export inspection profiles.
+
+When IntelliJ IDEA [analyzes code in the editor](https://www.jetbrains.com/help/idea/file-and-project-wide-analysis.html.md#analysis-current-file), it uses the inspections defined in the currently selected inspection profile. Additionally, when you [run inspections in batch](https://www.jetbrains.com/help/idea/running-inspections.html.md#run-all-inspections), you can select a different inspection profile.
+
+<a id="create-inspection-profile"></a>
+
+Procedure: Create a new profile
+
+To create a new profile, copy one of the default profiles and change its settings.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Editor | Inspections`.
+
+You can also press [Configure Current File Analysis… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "PopupHector") and select Configure Inspections.
+
+2. Select the profile that you want to copy, click ![the Show Scheme Actions](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.settings.svg), and select Duplicate.
+
+3. Change the profile name and press [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEnter").
+
+![Duplicating a profile](https://resources.jetbrains.com/help/img/idea/2026.3/ij_inspections_new_profile.png)
+
+<a id="restore-inspections-defaults"></a>
+
+Procedure: Restore the default profile configuration
+
+You can restore the default inspection settings: inspections enabled by default and their severity levels.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Editor | Inspections`.
+
+You can also press [Configure Current File Analysis… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "PopupHector") and select Configure Inspections.
+
+2. Select the necessary profile from the list, click ![the Show Scheme Actions icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.settings.svg) and select Restore Defaults.
+
+<a id="move-profiles-between-levels"></a>
+
+## Move profiles between levels
+
+In IntelliJ IDEA, inspection profiles can be stored at two levels:
+
+* Profiles Stored in IDE are saved to the `inspection` folder in the IntelliJ IDEA [configuration directory](https://www.jetbrains.com/help/idea/directories-used-by-the-ide-to-store-settings-caches-plugins-and-logs.html.md#config-directory) and are accessible across all projects. While they cannot be shared via VCS, you can copy them to the project level to share them with your team.
+
+* Profiles Stored in Project are saved to the `inspectionProfiles` folder in the `.idea` directory and are specific to a single project. Unlike IDE-level profiles, project-level profiles can be shared with team members via VCS.
+
+<a id="copy_ide_profile_to_project_level"></a>
+
+Procedure: Copy an IDE profile to the project level
+
+You can copy an IDE profile to the project using the Copy to Project option. This allows you to share the profile via VCS or create a project-specific inspection profile.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Editor | Inspections`.
+
+2. From the Profile drop-down list, select the profile you want to copy, then click ![the Show Scheme Actions](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.settings.svg) and select Copy to Project.
+
+3. Name the new profile and press [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEnter") to save the changes.
+
+After that, the new profile appears in the Commit tool window ([Commit shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ActivateCommitToolWindow")).
+
+<a id="copy-project-profile-to-ide-level"></a>
+
+Procedure: Copy a project profile to the IDE level
+
+You can copy a project profile to the IDE level using the Copy to IDE option. By doing so, you can use the profile in all projects that you work with in this IDE instance.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Editor | Inspections`.
+
+2. From the Profile drop-down list, select the project profile you want to copy, then click ![the Show Scheme Actions](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.settings.svg) and select Copy to IDE.
+
+3. Name the new profile and press [Enter shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "EditorEnter") to save the changes.
+
+After that, the new profile becomes available in all projects that you open in the current IDE instance.
+
+<a id="sync-inspection-profiles"></a>
+
+## Synchronize profiles between computers
+
+<a id="share-project-level-profiles"></a>
+
+### Share project-level profiles
+
+Profiles stored in the project are kept together with other project configuration files and are shared through VCS. That is why, after you configure a new project profile and share it with other members of your team, this profile will be automatically propagated to their projects after they check out the project from version control.
+
+<a id="share-ide-level-profiles"></a>
+
+### Share IDE-level profiles
+
+If you want to share profiles stored in the IDE, you can use one of the following methods:
+
+* Use the Backup and Sync plugin to [synchronize profiles and their settings](https://www.jetbrains.com/help/idea/sharing-your-ide-settings.html.md#IDE_settings_sync) between IDEs.
+
+* Manually [export profiles from one IDE and import them](#export-and-import-a-profile) into another IDE.
+
+<a id="export-and-import-a-profile"></a>
+
+Procedure: Export and import a profile
+
+To share a profile, you can also export it and then import it on another computer.
+
+1. Press [Settings… shortcut](https://www.jetbrains.com/help/idea/llms-keymap-index.md "ShowSettings") to open settings and then select `Editor | Inspections`.
+
+2. Click ![the Show Scheme Actions icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.settings.svg) and select Export.
+
+3. To import a profile, click ![the Show Scheme Actions icon](https://resources.jetbrains.com/help/img/idea/2026.3/app.expui.general.settings.svg) and select Import Profile.
+
+4. Specify the path to the profile and click Open.
+
+## See also
+
+### Procedures
+
+[Code inspections](https://www.jetbrains.com/help/idea/code-inspection.html.md) [Scopes and file colors](https://www.jetbrains.com/help/idea/configuring-scopes-and-file-colors.html.md)
+

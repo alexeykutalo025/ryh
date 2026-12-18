@@ -1,0 +1,49 @@
+# Replace inheritance with delegation
+
+> For the complete documentation index, see [llms.txt](https://www.jetbrains.com/help/idea/llms.txt).
+
+> **TL;DR**
+> `Refactor | Replace Inheritance with Delegation`
+
+The Replace Inheritance With Delegation refactoring lets you remove a class from inheritance hierarchy, while preserving the functionality of the parent. IntelliJ IDEA creates a private inner class that inherits the former superclass or interface. Selected methods of the parent are invoked via the new inner class.
+
+<a id="to_replace_inheritance_with_delegation"></a>
+
+Procedure:
+
+1. Select a class you want to refactor.
+
+2. From the main menu or from the context menu, select `Refactor | Replace Inheritance With Delegation`.
+
+3. In the [dialog](#replace_inheritance_dialog) that opens, specify the parent object, the name of the inner class definition. Also, select the members of the parent class that will be delegated through the inner class, and getter options.
+
+4. [Preview](https://www.jetbrains.com/help/idea/refactoring-source-code.html.md#changes_preview) and apply changes.
+
+<a id="replace_inheritance_example"></a>
+
+## Example
+
+| Before | After |
+| --- | --- |
+|     ```JAVA // File Class.java public class Class extends SuperClass {     public int varInt;     public void openMethod() {         ...     } }  // File SuperClass.java public abstract class SuperClass {     public static final int CONSTANT=0;     public abstract void openMethod();     public void secretMethod() {         ...     } } ```    |     ```JAVA // File Class.java public class Class {     public int varInt;     private final MySuperClass superClass = new MySuperClass();     public SuperClass getSuperClass() {         return superClass;     }     public void openMethod() {         superClass.openMethod();     }     private class MySuperClass extends SuperClass {         public void openMethod() {             ...         }     } }  // File SuperClass.java UNCHANGED public abstract class SuperClass {     public static final int CONSTANT=0;     public abstract void openMethod();     public void secretMethod() {         ...     } } ```    |
+
+<a id="replace_inheritance_dialog"></a>
+
+## Replace inheritance with delegation dialog
+
+Use this dialog to specify options for the Replace Inheritance With Delegation refactoring.
+
+| Item | Description |
+| --- | --- |
+| Replace with delegation inheritance from | Select here the parent object, inheritance to which will be replaced. |
+| Field name | Specify the name for the field of the new inner class. |
+| Inner class name | In this field specify the name for the inner class definition. |
+| Delegate members | In this area, select the members of the parent class, that will be delegated through the inner class.  |
+| Generate getter for delegated component | Check this option to create a getter for the inner class. |
+
+## See also
+
+### How tos
+
+[Code refactoring](https://www.jetbrains.com/help/idea/refactoring-source-code.html.md)
+
